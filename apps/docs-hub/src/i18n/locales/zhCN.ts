@@ -402,7 +402,7 @@ export const zhCN: DocsHubLabels = {
         facts: {
           'own-wallets':
             '通过 wagmi 支持 EIP-6963 钱包，在 Solana 上支持 Wallet Standard 钱包，同时支持 WalletConnect 与 Safe{Wallet}。',
-          'no-vendor-keys': 'TUWA 不创建托管钱包，也绝不接触私钥。',
+          'no-vendor-keys': 'TUWA 不创建托管钱包，也不保存任何钱包的密钥或助记词。',
           'no-vendor-accounts':
             '会话保存在您自己的服务器上 (siwx-server)。Quasar Cloud 仅存储应用同步的交易；社区版将所有数据保存在您自己的服务器中。',
           'oss-client': 'Apache-2.0。',

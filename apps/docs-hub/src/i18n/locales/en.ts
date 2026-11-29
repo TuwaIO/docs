@@ -406,7 +406,7 @@ export const en: DocsHubLabels = {
         facts: {
           'own-wallets':
             'EIP-6963 wallets through wagmi, Wallet Standard wallets on Solana, WalletConnect and Safe{Wallet}.',
-          'no-vendor-keys': 'TUWA creates no wallets and never handles keys.',
+          'no-vendor-keys': 'TUWA creates no custodial wallets and keeps no wallet keys or seed phrases.',
           'no-vendor-accounts':
             'Sessions live on your server (siwx-server). Quasar Cloud stores the transactions your app syncs; the Community Edition keeps them on your servers.',
           'oss-client': 'Apache-2.0.',

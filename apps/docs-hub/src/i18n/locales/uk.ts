@@ -422,7 +422,7 @@ export const uk: DocsHubLabels = {
         facts: {
           'own-wallets':
             'Гаманці EIP-6963 через wagmi, гаманці Wallet Standard на Solana, WalletConnect та Safe{Wallet}.',
-          'no-vendor-keys': 'TUWA не створює гаманців і ніколи не торкається приватних ключів.',
+          'no-vendor-keys': 'TUWA не створює кастодіальних гаманців і не зберігає ключів чи seed-фраз гаманців.',
           'no-vendor-accounts':
             'Сесії живуть на вашому сервері (siwx-server). Quasar Cloud зберігає транзакції, які синхронізує ваш застосунок; Community Edition зберігає їх на ваших серверах.',
           'oss-client': 'Apache-2.0.',
@@ -583,7 +583,7 @@ export const uk: DocsHubLabels = {
           'TUWA ніколи не зберігає частку приватного ключа: користувачі підписують власними гаманцями, сесії залишаються на вашому сервері, а плата за користувача відсутня.',
         facts: {
           'own-wallets': 'Користувачі можуть увійти, підключивши власний гаманець.',
-          'no-vendor-keys': 'Гаманці TSS-MPC: Dynamic зберігаєверну частку ключа і координує підписання.',
+          'no-vendor-keys': 'Гаманці TSS-MPC: Dynamic зберігає серверну частку ключа і координує підписання.',
           'no-vendor-accounts': 'Кожен користувач є користувачем Dynamic і тарифікується як MAU.',
           'oss-client': '@dynamic-labs/sdk-react-core опубліковано під MIT без публічного репозиторію.',
           'oss-backend': 'Лише керований хмарний сервіс.',

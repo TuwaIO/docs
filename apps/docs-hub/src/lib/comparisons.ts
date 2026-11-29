@@ -226,7 +226,11 @@ export const TUWA: Product = {
       'EIP-6963 wallets through wagmi, Wallet Standard wallets on Solana, WalletConnect and Safe{Wallet}.',
       TUWA_SOURCES.satellite,
     ),
-    'no-vendor-keys': fact('yes', 'TUWA creates no wallets and never handles keys.', TUWA_SOURCES.satellite),
+    'no-vendor-keys': fact(
+      'yes',
+      'TUWA creates no custodial wallets and keeps no wallet keys or seed phrases.',
+      TUWA_SOURCES.satellite,
+    ),
     'no-vendor-accounts': fact(
       'yes',
       'Sessions live on your server (siwx-server). Quasar Cloud stores the transactions your app syncs; the Community Edition keeps them on your servers.',

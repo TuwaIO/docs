@@ -209,3 +209,22 @@ describe('the comparisons page', () => {
     for (const product of COMPETITORS) expect(markup).toContain(`Pick ${product.name} when`);
   });
 });
+
+// TUWA keeps the keys of its services (provider keys, encryption keys), so the comparison never says that it handles no
+// keys at all: what is true is narrower, no custodial wallet, and no key or seed phrase of a wallet
+describe('the cell of TUWA on vendor-run key management', () => {
+  const TEXT = 'TUWA creates no custodial wallets and keeps no wallet keys or seed phrases.';
+
+  it.each([
+    ['en', en, TEXT],
+    ['uk', uk, 'TUWA не створює кастодіальних гаманців і не зберігає ключів чи seed-фраз гаманців.'],
+    ['zh-CN', zhCN, 'TUWA 不创建托管钱包，也不保存任何钱包的密钥或助记词。'],
+  ])('says in %s what TUWA keeps, never that it handles no keys', (_locale, labels, text) => {
+    expect(labels.comparisons.products.tuwa.facts['no-vendor-keys']).toBe(text);
+  });
+
+  it('says the same in the data of the page', () => {
+    const tuwa = PRODUCTS.find((product) => product.id === 'tuwa');
+    expect(tuwa?.facts['no-vendor-keys']).toMatchObject({ mark: 'yes', note: TEXT });
+  });
+});
