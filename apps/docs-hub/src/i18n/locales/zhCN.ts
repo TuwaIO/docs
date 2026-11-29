@@ -1100,7 +1100,7 @@ export const zhCN: DocsHubLabels = {
       compareTuwaWith: '将 TUWA 与以下产品对比',
       radarAxesAria: '雷达图评估维度',
       favorsHostedOnboarding:
-        '托管平台在此维度按设计初衷占优：TUWA 专注于连接用户已有的自托管钱包，绝不代用户创建或保管钱包。',
+        '托管平台在此维度按设计初衷占优：TUWA 专注于连接用户已有的自托管钱包，绝不代用户创建或持有托管钱包。',
       favorsHostedChains:
         '嵌入式钱包服务目前覆盖更多长尾链生态。TUWA 深度支持 EVM 与 Solana；Starknet、Tron、Bitcoin 与 TON 已列入下一阶段路线图。',
       tuwaCounterpartLabel: 'TUWA 对应模块',

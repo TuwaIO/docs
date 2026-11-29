@@ -1123,7 +1123,7 @@ export const en: DocsHubLabels = {
       compareTuwaWith: 'Compare TUWA with',
       radarAxesAria: 'Radar axes',
       favorsHostedOnboarding:
-        'Hosted platforms lead here by design: TUWA connects the wallets users already have and never creates or holds wallets for them.',
+        'Hosted platforms lead here by design: TUWA connects the wallets users already have and never creates or holds custodial wallets for them.',
       favorsHostedChains:
         'Embedded-wallet services reach more chain families today. TUWA covers EVM and Solana; Starknet, Tron, Bitcoin and TON are next on the roadmap.',
       tuwaCounterpartLabel: 'TUWA counterpart',

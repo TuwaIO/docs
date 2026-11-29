@@ -228,3 +228,27 @@ describe('the cell of TUWA on vendor-run key management', () => {
     expect(tuwa?.facts['no-vendor-keys']).toMatchObject({ mark: 'yes', note: TEXT });
   });
 });
+
+// The chart says why hosted platforms lead on onboarding: they create wallets for users, TUWA connects the ones users
+// have. What TUWA never creates or holds is a custodial wallet, as the cell on vendor-run key management says
+describe('the caption of the chart where hosted platforms lead', () => {
+  it.each([
+    [
+      'en',
+      en,
+      'Hosted platforms lead here by design: TUWA connects the wallets users already have and never creates or holds custodial wallets for them.',
+    ],
+    [
+      'uk',
+      uk,
+      'Хмарні платформи лідирують тут за задумом: TUWA підключає гаманці, які вже є у користувачів, і ніколи не створює та не зберігає кастодіальних гаманців замість них.',
+    ],
+    [
+      'zh-CN',
+      zhCN,
+      '托管平台在此维度按设计初衷占优：TUWA 专注于连接用户已有的自托管钱包，绝不代用户创建或持有托管钱包。',
+    ],
+  ])('says in %s that TUWA creates and holds no custodial wallets', (_locale, labels, text) => {
+    expect(labels.ui.comparisonsExtra.favorsHostedOnboarding).toBe(text);
+  });
+});
