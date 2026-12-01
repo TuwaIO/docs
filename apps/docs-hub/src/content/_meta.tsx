@@ -14,6 +14,10 @@ export default {
     type: 'page',
     title: 'Quasar',
   },
+  countries: {
+    type: 'page',
+    title: 'Countries',
+  },
   comparisons: {
     type: 'page',
     title: 'Comparisons',
