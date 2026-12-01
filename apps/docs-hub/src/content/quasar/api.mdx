@@ -14,6 +14,8 @@ The endpoints of the Quasar API that [`@tuwaio/quasar-sdk`](https://payments.doc
 
 The Payments endpoints (invoices and refunds) take the secret key of a Payments app. The checkout endpoints take no key: the checkout token of an invoice opens that invoice only, and the buyer's browser calls them. Payment webhooks (`payments.v1`) are listed under **Webhooks**; verify them with `verifyWebhook`.
 
+A refund in the network's coin sent from an invoice address without sponsored gas is less what the address sets aside for its network fee, the most that fee can cost; the refund preview says how much. Where a law requires that the buyer bears no fees for a refund (for example a consumer's withdrawal in the EU), return the full amount: send it from your payout wallet, or first send the address the gas it needs.
+
 A refused call answers with its HTTP status and a JSON body. The Payments and checkout endpoints send `{ error: { code, message, issues? } }`, where `code` is stable, such as `invoice_not_found` or `too_many_pending`. A refusal of the key or the app itself, such as a missing key, a disabled app or an app being deleted, sends `{ statusCode, error, message }`. `@tuwaio/quasar-sdk` throws a `QuasarSDKError` with the `status`, the `message` and, where there is one, the `code`.
 
 <QuasarApiReference />

@@ -942,9 +942,18 @@ components:
             - excess
           description: "`fiat_value` (an amount in the invoice currency at the price of the day), `exact_received` (the payment as
             it came) or `excess` (the overpaid excess alone, as it came: no credit note, no refunded total, the invoice
-            keeps its status)."
+            keeps its status). A refund in the network's coin sent from an invoice address without sponsored gas is less
+            what the address sets aside for its network fee, the most that fee can cost; the refund preview says how
+            much."
         cryptoAmount:
           type: string
+        networkFee:
+          type:
+            - string
+            - "null"
+          description: "What was set aside for the network fee of a refund in the coin whose sender pays its gas from what it
+            holds (`sendAtMost`), the most that fee can cost, in base units: `cryptoAmount` is that much less than the
+            refund was priced at. `null` for any other refund."
         assetId:
           type: string
         chainId:
@@ -2297,6 +2306,13 @@ components:
         exactPossible:
           type: boolean
           description: "Whether `exact_received` would be taken now: it returns the whole invoice, so nothing may be refunded yet."
+        networkFee:
+          type:
+            - string
+            - "null"
+          description: What would be set aside for the network fee of a refund in the coin whose sender pays its gas from what it
+            holds (`sendAtMost`), the most that fee can cost, in base units; `null` when it would send what it is priced
+            at.
       required:
         - amount
         - currency
@@ -4760,13 +4776,23 @@ paths:
                     - excess
                   description: "`fiat_value` (default), `exact_received` (the whole payment as received, less the overpaid excess already
                     sent back) or `excess` (all of the overpaid excess left, as received, outside what the invoice may
-                    refund)."
+                    refund). A refund in the network's coin sent from an invoice address without sponsored gas is less
+                    what the address sets aside for its network fee, the most that fee can cost; the refund preview says
+                    how much."
                 reason:
                   type: string
                 to:
                   type: string
                   description: "Where it goes instead of the wallet that paid: needed when that sender is a contract
                     (`refund_destination_required`)."
+                sendAtMost:
+                  type: string
+                  description: "For a refund in the network's coin, the most its sender can send, in base units: an invoice address pays
+                    the gas of its own transaction from what it holds, so it can send what it holds less that gas. The
+                    refund then sends no more, its amount in the invoice currency falls in the same proportion (rounded
+                    to the nearest cent), and `networkFee` says what was set aside for the fee; a larger number changes
+                    nothing. A refund in a token is refused with `send_at_most_coin_only`, and one that would be worth
+                    less than a cent with `nothing_left_after_fee`."
       responses:
         "201":
           description: The refund and what to send where.
@@ -4775,7 +4801,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/RefundStart"
         "400":
-          description: "`invalid_request` with `issues`, `amount_exceeds_refundable`, `review_refund_must_be_whole`."
+          description: "`invalid_request` with `issues`, `amount_exceeds_refundable`, `review_refund_must_be_whole`,
+            `send_at_most_coin_only`."
           content:
             application/json:
               schema:
@@ -4817,7 +4844,8 @@ paths:
             an invoice that was not overpaid; `excess_refunded`: the overpaid excess went back already;
             `excess_refund_under_way`: a refund of the excess waits for its transaction (`details.refundId`), also for
             `exact_received` meanwhile; `refund_may_have_landed`: an earlier refund's transaction may have reached the
-            buyer, check it (`details.refundId`)."
+            buyer, check it (`details.refundId`); `nothing_left_after_fee`: what the sender can send after the network
+            fee is worth less than a cent."
           content:
             application/json:
               schema:
@@ -5064,13 +5092,23 @@ paths:
                     - excess
                   description: "`fiat_value` (default), `exact_received` (the whole payment as received, less the overpaid excess already
                     sent back) or `excess` (all of the overpaid excess left, as received, outside what the invoice may
-                    refund)."
+                    refund). A refund in the network's coin sent from an invoice address without sponsored gas is less
+                    what the address sets aside for its network fee, the most that fee can cost; the refund preview says
+                    how much."
                 reason:
                   type: string
                 to:
                   type: string
                   description: "Where it goes instead of the wallet that paid: needed when that sender is a contract
                     (`refund_destination_required`)."
+                sendAtMost:
+                  type: string
+                  description: "For a refund in the network's coin, the most its sender can send, in base units: an invoice address pays
+                    the gas of its own transaction from what it holds, so it can send what it holds less that gas. The
+                    refund then sends no more, its amount in the invoice currency falls in the same proportion (rounded
+                    to the nearest cent), and `networkFee` says what was set aside for the fee; a larger number changes
+                    nothing. A refund in a token is refused with `send_at_most_coin_only`, and one that would be worth
+                    less than a cent with `nothing_left_after_fee`."
       responses:
         "200":
           description: What the refund would send.
@@ -5079,7 +5117,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/RefundPreview"
         "400":
-          description: "`invalid_request` with `issues`, `amount_exceeds_refundable`, `review_refund_must_be_whole`."
+          description: "`invalid_request` with `issues`, `amount_exceeds_refundable`, `review_refund_must_be_whole`,
+            `send_at_most_coin_only`."
           content:
             application/json:
               schema:
@@ -5114,7 +5153,8 @@ paths:
         "409":
           description: "`invoice_not_refundable`, `exact_refund_needs_whole_invoice`, `payment_unknown`, `sender_blocked`: the AML
             check blocks the wallet the refund would go to; `refund_destination_required`; `nothing_overpaid`,
-            `excess_refunded`, `excess_refund_under_way` (`details.refundId`) as the refund would be."
+            `excess_refunded`, `excess_refund_under_way` (`details.refundId`); `nothing_left_after_fee`: what the sender
+            can send after the network fee is worth less than a cent; as the refund would be."
           content:
             application/json:
               schema:
@@ -5269,6 +5309,14 @@ paths:
                 to:
                   type: string
                   description: "Where it goes instead of its sender: needed when a contract sent it (`refund_destination_required`)."
+                sendAtMost:
+                  type: string
+                  description: "For a refund in the network's coin, the most its sender can send, in base units: an invoice address pays
+                    the gas of its own transaction from what it holds, so it can send what it holds less that gas. The
+                    refund then sends no more, its amount in the invoice currency falls in the same proportion (rounded
+                    to the nearest cent), and `networkFee` says what was set aside for the fee; a larger number changes
+                    nothing. A refund in a token is refused with `send_at_most_coin_only`, and one that would be worth
+                    less than a cent with `nothing_left_after_fee`."
       responses:
         "201":
           description: The refund and what to send where.
@@ -5277,7 +5325,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/RefundStart"
         "400":
-          description: "`invalid_request` with `issues`."
+          description: "`invalid_request` with `issues`, `send_at_most_coin_only`."
           content:
             application/json:
               schema:
@@ -5311,7 +5359,7 @@ paths:
                 $ref: "#/components/schemas/PaymentsError"
         "409":
           description: "`unmatched_transfer_not_refundable` (it is not `awaiting_refund`), `sender_blocked` (AML blocked its
-            sender), `refund_destination_required`."
+            sender), `refund_destination_required`, `nothing_left_after_fee`."
           content:
             application/json:
               schema:
