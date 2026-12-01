@@ -112,7 +112,7 @@ export async function getLlmsIndex(): Promise<string> {
 
 > ${TUWA_SUMMARY}
 
-This is the index of the ${SITE_NAME} (${SITE_URL}): guides that combine several TUWA projects, the Quasar documentation and every TUWA package. Each project also has a reference site generated from its source.
+This is the index of the ${SITE_NAME} (${SITE_URL}): guides that combine several TUWA projects, the Quasar documentation, notes on accepting crypto payments country by country and every TUWA package. Each project also has a reference site generated from its source.
 
 - Start a new app from the TUWA SDK (\`@tuwaio/sdk\` with \`@tuwaio/evm-sdk\` or \`@tuwaio/solana-sdk\`) or from a template: \`npx @tuwaio/create-cosmos-playground\`.
 - Coding agents: read TUWA_AGENTS.md first. Its stack, install commands and code are checked against the current packages.
@@ -258,7 +258,7 @@ export async function getLlmsFull(): Promise<string> {
 
 > ${TUWA_SUMMARY}
 
-This file holds every page of ${SITE_URL} (guides, the Quasar documentation and the comparisons), then the README of every TUWA package at its latest npm version. The index is ${SITE_URL}/llms.txt. Coding agents that build apps with TUWA should also read ${TUWA_AGENTS_URL}.
+This file holds every page of ${SITE_URL} (guides, the Quasar documentation, the country notes and the comparisons), then the README of every TUWA package at its latest npm version. The index is ${SITE_URL}/llms.txt. Coding agents that build apps with TUWA should also read ${TUWA_AGENTS_URL}.
 
 ${[...pageDocuments, `Source: ${SITE_URL}/comparisons\n\n${comparisonsMarkdown()}`, ...packageDocuments].map((document) => `---\n\n${document}`).join('\n\n')}
 `;

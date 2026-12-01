@@ -7,6 +7,7 @@ import { getPageMap, normalizePageMap } from 'nextra/page-map';
 export const HUB_SECTIONS = [
   { id: 'guides', title: 'Guides' },
   { id: 'quasar', title: 'Quasar' },
+  { id: 'countries', title: 'Countries' },
 ] as const;
 
 /**

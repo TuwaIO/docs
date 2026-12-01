@@ -90,6 +90,8 @@ describe('language in the URL', () => {
       '/quasar',
       '/quasar/webhooks',
       '/guides/full-stack-react',
+      '/countries',
+      '/countries/ukraine',
       '/comparisons',
       '/playground',
     ]) {
@@ -103,6 +105,8 @@ describe('language in the URL', () => {
   it('keeps a link in the language of the reader, with its anchor and query', () => {
     expect(hrefInLanguage('/quasar/api#keys', 'uk')).toBe('/uk/quasar/api#keys');
     expect(hrefInLanguage('/configurator?chain=evm', 'uk')).toBe('/uk/configurator?chain=evm');
+    // A link of a translated country page to another one
+    expect(hrefInLanguage('/countries/eu#means-of-payment', 'zh-CN')).toBe('/zh-CN/countries/eu#means-of-payment');
     expect(hrefInLanguage('/', 'zh-CN')).toBe('/zh-CN');
     expect(hrefInLanguage('/quasar/api', 'en')).toBe('/quasar/api');
     expect(hrefInLanguage('/llms.txt', 'uk')).toBe('/llms.txt');

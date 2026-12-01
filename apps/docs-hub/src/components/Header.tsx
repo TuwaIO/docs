@@ -48,6 +48,7 @@ export function Header({ logo }: { logo: ReactNode }) {
   const navLinks = [
     { href: '/guides', label: t.nav.guides },
     { href: '/quasar', label: t.nav.quasar },
+    { href: '/countries', label: t.nav.countries },
     { href: '/comparisons', label: t.nav.comparisons },
     { href: '/configurator', label: t.nav.configurator },
     { href: '/playground', label: t.nav.playground },

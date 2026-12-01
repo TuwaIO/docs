@@ -1,5 +1,7 @@
 import { docsLabels } from '@tuwaio/docs-ui';
 
+import countryTitles from '../../content/countries/_meta';
+import { countrySidebar } from '../countrySidebar';
 import type { DocsHubLabels } from '../types';
 
 /**
@@ -10,6 +12,7 @@ export const en: DocsHubLabels = {
     mainScreen: 'Main Screen',
     guides: 'Guides',
     quasar: 'Quasar',
+    countries: 'Countries',
     comparisons: 'Comparisons',
     configurator: 'Configurator',
     playground: 'Playground',
@@ -1269,6 +1272,8 @@ export const en: DocsHubLabels = {
       main: 'Main Screen',
       guides: 'Guides',
       quasar: 'Quasar',
+      countries: 'Countries',
+      ...countrySidebar(countryTitles),
       comparisons: 'Comparisons',
       configurator: 'Configurator',
       playground: 'Playground',

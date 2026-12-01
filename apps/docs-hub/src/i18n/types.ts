@@ -215,6 +215,7 @@ export interface DocsHubLabels {
     mainScreen: string;
     guides: string;
     quasar: string;
+    countries: string;
     comparisons: string;
     configurator: string;
     playground: string;

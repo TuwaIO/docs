@@ -1,6 +1,8 @@
 import { docsLabels } from '@tuwaio/docs-ui';
 
+import { countrySidebar } from '../countrySidebar';
 import type { DocsHubLabels } from '../types';
+import countryTitles from '../zh-CN/countries/_meta';
 
 /**
  * Simplified Chinese localization dictionary for the TUWA Documentation Hub.
@@ -10,6 +12,7 @@ export const zhCN: DocsHubLabels = {
     mainScreen: '主屏幕',
     guides: '指南',
     quasar: 'Quasar',
+    countries: '国家和地区',
     comparisons: '对比分析',
     configurator: '配置器',
     playground: '演练场',
@@ -1236,6 +1239,8 @@ export const zhCN: DocsHubLabels = {
       main: '主屏幕',
       guides: '指南',
       quasar: 'Quasar',
+      countries: '国家和地区',
+      ...countrySidebar(countryTitles),
       comparisons: '对比',
       configurator: '配置器',
       playground: '演练场',

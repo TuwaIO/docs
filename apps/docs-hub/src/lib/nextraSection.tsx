@@ -1,8 +1,10 @@
 import { SiteLogo } from '@tuwaio/docs-ui';
-import { localizedPath, normalizeLocale } from '@tuwaio/docs-ui/locale';
+import { localizedPath, normalizeLocale, type TuwaLocale } from '@tuwaio/docs-ui/locale';
+import type { LocalizedPageLoaders } from '@tuwaio/docs-ui/nextra/page';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import NextTopLoader from 'nextjs-toploader';
+import type { EvaluateResult } from 'nextra';
 import { getPageMap } from 'nextra/page-map';
 import { generateStaticParamsFor, importPage } from 'nextra/pages';
 import type { ReactNode } from 'react';
@@ -38,16 +40,32 @@ function isAssetOrInternal(mdxPath?: string[]): boolean {
 }
 
 /**
- * Creates the `[[...mdxPath]]` route of a section of MDX pages in `src/content/<section>` (`guides`, `quasar`): the
- * static params, the metadata (with the canonical URL, Open Graph and Twitter card of the page) and the page component,
- * which adds `TechArticle` and `BreadcrumbList` structured data. Re-export them from the `page.tsx` of the section.
+ * Creates the `[[...mdxPath]]` route of a section of MDX pages in `src/content/<section>` (`guides`, `quasar`,
+ * `countries`): the static params, the metadata (with the canonical URL, Open Graph and Twitter card of the page) and the
+ * page component, which adds `TechArticle` and `BreadcrumbList` structured data. Re-export them from the `page.tsx` of the
+ * section. A section with `translations` serves each translated page at its language URL (`/uk/countries/ukraine`), with
+ * its own title, description and table of contents; its other pages, and the pages of a section without them, are the
+ * English page with the titles of the dictionaries.
  *
  * @param section - Name of the content folder, which is also the first URL segment.
  * @param sectionTitle - Title of the section in the breadcrumbs, as in the navbar.
+ * @param translations - The translated pages of the section by route, as `src/i18n/countries.ts` lists them.
  * @returns `generateStaticParams`, `generateMetadata` and `Page`.
  */
-export function createSectionPage(section: string, sectionTitle: string) {
+export function createSectionPage(
+  section: string,
+  sectionTitle: string,
+  translations: Readonly<Record<string, LocalizedPageLoaders>> = {},
+) {
   const routeOf = (mdxPath?: string[]) => `/${[section, ...(mdxPath ?? [])].join('/')}`;
+  const translated = Object.keys(translations).length > 0;
+
+  /** The page of a route at the URL of a language: its translation where there is one, else the English page. */
+  async function pageAt(mdxPath: string[] | undefined, locale: TuwaLocale | null) {
+    const load = locale && locale !== 'en' ? translations[routeOf(mdxPath)]?.[locale] : undefined;
+    const page: EvaluateResult = load ? await load() : await importPage([section, ...(mdxPath || [])]);
+    return { page, inLanguage: Boolean(load) };
+  }
 
   async function generateStaticParams() {
     const getStaticParams = generateStaticParamsFor('mdxPath');
@@ -59,11 +77,13 @@ export function createSectionPage(section: string, sectionTitle: string) {
     const { mdxPath, lang } = await props.params;
     if (isAssetOrInternal(mdxPath)) return {};
     try {
-      const { metadata } = await importPage([section, ...(mdxPath || [])]);
-      const route = routeOf(mdxPath);
       const locale = normalizeLocale(lang);
-      if (!locale) return withPageMetadata(metadata, route);
-      return withPageMetadata(languageTexts(route, locale, metadata), localizedPath(route, locale));
+      const { page, inLanguage } = await pageAt(mdxPath, locale);
+      const route = routeOf(mdxPath);
+      if (!locale) return withPageMetadata(page.metadata, route);
+      // A translated page names itself; the others take their title and description from the dictionaries
+      const metadata = inLanguage ? page.metadata : languageTexts(route, locale, page.metadata);
+      return withPageMetadata(metadata, localizedPath(route, locale));
     } catch {
       return {};
     }
@@ -75,16 +95,16 @@ export function createSectionPage(section: string, sectionTitle: string) {
 
     let result;
     try {
-      result = await importPage([section, ...(params.mdxPath || [])]);
+      result = await pageAt(params.mdxPath, normalizeLocale(params.lang));
     } catch {
       notFound();
     }
 
-    const { default: MDXContent, toc, metadata, sourceCode } = result;
+    const { default: MDXContent, toc, metadata, sourceCode } = result.page;
     const locale = normalizeLocale(params.lang) ?? 'en';
     const route = routeOf(params.mdxPath);
     const urlOf = (path: string) => `${SITE_URL}${localizedPath(path, locale).replace(/^\/$/, '')}`;
-    const { title, description } = languageTexts(route, locale, metadata);
+    const { title, description } = result.inLanguage ? metadata : languageTexts(route, locale, metadata);
     const breadcrumbs = [
       { name: 'Docs Hub', url: urlOf('/') },
       { name: languageTexts(`/${section}`, locale, { title: sectionTitle }).title, url: urlOf(`/${section}`) },
@@ -126,6 +146,7 @@ export function createSectionPage(section: string, sectionTitle: string) {
           metadata={metadata}
           sourceCode={sourceCode}
           routeKey={`${section}/${params.mdxPath?.join('/') || 'index'}`}
+          translated={translated}
         >
           <MDXContent {...props} params={params} />
         </NextraPageWrapper>

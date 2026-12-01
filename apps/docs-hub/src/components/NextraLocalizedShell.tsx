@@ -406,6 +406,11 @@ export interface NextraPageWrapperProps {
   metadata: $NextraMetadata;
   sourceCode?: string;
   routeKey: string;
+  /**
+   * The section serves its own translations at their language URLs (the country pages): the page is shown as it is, its
+   * table of contents too, with no localized component or note of the dictionaries.
+   */
+  translated?: boolean;
   children: ReactNode;
 }
 
@@ -417,7 +422,14 @@ function DefaultNextraWrapper({ children }: { children: ReactNode }) {
  * Client wrapper that intercepts the Nextra `Wrapper` component to localize the Table of Contents (`toc`)
  * according to the active language while keeping smooth-scrolling anchor navigation functional.
  */
-export function NextraPageWrapper({ toc, metadata, sourceCode = '', routeKey, children }: NextraPageWrapperProps) {
+export function NextraPageWrapper({
+  toc,
+  metadata,
+  sourceCode = '',
+  routeKey,
+  translated = false,
+  children,
+}: NextraPageWrapperProps) {
   const { locale, t } = useI18n();
   const mdx = useMDXComponents();
   const Wrapper =
@@ -429,7 +441,7 @@ export function NextraPageWrapper({ toc, metadata, sourceCode = '', routeKey, ch
     }>) ?? DefaultNextraWrapper;
 
   const localizedToc = useMemo(() => {
-    if (locale === 'en' || !Array.isArray(toc)) return toc;
+    if (translated || locale === 'en' || !Array.isArray(toc)) return toc;
     return toc.map((item: Heading) => {
       if (!item || typeof item !== 'object') return item;
       const rawId = typeof item.id === 'string' ? item.id : '';
@@ -466,12 +478,12 @@ export function NextraPageWrapper({ toc, metadata, sourceCode = '', routeKey, ch
         t.nextra.headings[slugifiedStripped];
       return translated ? { ...item, value: translated } : item;
     });
-  }, [toc, routeKey, locale, t]);
+  }, [toc, routeKey, locale, t, translated]);
 
   return (
     <Wrapper toc={localizedToc} metadata={metadata} sourceCode={sourceCode}>
       <MdxCodeBlocksProvider sourceCode={sourceCode}>
-        <NextraLocalizedPage routeKey={routeKey}>{children}</NextraLocalizedPage>
+        {translated ? children : <NextraLocalizedPage routeKey={routeKey}>{children}</NextraLocalizedPage>}
       </MdxCodeBlocksProvider>
     </Wrapper>
   );

@@ -1,6 +1,8 @@
 import { docsLabels } from '@tuwaio/docs-ui';
 
+import { countrySidebar } from '../countrySidebar';
 import type { DocsHubLabels } from '../types';
+import countryTitles from '../uk/countries/_meta';
 
 /**
  * Ukrainian localization dictionary for the TUWA Documentation Hub.
@@ -10,6 +12,7 @@ export const uk: DocsHubLabels = {
     mainScreen: 'Головна',
     guides: 'Посібники',
     quasar: 'Quasar',
+    countries: 'Країни',
     comparisons: 'Порівняння',
     configurator: 'Конфігуратор',
     playground: 'Пісочниця',
@@ -1306,6 +1309,8 @@ export const uk: DocsHubLabels = {
       main: 'Головна',
       guides: 'Посібники',
       quasar: 'Quasar',
+      countries: 'Країни',
+      ...countrySidebar(countryTitles),
       comparisons: 'Порівняння',
       configurator: 'Конфігуратор',
       playground: 'Пісочниця',
