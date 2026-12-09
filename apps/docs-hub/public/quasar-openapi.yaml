@@ -141,9 +141,13 @@ components:
                     - string
                     - "null"
                 txHash:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   description: "The last transfer; `payments` of the invoice names them all. One transaction may pay several invoices (an
-                    exchange's batch withdrawal to several invoice addresses): it is then the `txHash` of each."
+                    exchange's batch withdrawal to several invoice addresses): it is then the `txHash` of each. `null`
+                    for coin that no transaction names: the balance of the invoice's own address showed it
+                    (`unverifiedArrivals` lists it with its block)."
                 blockRef:
                   type:
                     - string
@@ -164,6 +168,7 @@ components:
                     - "null"
                 overpaid:
                   type: string
+                  description: Base units received beyond what was due; `refundExcess` says what of them a refund can return.
               required:
                 - methodId
                 - chainId
@@ -645,9 +650,13 @@ components:
                 - string
                 - "null"
             txHash:
-              type: string
+              type:
+                - string
+                - "null"
               description: "The last transfer; `payments` of the invoice names them all. One transaction may pay several invoices (an
-                exchange's batch withdrawal to several invoice addresses): it is then the `txHash` of each."
+                exchange's batch withdrawal to several invoice addresses): it is then the `txHash` of each. `null` for
+                coin that no transaction names: the balance of the invoice's own address showed it (`unverifiedArrivals`
+                lists it with its block)."
             blockRef:
               type:
                 - string
@@ -668,6 +677,7 @@ components:
                 - "null"
             overpaid:
               type: string
+              description: Base units received beyond what was due; `refundExcess` says what of them a refund can return.
           required:
             - methodId
             - chainId
@@ -2251,8 +2261,10 @@ components:
                 `invoice.needs_review`: there is no earlier webhook, read this."
             refundExcess:
               type: string
-              description: The overpaid excess left to send back alone with a refund of mode `excess`, in base units; `0` when there
-                is none.
+              description: "The overpaid excess left to send back alone with a refund of mode `excess`, in base units; `0` when there
+                is none, and when no refund of the payment goes back through Quasar: its coin names no sender (held as
+                `unverified_arrival`, accepted or not), or its payment method was deleted. `settlement.overpaid` still
+                says how much arrived beyond what was due."
             unverifiedArrivals:
               type: array
               items:
