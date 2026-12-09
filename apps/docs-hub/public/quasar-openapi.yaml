@@ -201,7 +201,13 @@ components:
                 the money again outside it; a refund of the invoice's payment keeps its credit note and the invoice
                 waits for you with `reviewReason` `refund_reverted`, a refund of an unmatched transfer, named in
                 `refund.unmatchedTransfer`, has no credit note and marks no invoice) and `payment.unverified` (a native
-                coin sent through a contract no receipt shows: check it and record it by hand)."
+                coin sent through a contract no receipt shows: check it and record it by hand). A `payment.unverified`
+                that names the coin carries it in `arrival`, as the invoice lists it among its `unverifiedArrivals`: the
+                address it reached, the amount, the block, `dust` on coin under 1% of what the quote asked for, which
+                does not change the invoice, and the addresses of its transaction with what their screening found
+                (`transactionAddresses`)."
+            arrival:
+              $ref: "#/components/schemas/InvoiceUnverifiedArrival"
             mightHaveLanded:
               type: boolean
               enum:
@@ -1099,6 +1105,64 @@ components:
         - confirmedAt
       description: "The refund of a refund event; an `excess` one (`mode`) sends back the overpaid excess alone: no
         `invoice.refunded`, `invoice.partially_refunded` or credit note follows it."
+    InvoiceUnverifiedArrival:
+      type: object
+      properties:
+        chainId:
+          type: string
+          description: CAIP-2 chain of the coin.
+        address:
+          type: string
+          description: The address it reached.
+        amount:
+          type:
+            - string
+            - "null"
+          description: What reached it, in base units of the coin; `null` when Quasar could not read it.
+        blockNumber:
+          type: string
+          description: The block it arrived in.
+        txHash:
+          type:
+            - string
+            - "null"
+          description: Its transaction, when one names the address.
+        at:
+          type: string
+          format: date-time
+          description: When Quasar recorded it.
+        transactionAddresses:
+          type: array
+          items:
+            $ref: "#/components/schemas/InvoiceArrivalAddress"
+          description: The addresses its transaction shows, for coin held for review and for dust; absent when Quasar found no
+            transaction.
+        screeningIncomplete:
+          $ref: "#/components/schemas/ArrivalScreeningIncomplete"
+        held:
+          type: boolean
+          enum:
+            - true
+          description: "Set on every coin the invoice waits on now (`reviewReason` `unverified_arrival`): accepting the payment
+            takes all of it. Absent on every coin once the invoice waits on none."
+        dust:
+          type: boolean
+          enum:
+            - true
+          description: "Set on dust: coin under 1% of what the quote asked for, in the coin it asked for. Nothing holds it and it
+            does not change the invoice; the buyer's page is not told of it. The addresses its transaction shows are
+            screened by the sources that cost no quota (the OFAC list, the FinCEN special measures, your own list of
+            denied addresses and the Chainalysis oracle), never GoPlus."
+      required:
+        - chainId
+        - address
+        - amount
+        - blockNumber
+        - txHash
+        - at
+      description: "Coin that reached the address an invoice is paid to inside a contract call, which nothing could credit:
+        the invoice's own address, which you check in a block explorer, or your payout wallet, where you check the
+        transaction."
     InvoiceArrivalAddress:
       type: object
       properties:
@@ -2223,64 +2287,6 @@ components:
         - at
       description: "What a wallet signed to confirm an invoice. A wallet that confirms may still not be the one that pays:
         `senders` of `payments` names who did."
-    InvoiceUnverifiedArrival:
-      type: object
-      properties:
-        chainId:
-          type: string
-          description: CAIP-2 chain of the coin.
-        address:
-          type: string
-          description: The address it reached.
-        amount:
-          type:
-            - string
-            - "null"
-          description: What reached it, in base units of the coin; `null` when Quasar could not read it.
-        blockNumber:
-          type: string
-          description: The block it arrived in.
-        txHash:
-          type:
-            - string
-            - "null"
-          description: Its transaction, when one names the address.
-        at:
-          type: string
-          format: date-time
-          description: When Quasar recorded it.
-        transactionAddresses:
-          type: array
-          items:
-            $ref: "#/components/schemas/InvoiceArrivalAddress"
-          description: The addresses its transaction shows, for coin held for review and for dust; absent when Quasar found no
-            transaction.
-        screeningIncomplete:
-          $ref: "#/components/schemas/ArrivalScreeningIncomplete"
-        held:
-          type: boolean
-          enum:
-            - true
-          description: "Set on every coin the invoice waits on now (`reviewReason` `unverified_arrival`): accepting the payment
-            takes all of it. Absent on every coin once the invoice waits on none."
-        dust:
-          type: boolean
-          enum:
-            - true
-          description: "Set on dust: coin under 1% of what the quote asked for, in the coin it asked for. Nothing holds it and it
-            does not change the invoice; the buyer's page is not told of it. The addresses its transaction shows are
-            screened by the sources that cost no quota (the OFAC list, the FinCEN special measures, your own list of
-            denied addresses and the Chainalysis oracle), never GoPlus."
-      required:
-        - chainId
-        - address
-        - amount
-        - blockNumber
-        - txHash
-        - at
-      description: "Coin that reached the address an invoice is paid to inside a contract call, which nothing could credit:
-        the invoice's own address, which you check in a block explorer, or your payout wallet, where you check the
-        transaction."
     InvoiceCorrection:
       allOf:
         - $ref: "#/components/schemas/InvoiceWithCheckout"
