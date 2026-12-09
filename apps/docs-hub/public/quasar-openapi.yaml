@@ -27,7 +27,7 @@ tags:
       Refunds sent from your wallet, verified by Quasar, with credit notes.
 
 
-      **Senders on a sanctions list.** When the screening of the wallet that sent a payment or a transfer finds it on a
+      **Senders on a sanctions list.** When the screening of a wallet that sent a payment or a transfer finds it on a
       sanctions list (Quasar's copy of the OFAC list, the Chainalysis sanctions oracle, or the GoPlus signal
       `sanctioned` while the app's signals count it), Quasar refuses to refund that payment or transfer, to that wallet
       or to any other address, and to accept a payment from it that waits for review. This holds in every AML mode. In a
@@ -37,8 +37,8 @@ tags:
       until screening is on again and finds it on no list. The refusal is `409` with the code `sender_sanctioned`. While
       a source that could find a sanction does not answer, an earlier finding still refuses, and a request without one
       may wait: `409` with the code `screening_unavailable`. Quasar does not report anything to OFAC for you: if US
-      sanctions bind you, the law requires you to block such funds and report them to OFAC within 10 business days. Ask
-      your lawyer what applies to you.
+      sanctions bind you, the law may require you to block such funds and report them to OFAC within 10 business days.
+      Ask your lawyer what applies to you.
 
 
       **Transfers whose sender Quasar cannot tell.** When coin reaches the invoice's own address or your payout wallet
