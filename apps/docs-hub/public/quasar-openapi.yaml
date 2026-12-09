@@ -1121,8 +1121,9 @@ components:
         - unmatchedTransfer
         - createdAt
         - confirmedAt
-      description: "The refund of a refund event; an `excess` one (`mode`) sends back the overpaid excess alone: no
-        `invoice.refunded`, `invoice.partially_refunded` or credit note follows it."
+      description: "A refund. You send it from your wallet; Quasar verifies the transaction and issues the credit note. A
+        refund of the overpaid excess (`mode` `excess`) or of an unmatched transfer (`unmatchedTransfer`) has none:
+        neither returns money that paid the invoice."
     InvoiceUnverifiedArrival:
       type: object
       properties:
@@ -6844,7 +6845,9 @@ webhooks:
         default subscriptions of a shop endpoint). Payment events are delivered at least once and in no order of their
         own: deduplicate by `id`, order the events of an invoice by `seq`. `x-quasar-signature` is the hex HMAC-SHA256
         of the raw body keyed with the endpoint's signing secret; check it, and `sentAt`, with `verifyWebhook` of
-        `@tuwaio/quasar-sdk`. `data.invoice` is the invoice when the delivery was sent."
+        `@tuwaio/quasar-sdk`. `data.invoice` is the invoice when the delivery was sent. `data.refund` is the refund of a
+        refund event; one of mode `excess` sends back the overpaid excess alone, and no `invoice.refunded`,
+        `invoice.partially_refunded` or credit note follows it."
       tags:
         - Webhooks
       parameters:
