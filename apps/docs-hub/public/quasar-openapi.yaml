@@ -678,6 +678,14 @@ components:
             review because it came late (handed over after `dueAt`, or arrived after the invoice expired or was
             cancelled) has no reason here: the ledger marks it `late` (screened like any payment: a sender the screening
             blocks waits as an AML review)."
+        reviewVersion:
+          type:
+            - string
+            - "null"
+          description: "What the review the invoice waits for you on is at, while it is `needs_review`: send the one you read as
+            `reviewVersion` when you accept the payment. More coin added to what is on review, another payment, a new
+            review after one ended: each changes it, and an acceptance made on another one is refused
+            (`review_changed`), so that nothing is accepted unseen. `null` when the invoice is not under review."
         aml:
           type:
             - object
@@ -771,6 +779,7 @@ components:
         - quote
         - settlement
         - reviewReason
+        - reviewVersion
         - aml
         - receiptNumber
         - eInvoiceSkipped
