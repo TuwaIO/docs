@@ -41,19 +41,27 @@ tags:
       your lawyer what applies to you.
 
 
-      **Payments whose sender Quasar cannot tell.** When coin reaches the invoice's own address or your payout wallet
-      inside a contract call, Quasar cannot tell who sent it, so it screens the addresses that its transaction shows
-      instead: the address that sent the transaction, the address it was sent to (except the EntryPoint contracts of
-      ERC-4337) and the smart accounts of its user operations, up to 10 of them. It screens them when it holds the coin
-      for your review and again when you accept it, and records each address with its role. If any of them is on a
-      sanctions list, Quasar refuses to accept the coin while the address is there (`409` with the code
-      `arrival_sanctioned`). When the transaction holds user operations of more than 10 smart accounts, the screening
-      cannot be complete, and Quasar refuses to accept the coin in every AML mode that screens (`409` with the code
-      `arrival_screening_incomplete`): you can mark the coin as not a payment for the invoice. Other findings are
-      recorded with the role of the address and do not stop the acceptance. With AML screening off, Quasar records the
-      addresses with their roles and screens none of them: a sanctions finding recorded while the app screened still
-      refuses the acceptance, until screening is on again and finds the address on no list. Coin whose transaction
-      Quasar cannot find is not screened.
+      **Transfers whose sender Quasar cannot tell.** When coin reaches the invoice's own address or your payout wallet
+      inside a contract call, Quasar cannot tell who sent it, so it puts the invoice on review and screens the addresses
+      that its transaction shows instead: the address that sent the transaction, the address it was sent to (except the
+      EntryPoint contracts of ERC-4337) and the smart accounts of its user operations, up to 10 of them. More coin in
+      the same asset that arrives this way while the invoice is on review joins the coin on review: its transaction is
+      screened as it arrives, and `invoice.needs_review` is sent again, a new event with its own `id` and `seq`, whose
+      `amountPaid` is the new total on review and whose `data.review` names the transaction of that coin and the
+      addresses it shows (`txHash` is `null` when Quasar found the coin by the balance of the address and not by a
+      transaction). You accept all of the coin on review or none of it. When you accept it, Quasar screens the
+      transactions of all of it again and records each address with its role. If any of them is on a sanctions list, the
+      acceptance is refused while the address is there (`409` with the code `arrival_sanctioned`). When a transaction
+      holds user operations of more than 10 smart accounts, its screening cannot be complete, and the acceptance is
+      refused in every AML mode that screens (`409` with the code `arrival_screening_incomplete`): you can mark the coin
+      as not a payment for the invoice in the dashboard, which does not move it. Other findings are recorded with the
+      role of the address and do not stop the acceptance. The invoice carries `reviewVersion`, which changes whenever
+      what is on review changes. An acceptance names the `reviewVersion` it was decided on (`400` without it), and one
+      that names an older one is refused (`409` with the code `review_changed`), also when coin joins while the
+      acceptance screens the addresses: read the invoice again and decide on what is on review now. With AML screening
+      off, Quasar records the addresses with their roles and screens none of them: a sanctions finding recorded while
+      the app screened still refuses the acceptance, until screening is on again and finds the address on no list. Coin
+      whose transaction Quasar cannot find is not screened.
   - name: Checkout
     description: The buyer's browser, with the checkout token of an invoice (no key).
   - name: Webhooks
@@ -201,6 +209,14 @@ components:
               description: "Nothing proves that the money stayed: `invoice.expired` of an invoice whose gasless or sponsored payment
                 was still on its way, `refund.failed` of a refund whose transaction may still land. A system that sells
                 the goods on or pays again on this event should check first."
+            notAPayment:
+              type: boolean
+              enum:
+                - true
+              description: "On `invoice.expired` and `invoice.cancelled` once you marked the coin the invoice waited for you on as not
+                a payment of it, which sends no webhook of its own: the invoice expired as its due date had passed, or
+                is cancelled again as it was before the coin came (a second `invoice.cancelled`, told from the first by
+                this mark). An invoice that is open again is told by no webhook."
             aml:
               type: object
               properties:
@@ -672,10 +688,12 @@ components:
             what is on review, each with its own `invoice.needs_review`, and accepting takes all of it. If it is not the
             buyer's payment, mark it as not a payment for the invoice in the dashboard (in the admin panel of a
             self-hosted node; this API has no route for it): Quasar credits nothing and moves nothing, the coin stays
-            where it arrived, and the invoice is open again with no event of its own, expires with `invoice.expired`
-            when its due date has passed, or stays cancelled. A transfer Quasar could tie to no invoice never puts the
-            invoice under review: it is an unmatched transfer of its own (`/unmatched-transfers`). A payment under
-            review because it came late (handed over after `dueAt`, or arrived after the invoice expired or was
+            where it arrived, and the ledger records the decision (`invoice.arrival_dismissed`, which sends no webhook).
+            The invoice is open again, with no webhook of its own; when its due date has passed it expires at once with
+            `invoice.expired`, and when it was cancelled before the coin came it is cancelled again with a second
+            `invoice.cancelled`. Both carry `data.notAPayment: true`. A transfer Quasar could tie to no invoice never
+            puts the invoice under review: it is an unmatched transfer of its own (`/unmatched-transfers`). A payment
+            under review because it came late (handed over after `dueAt`, or arrived after the invoice expired or was
             cancelled) has no reason here: the ledger marks it `late` (screened like any payment: a sender the screening
             blocks waits as an AML review)."
         reviewVersion:
