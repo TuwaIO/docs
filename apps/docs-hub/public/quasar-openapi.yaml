@@ -954,7 +954,11 @@ components:
       type: object
       properties:
         txHash:
-          type: string
+          type:
+            - string
+            - "null"
+          description: Transaction hash or Solana signature; `null` only for coin found by the balance of the address it reached,
+            which no transaction names.
         chainId:
           type:
             - string
@@ -971,17 +975,31 @@ components:
           type: array
           items:
             type: string
+          description: "The addresses that sent it: none for coin the merchant accepted, which nothing names the sender of."
         blockRef:
           type:
             - string
             - "null"
         at:
           type: string
-          description: When it was mined, or when it was verified if the network named no time.
+          description: When it was mined, or when it was verified (or the coin was held) if the network named no time.
         revertedAt:
           type: string
           description: When the network dropped or reverted the transfer after it was credited. Such a transfer no longer pays the
             invoice; absent while it stands.
+        acceptedArrival:
+          type: object
+          properties:
+            address:
+              type: string
+            acceptedAt:
+              type: string
+          required:
+            - address
+            - acceptedAt
+          description: "Coin a contract sent inside its own call, which Quasar could not credit, and which the merchant accepted
+            on review: the address the coin reached (the invoice's own, or the payout wallet) and when the merchant
+            accepted it. Absent for a transfer Quasar credited."
       required:
         - txHash
         - chainId
@@ -990,7 +1008,7 @@ components:
         - senders
         - blockRef
         - at
-      description: A transfer credited to an invoice.
+      description: A transfer credited to an invoice, or coin the merchant accepted on review (`acceptedArrival`).
     Refund:
       type: object
       properties:
