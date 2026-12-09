@@ -236,6 +236,8 @@ components:
               required:
                 - decision
                 - reasons
+              description: "`invoice.needs_review` of a payment AML holds (`review.reason` `aml`): the reasons of the most serious of
+                the screenings of the wallets its transfer came from, then each sanction of another of those wallets."
             review:
               type: object
               properties:
@@ -335,6 +337,8 @@ components:
                       required:
                         - status
                         - reasons
+                      description: "Set when AML blocked a wallet that sent the transfer: the reasons of the most serious of the screenings of
+                        the wallets that sent it, then each sanction of another of those wallets."
                   required:
                     - id
                     - txHash
@@ -729,6 +733,10 @@ components:
             - status
             - reasons
             - coverage
+          description: "The AML result of the payments, once one was screened: the most serious of the screenings of the wallets
+            they came from (`status`: `passed`, `flagged`, `blocked` or `failed`; `coverage`: what screened that
+            wallet), and in `reasons` the reasons of that screening, then each sanction of another of those wallets or
+            of an earlier part."
         receiptNumber:
           type:
             - string
@@ -1213,8 +1221,8 @@ components:
             - status
             - reasons
             - coverage
-          description: What its screening found when the coin was held, as `aml` of an invoice says it of the payer; absent when
-            it was not screened then, as while the app had AML off.
+          description: What its screening found when the coin was held, in the form of `aml` of an invoice; absent when it was not
+            screened then, as while the app had AML off.
       required:
         - address
         - roles
