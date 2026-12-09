@@ -23,7 +23,18 @@ tags:
     description: "Invoices of a Payments app: issue, read, cancel, accept a payment that needs review, correct, documents,
       quotes and methods."
   - name: Refunds
-    description: Refunds sent from your wallet, verified by Quasar, with credit notes.
+    description: >-
+      Refunds sent from your wallet, verified by Quasar, with credit notes.
+
+
+      **Senders on a sanctions list.** When the screening of the wallet that sent a payment or a transfer finds it on a
+      sanctions list (Quasar's copy of the OFAC list, the Chainalysis sanctions oracle, or the GoPlus signal
+      `sanctioned` while the app's signals count it), Quasar refuses to refund that payment or transfer, to that wallet
+      or to any other address, and to accept a payment from it that waits for review. This holds in every AML mode that
+      screens. Quasar decides by a screening made when the request comes: once the wallet is no longer on a list,
+      refunds and acceptance work as usual. The refusal is `409` with the code `sender_sanctioned`. Quasar does not
+      report anything to OFAC for you: if US sanctions bind you, the law requires you to block such funds and report
+      them to OFAC within 10 business days. Ask your lawyer what applies to you.
   - name: Checkout
     description: The buyer's browser, with the checkout token of an invoice (no key).
   - name: Webhooks
@@ -2436,7 +2447,16 @@ components:
           type:
             - string
             - "null"
-          description: "The screening of the sender: `blocked` gets no refund."
+          description: The status of the screening of its senders when it was held (`blocked`, `flagged`), if they were screened.
+        screeningBlocksRefund:
+          type: boolean
+          description: "Whether that screening keeps it from going back through Quasar: it was blocked for a GoPlus signal or for
+            no reason named. Held for a sanction, a special measure or your own list alone, it goes where a screening of
+            now lets it."
+        screeningSanctioned:
+          type: boolean
+          description: Whether that screening named a sanctions list. While a screening of now names a wallet that sent it, its
+            refund is refused to any address (`sender_sanctioned`); once the list names none of them, it goes back.
         voidedBy:
           type:
             - string
@@ -2463,6 +2483,8 @@ components:
         - sender
         - senders
         - screening
+        - screeningBlocksRefund
+        - screeningSanctioned
         - voidedBy
         - createdAt
         - updatedAt
@@ -4436,7 +4458,9 @@ paths:
             than the invoice asks, past the app's underpayment tolerance, and `acceptShortfall` is not set
             (`details.amountPaid`, `amountExpected`, `shortfall` in base units; the invoice stays under review),
             `refund_may_have_landed`: an earlier refund's transaction may have reached the payer, check it
-            (`details.refundId`)."
+            (`details.refundId`), `sender_sanctioned`: a sanctions list names a wallet that sent the payment, in either
+            AML mode (`details.sender`, `details.reasons`): it is neither accepted nor refunded while it does,
+            `screening_unavailable`: AML in `block` mode could not screen that wallet, try again later."
           content:
             application/json:
               schema:
@@ -4836,16 +4860,19 @@ paths:
                 $ref: "#/components/schemas/PaymentsError"
         "409":
           description: "`invoice_not_refundable`, `exact_refund_needs_whole_invoice`, `payment_unknown`: the payment to refund is
-            not known; `sender_blocked`: the AML check blocks the wallet the refund would go to;
-            `refund_top_up_waiting`: a top-up of a short refund waits for its transaction; `idempotency_key_reused`: the
-            key was used for another invoice, mode or amount; `refund_not_waiting`: the key was used for a refund
-            already sent, finished, failed or taken back (`details.refund`): a new refund needs a new key;
-            `refund_destination_required`: the payment came from a contract, give `to`; `nothing_overpaid`: `excess` of
-            an invoice that was not overpaid; `excess_refunded`: the overpaid excess went back already;
-            `excess_refund_under_way`: a refund of the excess waits for its transaction (`details.refundId`), also for
-            `exact_received` meanwhile; `refund_may_have_landed`: an earlier refund's transaction may have reached the
-            buyer, check it (`details.refundId`); `nothing_left_after_fee`: what the sender can send after the network
-            fee is worth less than a cent."
+            not known; `sender_blocked`: the AML check blocks the wallet the refund would go to (`details.reason`
+            `sanctions` when a sanctions list names it, in either mode); `sender_sanctioned`: a sanctions list names a
+            wallet that sent the payment, so no refund of it goes to any address while it does, in either AML mode
+            (`details.sender`, `details.reasons`); `screening_unavailable`: a wallet could not be screened as the app's
+            AML mode needs, try again later; `refund_top_up_waiting`: a top-up of a short refund waits for its
+            transaction; `idempotency_key_reused`: the key was used for another invoice, mode or amount;
+            `refund_not_waiting`: the key was used for a refund already sent, finished, failed or taken back
+            (`details.refund`): a new refund needs a new key; `refund_destination_required`: the payment came from a
+            contract, give `to`; `nothing_overpaid`: `excess` of an invoice that was not overpaid; `excess_refunded`:
+            the overpaid excess went back already; `excess_refund_under_way`: a refund of the excess waits for its
+            transaction (`details.refundId`), also for `exact_received` meanwhile; `refund_may_have_landed`: an earlier
+            refund's transaction may have reached the buyer, check it (`details.refundId`); `nothing_left_after_fee`:
+            what the sender can send after the network fee is worth less than a cent."
           content:
             application/json:
               schema:
@@ -5152,9 +5179,13 @@ paths:
                 $ref: "#/components/schemas/PaymentsError"
         "409":
           description: "`invoice_not_refundable`, `exact_refund_needs_whole_invoice`, `payment_unknown`, `sender_blocked`: the AML
-            check blocks the wallet the refund would go to; `refund_destination_required`; `nothing_overpaid`,
-            `excess_refunded`, `excess_refund_under_way` (`details.refundId`); `nothing_left_after_fee`: what the sender
-            can send after the network fee is worth less than a cent; as the refund would be."
+            check blocks the wallet the refund would go to (`details.reason` `sanctions` when a sanctions list names it,
+            in either mode); `sender_sanctioned`: a sanctions list names a wallet that sent the payment, so no refund of
+            it goes to any address while it does, in either AML mode (`details.sender`, `details.reasons`);
+            `screening_unavailable`: a wallet could not be screened as the app's AML mode needs, try again later;
+            `refund_destination_required`; `nothing_overpaid`, `excess_refunded`, `excess_refund_under_way`
+            (`details.refundId`); `nothing_left_after_fee`: what the sender can send after the network fee is worth less
+            than a cent; as the refund would be."
           content:
             application/json:
               schema:
@@ -5358,8 +5389,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "409":
-          description: "`unmatched_transfer_not_refundable` (it is not `awaiting_refund`), `sender_blocked` (AML blocked its
-            sender), `refund_destination_required`, `nothing_left_after_fee`."
+          description: "`unmatched_transfer_not_refundable` (it is not `awaiting_refund`), `sender_sanctioned` (a sanctions list
+            names a wallet that sent it, whatever address it would go to; it goes back once the list names none of them:
+            `details.sender`, `details.reasons`), `sender_blocked` (AML blocks the address it would go to, or held it
+            for a GoPlus signal or no reason named), `screening_unavailable` (a wallet could not be screened as the
+            app's AML mode needs; try again later), `refund_destination_required`, `nothing_left_after_fee`."
           content:
             application/json:
               schema:
