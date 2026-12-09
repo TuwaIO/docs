@@ -2234,7 +2234,9 @@ components:
               description: How many refunds it has.
             creditNotesTotal:
               type: integer
-              description: How many credit notes it has (one per refund and correction).
+              description: "How many credit notes it has: one per correction and per confirmed refund of its payment, one for a refund
+                that arrived short and its top-up together, and none for a refund of the overpaid excess alone, of a
+                transfer tied to no invoice or on an invoice a correction replaced."
             payments:
               type: array
               items:
