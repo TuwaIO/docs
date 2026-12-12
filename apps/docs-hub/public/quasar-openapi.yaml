@@ -227,6 +227,12 @@ components:
               description: "On `invoice.expired` of an invoice that expired while its payment page could not start new payments (the
                 node had paused them): the buyer may have been unable to pay. Issue a new invoice if they still want
                 to."
+            byHand:
+              type: boolean
+              enum:
+                - true
+              description: On `refund.confirmed` when the merchant confirmed the refund manually without on-chain verification by
+                Quasar. Omitted when Quasar verified the transaction on-chain.
             notAPayment:
               type: boolean
               enum:
@@ -6954,6 +6960,10 @@ paths:
                 methodId:
                   type: string
                   description: "The method the transaction was sent with: a wallet prompt can outlive its quote."
+                replaces:
+                  type: string
+                  description: "The earlier transaction on this invoice that the wallet replaced (sped up or cancelled): Quasar records
+                    the link only when that transaction is already on this invoice and verifies on-chain."
               required:
                 - txKey
       responses:
