@@ -220,6 +220,13 @@ components:
               description: "Nothing proves that the money stayed: `invoice.expired` of an invoice whose gasless or sponsored payment
                 was still on its way, `refund.failed` of a refund whose transaction may still land. A system that sells
                 the goods on or pays again on this event should check first."
+            checkoutPaused:
+              type: boolean
+              enum:
+                - true
+              description: "On `invoice.expired` of an invoice that expired while its payment page could not start new payments (the
+                node had paused them): the buyer may have been unable to pay. Issue a new invoice if they still want
+                to."
             notAPayment:
               type: boolean
               enum:
@@ -932,7 +939,9 @@ components:
           type: string
         email:
           type: string
-          description: Quasar Cloud sends the invoice, receipt and credit notes to it.
+          description: Quasar Cloud sends the invoice, receipt and credit notes to it while the organization has quota and stays
+            within 1,000 buyer emails per 24 hours; skipped emails are recorded as `email.skipped` in the invoice ledger
+            and are not resent automatically.
         addressLine1:
           type: string
         addressLine2:
@@ -1316,23 +1325,30 @@ components:
       properties:
         appName:
           type: string
+          maxLength: 256
         chainId:
           anyOf:
             - type: number
             - type: string
+              maxLength: 64
           description: EVM chain ID (1), or for Solana the CAIP-2 chain ID with the genesis hash
             ("solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp", Pulsar 0.9 and later); transactions synced by older Pulsar
             versions carry "solana:mainnet".
         description:
           anyOf:
             - type: string
+              maxLength: 256
             - type: array
               prefixItems:
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
-          description: User-facing description. Single string or [pending, success, error, replaced].
+                  maxLength: 256
+          description: User-facing description. Single string or [pending, success, error, replaced] (at most 256 characters each).
         error:
           $ref: "#/components/schemas/TuwaErrorState"
         finishedTimestamp:
@@ -1340,6 +1356,7 @@ components:
           description: On-chain timestamp (seconds) when finalized.
         from:
           type: string
+          maxLength: 128
           description: Sender's wallet address.
         isError:
           type: boolean
@@ -1355,7 +1372,7 @@ components:
             anyOf:
               - type: string
               - type: number
-          description: Arbitrary custom data associated with the transaction.
+          description: Arbitrary custom data associated with the transaction (at most 4 KiB as UTF-8 JSON).
         pending:
           type: boolean
           description: Whether the transaction is awaiting on-chain confirmation.
@@ -1364,24 +1381,34 @@ components:
         title:
           anyOf:
             - type: string
+              maxLength: 256
             - type: array
               prefixItems:
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
-          description: User-facing title. Single string or [pending, success, error, replaced].
+                  maxLength: 256
+          description: User-facing title. Single string or [pending, success, error, replaced] (at most 256 characters each).
         tracker:
           $ref: "#/components/schemas/TransactionTracker"
         txKey:
           type: string
-          description: Unique key of the transaction, set by Pulsar (for example the transaction hash).
+          minLength: 1
+          maxLength: 256
+          description: Unique key of the transaction, set by Pulsar (for example the transaction hash). At most 256 characters, an
+            EIP-5792 batch ID too (its standard allows up to 4,096 bytes).
         type:
           type: string
-          description: Application-specific transaction category (e.g. "SWAP", "APPROVE").
+          maxLength: 256
+          description: Application-specific transaction category (e.g. "SWAP", "APPROVE"; at most 256 characters).
         connectorType:
           type: string
-          description: Connector type of the wallet, e.g. "evm:metamask".
+          maxLength: 256
+          description: Connector type of the wallet, e.g. "evm:metamask" (at most 256 characters).
         requiredConfirmations:
           type: number
           description: Number of confirmations required.
@@ -1389,6 +1416,7 @@ components:
           anyOf:
             - type: number
             - type: string
+              maxLength: 256
             - type: "null"
           description: Number of confirmations or finality status.
         syncStatus:
@@ -1403,37 +1431,46 @@ components:
             - evm
         hash:
           type: string
+          maxLength: 128
           pattern: ^0x[a-fA-F0-9]*$
           description: On-chain transaction hash (0x-prefixed).
         input:
           type: string
+          maxLength: 65536
           pattern: ^0x[a-fA-F0-9]*$
-          description: Contract interaction data payload (0x-prefixed).
+          description: Contract interaction data payload (0x-prefixed hex, at most 65,536 characters).
         maxFeePerGas:
           type: string
+          maxLength: 256
           description: EIP-1559 max fee per gas (wei).
         maxPriorityFeePerGas:
           type: string
+          maxLength: 256
           description: EIP-1559 max priority fee per gas (wei).
         nonce:
           type: number
           description: Transaction nonce.
         replacedTxHash:
           type: string
+          maxLength: 128
           pattern: ^0x[a-fA-F0-9]*$
           description: Hash of the transaction this one replaced.
         to:
           type: string
+          maxLength: 128
           pattern: ^0x[a-fA-F0-9]*$
           description: Recipient's address or contract address.
         value:
           type: string
+          maxLength: 256
           description: Native currency amount in wei.
         bundlerUrl:
           type: string
-          description: Custom bundler RPC URL for ERC-4337 UserOperation tracking.
+          maxLength: 2048
+          description: Custom bundler RPC URL for ERC-4337 UserOperation tracking (at most 2,048 characters).
         pimlicoApiKey:
           type: string
+          maxLength: 256
           description: Pimlico API key for ERC-4337 UserOperation tracking.
       required:
         - chainId
@@ -1450,9 +1487,12 @@ components:
       properties:
         message:
           type: string
+          maxLength: 1000
+          description: Error message (at most 1,000 characters).
         raw:
           type: object
           additionalProperties: {}
+          description: Raw error payload (at most 4 KiB as UTF-8 JSON).
       required:
         - message
         - raw
@@ -1480,23 +1520,30 @@ components:
       properties:
         appName:
           type: string
+          maxLength: 256
         chainId:
           anyOf:
             - type: number
             - type: string
+              maxLength: 64
           description: EVM chain ID (1), or for Solana the CAIP-2 chain ID with the genesis hash
             ("solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp", Pulsar 0.9 and later); transactions synced by older Pulsar
             versions carry "solana:mainnet".
         description:
           anyOf:
             - type: string
+              maxLength: 256
             - type: array
               prefixItems:
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
-          description: User-facing description. Single string or [pending, success, error, replaced].
+                  maxLength: 256
+          description: User-facing description. Single string or [pending, success, error, replaced] (at most 256 characters each).
         error:
           $ref: "#/components/schemas/TuwaErrorState"
         finishedTimestamp:
@@ -1504,6 +1551,7 @@ components:
           description: On-chain timestamp (seconds) when finalized.
         from:
           type: string
+          maxLength: 128
           description: Sender's wallet address.
         isError:
           type: boolean
@@ -1519,7 +1567,7 @@ components:
             anyOf:
               - type: string
               - type: number
-          description: Arbitrary custom data associated with the transaction.
+          description: Arbitrary custom data associated with the transaction (at most 4 KiB as UTF-8 JSON).
         pending:
           type: boolean
           description: Whether the transaction is awaiting on-chain confirmation.
@@ -1528,24 +1576,34 @@ components:
         title:
           anyOf:
             - type: string
+              maxLength: 256
             - type: array
               prefixItems:
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
-          description: User-facing title. Single string or [pending, success, error, replaced].
+                  maxLength: 256
+          description: User-facing title. Single string or [pending, success, error, replaced] (at most 256 characters each).
         tracker:
           $ref: "#/components/schemas/TransactionTracker"
         txKey:
           type: string
-          description: Unique key of the transaction, set by Pulsar (for example the transaction hash).
+          minLength: 1
+          maxLength: 256
+          description: Unique key of the transaction, set by Pulsar (for example the transaction hash). At most 256 characters, an
+            EIP-5792 batch ID too (its standard allows up to 4,096 bytes).
         type:
           type: string
-          description: Application-specific transaction category (e.g. "SWAP", "APPROVE").
+          maxLength: 256
+          description: Application-specific transaction category (e.g. "SWAP", "APPROVE"; at most 256 characters).
         connectorType:
           type: string
-          description: Connector type of the wallet, e.g. "evm:metamask".
+          maxLength: 256
+          description: Connector type of the wallet, e.g. "evm:metamask" (at most 256 characters).
         requiredConfirmations:
           type: number
           description: Number of confirmations required.
@@ -1553,6 +1611,7 @@ components:
           anyOf:
             - type: number
             - type: string
+              maxLength: 256
             - type: "null"
           description: Number of confirmations or finality status.
         syncStatus:
@@ -1571,9 +1630,10 @@ components:
         instructions:
           type: array
           items: {}
-          description: Transaction instructions.
+          description: Transaction instructions (at most 16 KiB as UTF-8 JSON).
         recentBlockhash:
           type: string
+          maxLength: 256
           description: Recent blockhash used.
         slot:
           type: number
@@ -1606,23 +1666,30 @@ components:
       properties:
         appName:
           type: string
+          maxLength: 256
         chainId:
           anyOf:
             - type: number
             - type: string
+              maxLength: 64
           description: EVM chain ID (1), or for Solana the CAIP-2 chain ID with the genesis hash
             ("solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp", Pulsar 0.9 and later); transactions synced by older Pulsar
             versions carry "solana:mainnet".
         description:
           anyOf:
             - type: string
+              maxLength: 256
             - type: array
               prefixItems:
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
-          description: User-facing description. Single string or [pending, success, error, replaced].
+                  maxLength: 256
+          description: User-facing description. Single string or [pending, success, error, replaced] (at most 256 characters each).
         error:
           $ref: "#/components/schemas/TuwaErrorState"
         finishedTimestamp:
@@ -1630,6 +1697,7 @@ components:
           description: On-chain timestamp (seconds) when finalized.
         from:
           type: string
+          maxLength: 128
           description: Sender's wallet address.
         isError:
           type: boolean
@@ -1645,7 +1713,7 @@ components:
             anyOf:
               - type: string
               - type: number
-          description: Arbitrary custom data associated with the transaction.
+          description: Arbitrary custom data associated with the transaction (at most 4 KiB as UTF-8 JSON).
         pending:
           type: boolean
           description: Whether the transaction is awaiting on-chain confirmation.
@@ -1654,24 +1722,34 @@ components:
         title:
           anyOf:
             - type: string
+              maxLength: 256
             - type: array
               prefixItems:
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
+                  maxLength: 256
                 - type: string
-          description: User-facing title. Single string or [pending, success, error, replaced].
+                  maxLength: 256
+          description: User-facing title. Single string or [pending, success, error, replaced] (at most 256 characters each).
         tracker:
           $ref: "#/components/schemas/TransactionTracker"
         txKey:
           type: string
-          description: Unique key of the transaction, set by Pulsar (for example the transaction hash).
+          minLength: 1
+          maxLength: 256
+          description: Unique key of the transaction, set by Pulsar (for example the transaction hash). At most 256 characters, an
+            EIP-5792 batch ID too (its standard allows up to 4,096 bytes).
         type:
           type: string
-          description: Application-specific transaction category (e.g. "SWAP", "APPROVE").
+          maxLength: 256
+          description: Application-specific transaction category (e.g. "SWAP", "APPROVE"; at most 256 characters).
         connectorType:
           type: string
-          description: Connector type of the wallet, e.g. "evm:metamask".
+          maxLength: 256
+          description: Connector type of the wallet, e.g. "evm:metamask" (at most 256 characters).
         requiredConfirmations:
           type: number
           description: Number of confirmations required.
@@ -1679,6 +1757,7 @@ components:
           anyOf:
             - type: number
             - type: string
+              maxLength: 256
             - type: "null"
           description: Number of confirmations or finality status.
         syncStatus:
@@ -1804,6 +1883,31 @@ components:
           type: string
         workerBacklog:
           type: number
+        checkout:
+          type: string
+          enum:
+            - open
+            - paused
+          description: "`open` while payment pages start new payments. `paused` from the moment the database reaches the size its
+            operator set (`CHECKOUT_PAUSE_DATABASE_GB`) until it is under 95% of that size: payment pages start no new
+            payment (quotes, wallet confirmations, buyer details and gasless relays answer `503 checkout_paused`) and no
+            new invoice is issued (`invoices_paused`). Payments already started and transfers that arrive are recorded
+            as usual. Callers inside the node also get `checkoutPause`: `databaseBytes` and `thresholdBytes`, `null`
+            when not known or not set."
+        checkoutPause:
+          type: object
+          properties:
+            databaseBytes:
+              type:
+                - number
+                - "null"
+            thresholdBytes:
+              type:
+                - number
+                - "null"
+          required:
+            - databaseBytes
+            - thresholdBytes
         latency:
           type: string
         timestamp:
@@ -1816,6 +1920,7 @@ components:
         - redis
         - workers
         - workerBacklog
+        - checkout
         - latency
         - timestamp
     PaginatedHistoryResponse:
@@ -1869,6 +1974,22 @@ components:
         code:
           type: string
           description: A stable code where a client acts on it, such as `data_processing_required`.
+    RateLimitErrorResponse:
+      allOf:
+        - $ref: "#/components/schemas/ErrorResponse"
+        - type: object
+          properties:
+            reason:
+              type: string
+              description: Machine reason for the refusal, such as `node_daily_limit`.
+            hours:
+              type: integer
+              exclusiveMinimum: 0
+              description: Whole hours remaining until the daily UTC budget resets (`node_daily_limit`).
+            retryAfterSeconds:
+              type: integer
+              exclusiveMinimum: 0
+              description: Seconds until the next request may succeed (matches the `Retry-After` header).
     AddressEraseRequest:
       type: object
       properties:
@@ -1898,7 +2019,8 @@ components:
           type:
             - string
             - "null"
-          description: The ID of the record of the erasure; `null` in a dry run.
+          description: The ID of the record in `address_erasures`; `null` in a dry run or when nothing matched and no new block
+            was added (counted in the daily counter instead).
         transactions:
           type: integer
           description: The transactions that name the address and are erased (in a dry run, would be).
@@ -1927,6 +2049,15 @@ components:
             - string
             - "null"
           description: When the address was erased (ISO 8601); `null` in a dry run.
+        listedAt:
+          type:
+            - string
+            - "null"
+          description: Since when the app's own denied list holds the address, or `null` when it does not (an erasure leaves that
+            list to the merchant).
+        logged:
+          type: boolean
+          description: Whether the app's change log keeps an addition or removal of the address on its denied list.
       required:
         - erasure
         - transactions
@@ -1936,6 +2067,8 @@ components:
         - blocked
         - dryRun
         - erasedAt
+        - listedAt
+        - logged
     AddressExportRequest:
       type: object
       properties:
@@ -1991,12 +2124,61 @@ components:
         - success
         - attempts
         - createdAt
+    AddressDeniedListSection:
+      type: object
+      properties:
+        entry:
+          type:
+            - object
+            - "null"
+          properties:
+            app:
+              type: string
+            namespace:
+              type: string
+              enum:
+                - eip155
+                - solana
+            address:
+              type: string
+            addedAt:
+              type: string
+          required:
+            - app
+            - namespace
+            - address
+            - addedAt
+        history:
+          type: array
+          items:
+            type: object
+            properties:
+              change:
+                type: string
+                enum:
+                  - added
+                  - removed
+              at:
+                type: string
+            required:
+              - change
+              - at
+        notice:
+          type: string
+      required:
+        - entry
+        - history
+        - notice
+      description: What the app's own denied list and its change log keep of the address, on the first page of an export only.
     AddressExport:
       type: object
       properties:
         export:
-          type: string
-          description: The ID of the record of this page.
+          type:
+            - string
+            - "null"
+          description: The ID of the record of this page in `address_erasures`, or `null` when nothing matched or the same page
+            was already exported within 24 hours (counted in the daily counter instead).
         transactions:
           type: array
           items:
@@ -2025,12 +2207,19 @@ components:
             - integer
             - "null"
           description: How many transactions name the address, on the first page only; `null` after it.
+        deniedList:
+          allOf:
+            - $ref: "#/components/schemas/AddressDeniedListSection"
+            - type:
+                - object
+                - "null"
       required:
         - export
         - transactions
         - deliveries
         - next
         - total
+        - deniedList
     AddressRateLimited:
       allOf:
         - $ref: "#/components/schemas/ErrorResponse"
@@ -2038,7 +2227,29 @@ components:
           properties:
             retryAfterSeconds:
               type: integer
-              description: Seconds until the minute ends and the app may erase or export again (`rate_limited`).
+              description: Seconds until the app may erase or export again (`address_requests_limited`; matches `Retry-After`).
+            minutes:
+              type: integer
+              description: Whole minutes rounded up until the app may try again.
+            limit:
+              type: integer
+              description: Hourly per-app limit in Quasar Cloud (60 for verified organizations, 10 for unmarked).
+    AddressBlocksLimited:
+      allOf:
+        - $ref: "#/components/schemas/ErrorResponse"
+        - type: object
+          properties:
+            scope:
+              type: string
+              enum:
+                - app
+                - node
+              description: Whether the app block cap (`app`, 100) or the daily node cap (`node`) was reached.
+            limit:
+              type: integer
+              description: Per-app block limit (100) when `scope` is `app`.
+          required:
+            - scope
     PaymentsError:
       type: object
       properties:
@@ -2277,6 +2488,18 @@ components:
                 after them the coin the invoice waits on (`held`) when it is older. The replacement of a corrected paid
                 invoice carries its payment over, so it lists the arrivals of the invoice it replaces too, through every
                 correction."
+            transfersPastCap:
+              type: array
+              items:
+                $ref: "#/components/schemas/InvoiceTransfersPastCap"
+              description: Non-paying transfers counted by asset once a watcher passed its per-invoice non-paying limit, ordered by
+                asset ID.
+            expiredWhileCheckoutPaused:
+              type: boolean
+              enum:
+                - true
+              description: Set when the invoice expired while its payment page could not start new payments (the node had paused
+                them), as `checkoutPaused` of `invoice.expired` tells.
           required:
             - refunds
             - refundsTotal
@@ -2333,14 +2556,35 @@ components:
           description: The wallet, as a CAIP-10 account on the network it signed on.
         kind:
           type: string
-          description: "`eoa`, `eip1271` and `eip6492` signed an EIP-4361 message; `authorization` signed the EIP-3009
-            authorization of a relayed payment."
+          description: "`eoa`, `eip1271` and `eip6492` signed an EIP-4361 message; `authorization` (a wallet's own key) and
+            `authorization_eip1271` (a deployed smart wallet) signed the EIP-3009 authorization of a relayed payment."
         chainId:
           type: string
         signature:
           type:
             - string
             - "null"
+          description: "The signature of a wallet's own key (`eoa`, `authorization`: 65 bytes), whole; `null` for a smart
+            wallet's, of which Quasar keeps only `signatureSha256` and `signatureBytes`."
+        signatureSha256:
+          type:
+            - string
+            - "null"
+          description: The SHA-256 of the signature's bytes (the signature decoded from hex, not its hex text), as 64 lowercase
+            hex characters with no `0x`. Set for every confirmation Quasar writes; `null` only for a record it cannot
+            read.
+        signatureBytes:
+          type:
+            - integer
+            - "null"
+          description: The length of the signature in bytes. Set for every confirmation Quasar writes; `null` only for a record it
+            cannot read.
+        acceptedAtBlock:
+          type:
+            - string
+            - "null"
+          description: The block on `chainId`, as a decimal number, at which the smart wallet's contract accepted the signature;
+            `null` for a signature of a wallet's own key, which no contract checks.
         message:
           type:
             - string
@@ -2361,12 +2605,155 @@ components:
         - kind
         - chainId
         - signature
+        - signatureSha256
+        - signatureBytes
+        - acceptedAtBlock
         - message
         - domain
         - nonce
         - at
       description: "What a wallet signed to confirm an invoice. A wallet that confirms may still not be the one that pays:
-        `senders` of `payments` names who did."
+        `senders` of `payments` names who did. Of a smart wallet's signature Quasar keeps only its SHA-256 and its
+        length."
+    InvoiceTransfersPastCap:
+      type: object
+      properties:
+        source:
+          type: string
+          enum:
+            - invoice_address
+            - solana_pay
+          description: "Which watcher counted these transfers: `invoice_address` (the own address of the invoice) or `solana_pay`
+            (the payout wallet on Solana Pay)."
+        asset:
+          type: object
+          properties:
+            assetId:
+              type: string
+              description: CAIP-19 asset ID.
+            symbol:
+              type: string
+              description: Symbol where Quasar knows it from a method, preset or native coin.
+            decimals:
+              type: integer
+              description: Decimals, given with `symbol`.
+          required:
+            - assetId
+        count:
+          type: integer
+          description: How many transfers were counted.
+        amount:
+          type: string
+          description: Combined amount of those transfers in base units of `asset`.
+        firstBlock:
+          type: string
+          description: First block (EVM) or slot (Solana) seen among them.
+        lastBlock:
+          type: string
+          description: Last block (EVM) or slot (Solana) seen among them.
+        txHashes:
+          type: array
+          items:
+            type: string
+          description: Up to the first 20 transaction hashes or signatures.
+        incomplete:
+          type: boolean
+          enum:
+            - true
+          description: "Set when more transfers arrived than the watcher could safely remember without double-counting: further
+            transfers are not added to `count` or `amount`."
+        listed:
+          type: object
+          properties:
+            count:
+              type: integer
+            amount:
+              type: string
+            txHashes:
+              type: array
+              items:
+                type: string
+            lists:
+              type: array
+              items:
+                type: string
+          required:
+            - count
+            - amount
+            - txHashes
+            - lists
+          description: Transfers among them whose sender appeared on a node list (`ofac`, `merchant`, `fincen:…`).
+        unchecked:
+          type: object
+          properties:
+            count:
+              type: integer
+            amount:
+              type: string
+            reasons:
+              type: array
+              items:
+                type: string
+                enum:
+                  - lists_stale
+                  - aml_off
+                  - no_sender
+          required:
+            - count
+            - amount
+            - reasons
+          description: Transfers among them that no list check could clear, with ordered reasons why.
+        checks:
+          type: object
+          properties:
+            firstAt:
+              type: string
+            lastAt:
+              type: string
+            ofac:
+              type: object
+              properties:
+                first:
+                  type:
+                    - string
+                    - "null"
+                last:
+                  type:
+                    - string
+                    - "null"
+              required:
+                - first
+                - last
+            measures:
+              type: object
+              properties:
+                first:
+                  type:
+                    - number
+                    - "null"
+                last:
+                  type:
+                    - number
+                    - "null"
+              required:
+                - first
+                - last
+          required:
+            - firstAt
+            - lastAt
+            - ofac
+            - measures
+          description: Timestamps and list versions of the first and last sender checks.
+      required:
+        - source
+        - asset
+        - count
+        - amount
+        - firstBlock
+        - lastBlock
+        - txHashes
+      description: Non-paying transfers counted by asset once a watcher passed its per-invoice non-paying limit. Transfers
+        that pay the invoice still pass as usual.
     InvoiceCorrection:
       allOf:
         - $ref: "#/components/schemas/InvoiceWithCheckout"
@@ -3473,9 +3860,12 @@ components:
         - eip1271
         - eip6492
         - authorization
+        - authorization_eip1271
       description: "How a wallet confirmed the invoice: `eoa` (an EIP-191 signature, valid on every EVM network), `eip1271` or
         `eip6492` (a smart wallet whose contract, deployed or not yet, accepted the signature on its network: valid
-        there only), `authorization` (the EIP-3009 authorization of the gasless relay, on every EVM network)."
+        there only), `authorization` (the EIP-3009 authorization of the gasless relay, signed by the wallet's own key:
+        valid on every EVM network), `authorization_eip1271` (the same authorization signed by a deployed smart wallet,
+        which its contract and the token accepted on its network: valid there only)."
     CheckoutQuote:
       type:
         - object
@@ -4009,8 +4399,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         "402":
-          description: "`quota_exhausted`: the quota of the organization is used up past the small allowance a sync has (work
-            under way finishes; `mode: lazy` within it)."
+          description: "`quota_exhausted`: the quota of the organization is used up past the small allowance a sync has (admission
+            also reserves webhook delivery quota for active endpoints; work under way finishes with `mode: lazy` within
+            the allowance)."
           content:
             application/json:
               schema:
@@ -4035,11 +4426,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         "429":
-          description: Too many requests per second for the app.
+          description: Too many requests per second for the app, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud when an unmarked organization hits the daily UTC node units budget.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorResponse"
+                $ref: "#/components/schemas/RateLimitErrorResponse"
   /v1/engine/pulsar/sync/{txKey}/hash:
     post:
       summary: Send the hash of an EIP-5792 batch
@@ -4054,9 +4446,11 @@ paths:
       parameters:
         - schema:
             type: string
-            description: The batch ID, the `txKey` of the transaction.
+            minLength: 1
+            maxLength: 256
+            description: The batch ID, the `txKey` of the transaction (at most 256 characters).
           required: true
-          description: The batch ID, the `txKey` of the transaction.
+          description: The batch ID, the `txKey` of the transaction (at most 256 characters).
           name: txKey
           in: path
       requestBody:
@@ -4106,11 +4500,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         "429":
-          description: Too many requests per second for the app.
+          description: Too many requests per second for the app, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud when an unmarked organization hits the daily UTC node units budget.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorResponse"
+                $ref: "#/components/schemas/RateLimitErrorResponse"
   /v1/engine/pulsar/history:
     get:
       summary: Read the transaction history
@@ -4279,14 +4674,21 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         "409":
-          description: "`app_deleting`: the app is being deleted, and its data with it."
+          description: "`app_deleting`: the app is being deleted, and its data with it. `address_blocks_limited` (`scope: app` or
+            `node`): the app reached 100 blocked addresses or the daily node block budget was reached; nothing was
+            erased and the address was not blocked (call again with `block: false` to erase immediately without
+            blocking)."
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorResponse"
+                anyOf:
+                  - $ref: "#/components/schemas/ErrorResponse"
+                  - $ref: "#/components/schemas/AddressBlocksLimited"
         "429":
-          description: "`rate_limited`: an app erases or exports at most 10 times a minute, dry runs and every page of an export
-            included; `retryAfterSeconds` says how long to wait. Also too many requests per second for the app."
+          description: "`address_requests_limited`: an app erases or exports at most 10 times a minute (plus an hourly allowance
+            in Quasar Cloud: 60 an hour for verified organizations, 10 an hour for unmarked organizations; dry runs do
+            not count against the hourly allowance). `retryAfterSeconds`, `minutes` and the `Retry-After` header say how
+            long to wait. Also too many requests per second for the app."
           content:
             application/json:
               schema:
@@ -4304,10 +4706,12 @@ paths:
       description: "Gives a copy of what the app keeps of a wallet address, for the person behind it (GDPR Articles 15 and
         20), a page at a time: the transactions that name it, found exactly as an erasure finds them, with their webhook
         deliveries, and whether an erasure would keep each one. Ask for the next page with the `next` of the page
-        before, until it is `null`. An export gives at most 10,000 transactions; each page takes one of the 10 erasures
-        and exports of the minute and runs 30 seconds at most. A larger export is done by the operator, as [the erasure
+        before, until it is `null`. An export gives at most 10,000 transactions; each page takes one of the app's 10
+        erasures and exports per minute (and hourly allowance in Quasar Cloud) and runs 30 seconds at most. A larger
+        export is done by the operator, as [the erasure
         guide](https://github.com/TuwaIO/quasar-community/blob/main/docs/ADDRESS_ERASURE.md) describes. Free: an export
-        costs no quota. Each page is recorded, never with the address."
+        costs no quota. Each page that finds data is recorded, never with the address; empty pages and identical repeats
+        within 24 hours increment the daily counter instead."
       tags:
         - Pulsar
       security:
@@ -4360,8 +4764,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         "429":
-          description: "`rate_limited`: an app erases or exports at most 10 times a minute, dry runs and every page of an export
-            included; `retryAfterSeconds` says how long to wait. Also too many requests per second for the app."
+          description: "`address_requests_limited`: an app erases or exports at most 10 times a minute (plus an hourly allowance
+            in Quasar Cloud: 60 an hour for verified organizations, 10 an hour for unmarked organizations; dry runs do
+            not count against the hourly allowance). `retryAfterSeconds`, `minutes` and the `Retry-After` header say how
+            long to wait. Also too many requests per second for the app."
           content:
             application/json:
               schema:
@@ -4449,9 +4855,15 @@ paths:
                   - $ref: "#/components/schemas/PaymentsError"
                   - $ref: "#/components/schemas/KeyRefusal"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
         "503":
-          description: "`documents_busy`: another document of the series is being numbered; retry with the same `Idempotency-Key`."
+          description: "`documents_busy`: another document of the series is being numbered; retry with the same `Idempotency-Key`.
+            `invoices_paused`: the node has paused its payment pages, as its database reached the size its operator set,
+            and issues or corrects no invoice meanwhile. A request repeated with the same `Idempotency-Key` still
+            answers with the invoice issued before. Ask again after `Retry-After` (300 seconds): the pause ends by
+            itself once the database is under 95% of that size."
           content:
             application/json:
               schema:
@@ -4538,7 +4950,9 @@ paths:
                   - $ref: "#/components/schemas/PaymentsError"
                   - $ref: "#/components/schemas/KeyRefusal"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/invoices/{id}:
     get:
       tags:
@@ -4590,7 +5004,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/invoices/{id}/cancel:
     post:
       tags:
@@ -4662,7 +5078,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/invoices/{id}/accept:
     post:
       tags:
@@ -4762,7 +5180,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/invoices/{id}/correct:
     post:
       tags:
@@ -4836,10 +5256,15 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
         "503":
           description: "`document_pending`: the document of the invoice is still being issued (waited for up to 5 seconds);
-            `documents_busy`: another document of the series is being numbered. Try again."
+            `documents_busy`: another document of the series is being numbered. Try again. `invoices_paused`: the node
+            has paused its payment pages, as its database reached the size its operator set, and issues or corrects no
+            invoice meanwhile. Ask again after `Retry-After` (300 seconds): the pause ends by itself once the database
+            is under 95% of that size."
           content:
             application/json:
               schema:
@@ -4849,9 +5274,9 @@ paths:
       tags:
         - Invoices
       summary: Replace the payment link
-      description: A new checkout token and payment page, in any status of the invoice; the earlier link stops working, also
-        in emails already sent, and so do the links of invoices it replaced. The current link is in the invoice
-        (`payUrl`).
+      description: A new checkout token and payment page, in any status of the invoice, up to 10 times; the earlier link stops
+        working, also in emails already sent, and so do the links of invoices it replaced. The current link is in the
+        invoice (`payUrl`) while it can be paid.
       security: *a1
       parameters:
         - schema:
@@ -4896,13 +5321,17 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "409":
-          description: "`invoice_not_open`."
+          description: "`invoice_not_paid_by_checkout`: the invoice is not paid through the checkout, so it has no payment link to
+            replace. `too_many_links`: the payment link was replaced 10 times already and cannot be replaced again; if
+            the invoice still has to be paid, cancel it and issue a new one."
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/invoices/{id}/events:
     get:
       tags:
@@ -4979,7 +5408,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/invoices/{id}/refunds:
     get:
       tags:
@@ -5052,7 +5483,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
     post:
       tags:
         - Refunds
@@ -5175,7 +5608,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/invoices/{id}/documents:
     get:
       tags:
@@ -5249,7 +5684,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/invoices/{id}/documents/{kind}:
     get:
       tags:
@@ -5314,7 +5751,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
         "503":
           description: "`document_pending`: the document is still being issued (waited for up to 5 seconds); ask again in a few
             seconds."
@@ -5380,7 +5819,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/invoices/{id}/refunds/preview:
     post:
       tags:
@@ -5489,7 +5930,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/unmatched-transfers:
     get:
       tags:
@@ -5560,7 +6003,9 @@ paths:
                   - $ref: "#/components/schemas/PaymentsError"
                   - $ref: "#/components/schemas/KeyRefusal"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/invoices/{id}/unmatched-transfers:
     get:
       tags:
@@ -5612,7 +6057,9 @@ paths:
                   - $ref: "#/components/schemas/PaymentsError"
                   - $ref: "#/components/schemas/KeyRefusal"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/unmatched-transfers/{id}/refund:
     post:
       tags:
@@ -5698,7 +6145,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/refunds/{id}/withdraw:
     post:
       tags:
@@ -5757,7 +6206,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/refunds/{id}:
     get:
       tags:
@@ -5808,7 +6259,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/refunds/{id}/submit:
     post:
       tags:
@@ -5896,7 +6349,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/quotes:
     post:
       tags:
@@ -5966,7 +6421,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
         "503":
           description: "`price_unavailable`: no fresh price now."
           content:
@@ -6021,7 +6478,9 @@ paths:
                   - $ref: "#/components/schemas/PaymentsError"
                   - $ref: "#/components/schemas/KeyRefusal"
         "429":
-          description: The rate limit of the organization.
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
   /v1/payments/checkout/{token}:
     get:
       tags:
@@ -6139,7 +6598,7 @@ paths:
             `too_many_payments` (the invoice was handed 50 transactions already: the buyer contacts the seller, before
             any money moves), `payee_unsigned` (the wallet of the receiving address has not signed its payout record
             yet: the merchant signs it in the dashboard, or in the admin panel of a self-hosted node), `too_many_quotes`
-            (the link was priced 500 times, before the wallet is screened or the invoice priced: the seller gives a new
+            (the link was priced 50 times, before the wallet is screened or the invoice priced: the seller gives a new
             link, `POST /invoices/{id}/checkout`, which quotes again)."
           content:
             application/json:
@@ -6152,7 +6611,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "503":
-          description: "`screening_unavailable` (AML in `block` mode while a source is down), `price_unavailable`."
+          description: "`screening_unavailable` (AML in `block` mode while a source is down), `price_unavailable`.
+            `checkout_paused`: the node has paused new payments, as its database reached the size its operator set. A
+            payment handed over already still goes on (`submit`). Ask again after `Retry-After` (300 seconds): the pause
+            ends by itself once the database is under 95% of that size."
           content:
             application/json:
               schema:
@@ -6231,6 +6693,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
+        "503":
+          description: "`checkout_paused`: the node has paused new payments, as its database reached the size its operator set. A
+            payment handed over already still goes on (`submit`). Ask again after `Retry-After` (300 seconds): the pause
+            ends by itself once the database is under 95% of that size."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentsError"
   /v1/payments/checkout/{token}/payer-proof:
     post:
       tags:
@@ -6265,7 +6735,8 @@ paths:
                   description: The message as `payer-proof/message` gave it (up to 2,000).
                 signature:
                   type: string
-                  description: Hex signature, up to 8 KB (a smart wallet signs longer).
+                  description: "The signature of the message, in hex: 65 bytes from a wallet's own key, longer from a smart wallet
+                    (ERC-1271, or ERC-6492 for one not deployed yet), at most 32,768 bytes."
               required:
                 - payer
                 - message
@@ -6305,14 +6776,18 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: "`rate_limited` (30 smart-wallet checks a minute per app; 10 quotes and confirmations a minute per
-            invoice), `too_many_payers` (more than 5 wallets on the invoice)."
+          description: "`rate_limited` (5 checks of a smart wallet's signature a minute per invoice and IP address, 300 a minute
+            per app; 10 quotes and confirmations a minute per invoice), `too_many_payers` (more than 5 wallets on this
+            payment link, or, with `details.reason` `confirmations`, more than 10 wallet confirmations on it)."
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "503":
-          description: "`payer_proof_unavailable` with `reason` `rpc_failed`: the network of a smart wallet cannot be asked now."
+          description: "`payer_proof_unavailable` with `reason` `rpc_failed`: the network of a smart wallet cannot be asked now.
+            `checkout_paused`: the node has paused new payments, as its database reached the size its operator set. A
+            payment handed over already still goes on (`submit`). Ask again after `Retry-After` (300 seconds): the pause
+            ends by itself once the database is under 95% of that size."
           content:
             application/json:
               schema:
@@ -6348,7 +6823,9 @@ paths:
                       type: string
                     email:
                       type: string
-                      description: Quasar Cloud sends the invoice, receipt and credit notes to it.
+                      description: Quasar Cloud sends the invoice, receipt and credit notes to it while the organization has quota and stays
+                        within 1,000 buyer emails per 24 hours; skipped emails are recorded as `email.skipped` in the
+                        invoice ledger and are not resent automatically.
                     addressLine1:
                       type: string
                     addressLine2:
@@ -6411,7 +6888,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "503":
-          description: "`documents_busy`: another document of the series is being numbered; try again."
+          description: "`documents_busy`: another document of the series is being numbered; try again. `checkout_paused`: the node
+            has paused new payments, as its database reached the size its operator set. A payment handed over already
+            still goes on (`submit`). Ask again after `Retry-After` (300 seconds): the pause ends by itself once the
+            database is under 95% of that size."
           content:
             application/json:
               schema:
@@ -6539,8 +7019,13 @@ paths:
         `paymaster` route, where the merchant's paymaster sponsors exactly that call and the merchant's bundler takes
         it; Quasar signs nothing and follows the user operation. Asked again before the operation was sent (the page was
         closed, or its send failed), it answers the same call; once sent, `409 already_relayed`. The signed
-        authorization confirms the wallet for the invoice (`payerProofs`, kind `authorization`). No key: the token opens
-        this invoice only; a browser may call from the app's domains (any, when it lists none)."
+        authorization confirms the wallet for the invoice (`payerProofs`, kind `authorization`, or
+        `authorization_eip1271` for a deployed smart wallet). A deployed smart wallet's signature (ERC-1271) is checked
+        on the quote's chain first: its contract must confirm it, and the token must take it whole in the overload of
+        `transferWithAuthorization` that takes the signature as `bytes`, which FiatToken v2.2 has (USDC and EURC where
+        their contract runs that version). The answered call is then that overload. A wallet not deployed yet (ERC-6492)
+        cannot pay this way. No key: the token opens this invoice only; a browser may call from the app's domains (any,
+        when it lists none)."
       parameters:
         - schema:
             type: string
@@ -6557,7 +7042,8 @@ paths:
               properties:
                 signature:
                   type: string
-                  description: 65-byte EIP-712 signature.
+                  description: "The EIP-712 signature: 65 bytes from a wallet's own key, longer from a deployed smart wallet (ERC-1271),
+                    at most 8,192 bytes."
               required:
                 - signature
       responses:
@@ -6589,7 +7075,9 @@ paths:
                   - chainId
                   - call
         "400":
-          description: "`invalid_request` with `issues`, `invalid_signature`."
+          description: "`invalid_request` with `issues`, `invalid_signature` (neither the payer's own key nor its contract signed
+            it; `details.reason` `token_refused` when the token does not take a smart wallet's signature: a token
+            without the `bytes` overload of FiatToken v2.2, an authorization used already, a balance too short)."
           content:
             application/json:
               schema:
@@ -6607,14 +7095,26 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "409":
-          description: "`gasless_unavailable`, `already_relayed`, `quote_required`."
+          description: "`gasless_unavailable` (`details.reason` `erc6492_signature` for a wallet not deployed yet,
+            `chain_unavailable` when the network could not be read: try again), `already_relayed`, `quote_required`."
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
           description: "`sponsorship_limit` (the gas the merchant sponsors per invoice or day is used up: pay with a normal
-            transfer), `rate_limited`."
+            transfer), `rate_limited` (also past 5 checks of a smart wallet's signature a minute per invoice and IP
+            address, or 300 a minute per app, counted together with `payer-proof`: wait a minute, then try again),
+            `too_many_payers` (`details.reason` `confirmations`: more than 10 wallet confirmations on this payment
+            link)."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentsError"
+        "503":
+          description: "`checkout_paused`: the node has paused new payments, as its database reached the size its operator set. A
+            payment handed over already still goes on (`submit`). Ask again after `Retry-After` (300 seconds): the pause
+            ends by itself once the database is under 95% of that size."
           content:
             application/json:
               schema:
@@ -6630,10 +7130,11 @@ paths:
         one-time account of a gasless payment (`relay/authorize`) it is also the merchant's bundler:
         `pm_getPaymasterStubData`, `pm_getPaymasterData`, `eth_estimateUserOperationGas` and `eth_sendUserOperation`
         (`[userOperation, entryPoint]`) for an operation of an account delegated to `Simple7702Account` whose one call
-        is the authorized one (otherwise `data.reason` `unknown_account` or the refusal of the call), and
-        `pimlico_getUserOperationGasPrice`; the paymaster requests go without the caller's context. Any origin may call
-        it (the wallet calls from its own site). No key: the token opens this invoice only; a browser may call from the
-        app's domains (any, when it lists none)."
+        is the authorized one (otherwise `data.reason` `unknown_account` or the refusal of the call; `chain_unavailable`
+        when the network could not be read to check a smart wallet's signature again: try again; `rate_limited` past the
+        limit of those checks, as for `relay/authorize`: wait a minute), and `pimlico_getUserOperationGasPrice`; the
+        paymaster requests go without the caller's context. Any origin may call it (the wallet calls from its own site).
+        No key: the token opens this invoice only; a browser may call from the app's domains (any, when it lists none)."
       parameters:
         - schema:
             type: string
@@ -6843,8 +7344,11 @@ paths:
       tags:
         - Checkout
       summary: Change the language
-      description: "Of the page and the documents still to be issued. No key: the token opens this invoice only; a browser may
-        call from the app's domains (any, when it lists none)."
+      description: "Of the page and the documents still to be issued. A payment link changes the language at most 10 times;
+        past them the answer is still `200` with the language asked for, but the invoice keeps the last language
+        written, for its documents and the buyer's emails. Asking for the language the invoice has already changes
+        nothing and does not count. A new payment link (`POST invoices/:id/checkout`) counts anew. No key: the token
+        opens this invoice only; a browser may call from the app's domains (any, when it lists none)."
       parameters:
         - schema:
             type: string
