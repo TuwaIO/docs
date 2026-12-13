@@ -49,19 +49,24 @@ tags:
       screened as it arrives, and `invoice.needs_review` is sent again, a new event with its own `id` and `seq`, whose
       `amountPaid` is the new total on review and whose `data.review` names the transaction of that coin and the
       addresses it shows (`txHash` is `null` when Quasar found the coin by the balance of the address and not by a
-      transaction). You accept all of the coin on review or none of it. When you accept it, Quasar screens the
-      transactions of all of it again and records each address with its role. If any of them is on a sanctions list, the
-      acceptance is refused while the address is there (`409` with the code `arrival_sanctioned`). When a transaction
-      holds user operations of more than 10 smart accounts, its screening cannot be complete, and the acceptance is
-      refused in every AML mode that screens (`409` with the code `arrival_screening_incomplete`): you can mark the coin
-      as not a payment for the invoice in the dashboard, which does not move it. Other findings are recorded with the
-      role of the address and do not stop the acceptance. The invoice carries `reviewVersion`, which changes whenever
-      what is on review changes. An acceptance names the `reviewVersion` it was decided on (`400` without it), and one
-      that names an older one is refused (`409` with the code `review_changed`), also when coin joins while the
-      acceptance screens the addresses: read the invoice again and decide on what is on review now. With AML screening
-      off, Quasar records the addresses with their roles and screens none of them: a sanctions finding recorded while
-      the app screened still refuses the acceptance, until screening is on again and finds the address on no list. Coin
-      whose transaction Quasar cannot find is not screened.
+      transaction). You accept all of the coin on review together, except that when several transfers are on review, you
+      may leave out those whose transaction shows an address on a sanctions list and accept the rest. At least one
+      transfer must remain: leaving out all of them is refused (`409` with the code `no_coin_to_accept`), and leaving
+      out a transfer without a standing sanctions finding is refused (`409` with the code `coin_cannot_be_excluded`). A
+      left-out coin is recorded in the invoice ledger as not credited, stays out of the receipt, and is not sent back
+      through Quasar; while that address is on a sanctions list, Quasar leaves it out of collections. When you accept
+      the remaining coin, Quasar screens the transactions of all of it again and records each address with its role. If
+      any of them is on a sanctions list, the acceptance is refused while the address is there (`409` with the code
+      `arrival_sanctioned`). When a transaction holds user operations of more than 10 smart accounts, its screening
+      cannot be complete, and the acceptance is refused in every AML mode that screens (`409` with the code
+      `arrival_screening_incomplete`): you can mark the coin as not a payment for the invoice in the dashboard, which
+      does not move it. Other findings are recorded with the role of the address and do not stop the acceptance. The
+      invoice carries `reviewVersion`, which changes whenever what is on review changes. An acceptance names the
+      `reviewVersion` it was decided on (`400` without it), and one that names an older one is refused (`409` with the
+      code `review_changed`), also when coin joins while the acceptance screens the addresses: read the invoice again
+      and decide on what is on review now. With AML screening off, Quasar records the addresses with their roles and
+      screens none of them: a sanctions finding recorded while the app screened still refuses the acceptance, until
+      screening is on again and finds the address on no list. Coin whose transaction Quasar cannot find is not screened.
   - name: Checkout
     description: The buyer's browser, with the checkout token of an invoice (no key).
   - name: Webhooks
@@ -183,7 +188,15 @@ components:
               items:
                 $ref: "#/components/schemas/InvoicePayment"
               description: Every transfer credited to the invoice so far, on `invoice.paid`, `invoice.underpaid`,
-                `invoice.needs_review` and `invoice.payment_accepted`.
+                `invoice.needs_review` and `invoice.payment_accepted`. On `invoice.payment_accepted` and `invoice.paid`,
+                only accepted coins appear here (left-out coins appear only in `excludedArrivals`).
+            excludedArrivals:
+              type: array
+              items:
+                $ref: "#/components/schemas/PaymentWebhookExcludedArrival"
+              description: "On `invoice.payment_accepted` when one or more coins on review with a standing sanctions finding were left
+                out on acceptance (`excludeArrivals`): each left-out coin, marked `notCredited: true`. Never counted in
+                `payments` or `invoice.settlement.amountPaid`."
             refund:
               $ref: "#/components/schemas/Refund"
             transaction:
@@ -718,14 +731,16 @@ components:
             transaction), then accept it; in an AML mode that screens, Quasar screens the addresses its transaction
             shows instead of a sender (`unverifiedArrivals` of the invoice), and no refund goes back through Quasar
             without a sender. More such coin that comes at the same address, in the same asset, while the invoice waits
-            for you is added to what is on review, each with its own `invoice.needs_review`, and accepting takes all of
-            it. If it is not the buyer's payment, mark it as not a payment for the invoice in the dashboard (in the
-            admin panel of a self-hosted node; this API has no route for it): Quasar credits nothing and moves nothing,
-            the coin stays where it arrived, and the ledger records the decision (`invoice.arrival_dismissed`, which
-            sends no webhook). The invoice is open again, with no webhook of its own; when its due date has passed it
-            expires at once with `invoice.expired`, and when it was cancelled before the coin came it is cancelled again
-            with a second `invoice.cancelled`. Both carry `data.notAPayment: true`. A transfer Quasar could tie to no
-            invoice never puts the invoice under review: it is an unmatched transfer of its own
+            for you is added to what is on review, each with its own `invoice.needs_review`. Accepting decides on all of
+            the coin on review together, except that when several transfers are on review you may leave out those whose
+            transaction shows an address on a sanctions list (`excludeArrivals` on `POST /invoices/{id}/accept`) and
+            accept the rest. If it is not the buyer's payment, mark it as not a payment for the invoice in the dashboard
+            (in the admin panel of a self-hosted node; this API has no route for it): Quasar credits nothing and moves
+            nothing, the coin stays where it arrived, and the ledger records the decision (`invoice.arrival_dismissed`,
+            which sends no webhook). The invoice is open again, with no webhook of its own; when its due date has passed
+            it expires at once with `invoice.expired`, and when it was cancelled before the coin came it is cancelled
+            again with a second `invoice.cancelled`. Both carry `data.notAPayment: true`. A transfer Quasar could tie to
+            no invoice never puts the invoice under review: it is an unmatched transfer of its own
             (`/unmatched-transfers`). A payment under review because it came late (handed over after `dueAt`, or arrived
             after the invoice expired or was cancelled) has no reason here: the ledger marks it `late` (screened like
             any payment: a sender the screening blocks waits as an AML review)."
@@ -1042,6 +1057,47 @@ components:
         - blockRef
         - at
       description: A transfer credited to an invoice, or coin the merchant accepted on review (`acceptedArrival`).
+    PaymentWebhookExcludedArrival:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Ledger event ID of the arrival.
+        chainId:
+          type: string
+          description: CAIP-2 chain of the coin.
+        address:
+          type: string
+          description: The address it reached.
+        amount:
+          type:
+            - string
+            - "null"
+          description: What reached it, in base units of the coin; `null` when Quasar could not read it.
+        blockNumber:
+          type: string
+          description: The block it arrived in.
+        txHash:
+          type:
+            - string
+            - "null"
+          description: Its transaction, when one names the address.
+        notCredited:
+          type: boolean
+          enum:
+            - true
+          description: "Always `true`: marks that this coin was not credited to the invoice."
+      required:
+        - id
+        - chainId
+        - address
+        - amount
+        - blockNumber
+        - txHash
+        - notCredited
+      description: A coin on review whose transaction showed an address on a sanctions list and that was left out when the
+        merchant accepted the rest. Never credited to the invoice, never counted in `payments` or
+        `invoice.settlement.amountPaid`, and not sent back through Quasar.
     Refund:
       type: object
       properties:
@@ -1109,6 +1165,17 @@ components:
           type:
             - string
             - "null"
+          description: "Why it failed. `amount_short_closed` marks a short refund closed without sending the rest (`POST
+            /refunds/{id}/close-short`): `status` stays `failed`, `deliveredCryptoAmount` and `deliveredAmount` record
+            what reached the buyer, and `creditNoteNumber` names the credit note when one was issued."
+        deliveredCryptoAmount:
+          type: string
+          description: For a refund that arrived short (`failureReason` `amount_short` or `amount_short_closed`), the token amount
+            that actually reached the buyer, in base units.
+        deliveredAmount:
+          type: string
+          description: For a refund that arrived short (`failureReason` `amount_short` or `amount_short_closed`), the value of
+            what reached the buyer in the invoice currency. Omitted for `excess` and unmatched-transfer refunds.
         replacedBy:
           type:
             - string
@@ -1118,6 +1185,9 @@ components:
           type:
             - string
             - "null"
+          description: Its credit note, once confirmed or once a short refund is closed without sending the rest
+            (`amount_short_closed`); none for an `excess` refund, an unmatched transfer or a payment that stayed on a
+            corrected invoice.
         unmatchedTransfer:
           type:
             - string
@@ -1161,6 +1231,10 @@ components:
     InvoiceUnverifiedArrival:
       type: object
       properties:
+        id:
+          type: string
+          description: "Ledger event ID of the arrival: pass it in `excludeArrivals` of `POST /invoices/{id}/accept` to leave out
+            a coin on review whose transaction shows an address on a sanctions list."
         chainId:
           type: string
           description: CAIP-2 chain of the coin.
@@ -1197,7 +1271,19 @@ components:
           enum:
             - true
           description: "Set on every coin the invoice waits on now (`reviewReason` `unverified_arrival`): accepting the payment
-            takes all of it. Absent on every coin once the invoice waits on none."
+            decides on all of it, and when several transfers are on review you may leave out those with a standing
+            sanctions finding with `excludeArrivals`. Absent on every coin once the invoice waits on none."
+        excluded:
+          type: boolean
+          enum:
+            - true
+          description: "Set on a coin left out when the rest of the coin on review was accepted (`POST /invoices/{id}/accept` with
+            `excludeArrivals`): it is not credited, stays out of the receipt and is not sent back through Quasar, and
+            stays listed on the invoice at every later status."
+        excludedAt:
+          type: string
+          format: date-time
+          description: When the coin was left out on acceptance. Set with `excluded`.
         dust:
           type: boolean
           enum:
@@ -2452,9 +2538,10 @@ components:
               description: How many refunds it has.
             creditNotesTotal:
               type: integer
-              description: "How many credit notes it has: one per correction and per confirmed refund of its payment, one for a refund
-                that arrived short and its top-up together, and none for a refund of the overpaid excess alone, of a
-                transfer tied to no invoice or on an invoice a correction replaced."
+              description: "How many credit notes it has: one per correction, per confirmed refund of its payment, one for a refund
+                that arrived short and its top-up together, and one for a short refund closed without sending the rest
+                (`amount_short_closed`), and none for a refund of the overpaid excess alone, of a transfer tied to no
+                invoice or on an invoice a correction replaced."
             payments:
               type: array
               items:
@@ -2491,9 +2578,10 @@ components:
                 $ref: "#/components/schemas/InvoiceUnverifiedArrival"
               description: "Coin that reached the address it is paid to inside a contract call and nothing could credit, and coin of
                 another asset or network than the quote asked for (`otherAsset`): the five latest, the latest first, and
-                after them the coin the invoice waits on (`held`) when it is older. The replacement of a corrected paid
-                invoice carries its payment over, so it lists the arrivals of the invoice it replaces too, through every
-                correction."
+                after them the coin the invoice waits on (`held`) when it is older, plus any coin left out on acceptance
+                (`excluded`), which stays listed at every later status including `paid`. The replacement of a corrected
+                paid invoice carries its payment over, so it lists the arrivals of the invoice it replaces too, through
+                every correction."
             transfersPastCap:
               type: array
               items:
@@ -3805,21 +3893,21 @@ components:
           type: string
           description: "Why: `reverted`, `cancelled`, `expired`, `no_matching_transfer`, `reference_missing` (a Solana Pay
             transfer without the invoice's reference whose amount alone does not tie it to the invoice: final,
-            `movedMoney`; with `unmatched` it is an unmatched transfer on this invoice, which the merchant returns to
-            the wallet that sent it, and the invoice stays payable), `too_early`, `tx_already_used` (the transaction
-            pays another invoice of the merchant: the one the wallet that sent it confirmed, or whose mark it carries,
-            also when this invoice handed it over first or claimed it), `not_found`, `timeout`, `replaced`,
+            `movedMoney`; with `unmatched` it is an unmatched transfer on this invoice, which the merchant can refund to
+            the wallet that sent it, and it does not change the invoice), `too_early`, `tx_already_used` (the
+            transaction pays another invoice of the merchant: the one the wallet that sent it confirmed, or whose mark
+            it carries, also when this invoice handed it over first or claimed it), `not_found`, `timeout`, `replaced`,
             `payer_mismatch` (a transfer from another wallet than the quoted one) and `payer_unconfirmed` (from the
             quoted wallet, which never confirmed the invoice): final, `movedMoney`; with `unmatched` Quasar recorded it
-            as an unmatched transfer, which the merchant returns to the wallet that sent it, and the invoice stays
-            payable, `native_from_contract_unverifiable`, `invoice_not_payable` (a transfer to an invoice paid, under
-            review or refunded already), `below_minimum` (worth less than one minor unit of the invoice currency: final,
-            `movedMoney`, with no webhook or email), `too_many_transfers` (10 unmatched transfers are on the invoice
-            already: final, `movedMoney`), `too_many_parts` and `quote_changed` (with `unmatched`: the merchant returns
-            them to the wallet that sent them), `settlement_failed` (the network confirmed the transaction but Quasar
-            has not recorded it yet: not final, `movedMoney`; Quasar settles it again daily for 30 days after it learned
-            of it, while `rechecked`), `unresolved_after_24h` (final: no result seen on chain within 24 hours, only for
-            a transaction Quasar read again after that day and the network does not have), a relay reason
+            as an unmatched transfer, which the merchant can refund to the wallet that sent it, and it does not change
+            the invoice, `native_from_contract_unverifiable`, `invoice_not_payable` (a transfer to an invoice paid,
+            under review or refunded already), `below_minimum` (worth less than one minor unit of the invoice currency:
+            final, `movedMoney`, with no webhook or email), `too_many_transfers` (10 unmatched transfers are on the
+            invoice already: final, `movedMoney`), `too_many_parts` and `quote_changed` (with `unmatched`: the merchant
+            returns them to the wallet that sent them), `settlement_failed` (the network confirmed the transaction but
+            Quasar has not recorded it yet: not final, `movedMoney`; Quasar settles it again daily for 30 days after it
+            learned of it, while `rechecked`), `unresolved_after_24h` (final: no result seen on chain within 24 hours,
+            only for a transaction Quasar read again after that day and the network does not have), a relay reason
             (`user_operation_lost`…), or `transaction_failed`."
         final:
           type: boolean
@@ -5116,11 +5204,19 @@ paths:
                   type: string
                 reviewVersion:
                   type: string
-                  description: "The `reviewVersion` of the invoice you checked: accepting takes all that is on review, so an acceptance
-                    made on a review that changed since is refused (`review_changed`)."
+                  description: "The `reviewVersion` of the invoice you checked: accepting decides on the transfers currently on review, so
+                    an acceptance made on a review that changed since is refused (`review_changed`)."
                 acceptShortfall:
                   type: boolean
                   description: "For a payment that is less than the invoice asks: you accept the shortfall."
+                excludeArrivals:
+                  type: array
+                  items:
+                    type: string
+                  maxItems: 50
+                  description: Arrival IDs (`unverifiedArrivals[].id` where `held` is `true`, up to 50) whose transaction shows a standing
+                    sanctions finding, to leave out while accepting the rest. At least one transfer on review must
+                    remain.
               required:
                 - reason
                 - reviewVersion
@@ -5180,7 +5276,9 @@ paths:
             `arrival_screening_incomplete`: its transaction holds user operations of more smart accounts than Quasar
             screens, so it is not accepted in a mode that screens, and trying again changes nothing (`details.accounts`,
             `details.limit`), `arrival_screening_unavailable`: in the mode that blocks, AML could not screen an address
-            of its transaction, try again later."
+            of its transaction, try again later, `no_coin_to_accept`: every transfer on review has a standing sanctions
+            finding or was left out, so nothing remains to accept (mark the coin as not a payment in the dashboard
+            instead), `coin_cannot_be_excluded`: a transfer named to leave out has no standing sanctions finding."
           content:
             application/json:
               schema:
@@ -6207,6 +6305,73 @@ paths:
         "409":
           description: "`refund_not_waiting`: a transaction was submitted for it already, or it ended; `refund_operation_open`: a
             refund sent from the invoice's own address is under way (`details.operationId`)."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentsError"
+        "429":
+          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
+            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
+            node units budget (reads and payment/refund submission are unaffected).
+  /v1/payments/refunds/{id}/close-short:
+    post:
+      tags:
+        - Refunds
+      summary: Close a short refund without sending the rest
+      description: "Closes a refund that arrived short (`status` `failed`, `failureReason` `amount_short`) at the amount that
+        actually reached the buyer (`deliveredCryptoAmount`, `deliveredAmount`), and issues a credit note for that
+        delivered amount when one is due (none for an `excess` refund, an unmatched transfer, or an invoice a correction
+        replaced). `status` stays `failed` and `failureReason` becomes `amount_short_closed`. This cannot be undone: the
+        refund cannot be topped up or reopened later, and the credit note cannot be deleted. Anything left on the
+        invoice can still be returned in a new refund. Records `refund.short_closed` in the invoice ledger (never emits
+        `refund.confirmed`); when a credit note is issued and the invoice status changes, `invoice.partially_refunded`
+        or `invoice.refunded` carries the closed refund. Used by `quasar.payments.closeShortRefund`."
+      security: *a1
+      parameters:
+        - schema:
+            type: string
+            description: Refund ID.
+          required: true
+          description: Refund ID.
+          name: id
+          in: path
+      responses:
+        "200":
+          description: The closed refund (`status` `failed`, `failureReason` `amount_short_closed`).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Refund"
+        "401":
+          description: Missing or invalid key.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KeyRefusal"
+        "402":
+          description: "`quota_exhausted`: the quota of the organization is used up."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuotaRefusal"
+        "403":
+          description: "`secret_key_required` (a public key), `not_a_payments_app`, `payments_disabled` (the node does not run
+            Payments for the organization); or a `KeyRefusal` of the key or the app."
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: "#/components/schemas/PaymentsError"
+                  - $ref: "#/components/schemas/KeyRefusal"
+        "404":
+          description: "`refund_not_found`."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentsError"
+        "409":
+          description: "`refund_short_already_closed`: this short refund is already closed; `refund_not_short`: the refund is not
+            a failed short refund with a recorded delivered amount, or a top-up for it is under way or confirmed."
           content:
             application/json:
               schema:
@@ -7424,7 +7589,10 @@ webhooks:
         of the raw body keyed with the endpoint's signing secret; check it, and `sentAt`, with `verifyWebhook` of
         `@tuwaio/quasar-sdk`. `data.invoice` is the invoice when the delivery was sent. `data.refund` is the refund of a
         refund event; one of mode `excess` sends back the overpaid excess alone, and no `invoice.refunded`,
-        `invoice.partially_refunded` or credit note follows it."
+        `invoice.partially_refunded` or credit note follows it. Closing a short refund without sending the rest (`POST
+        /refunds/{id}/close-short`) never emits `refund.confirmed`; when a credit note is issued and the invoice status
+        changes, `invoice.partially_refunded` or `invoice.refunded` carries `data.refund` with `status` `failed`,
+        `failureReason` `amount_short_closed`, `creditNoteNumber`, `deliveredCryptoAmount` and `deliveredAmount`."
       tags:
         - Webhooks
       parameters:
