@@ -405,6 +405,29 @@ describe('Footer', () => {
       `© 2025 - ${new Date().getFullYear()} TUWA. ${docsLabels.uk.footer.copyright}`,
     );
   });
+
+  it('uses the approved payments-ready footer tagline, default EN fallback, and official policy titles', () => {
+    const defaultDesc = elementsOf(Footer({ logo: null })).find(
+      (element) => element.props.className === 'tuwa-footer-description',
+    );
+    expect(defaultDesc?.props.children).toBe(docsLabels.en.footer.description);
+    expect(docsLabels.en.footer.description).toBe(
+      'Open-source TypeScript packages and backend software for self-custodial apps and direct-to-wallet crypto payments on EVM and Solana.',
+    );
+    expect(docsLabels.uk.footer.description).toBe(
+      'Open-source TypeScript пакети та бекенд для self-custodial застосунків і прямих криптоплатежів на гаманець у мережах EVM і Solana.',
+    );
+    expect(docsLabels['zh-CN'].footer.description).toBe(
+      '面向 EVM 与 Solana 上非托管应用及直达钱包加密支付的开源 TypeScript 包和后端软件。',
+    );
+    expect(docsLabels['zh-CN'].footer.description).not.toContain('自托管应用');
+    expect(docsLabels.uk.footer.policyTitles).toMatchObject({
+      terms: 'Умови надання послуг',
+      cookie: 'Політика щодо файлів cookie',
+      dpa: 'Додаток про обробку даних',
+    });
+    expect(docsLabels['zh-CN'].footer.policyTitles.dpa).toBe('数据处理协议（DPA）');
+  });
 });
 
 describe('the translation check', () => {

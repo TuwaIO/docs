@@ -78,7 +78,7 @@ export function Footer({ links, logo, labels, policyLanguage = 'en' }: FooterPro
             <div className="tuwadocs:flex-1 tuwadocs:text-center tuwadocs:sm:text-left">
               <p className="tuwa-footer-description">
                 {labels?.description ??
-                  'The modular, headless-first Web3 infrastructure. Build self-custodial applications on open-source, portable building blocks.'}
+                  'Open-source TypeScript packages and backend software for self-custodial apps and direct-to-wallet crypto payments on EVM and Solana.'}
               </p>
               <p className="tuwa-footer-license">
                 {labels?.license ?? 'Licensed under Apache 2.0. Open source and free to use.'}
