@@ -2427,7 +2427,9 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/InvoiceLineInput"
-          description: The lines, 1 to 100; or give `amount`.
+          description: "The lines, 1 to 100; or give `amount`. All the text the invoice prints is at most 20,000 characters in
+            total: the names and descriptions, `notes`, `buyerReference`, `orderReference`, `taxExemptionReason` and the
+            buyer."
         amount:
           type: string
           description: A total as one line; or give `lineItems`.
@@ -2460,12 +2462,14 @@ components:
           type: string
         notes:
           type: string
+          description: Printed on the invoice. At most 2,000 characters.
         pricesIncludeTax:
           type: boolean
         reverseCharge:
           type: boolean
         taxExemptionReason:
           type: string
+          description: At most 500 characters.
         dueAt:
           type: string
           format: date-time
@@ -2483,8 +2487,10 @@ components:
       properties:
         name:
           type: string
+          description: At most 200 characters.
         description:
           type: string
+          description: At most 1,000 characters.
         quantity:
           type: string
           description: Defaults to `1`.
@@ -4939,8 +4945,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/InvoiceWithCheckout"
         "400":
-          description: "`invalid_request` with `issues`, `seller_details_missing`, `buyer_reference_required`,
-            `invalid_idempotency_key`…"
+          description: "`invalid_request` with `issues` (one for `lineItems` when the text the invoice prints is over 20,000
+            characters), `seller_details_missing`, `buyer_reference_required`, `invalid_idempotency_key`…"
           content:
             application/json:
               schema:
@@ -6988,11 +6994,12 @@ paths:
       tags:
         - Checkout
       summary: Send the buyer details
-      description: "Issues the invoice document that waited for them; `company: true` asks for an invoice for a company. Takes
-        from the page only what the merchant's buyer lacks: the merchant's fields stay. Counts as a quote against the
-        limits (10 a minute per invoice). Refuses only what the invoice cannot be issued without (`buyer_incomplete`,
-        and `buyer_tax_id_required` of a reverse charge), never a rule of the merchant's settings. No key: the token
-        opens this invoice only; a browser may call from the app's domains (any, when it lists none)."
+      description: "Takes them and queues the invoice document that waited for them, which follows within a second or two
+        (`invoice.document_issued` in the ledger); `company: true` asks for an invoice for a company. Takes from the
+        page only what the merchant's buyer lacks: the merchant's fields stay. Counts as a quote against the limits (10
+        a minute per invoice). Refuses only what the invoice cannot be issued without (`buyer_incomplete`, and
+        `buyer_tax_id_required` of a reverse charge), never a rule of the merchant's settings. No key: the token opens
+        this invoice only; a browser may call from the app's domains (any, when it lists none)."
       parameters:
         - schema:
             type: string
@@ -7048,7 +7055,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/CheckoutView"
         "400":
-          description: "`invalid_request` with `issues`, `buyer_incomplete`, `buyer_tax_id_required`."
+          description: "`invalid_request` with `issues`, `buyer_incomplete`, `buyer_tax_id_required`; with `company: true`, when
+            the app issues e-invoices, also `einvoice_fields_missing` (`missing` names the fields) and
+            `einvoice_invalid` (the message names them)."
           content:
             application/json:
               schema:
