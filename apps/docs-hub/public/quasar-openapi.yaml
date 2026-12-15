@@ -2621,7 +2621,25 @@ components:
           type:
             - string
             - "null"
-          description: "What it carried to you without paying anything, when it did: base units of the invoice's token."
+          description: "What it carried to you without paying anything, when it did: base units of `asset`."
+        asset:
+          type:
+            - object
+            - "null"
+          properties:
+            assetId:
+              type: string
+              description: CAIP-19 asset ID.
+            symbol:
+              type: string
+              description: Symbol where Quasar knows it from a method, preset or native coin.
+            decimals:
+              type: integer
+              description: Decimals, given with `symbol`.
+          required:
+            - assetId
+          description: "The asset of `amount`: the one asked for by the quote the transfer matched, which the invoice may not ask
+            for any more. `null` without an amount, and for a transfer recorded before Quasar kept its asset."
         senders:
           type: array
           items:
@@ -5441,7 +5459,9 @@ paths:
       tags:
         - Invoices
       summary: Read the ledger
-      description: Every step of the invoice, chained by hashes, oldest first, up to 100 a page.
+      description: "Every step of the invoice, chained by hashes, oldest first, up to 100 a page. A `payment.submitted` step
+        with `aside: true` in its `data` is a transfer that pays nothing of the invoice, such as dust or another asset:
+        the payment page does not tell the buyer of it."
       security: *a1
       parameters:
         - schema:
