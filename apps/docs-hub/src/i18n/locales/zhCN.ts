@@ -1718,7 +1718,7 @@ export const zhCN: DocsHubLabels = {
           ' 无论是 Pulsar 还是 Quasar 都绝不存储私钥或原始签名交易字节。如果您的后端负责签署提现交易并在 lastValidBlockHeight 之前重复广播同一笔签名交易，请在您的广播服务中保留签名后的原始字节；使用相同 txKey 重复调用 quasar.pulsar.syncCreate 是完全幂等的 (duplicate: true)，Quasar 会持续追踪该签名直至 finalized 或区块哈希过期。',
         recoveryLead: '服务端自愈与重试机制：',
         recoveryBody:
-          ' 每小时巡检器会自动重新入队因 RPC 故障而停滞的挂起交易；任何处于 Failed/Replaced 终态或挂起超过 60 秒的交易，均可在控制台或通过 POST /v1/engine/pulsar/sync/retry/:txKey 手动触发重试。',
+          ' 每小时的巡检会将因 RPC 故障而停滞的挂起交易重新加入队列。状态为 Failed、状态为 Replaced 但没有已知替换交易，或挂起 45 分钟及以上的交易，可在控制台或通过 POST /v1/engine/pulsar/sync/retry/:txKey 重新追踪，每笔交易每分钟最多一次。',
       },
       editionsHeading: '☁️ Quasar Cloud 与 Quasar 社区版对比',
       editionsIntro:

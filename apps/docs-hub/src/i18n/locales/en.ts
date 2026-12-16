@@ -1778,7 +1778,7 @@ export const en: DocsHubLabels = {
           ' Neither Pulsar nor Quasar ever stores private keys or raw signed wire transactions. If your backend signs withdrawals and rebroadcasts the same signed transaction while it is in flight before lastValidBlockHeight, keep the raw signed bytes in your broadcaster; calling quasar.pulsar.syncCreate with the same txKey is idempotent (duplicate: true) while Quasar tracks the signature to finalized or blockhash expiry.',
         recoveryLead: 'Server-side recovery and retries:',
         recoveryBody:
-          ' An hourly sweeper re-enqueues pending transactions that were stalled by an RPC outage, and any transaction that finished in Failed/Replaced or has been pending for 60 seconds or longer can be retried from the dashboard or via POST /v1/engine/pulsar/sync/retry/:txKey.',
+          ' An hourly sweeper re-enqueues pending transactions that were stalled by an RPC outage. A transaction that finished in Failed, or in Replaced with no known replacement, or that has been pending for 45 minutes or longer can be retried from the dashboard or via POST /v1/engine/pulsar/sync/retry/:txKey, at most once a minute per transaction.',
       },
       editionsHeading: '☁️ Quasar Cloud and Quasar Community',
       editionsIntro:
