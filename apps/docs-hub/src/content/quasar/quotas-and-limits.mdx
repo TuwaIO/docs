@@ -46,7 +46,7 @@ A Payments app pays for the outcome, never a percentage of the money, which goes
 | An invoice issued or corrected, through the API or by hand in the dashboard                                                         | 1                     |
 | Any other request to the Payments API with the secret key: reading an invoice, a document or the payment methods, a quote, a refund | 1                     |
 | An email to the buyer or to the merchant                                                                                            | 1                     |
-| An AML screening with the TUWA GoPlus key (the same payer within 6 hours is free)                                                   | 5                     |
+| An AML screening with the GoPlus key of the node, in the Community Edition (the same payer within 6 hours is free)                  | 5                     |
 | An AML screening with the merchant's own GoPlus key, OFAC, Chainalysis                                                              | 0                     |
 | Money events to webhooks, on the first 3 endpoints that subscribe to them                                                           | 0                     |
 | Other payment events to webhooks (issued, expired, cancelled, replaced), per delivery                                               | 1                     |

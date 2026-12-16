@@ -129,7 +129,10 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
               <Td>1</Td>
             </Tr>
             <Tr>
-              <Td>AML-перевірка з ключем GoPlus від TUWA (той самий платник протягом 6 годин — безкоштовно)</Td>
+              <Td>
+                AML-перевірка з ключем GoPlus самого вузла, у Community Edition (той самий платник протягом 6 годин
+                безкоштовно)
+              </Td>
               <Td>5</Td>
             </Tr>
             <Tr>
@@ -349,7 +352,7 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
             <Td>1</Td>
           </Tr>
           <Tr>
-            <Td>使用 TUWA GoPlus 密钥的 AML 筛查（同一付款方 6 小时内免费）</Td>
+            <Td>使用节点自身 GoPlus 密钥的 AML 筛查，仅限 Community Edition（同一付款方 6 小时内免费）</Td>
             <Td>5</Td>
           </Tr>
           <Tr>
