@@ -4207,7 +4207,8 @@ components:
             meta-address record and the one-time key the address comes from. A checkout derives the address from them
             and checks the record's signature before it shows the address (`checkQuotePayee` of
             `@tuwaio/quasar-sdk/checkout`); the merchant's pinned addresses name the payout wallet, as the address of
-            each invoice is new. Left out, or `null`, when the quote is paid to the method's wallet."
+            each invoice is new. Left out, or `null`, when the quote is paid to the method's wallet; `null` too once the
+            invoice is closed (paid, refunded, expired or cancelled), as a checkout shows no address to pay then."
       required:
         - object
         - methodId
@@ -6339,7 +6340,10 @@ paths:
                 $ref: "#/components/schemas/PaymentsError"
         "409":
           description: "`refund_not_waiting`: a transaction was submitted for it already, or it ended; `refund_operation_open`: a
-            refund sent from the invoice's own address is under way (`details.operationId`)."
+            refund sent from the invoice's own address is under way (`details.operationId`); `refund_may_have_landed`: a
+            transaction signed on that address for the refund may have reached the payer or still may (`details.txHash`,
+            `details.reason`). Ask again once it can be read (`unreadable`, `not_final`); otherwise the refund is
+            `failed` with that transaction now, and the merchant checks it in the dashboard."
           content:
             application/json:
               schema:
@@ -6542,8 +6546,10 @@ paths:
         "409":
           description: "`refund_not_submittable`; `refund_from_buyer`: a wallet that paid the invoice cannot send its refund;
             `refund_operation_open`: a refund sent from the invoice's own address is under way;
-            `transaction_already_used`: an invoice credited the transaction as a payment, or another refund has it (one
-            handed over as a payment through a checkout that paid nothing becomes the refund's)."
+            `refund_may_have_landed`: a transaction signed on that address for the refund may have reached the payer or
+            still may, so yours was not taken: check both in the dashboard; `transaction_already_used`: an invoice
+            credited the transaction as a payment, or another refund has it (one handed over as a payment through a
+            checkout that paid nothing becomes the refund's)."
           content:
             application/json:
               schema:
