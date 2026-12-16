@@ -57,12 +57,10 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
             <Tr>
               <Td>
                 <A href="https://github.com/TuwaIO/quasar-community/blob/main/docs/PRODUCTION_DEPLOY.md">
-                  Продакшн розгортання
+                  Розгортання в продакшні
                 </A>
               </Td>
-              <Td>
-                Високонадійний профіль (HA): Postgres primary + standby, кластер Redis, PgBouncer, WAL-G, Traefik.
-              </Td>
+              <Td>Профіль для продакшну: Postgres (standby за бажанням), кластер Redis, PgBouncer, WAL-G, Traefik.</Td>
             </Tr>
             <Tr>
               <Td>
@@ -150,11 +148,9 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
           </Tr>
           <Tr>
             <Td>
-              <A href="https://github.com/TuwaIO/quasar-community/blob/main/docs/PRODUCTION_DEPLOY.md">
-                生产级高可用部署
-              </A>
+              <A href="https://github.com/TuwaIO/quasar-community/blob/main/docs/PRODUCTION_DEPLOY.md">生产环境部署</A>
             </Td>
-            <Td>高可用架构：PostgreSQL 主从复制、Redis 哨兵/集群、PgBouncer、WAL-G 归档与 Traefik 反向代理。</Td>
+            <Td>生产环境配置：PostgreSQL（备库可选）、Redis 集群、PgBouncer、WAL-G 归档与 Traefik 反向代理。</Td>
           </Tr>
           <Tr>
             <Td>
