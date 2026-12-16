@@ -71,6 +71,12 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
               <Td>5</Td>
             </Tr>
             <Tr>
+              <Td>
+                Повторне відстеження транзакції через API (<Code>POST /v1/engine/pulsar/sync/retry/:txKey</Code>)
+              </Td>
+              <Td>10 (5 у Test app)</Td>
+            </Tr>
+            <Tr>
               <Td>Доставка вебхука підписнику</Td>
               <Td>1 (лише за першу спробу доставки)</Td>
             </Tr>
@@ -296,6 +302,12 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
               同步上链交易，测试环境 App (<Code>sk_test_</Code>)
             </Td>
             <Td>5</Td>
+          </Tr>
+          <Tr>
+            <Td>
+              通过 API 重新追踪交易 (<Code>POST /v1/engine/pulsar/sync/retry/:txKey</Code>)
+            </Td>
+            <Td>10（测试环境 App 为 5）</Td>
           </Tr>
           <Tr>
             <Td>Webhook 投递通知</Td>

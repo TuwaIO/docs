@@ -23,13 +23,14 @@ Quasar Cloud is in public beta and free of charge:
 
 ## 🧮 What Costs Quota [#what-costs-quota]
 
-| Operation                                                    | Units                         |
-| ------------------------------------------------------------ | ----------------------------- |
-| Sync a transaction (`POST /v1/engine/pulsar/sync`), live app | 10                            |
-| Sync a transaction, test app                                 | 5                             |
-| Deliver a webhook                                            | 1, for the first attempt only |
-| Read the history (`GET /v1/engine/pulsar/history`)           | 0                             |
-| Health check (`GET /v1/engine/monitoring/health`)            | 0 (public, no key)            |
+| Operation                                                                              | Units                         |
+| -------------------------------------------------------------------------------------- | ----------------------------- |
+| Sync a transaction (`POST /v1/engine/pulsar/sync`), live app                           | 10                            |
+| Sync a transaction, test app                                                           | 5                             |
+| Track a transaction again through the API (`POST /v1/engine/pulsar/sync/retry/:txKey`) | 10 (5 on a test app)          |
+| Deliver a webhook                                                                      | 1, for the first attempt only |
+| Read the history (`GET /v1/engine/pulsar/history`)                                     | 0                             |
+| Health check (`GET /v1/engine/monitoring/health`)                                      | 0 (public, no key)            |
 
 Every sync request is counted, also one that Quasar answers with `duplicate: true` because it already has a transaction with that `txKey`. A duplicate creates no second record and no second tracking, so a retried `onRemoteCreate` is safe, but not free.
 
