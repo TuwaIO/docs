@@ -1521,7 +1521,7 @@ export const uk: DocsHubLabels = {
       // Quasar: Quotas & Limits
       'public-beta': '🧪 Публічна бета',
       'what-costs-quota': '🧮 Що витрачає квоту',
-      'when-the-quota-is-used-up': '📉 Коли квота вичерпана',
+      'when-the-quota-is-used-up': '📉 Коли квоту вичерпано',
       'other-limits': '🚦 Інші ліміти',
 
       // Quasar: Webhooks

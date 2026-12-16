@@ -57,10 +57,12 @@ A paid invoice issued through the API therefore costs 101 units, and up to 105 w
 
 ## 📉 When the Quota Is Used Up [#when-the-quota-is-used-up]
 
-- **Syncs are still accepted** so that no transaction of your users is lost: the response has `mode: "lazy"` (HTTP `202` instead of `200`), and the transaction waits in a queue instead of being tracked right away.
-- **Other requests with a key**, including the history, are rejected with `402 Payment Required` until the organization has quota again.
+- **Syncs go on for up to 500 units past the quota**, counted for the whole organization: at most 50 syncs of a live app, fewer if the app has webhooks. Such a sync is answered with HTTP `202` and `mode: "lazy"` instead of `200`, and its transaction is tracked as usual.
+- **After that, syncs are refused** with `402 Payment Required`. Quasar keeps no record of a refused transaction: sync it again once the organization has quota.
+- **Other requests with a key** are refused with `402` until the organization has quota again, the history too, although it costs no units. What still works: erasing or exporting what an app keeps of an address (`POST /v1/engine/pulsar/address/erase` and `/export`, with the secret key), and adding the hash of a batch that is already tracked (`POST /v1/engine/pulsar/sync/:txKey/hash`).
+- **In a [Payments](#payments) app**, buyers can still pay the invoices already issued, but no new invoice can be issued. You can read your invoices, refunds and documents, and report a refund that your wallet has already sent. A sync that names the invoice it pays (`appInvoiceId`) is accepted past the 500 units too, while that invoice waits for a payment and for a day after: up to 50 for one invoice and 1,000 for the organization in 30 days.
 
-Watch the usage of your organization in the dashboard; Quasar Cloud emails the owners when the balance runs low. During the public beta, write to [admin@tuwa.io](mailto:admin@tuwa.io) for more units.
+The allowance is small, so watch the usage of your organization in the dashboard. Quasar Cloud emails the owner when fewer than 100 units are left: that is fewer than 10 syncs of a live app. During the public beta, write to [admin@tuwa.io](mailto:admin@tuwa.io) for more units.
 
 ---
 

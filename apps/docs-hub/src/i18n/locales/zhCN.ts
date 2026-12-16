@@ -1439,7 +1439,7 @@ export const zhCN: DocsHubLabels = {
       // Quasar: Quotas & Limits
       'public-beta': '🧪 公开测试版政策',
       'what-costs-quota': '🧮 配额消耗费率表',
-      'when-the-quota-is-used-up': '📉 配额耗尽时的降级机制',
+      'when-the-quota-is-used-up': '📉 配额用尽后',
       'other-limits': '🚦 平台其他安全限额',
 
       // Quasar: Webhooks
