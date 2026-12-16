@@ -999,8 +999,9 @@ components:
         - K
         - G
         - O
-      description: "VAT category (EN 16931 UNCL5305): `S` standard, `Z` zero rated, `E` exempt (needs `taxExemptionReason`),
-        `AE` reverse charge, `K` intra-community, `G` export, `O` outside the scope of VAT."
+      description: "VAT category (EN 16931 UNCL5305): `S` standard, `Z` zero rated, `E` exempt (needs a reason:
+        `taxExemptionReason`, or the one in the settings of the app), `AE` reverse charge, `K` intra-community, `G`
+        export, `O` outside the scope of VAT."
     InvoicePayment:
       type: object
       properties:
@@ -2484,7 +2485,10 @@ components:
           type: boolean
         taxExemptionReason:
           type: string
-          description: At most 500 characters.
+          description: Why the lines of category `E` are exempt from tax, printed on the invoice; at most 500 characters. Without
+            it the invoice takes the reason from the settings of the app (Business & documents), if the default tax
+            category there is `E`. An invoice with lines of category `E` and no reason from either is refused with
+            `exemption_reason_required`.
         dueAt:
           type: string
           format: date-time
