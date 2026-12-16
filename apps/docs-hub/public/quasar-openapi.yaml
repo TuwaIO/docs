@@ -4995,9 +4995,15 @@ paths:
                   - $ref: "#/components/schemas/PaymentsError"
                   - $ref: "#/components/schemas/KeyRefusal"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: "Too many requests per second, or a daily limit of Quasar Cloud (`node_daily_limit`, with `Retry-After`,
+            `reason`, `hours` and `retryAfterSeconds`): `reason` is `organization_link_limit` when the organization has
+            made the most new payment links it may in a day (`limit`), and `node_link_limit` when such organizations
+            together have; or `organization_daily_limit` when the request does not fit in the organization's own limit
+            of quota units (`limit`), and `node_daily_limit` when it does not fit in the limit such organizations share.
+            No invoice was issued or changed and no invoice number was taken, and invoices already issued can still be
+            paid. Issuing an invoice, correcting an open one and replacing its link again each take one payment link;
+            the correction of a paid invoice and a request repeated with the same `Idempotency-Key` take none. None of
+            these limits applies once the organization has bought quota or TUWA has approved it."
         "503":
           description: "`documents_busy`: another document of the series is being numbered; retry with the same `Idempotency-Key`.
             `invoices_paused`: the node has paused its payment pages, as its database reached the size its operator set,
@@ -5090,9 +5096,7 @@ paths:
                   - $ref: "#/components/schemas/PaymentsError"
                   - $ref: "#/components/schemas/KeyRefusal"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/invoices/{id}:
     get:
       tags:
@@ -5144,9 +5148,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/invoices/{id}/cancel:
     post:
       tags:
@@ -5218,9 +5220,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/invoices/{id}/accept:
     post:
       tags:
@@ -5330,9 +5330,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/invoices/{id}/correct:
     post:
       tags:
@@ -5406,9 +5404,15 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: "Too many requests per second, or a daily limit of Quasar Cloud (`node_daily_limit`, with `Retry-After`,
+            `reason`, `hours` and `retryAfterSeconds`): `reason` is `organization_link_limit` when the organization has
+            made the most new payment links it may in a day (`limit`), and `node_link_limit` when such organizations
+            together have; or `organization_daily_limit` when the request does not fit in the organization's own limit
+            of quota units (`limit`), and `node_daily_limit` when it does not fit in the limit such organizations share.
+            No invoice was issued or changed and no invoice number was taken, and invoices already issued can still be
+            paid. Issuing an invoice, correcting an open one and replacing its link again each take one payment link;
+            the correction of a paid invoice and a request repeated with the same `Idempotency-Key` take none. None of
+            these limits applies once the organization has bought quota or TUWA has approved it."
         "503":
           description: "`document_pending`: the document of the invoice is still being issued (waited for up to 5 seconds);
             `documents_busy`: another document of the series is being numbered. Try again. `invoices_paused`: the node
@@ -5479,9 +5483,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: "Too many requests per second, or a daily limit of Quasar Cloud (`node_daily_limit`, with `Retry-After`,
+            `reason`, `hours` and `retryAfterSeconds`): `reason` is `organization_link_limit` when the organization has
+            made the most new payment links it may in a day (`limit`), and `node_link_limit` when such organizations
+            together have. The link stays as it was. The first replacement of a link takes no payment link of the day,
+            so a link that leaked can be replaced even then. Neither limit applies once the organization has bought
+            quota or TUWA has approved it."
   /v1/payments/invoices/{id}/events:
     get:
       tags:
@@ -5560,9 +5567,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/invoices/{id}/refunds:
     get:
       tags:
@@ -5635,9 +5640,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
     post:
       tags:
         - Refunds
@@ -5760,9 +5763,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/invoices/{id}/documents:
     get:
       tags:
@@ -5836,9 +5837,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/invoices/{id}/documents/{kind}:
     get:
       tags:
@@ -5903,9 +5902,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
         "503":
           description: "`document_pending`: the document is still being issued (waited for up to 5 seconds); ask again in a few
             seconds."
@@ -5971,9 +5968,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/invoices/{id}/refunds/preview:
     post:
       tags:
@@ -6082,9 +6077,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/unmatched-transfers:
     get:
       tags:
@@ -6155,9 +6148,7 @@ paths:
                   - $ref: "#/components/schemas/PaymentsError"
                   - $ref: "#/components/schemas/KeyRefusal"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/invoices/{id}/unmatched-transfers:
     get:
       tags:
@@ -6209,9 +6200,7 @@ paths:
                   - $ref: "#/components/schemas/PaymentsError"
                   - $ref: "#/components/schemas/KeyRefusal"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/unmatched-transfers/{id}/refund:
     post:
       tags:
@@ -6297,9 +6286,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/refunds/{id}/withdraw:
     post:
       tags:
@@ -6358,9 +6345,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/refunds/{id}/close-short:
     post:
       tags:
@@ -6425,9 +6410,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/refunds/{id}:
     get:
       tags:
@@ -6478,9 +6461,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/refunds/{id}/submit:
     post:
       tags:
@@ -6568,9 +6549,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/quotes:
     post:
       tags:
@@ -6640,9 +6619,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: "Too many requests per second, or a daily limit of Quasar Cloud (`node_daily_limit`, with `Retry-After`,
+            `reason`, `hours` and `retryAfterSeconds`): `reason` is `organization_daily_limit` when the request does not
+            fit in the organization's own limit of quota units (`limit`), and `node_daily_limit` when it does not fit in
+            the limit such organizations share. Neither applies once the organization has bought quota or TUWA has
+            approved it."
         "503":
           description: "`price_unavailable`: no fresh price now."
           content:
@@ -6697,9 +6678,7 @@ paths:
                   - $ref: "#/components/schemas/PaymentsError"
                   - $ref: "#/components/schemas/KeyRefusal"
         "429":
-          description: The rate limit of the organization, or `node_daily_limit` (with `Retry-After`, `reason`, `hours`, and
-            `retryAfterSeconds`) in Quasar Cloud on billable operations when an unmarked organization hits the daily UTC
-            node units budget (reads and payment/refund submission are unaffected).
+          description: Too many requests per second. No daily limit of Quasar Cloud refuses this request.
   /v1/payments/checkout/{token}:
     get:
       tags:
