@@ -1486,6 +1486,7 @@ export const en: DocsHubLabels = {
       'what-costs-quota': '🧮 What Costs Quota',
       'when-the-quota-is-used-up': '📉 When the Quota Is Used Up',
       'other-limits': '🚦 Other Limits',
+      'free-organizations': 'Free Organizations',
 
       // Quasar: Webhooks
       'register-an-endpoint': '🛠️ Register an Endpoint',

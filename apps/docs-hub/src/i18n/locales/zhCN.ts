@@ -1441,6 +1441,7 @@ export const zhCN: DocsHubLabels = {
       'what-costs-quota': '🧮 配额消耗费率表',
       'when-the-quota-is-used-up': '📉 配额用尽后',
       'other-limits': '🚦 平台其他安全限额',
+      'free-organizations': '免费组织',
 
       // Quasar: Webhooks
       'register-an-endpoint': '🛠️ 注册与管理 Webhook 节点',

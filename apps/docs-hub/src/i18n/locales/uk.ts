@@ -1523,6 +1523,7 @@ export const uk: DocsHubLabels = {
       'what-costs-quota': '🧮 Що витрачає квоту',
       'when-the-quota-is-used-up': '📉 Коли квоту вичерпано',
       'other-limits': '🚦 Інші ліміти',
+      'free-organizations': 'Безкоштовні організації',
 
       // Quasar: Webhooks
       'register-an-endpoint': '🛠️ Реєстрація ендпоінта',

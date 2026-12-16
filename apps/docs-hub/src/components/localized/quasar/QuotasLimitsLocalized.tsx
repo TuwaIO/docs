@@ -60,21 +60,27 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
           <tbody>
             <Tr>
               <Td>
-                Синхронізація транзакції (<Code>POST /v1/engine/pulsar/sync</Code>), Live app
+                Синхронізація транзакції або пакета EIP-5792 (<Code>POST /v1/engine/pulsar/sync</Code>), Live app
               </Td>
               <Td>10</Td>
             </Tr>
             <Tr>
               <Td>
-                Синхронізація транзакції, Test app (<Code>sk_test_</Code>)
+                Синхронізація транзакції або пакета EIP-5792, Test app (<Code>sk_test_</Code>)
               </Td>
               <Td>5</Td>
             </Tr>
             <Tr>
               <Td>
+                Додавання хешу до пакета, який уже відстежується (<Code>POST /v1/engine/pulsar/sync/:txKey/hash</Code>)
+              </Td>
+              <Td>0 (безкоштовно)</Td>
+            </Tr>
+            <Tr>
+              <Td>
                 Повторне відстеження транзакції через API (<Code>POST /v1/engine/pulsar/sync/retry/:txKey</Code>)
               </Td>
-              <Td>10 (5 у Test app)</Td>
+              <Td>10 (5 у Test app); 0, якщо запит відхилено</Td>
             </Tr>
             <Tr>
               <Td>Доставка вебхука підписнику</Td>
@@ -246,6 +252,18 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
               <Td>1 на організацію (для локальної розробки через CLI)</Td>
             </Tr>
             <Tr>
+              <Td>Тестові події вебхуків</Td>
+              <Td>50 на добу (UTC) на застосунок і одна на 10 секунд на ендпоінт</Td>
+            </Tr>
+            <Tr>
+              <Td>Запити на стирання й експорт адреси</Td>
+              <Td>
+                10 на хвилину на застосунок, а у Quasar Cloud ще й 60 на годину на застосунок (менше для{' '}
+                <A href="#free-organizations">безкоштовних організацій</A>). Кожна сторінка експорту через API є окремим
+                запитом; пробний запуск рахується лише в межах хвилини
+              </Td>
+            </Tr>
+            <Tr>
               <Td>Таймаут відповіді на вебхук</Td>
               <Td>10 секунд на кожну спробу доставки</Td>
             </Tr>
@@ -255,6 +273,52 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
           Усі синхронізовані транзакції також проходять валідацію лімітів безпеки Pulsar (граничний розмір текстових
           полів та об&apos;єкта <Code>payload</Code>); за перевищення повертається помилка <Code>400 Bad Request</Code>.
         </P>
+        <H3 id="free-organizations">Безкоштовні організації</H3>
+        <P>
+          У Quasar Cloud ліміти організації нижчі, доки вона не купить квоту або доки її не схвалить TUWA. Під час
+          публічної бети купити квоту не можна: якщо ці ліміти вам заважають, напишіть на{' '}
+          <A href="mailto:admin@tuwa.io">admin@tuwa.io</A> з пошти свого облікового запису.
+        </P>
+        <Table>
+          <thead>
+            <Tr>
+              <Th>Параметр обмеження</Th>
+              <Th>Значення</Th>
+            </Tr>
+          </thead>
+          <tbody>
+            <Tr>
+              <Td>Одиниці квоти</Td>
+              <Td>
+                1 500 на добу; у перші 7 днів після створення організації 900 на добу. Це не додаткова квота: одиниці,
+                як завжди, списуються з балансу організації
+              </Td>
+            </Tr>
+            <Tr>
+              <Td>Нові застосунки</Td>
+              <Td>10 на добу, навіть якщо ви видаляєте застосунок і створюєте інший</Td>
+            </Tr>
+            <Tr>
+              <Td>Запити на стирання й експорт адреси</Td>
+              <Td>10 на годину на всі застосунки організації разом, а не 60 на кожен застосунок</Td>
+            </Tr>
+          </tbody>
+        </Table>
+        <P>
+          <strong>Що входить у ліміт одиниць.</strong> Синхронізації та інші запити з ключем, за які списується квота.
+          Кожна синхронізація додає ще 1 одиницю за кожен ендпоінт вебхуків, який може отримати її події, навіть якщо
+          нічого не надіслано.
+        </P>
+        <P>
+          <strong>Коли ліміт вичерпано</strong>, Quasar відхиляє запит з кодом <Code>429</Code>: нічого не збережено,
+          квоту не списано. Скільки чекати, сказано в заголовку <Code>Retry-After</Code>. Добові ліміти починаються
+          знову о 00:00 UTC, а година для запитів щодо адрес починається з першого з них.
+        </P>
+        <P>
+          <strong>Безкоштовні організації мають ще й спільні добові ліміти.</strong> У дуже завантажений день запит може
+          бути відхилено з кодом <Code>429</Code> ще до того, як ваша організація вичерпає власний ліміт.
+        </P>
+        <P>Ліміти Quasar Payments описано в англійській версії цієї сторінки.</P>
       </>
     );
   }
@@ -293,21 +357,27 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
         <tbody>
           <Tr>
             <Td>
-              同步上链交易 (<Code>POST /v1/engine/pulsar/sync</Code>)，生产环境 App
+              同步上链交易或 EIP-5792 批次 (<Code>POST /v1/engine/pulsar/sync</Code>)，生产环境 App
             </Td>
             <Td>10</Td>
           </Tr>
           <Tr>
             <Td>
-              同步上链交易，测试环境 App (<Code>sk_test_</Code>)
+              同步上链交易或 EIP-5792 批次，测试环境 App (<Code>sk_test_</Code>)
             </Td>
             <Td>5</Td>
           </Tr>
           <Tr>
             <Td>
+              为已在追踪的批次添加交易哈希 (<Code>POST /v1/engine/pulsar/sync/:txKey/hash</Code>)
+            </Td>
+            <Td>0（免费）</Td>
+          </Tr>
+          <Tr>
+            <Td>
               通过 API 重新追踪交易 (<Code>POST /v1/engine/pulsar/sync/retry/:txKey</Code>)
             </Td>
-            <Td>10（测试环境 App 为 5）</Td>
+            <Td>10（测试环境 App 为 5）；请求被拒绝时为 0</Td>
           </Tr>
           <Tr>
             <Td>Webhook 投递通知</Td>
@@ -368,7 +438,10 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
             <Td>5</Td>
           </Tr>
           <Tr>
-            <Td>使用商户自己的 GoPlus 密钥、OFAC、Chainalysis 的 AML 筛查</Td>
+            <Td>
+              依据 OFAC 名单、FinCEN 特别措施、Chainalysis 预言机和商户自己的名单进行的 AML 筛查；在 Community Edition
+              中也包括使用商户自己的 GoPlus 密钥的筛查
+            </Td>
             <Td>0</Td>
           </Tr>
           <Tr>
@@ -464,6 +537,18 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
             <Td>单组织限 1 个（配合 CLI 中继进行本地开发调试）</Td>
           </Tr>
           <Tr>
+            <Td>Webhook 测试事件</Td>
+            <Td>每个应用每天（UTC）50 次，每个端点每 10 秒 1 次</Td>
+          </Tr>
+          <Tr>
+            <Td>清除或导出地址数据的请求</Td>
+            <Td>
+              每个应用每分钟 10 次；在 Quasar Cloud 中，每个应用每小时还限 60 次（
+              <A href="#free-organizations">免费组织</A>更少）。通过 API
+              导出时，每一页算一次请求；试运行只计入每分钟的次数
+            </Td>
+          </Tr>
+          <Tr>
             <Td>Webhook 接收端超时时限</Td>
             <Td>单次投递最多等待 10 秒</Td>
           </Tr>
@@ -472,6 +557,62 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
       <P>
         此外，所有同步交易体还必须符合 Pulsar 的数据安全规格校验（文本字段与 <Code>payload</Code>{' '}
         载荷长度上限）；非法结构将直接拒绝并返回 HTTP 400。
+      </P>
+      <H3 id="free-organizations">免费组织</H3>
+      <P>
+        在 Quasar Cloud 中，组织在购买配额或获得 TUWA 批准（例如其 <A href="#payments">Payments</A>{' '}
+        访问申请获批）之前，适用较低的限额。公测期间无法购买配额：如果这些限额影响您的使用，请用您账户的邮箱写信至{' '}
+        <A href="mailto:admin@tuwa.io">admin@tuwa.io</A>。
+      </P>
+      <Table>
+        <thead>
+          <Tr>
+            <Th>限制项</Th>
+            <Th>参数值</Th>
+          </Tr>
+        </thead>
+        <tbody>
+          <Tr>
+            <Td>新建付款链接</Td>
+            <Td>每天 100 个；组织创建后的前 7 天为每天 60 个</Td>
+          </Tr>
+          <Tr>
+            <Td>配额单位</Td>
+            <Td>每天 1,500 个；前 7 天为每天 900 个。这不是额外配额：单位仍从组织的余额中扣除</Td>
+          </Tr>
+          <Tr>
+            <Td>新建应用</Td>
+            <Td>每天 10 个，删除后重新创建的应用也计算在内</Td>
+          </Tr>
+          <Tr>
+            <Td>清除或导出地址数据的请求</Td>
+            <Td>组织的所有应用合计每小时 10 次，而不是每个应用 60 次</Td>
+          </Tr>
+        </tbody>
+      </Table>
+      <P>
+        <strong>哪些操作占用付款链接。</strong>
+        每开具一张发票，以及每更正一张尚未付款的发票，各占用一个。首次更换某张发票的链接不占用，之后每次更换占用一个。
+      </P>
+      <P>
+        <strong>哪些计入配额单位限额。</strong>
+        同步请求、其他需要密钥且消耗配额的请求，以及手动开具或更正的发票。每次同步还会为每个可能接收其事件的 Webhook
+        端点计入 1 个单位，即使并未发送任何内容。已付款的发票、已追踪的付款、电子邮件以及通过 Payments API
+        读取数据不计入。退款、取消发票、接受付款和更换链接也不计入，但通过 API 提出的每个此类请求消耗 1 个单位。
+      </P>
+      <P>
+        <strong>达到限额后</strong>，请求会被拒绝并返回 <Code>429</Code>：不会保存任何内容，也不会扣除配额。
+        <Code>Retry-After</Code> 标头会说明需要等待多久。每日限额在 UTC 00:00
+        重新开始计算；地址请求的一小时从其中第一次请求开始计算。
+      </P>
+      <P>
+        <strong>仍可使用的功能。</strong>买方可以支付已开具的发票。您仍可照常在控制台和通过 API
+        退款、取消发票、接受付款，并读取发票和单据。注明所付发票（<Code>appInvoiceId</Code>）的同步请求，按与
+        <A href="#when-the-quota-is-used-up">超出配额时</A>相同的条件接受。
+      </P>
+      <P>
+        <strong>免费组织还共用一些每日限额。</strong>
+        在非常繁忙的日子里，即使您的组织尚未达到自身限额，请求也可能被拒绝并返回 <Code>429</Code>。
       </P>
     </>
   );
