@@ -39,19 +39,20 @@ Every sync request is counted, also one that Quasar answers with `duplicate: tru
 
 A Payments app pays for the outcome, never a percentage of the money, which goes straight to the merchant's wallet:
 
-| Operation                                                                                     | Units                 |
-| --------------------------------------------------------------------------------------------- | --------------------- |
-| An invoice that becomes paid: once, whatever its amount and however many payments paid it     | 88 (43 on a test app) |
-| A payment or refund that Quasar tracks and verifies, each                                     | 12 (7 on a test app)  |
-| An invoice issued through the API                                                             | 1                     |
-| An email to the buyer or to the merchant                                                      | 1                     |
-| An AML screening with the TUWA GoPlus key (the same payer within 6 hours is free)             | 5                     |
-| An AML screening with the merchant's own GoPlus key, OFAC, Chainalysis                        | 0                     |
-| Money events to webhooks, on the first 3 endpoints that subscribe to them                     | 0                     |
-| Other payment events to webhooks (issued, expired, cancelled, replaced), per delivery         | 1                     |
-| Checkout, quotes, the payment page, invoice documents (PDF, UBL, Factur-X), dashboard actions | 0                     |
+| Operation                                                                                                                           | Units                 |
+| ----------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| An invoice that becomes paid: once, whatever its amount and however many payments paid it                                           | 88 (43 on a test app) |
+| A payment or refund that Quasar tracks and verifies, each                                                                           | 12 (7 on a test app)  |
+| An invoice issued or corrected, through the API or by hand in the dashboard                                                         | 1                     |
+| Any other request to the Payments API with the secret key: reading an invoice, a document or the payment methods, a quote, a refund | 1                     |
+| An email to the buyer or to the merchant                                                                                            | 1                     |
+| An AML screening with the TUWA GoPlus key (the same payer within 6 hours is free)                                                   | 5                     |
+| An AML screening with the merchant's own GoPlus key, OFAC, Chainalysis                                                              | 0                     |
+| Money events to webhooks, on the first 3 endpoints that subscribe to them                                                           | 0                     |
+| Other payment events to webhooks (issued, expired, cancelled, replaced), per delivery                                               | 1                     |
+| Checkout with its quotes, the payment page, making the documents of an invoice (PDF, UBL, Factur-X), other dashboard actions        | 0                     |
 
-A paid invoice issued through the API therefore costs 101 units, and up to 105 with the emails and notices the merchant turns on.
+An invoice paid in one payment therefore costs 101 units, and about 105 with the emails and notices the merchant turns on. Each request of your server that reads it costs 1 unit more.
 
 ---
 
@@ -61,6 +62,7 @@ A paid invoice issued through the API therefore costs 101 units, and up to 105 w
 - **After that, syncs are refused** with `402 Payment Required`. Quasar keeps no record of a refused transaction: sync it again once the organization has quota.
 - **Other requests with a key** are refused with `402` until the organization has quota again, the history too, although it costs no units. What still works: erasing or exporting what an app keeps of an address (`POST /v1/engine/pulsar/address/erase` and `/export`, with the secret key), and adding the hash of a batch that is already tracked (`POST /v1/engine/pulsar/sync/:txKey/hash`).
 - **In a [Payments](#payments) app**, buyers can still pay the invoices already issued, but no new invoice can be issued. You can read your invoices, refunds and documents, and report a refund that your wallet has already sent. A sync that names the invoice it pays (`appInvoiceId`) is accepted past the 500 units too, while that invoice waits for a payment and for a day after: up to 50 for one invoice and 1,000 for the organization in 30 days.
+- **Emails to buyers stop.** While the quota is used up, Quasar Cloud sends the buyer no invoice, receipt, credit note or refund email, and does not send it later either. The card of the invoice in the dashboard says which email was skipped: send the buyer the document or the payment link yourself.
 
 The allowance is small, so watch the usage of your organization in the dashboard. Quasar Cloud emails the owner when fewer than 100 units are left: that is fewer than 10 syncs of a live app. During the public beta, write to [admin@tuwa.io](mailto:admin@tuwa.io) for more units.
 
