@@ -2,6 +2,7 @@
 
 import { Callout } from 'nextra/components';
 
+import { LanguageLink } from '@/components/LanguageLink';
 import { PaymentsNotLive } from '@/components/PaymentsNotLive';
 import type { Locale } from '@/i18n';
 import { useMDXComponents } from '@/mdx-components';
@@ -318,7 +319,9 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
           <strong>Безкоштовні організації мають ще й спільні добові ліміти.</strong> У дуже завантажений день запит може
           бути відхилено з кодом <Code>429</Code> ще до того, як ваша організація вичерпає власний ліміт.
         </P>
-        <P>Ліміти Quasar Payments описано в англійській версії цієї сторінки.</P>
+        <P>
+          Ліміти Quasar Payments описано в <LanguageLink to="en">англійській версії цієї сторінки</LanguageLink>.
+        </P>
       </>
     );
   }
