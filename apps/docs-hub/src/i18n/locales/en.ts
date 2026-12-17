@@ -1459,7 +1459,7 @@ export const en: DocsHubLabels = {
       'quasar/webhooks':
         'HMAC-SHA256 signed Quasar webhooks, x-quasar-signature verification, retries, and local CLI forwarding.',
       'quasar/fincen-special-measures':
-        "What TUWA's list of addresses under FinCEN special measures is, what Quasar Payments does with it, and how to report an address listed in error.",
+        'Which addresses TUWA attributes to institutions under FinCEN special measures, what Quasar Payments does with them, and how to report an address listed in error.',
       'quasar/rpc-and-chains':
         'Supported EVM and Solana networks (CAIP-2), custom RPC endpoints, and Alchemy/QuickNode keys in Quasar.',
       'quasar/quotas-and-limits':
@@ -1500,6 +1500,7 @@ export const en: DocsHubLabels = {
 
       // Quasar: FinCEN Special Measures
       'what-the-list-is': '📋 What the List Is',
+      'whom-a-measure-binds': 'Whom a Measure Binds',
       'where-the-addresses-come-from': 'Where the Addresses Come From',
       'how-it-differs-from-the-ofac-list': '⚖️ How It Differs from the OFAC List',
       'what-quasar-does': '🔎 What Quasar Does',

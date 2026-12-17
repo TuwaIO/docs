@@ -1416,7 +1416,7 @@ export const zhCN: DocsHubLabels = {
       'quasar/apps-and-keys': 'Quasar Cloud 与社区版中的组织、应用、服务端私钥 (sk_live_...) 及密钥轮换规范。',
       'quasar/webhooks': 'HMAC-SHA256 签名 Webhook、x-quasar-signature 验签、自动重试策略与本地 CLI 转发调试。',
       'quasar/fincen-special-measures':
-        'TUWA 维护的 FinCEN 特别措施地址名单是什么、Quasar Payments 如何使用它，以及如何报告误列的地址。',
+        '哪些地址据 TUWA 判断属于 FinCEN 特别措施所针对的机构、Quasar Payments 如何处理它们，以及如何报告误列的地址。',
       'quasar/rpc-and-chains': '支持的 EVM 与 Solana 网络 (CAIP-2)、自定义 RPC 节点以及 Alchemy/QuickNode 密钥配置。',
       'quasar/quotas-and-limits': 'Quasar 中的配额单位计算方式、公开测试版免费额度以及 API 速率限制。',
       'quasar/api': 'Quasar Engine API 的完整 HTTP 端点参考手册（交易同步、历史记录与健康检查）。',
@@ -1455,6 +1455,7 @@ export const zhCN: DocsHubLabels = {
 
       // Quasar: FinCEN Special Measures
       'what-the-list-is': '📋 这份名单是什么',
+      'whom-a-measure-binds': '措施约束哪些机构',
       'where-the-addresses-come-from': '地址从何而来',
       'how-it-differs-from-the-ofac-list': '⚖️ 与 OFAC 名单有何不同',
       'what-quasar-does': '🔎 Quasar 会做什么',

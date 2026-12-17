@@ -1495,7 +1495,7 @@ export const uk: DocsHubLabels = {
       'quasar/webhooks':
         'Підписані HMAC-SHA256 вебхуки Quasar, перевірка підпису x-quasar-signature, повторні спроби та локальне налагодження через CLI.',
       'quasar/fincen-special-measures':
-        'Що це за список адрес за спеціальними заходами FinCEN, який веде TUWA, що з ним робить Quasar Payments і як повідомити про помилкову адресу.',
+        'Які адреси, за даними TUWA, належать установам, щодо яких діють спеціальні заходи FinCEN, що з ними робить Quasar Payments і як повідомити про помилкову адресу.',
       'quasar/rpc-and-chains':
         'Підтримувані мережі EVM та Solana (CAIP-2), власні RPC-ендпоінти та ключі Alchemy/QuickNode у Quasar.',
       'quasar/quotas-and-limits':
@@ -1537,6 +1537,7 @@ export const uk: DocsHubLabels = {
 
       // Quasar: FinCEN Special Measures
       'what-the-list-is': '📋 Що це за список',
+      'whom-a-measure-binds': 'Кого зобов’язує такий захід',
       'where-the-addresses-come-from': 'Звідки беруться адреси',
       'how-it-differs-from-the-ofac-list': '⚖️ Чим він відрізняється від списку OFAC',
       'what-quasar-does': '🔎 Що робить Quasar',
