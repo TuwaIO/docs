@@ -1152,7 +1152,8 @@ components:
           type: string
         to:
           type: string
-          description: "The payer: refunds go back to the address that paid."
+          description: "Where it goes: the address that paid (or sent the unmatched transfer), or the one named instead (`to` of
+            the request). Send it to no other address."
         txHash:
           type:
             - string
@@ -5753,9 +5754,10 @@ paths:
       tags:
         - Refunds
       summary: Ask for a refund
-      description: "Prices the refund; send the amount from your wallet to the payer, then submit the transaction. A refund
-        limit is the value of what arrived: a short payment you accepted never returns more than it brought. A retry
-        with the same `Idempotency-Key` returns the refund the first call created while it waits for its transaction."
+      description: "Prices the refund; send the amount from your wallet to `instructions.to`, then submit the transaction. A
+        refund limit is the value of what arrived: a short payment you accepted never returns more than it brought. A
+        retry with the same `Idempotency-Key` returns the refund the first call created while it waits for its
+        transaction."
       security: *a1
       parameters:
         - schema:
