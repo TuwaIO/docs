@@ -243,13 +243,14 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
           повернення на цей гаманець може до нього не дійти. Попросіть у покупця адресу його власного гаманця.
         </P>
         <P>
-          Через API такий запит отримує відмову з кодом <Code>409</Code>. У <Code>details</Code> названо причини, а
-          також заходи так, як вони записані у списку:
+          Через API такий запит отримує відмову з кодом <Code>409</Code>. У помилці названо причини, а також заходи так,
+          як вони записані у списку (<Code>@tuwaio/quasar-sdk</Code> передає ці поля в <Code>details</Code> своєї
+          помилки):
         </P>
         <CodeSnippet index={0} />
         <P>
           Надішліть запит ще раз з іншою адресою в <Code>to</Code> або підтвердьте повернення, вказавши всі причини з{' '}
-          <Code>details.reasons</Code>:
+          <Code>reasons</Code>:
         </P>
         <CodeSnippet index={1} />
         <P>
@@ -528,11 +529,12 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
         买方直接从交易所账户付款时，款项来自交易所的钱包，而不是买方自己的钱包，退到该钱包的款项可能无法到达买方。请向买方索取其自有钱包的地址。
       </P>
       <P>
-        通过 API 发起时，此类请求会被 <Code>409</Code> 拒绝。<Code>details</Code> 列出原因，以及名单中记载的措施：
+        通过 API 发起时，此类请求会被 <Code>409</Code> 拒绝。错误信息会列出原因，以及名单中记载的措施（
+        <Code>@tuwaio/quasar-sdk</Code> 在其错误的 <Code>details</Code> 中提供这些字段）：
       </P>
       <CodeSnippet index={0} />
       <P>
-        请在 <Code>to</Code> 中填写其他地址后重新发送请求，或使用 <Code>details.reasons</Code> 中的全部原因确认退款：
+        请在 <Code>to</Code> 中填写其他地址后重新发送请求，或使用 <Code>reasons</Code> 中的全部原因确认退款：
       </P>
       <CodeSnippet index={1} />
       <P>

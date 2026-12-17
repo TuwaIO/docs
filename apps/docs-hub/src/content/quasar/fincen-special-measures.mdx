@@ -76,44 +76,42 @@ The order on MEXC Global bars US financial institutions from sending funds to it
 
 A buyer who pays straight from an account at an exchange pays from a wallet of the exchange, not from their own, and a refund to that wallet may never reach them. Ask the buyer for the address of a wallet of their own.
 
-Through the API, the request is refused with `409`. `details` names the reasons, and the measures as the list holds them:
+Through the API, the request is refused with `409`. The error names the reasons, and the measures as the list holds them (`@tuwaio/quasar-sdk` gives these fields in the `details` of its error):
 
 ```json
 {
   "error": {
     "code": "refund_destination_required",
     "message": "TUWA attributes the refund address to an institution under a FinCEN special measure: name another address, or confirm the refund to this one",
-    "details": {
-      "reason": "special_measure",
-      "destination": "0x…",
-      "reasons": ["fincen:mexc-global"],
-      "measures": [
-        {
-          "version": 2,
-          "measure": {
-            "id": "mexc-global",
-            "institution": "MEXC Global",
-            "federalRegister": "91 FR 72420",
-            "effectiveAt": "2027-01-09T00:00:00-05:00",
-            "revokedAt": null,
-            "coversCvc": true
-          },
-          "network": "eip155:1",
-          "basis": {
-            "kind": "institution",
-            "source": "MEXC proof of reserves",
-            "url": "https://www.mexc.com/proof-of-reserve",
-            "snapshot": "2026-11-09",
-            "date": "2026-12-05"
-          }
+    "reason": "special_measure",
+    "destination": "0x…",
+    "reasons": ["fincen:mexc-global"],
+    "measures": [
+      {
+        "version": 2,
+        "measure": {
+          "id": "mexc-global",
+          "institution": "MEXC Global",
+          "federalRegister": "91 FR 72420",
+          "effectiveAt": "2027-01-09T00:00:00-05:00",
+          "revokedAt": null,
+          "coversCvc": true
+        },
+        "network": "eip155:1",
+        "basis": {
+          "kind": "institution",
+          "source": "MEXC proof of reserves",
+          "url": "https://www.mexc.com/proof-of-reserve",
+          "snapshot": "2026-11-09",
+          "date": "2026-12-05"
         }
-      ]
-    }
+      }
+    ]
   }
 }
 ```
 
-Send the request again with another address in `to`, or confirm the refund with every reason from `details.reasons`:
+Send the request again with another address in `to`, or confirm the refund with every reason from `reasons`:
 
 ```json
 {
