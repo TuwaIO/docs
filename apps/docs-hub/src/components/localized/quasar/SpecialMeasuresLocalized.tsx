@@ -10,6 +10,15 @@ const ORDER_URL = 'https://www.govinfo.gov/content/pkg/FR-2026-11-10/html/2026-2
 const EXTENSION_URL = 'https://www.govinfo.gov/content/pkg/FR-2026-12-08/html/2026-24887.htm';
 const MEASURES_URL = 'https://www.fincen.gov/resources/statutes-and-regulations/special-measures';
 const ANSWERS_URL = 'https://www.fincen.gov/sites/default/files/100/FinCEN-MEXC-FAQs.pdf';
+/** The orders and the rule on institutions that are not on the list, in the Federal Register. */
+const OTHER_ORDERS = {
+  bitzlato: 'https://www.govinfo.gov/content/pkg/FR-2023-01-23/html/2023-01189.htm',
+  pm2btc: 'https://www.govinfo.gov/content/pkg/FR-2024-10-11/html/2024-23430.htm',
+  cibanco: 'https://www.govinfo.gov/content/pkg/FR-2025-06-30/html/2025-11993.htm',
+  intercam: 'https://www.govinfo.gov/content/pkg/FR-2025-06-30/html/2025-11990.htm',
+  vector: 'https://www.govinfo.gov/content/pkg/FR-2025-06-30/html/2025-11991.htm',
+  huione: 'https://www.govinfo.gov/content/pkg/FR-2025-10-16/html/2025-19571.htm',
+};
 
 export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
   const mdx = useMDXComponents();
@@ -49,8 +58,9 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
         </P>
         <P>
           <strong>Цей список веде TUWA, а не FinCEN.</strong> FinCEN називає установу. Адреси додає TUWA, бо наказ може
-          не називати жодного гаманця установи. До списку потрапляють лише остаточно ухвалені заходи, які забороняють
-          перекази, зокрема в криптовалюті. Запропонованих заходів у ньому немає.
+          не називати жодного гаманця установи. У списку може бути лише остаточно ухвалений захід, який забороняє
+          перекази, зокрема в криптовалюті, і лише з адресами, які називає відкрите джерело. Запропонованих заходів у
+          ньому немає.
         </P>
         <P>
           Спеціальний захід — це не санкція OFAC: за списком OFAC Quasar перевіряє{' '}
@@ -77,16 +87,27 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
           </tbody>
         </Table>
         <P>
-          Це весь список станом на 17 грудня 2026 року (версія 2). У FinCEN є й{' '}
-          <A href={MEASURES_URL}>інші чинні спеціальні заходи</A>, але установ, щодо яких вони діють, у цьому списку
-          немає. Захід враховується, лише поки він чинний, тому до 9 січня 2027 року перевірка за цим списком нічого не
-          знаходить.
+          Це весь список станом на 17 грудня 2026 року (версія 2). Захід враховується, лише поки він чинний, тому до 9
+          січня 2027 року перевірка за цим списком нічого не знаходить.
+        </P>
+        <P>
+          Станом на 17 грудня 2026 року чинні ще п’ять наказів, які забороняють перекази, зокрема в криптовалюті: щодо
+          Bitzlato (<A href={OTHER_ORDERS.bitzlato}>88 FR 3919</A>), PM2BTC (
+          <A href={OTHER_ORDERS.pm2btc}>89 FR 82499</A>), CIBanco (<A href={OTHER_ORDERS.cibanco}>90 FR 27770</A>),
+          Intercam (<A href={OTHER_ORDERS.intercam}>90 FR 27777</A>) і Vector (
+          <A href={OTHER_ORDERS.vector}>90 FR 27764</A>). TUWA не знайшла відкритого джерела, яке називає гаманці цих
+          установ, тому цей список не виявляє їхніх платежів.
+        </P>
+        <P>
+          Усі спеціальні заходи FinCEN перелічено на <A href={MEASURES_URL}>сторінці FinCEN</A>. Деякі з них іншого
+          роду: правило щодо Huione Group (<A href={OTHER_ORDERS.huione}>90 FR 48295</A>) забороняє банкам, брокерам і
+          фондам США вести для неї кореспондентські рахунки, але не забороняє переказів криптовалюти.
         </P>
         <H3 id="whom-a-measure-binds">Кого зобов’язує такий захід</H3>
         <P>
-          Такий наказ зобов’язує фінансові установи США, як-от банки й money services businesses, а не бізнес, що
-          приймає крипту за власні товари й послуги. Фінансова установа США тут — це та, яку наказ називає covered
-          financial institution: фінансова установа за 31 CFR 1010.100(t), зокрема й money services business, що
+          Наказ, який забороняє перекази, зобов’язує фінансові установи США, як-от банки й money services businesses, а
+          не бізнес, що приймає крипту за власні товари й послуги. Фінансова установа США тут — це та, яку наказ називає
+          covered financial institution: фінансова установа за 31 CFR 1010.100(t), зокрема й money services business, що
           розташований за межами США, але повністю або значною мірою працює у США (31 CFR 1010.100(ff)). Дивіться також
           сторінку <A href="/countries/united-states#federal-rules">США</A>.
         </P>
@@ -365,7 +386,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
       </P>
       <P>
         <strong>此名单由 TUWA 维护，而不是 FinCEN。</strong>FinCEN 写明的是机构。地址由 TUWA
-        添加，因为命令可能不列出该机构的任何钱包。名单只收录已最终确定且禁止转账（包括加密资产）的措施，不收录拟议中的措施。
+        添加，因为命令可能不列出该机构的任何钱包。只有已最终确定且禁止转账（包括加密资产）的措施才能列入名单，并且只收录由公开来源指明的地址。名单不收录拟议中的措施。
       </P>
       <P>
         特别措施不是 OFAC 制裁：Quasar 会<A href="#how-it-differs-from-the-ofac-list">另行</A>依据 OFAC 名单进行筛查。
@@ -391,13 +412,24 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
         </tbody>
       </Table>
       <P>
-        这是截至 2026 年 12 月 17 日的完整名单（第 2 版）。FinCEN 还有<A href={MEASURES_URL}>其他生效中的特别措施</A>
-        ，其所针对的机构不在此名单上。措施仅在生效期间起作用，因此在 2027 年 1 月 9
+        这是截至 2026 年 12 月 17 日的完整名单（第 2 版）。措施仅在生效期间起作用，因此在 2027 年 1 月 9
         日之前，依据此名单的筛查不会有任何发现。
+      </P>
+      <P>
+        截至 2026 年 12 月 17 日，另有五项禁止转账（包括加密资产）的命令处于生效状态，分别针对 Bitzlato（
+        <A href={OTHER_ORDERS.bitzlato}>88 FR 3919</A>）、PM2BTC（<A href={OTHER_ORDERS.pm2btc}>89 FR 82499</A>
+        ）、CIBanco（<A href={OTHER_ORDERS.cibanco}>90 FR 27770</A>）、Intercam（
+        <A href={OTHER_ORDERS.intercam}>90 FR 27777</A>）和 Vector（<A href={OTHER_ORDERS.vector}>90 FR 27764</A>
+        ）。TUWA 未找到指明这些机构钱包的公开来源，因此此名单无法发现它们的付款。
+      </P>
+      <P>
+        FinCEN 的全部特别措施列在 <A href={MEASURES_URL}>FinCEN 的页面</A>上。其中一些属于另一类：关于 Huione Group
+        的规则（<A href={OTHER_ORDERS.huione}>90 FR 48295</A>
+        ）禁止美国的银行、经纪商和基金为其开立或维持代理行账户，但不禁止加密资产转账。
       </P>
       <H3 id="whom-a-measure-binds">措施约束哪些机构</H3>
       <P>
-        此类命令约束的是美国金融机构（例如银行和货币服务企业），而不是以加密资产收取自有商品和服务款项的企业。此处的美国金融机构即命令所称的
+        禁止转账的命令约束的是美国金融机构（例如银行和货币服务企业），而不是以加密资产收取自有商品和服务款项的企业。此处的美国金融机构即命令所称的
         covered financial institution：31 CFR 1010.100(t)
         所定义的金融机构，其中包括位于美国境外、但全部或相当一部分业务在美国开展的货币服务企业（31 CFR
         1010.100(ff)）。另请参阅<A href="/countries/united-states#federal-rules">美国</A>页面。
