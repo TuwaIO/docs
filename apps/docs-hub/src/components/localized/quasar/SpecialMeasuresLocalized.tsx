@@ -31,7 +31,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
   if (locale === 'uk') {
     return (
       <>
-        <H1>Список TUWA: адреси за спеціальними заходами FinCEN</H1>
+        <H1>Список адрес TUWA за спеціальними заходами FinCEN</H1>
         <PaymentsNotLive locale="uk" />
         <P>
           Quasar Payments перевіряє платників, адреси повернення й адреси виплат за списком адрес, що, за даними TUWA,
@@ -43,9 +43,9 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
         <H2 id="what-the-list-is">📋 Що це за список</H2>
         <P>
           FinCEN (Financial Crimes Enforcement Network) — бюро Міністерства фінансів США. Спеціальний захід обмежує те,
-          що фінансові установи США можуть робити з іноземною установою. FinCEN запроваджує такі заходи за розділом 311
-          USA PATRIOT Act (31 U.S.C. 5318A) або розділом 9714 Combating Russian Money Laundering Act. Деякі з них
-          забороняють перекази установі та від неї, зокрема в криптовалюті.
+          що фінансові установи США можуть робити з іноземною установою. FinCEN запроваджує такі заходи за кількома
+          законами, наприклад за розділом 311 USA PATRIOT Act (31 U.S.C. 5318A) і розділом 9714 Combating Russian Money
+          Laundering Act. Деякі з них забороняють перекази установі та від неї, зокрема в криптовалюті.
         </P>
         <P>
           <strong>Цей список веде TUWA, а не FinCEN.</strong> FinCEN називає установу. Адреси додає TUWA, бо наказ може
@@ -103,7 +103,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
           <Li>
             <strong>Для кожної адреси у файлі вказано джерело й день, коли TUWA його прочитала.</strong> Джерело — це
             документ органів влади, публікація самої установи або публічна позначка в оглядачі блоків, яку TUWA
-            перевірила вручну. Зараз усі адреси взято зі сторінки MEXC Global з підтвердженням резервів (proof of
+            перевірила вручну. У версії 2 всі адреси взято зі сторінки MEXC Global з підтвердженням резервів (proof of
             reserves), дані за 9 листопада 2026 року.
           </Li>
           <Li>
@@ -160,7 +160,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
               <Td>
                 <strong>Платіж, який чекає на перевірку, бо гаманець у списку</strong>
               </Td>
-              <Td>Не можна ні прийняти, ні повернути, доки гаманець у списку</Td>
+              <Td>Quasar не приймає й не повертає його, доки гаманець у списку</Td>
               <Td>Ви приймаєте його або повертаєте</Td>
             </Tr>
             <Tr>
@@ -247,7 +247,8 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
             <strong>Не перевіряє повторно попередні платежі</strong>, коли список змінюється.
           </Li>
           <Li>
-            <strong>Нічого не повідомляє</strong> ні FinCEN, ні іншим органам влади.
+            <strong>Не подає звітів за вас.</strong> Якщо закон вимагає від вас повідомити про платіж, ви робите це
+            самі.
           </Li>
         </Ul>
         <H3 id="refunds-to-a-listed-address">Повернення на адресу зі списку</H3>
@@ -260,7 +261,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
         <P>
           Якщо ви фінансова установа США, прочитайте, що FinCEN каже про криптовалюту, уже отриману від MEXC Global (
           <A href={ANSWERS_URL}>питання 5 у відповідях від 8 грудня 2026 року</A>), і порадьтеся зі своїм юристом, перш
-          ніж надсилати таке повернення.
+          ніж повертати такий платіж, на цю адресу чи на іншу.
         </P>
         <P>
           Через API такий запит отримує відмову з кодом <Code>409</Code>. У помилці названо причини, а також заходи так,
@@ -308,7 +309,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
         <P>
           Коли цей список вимкнено, перевірка за списком OFAC, оракулом Chainalysis і вашим власним списком триває. Одна
           перевірка не залежить ні від цього налаштування, ні від AML-режиму: панель керування не дає додати власний
-          токен, контракт якого є в цьому списку або названий у документі органів влади.
+          токен, контракт якого є в цьому списку чи в списку OFAC або названий у документі органів влади.
         </P>
 
         <Hr />
@@ -316,10 +317,11 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
         <P>
           Якщо адреса зі списку не належить установі, напишіть на <A href="mailto:admin@tuwa.io">admin@tuwa.io</A>,
           незалежно від того, чи вона ваша. Вкажіть адресу, її мережу та причину, чому вона не належить установі.
-          Посилання на відкрите джерело допоможе. TUWA ніколи не просить приватний ключ чи фразу відновлення.
+          Посилання на відкрите джерело допоможе. У листуванні TUWA ніколи не просить приватний ключ чи фразу
+          відновлення.
         </P>
         <Ol>
-          <Li>TUWA звіряє адресу з її джерелом.</Li>
+          <Li>TUWA перевіряє адресу: її джерело і те, що надіслали ви.</Li>
           <Li>
             Якщо адреси не має бути у списку, TUWA її вилучає. Quasar Cloud перестає її використовувати з наступним
             оновленням, а в наступному релізі Community Edition її вже немає. Вузол Community Edition використовує її,
@@ -346,7 +348,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
   // zh-CN
   return (
     <>
-      <H1>TUWA 名单：FinCEN 特别措施所涉地址</H1>
+      <H1>TUWA 的 FinCEN 特别措施地址名单</H1>
       <PaymentsNotLive locale="zh-CN" />
       <P>
         Quasar Payments 会将付款方、退款地址和收款地址与一份地址名单进行比对，名单收录的是据 TUWA 判断属于 FinCEN
@@ -357,9 +359,9 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
       <H2 id="what-the-list-is">📋 这份名单是什么</H2>
       <P>
         FinCEN（Financial Crimes Enforcement
-        Network）是美国财政部下属的机构。特别措施限制美国金融机构与某一外国机构之间的往来。FinCEN 依据 USA PATRIOT Act
-        第 311 节（31 U.S.C. 5318A）或 Combating Russian Money Laundering Act 第 9714
-        节采取此类措施，其中一些禁止与该机构之间的转账，包括加密资产。
+        Network）是美国财政部下属的机构。特别措施限制美国金融机构与某一外国机构之间的往来。FinCEN
+        依据多部法律采取此类措施，例如 USA PATRIOT Act 第 311 节（31 U.S.C. 5318A）和 Combating Russian Money Laundering
+        Act 第 9714 节。其中一些措施禁止与该机构之间的转账，包括加密资产。
       </P>
       <P>
         <strong>此名单由 TUWA 维护，而不是 FinCEN。</strong>FinCEN 写明的是机构。地址由 TUWA
@@ -408,8 +410,8 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
         </Li>
         <Li>
           <strong>文件中的每个地址都注明来源以及 TUWA 查阅来源的日期。</strong>
-          来源是政府机构的文件、该机构自己公布的信息，或经 TUWA 手工核对的区块浏览器公开标签。目前所有地址都来自 MEXC
-          Global 的储备金证明（proof of reserves）页面，数据日期为 2026 年 11 月 9 日。
+          来源是政府机构的文件、该机构自己公布的信息，或经 TUWA 手工核对的区块浏览器公开标签。在第 2
+          版中，所有地址都来自 MEXC Global 的储备金证明（proof of reserves）页面，数据日期为 2026 年 11 月 9 日。
         </Li>
         <Li>
           <strong>只列入机构自己的钱包</strong>，绝不列入它分配给客户的充值地址。
@@ -462,7 +464,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
             <Td>
               <strong>因钱包在名单上而待审核的付款</strong>
             </Td>
-            <Td>钱包仍在名单上时，既不能接受也不能退款</Td>
+            <Td>钱包仍在名单上时，Quasar 既不接受也不退回该付款</Td>
             <Td>由您接受或退款</Td>
           </Tr>
           <Tr>
@@ -545,7 +547,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
           名单变更时，<strong>不会重新筛查此前的付款</strong>。
         </Li>
         <Li>
-          <strong>不会向</strong> FinCEN 或其他任何政府机构<strong>报告</strong>。
+          <strong>不代您提交报告。</strong>如果法律要求您报告某笔付款，由您自行报告。
         </Li>
       </Ul>
       <H3 id="refunds-to-a-listed-address">向名单上的地址退款</H3>
@@ -557,7 +559,8 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
       <P>退到交易所钱包的款项可能无法到达买方。请向买方索取其他地址。</P>
       <P>
         如果您是美国金融机构，请先阅读 FinCEN 对已从 MEXC Global 收到的加密资产的说明（
-        <A href={ANSWERS_URL}>2026 年 12 月 8 日问答的第 5 题</A>），并在发送此类退款前咨询您的律师。
+        <A href={ANSWERS_URL}>2026 年 12 月 8 日问答的第 5 题</A>
+        ），并在退回此类付款前咨询您的律师，无论退到此地址还是其他地址。
       </P>
       <P>
         通过 API 发起时，此类请求会被 <Code>409</Code> 拒绝。错误信息会列出原因，以及名单中记载的措施（
@@ -598,7 +601,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
       </P>
       <P>
         关闭此名单后，依据 OFAC 名单、Chainalysis 预言机和您自己名单的筛查仍会继续。有一项检查不受此设置和 AML
-        模式影响：如果您要添加的自有代币的合约在此名单上，或在政府机构的文件中被点名，控制台不允许添加。
+        模式影响：如果您要添加的自有代币的合约在此名单或 OFAC 名单上，或在政府机构的文件中被点名，控制台不允许添加。
       </P>
 
       <Hr />
@@ -606,10 +609,11 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
       <P>
         如果名单上的某个地址不属于该机构，无论它是否归您所有，都请写信至{' '}
         <A href="mailto:admin@tuwa.io">admin@tuwa.io</A>
-        。请注明地址、其所在网络以及它不属于该机构的理由。附上公开来源的链接会有帮助。TUWA 绝不会索要私钥或助记词。
+        。请注明地址、其所在网络以及它不属于该机构的理由。附上公开来源的链接会有帮助。在往来邮件中，TUWA
+        绝不会索要私钥或助记词。
       </P>
       <Ol>
-        <Li>TUWA 将该地址与其来源进行核对。</Li>
+        <Li>TUWA 会核查该地址：其来源以及您提供的信息。</Li>
         <Li>
           如果该地址不应列入名单，TUWA 会将其移除。Quasar Cloud 在下一次更新后不再使用它，Community Edition
           的下一个版本也不再包含它。在您安装该版本之前，Community Edition 节点仍会使用它。

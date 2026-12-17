@@ -1,11 +1,11 @@
 ---
-title: TUWA's List of Addresses Under FinCEN Special Measures
+title: TUWA's Address List for FinCEN Special Measures
 description: Which addresses TUWA attributes to institutions under FinCEN special measures, what Quasar Payments does when one of them pays or gets a refund, and how to report an address listed in error.
 ---
 
 import { PaymentsNotLive } from '@/components/PaymentsNotLive';
 
-# TUWA's List of Addresses Under FinCEN Special Measures
+# TUWA's Address List for FinCEN Special Measures
 
 <PaymentsNotLive />
 
@@ -15,7 +15,7 @@ Quasar Payments screens payers, refund addresses and payout addresses against a 
 
 ## 📋 What the List Is [#what-the-list-is]
 
-FinCEN is the Financial Crimes Enforcement Network, a bureau of the US Treasury. A special measure limits what US financial institutions may do with a foreign institution. FinCEN imposes such measures under section 311 of the USA PATRIOT Act (31 U.S.C. 5318A) or section 9714 of the Combating Russian Money Laundering Act. Some of them prohibit transfers to and from the institution, crypto included.
+FinCEN is the Financial Crimes Enforcement Network, a bureau of the US Treasury. A special measure limits what US financial institutions may do with a foreign institution. FinCEN imposes such measures under several laws, such as section 311 of the USA PATRIOT Act (31 U.S.C. 5318A) and section 9714 of the Combating Russian Money Laundering Act. Some of them prohibit transfers to and from the institution, crypto included.
 
 **TUWA keeps this list, not FinCEN.** FinCEN names the institution. TUWA adds the addresses, because an order may name none of the institution's wallets. The list takes only measures that are final and prohibit transfers, crypto included. Proposed measures are not on it.
 
@@ -36,7 +36,7 @@ The list helps you see such payments, but it does not replace your own checks: a
 ### Where the Addresses Come From [#where-the-addresses-come-from]
 
 - **TUWA adds the addresses by hand from public sources.** FinCEN and other authorities have not published, reviewed or endorsed the list.
-- **Every address in the file has a source and the day TUWA read it.** The source is a document of the authorities, a publication of the institution itself, or a public label in a block explorer that TUWA checked by hand. Today all the addresses come from the proof of reserves page of MEXC Global, with data of 9 November 2026.
+- **Every address in the file has a source and the day TUWA read it.** The source is a document of the authorities, a publication of the institution itself, or a public label in a block explorer that TUWA checked by hand. In version 2 all the addresses come from the proof of reserves page of MEXC Global, with data of 9 November 2026.
 - **Only the institution's own wallets are listed**, never the deposit addresses it gives its customers.
 - **The list is not complete and may contain errors.** An address that is not on it may still belong to the institution.
 
@@ -46,13 +46,13 @@ The list is a file in the source code of Quasar: `packages/shared/src/sanctions/
 
 ## ⚖️ How It Differs from the OFAC List [#how-it-differs-from-the-ofac-list]
 
-|                                                 | OFAC list                                                      | TUWA's list                                |
-| ----------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------ |
-| **Who names the addresses**                     | OFAC, the sanctions office of the US Treasury                  | TUWA, from public sources                  |
-| **How it is updated**                           | Each node downloads it from OFAC every day                     | It comes with each version of Quasar       |
-| **Can you turn it off?**                        | Only by turning off all screening                              | [Yes](#turn-it-off-or-on), by itself       |
-| **A payment held because the wallet is listed** | Cannot be accepted or refunded while the wallet is on the list | You accept it or refund it                 |
-| **A refund to a listed address**                | Refused                                                        | [You decide](#refunds-to-a-listed-address) |
+|                                                 | OFAC list                                                             | TUWA's list                                |
+| ----------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------ |
+| **Who names the addresses**                     | OFAC, the sanctions office of the US Treasury                         | TUWA, from public sources                  |
+| **How it is updated**                           | Each node downloads it from OFAC every day                            | It comes with each version of Quasar       |
+| **Can you turn it off?**                        | Only by turning off all screening                                     | [Yes](#turn-it-off-or-on), by itself       |
+| **A payment held because the wallet is listed** | Quasar neither accepts nor refunds it while the wallet is on the list | You accept it or refund it                 |
+| **A refund to a listed address**                | Refused                                                               | [You decide](#refunds-to-a-listed-address) |
 
 ---
 
@@ -76,7 +76,7 @@ What Quasar does not do:
 - **It does not hold money or stop transfers on the network.** A payment on review has already reached your address, and only you can send it back.
 - **It does not trace money.** Only the address itself is compared. Funds that passed through a listed institution earlier are not found.
 - **It does not screen earlier payments again** when the list changes.
-- **It reports nothing** to FinCEN or any other authority.
+- **It files no reports for you.** If the law requires you to report a payment, you do it yourself.
 
 ### Refunds to a Listed Address [#refunds-to-a-listed-address]
 
@@ -84,7 +84,7 @@ When the app refuses quotes to risky payers, Quasar stops before a refund to a l
 
 A refund to a wallet of an exchange may not reach the buyer. Ask them for another address.
 
-If you are a US financial institution, read what FinCEN says about crypto already received from MEXC Global ([question 5 of its answers of 8 December 2026](https://www.fincen.gov/sites/default/files/100/FinCEN-MEXC-FAQs.pdf)), and ask your lawyer before you send such a refund.
+If you are a US financial institution, read what FinCEN says about crypto already received from MEXC Global ([question 5 of its answers of 8 December 2026](https://www.fincen.gov/sites/default/files/100/FinCEN-MEXC-FAQs.pdf)), and ask your lawyer before you refund such a payment, to this address or to another.
 
 Through the API, the request is refused with `409`. The error names the reasons, and the measures as the list holds them (`@tuwaio/quasar-sdk` gives these fields in the `details` of its error):
 
@@ -146,15 +146,15 @@ Send the request again with another address in `to`, or confirm the refund with 
 
 Screening against this list is on by default in every Payments app. Owners and admins of the organization can turn it off and on in **Compliance & gas → AML screening → Screen against FinCEN special measures**. Quasar asks for your password, and for the code of your authenticator app if two-factor authentication is on. The change is recorded in **Payment methods → Change history**. In the Community Edition, the setting is **FinCEN special measures** on the **Compliance** tab of **App Payment Settings** in the admin panel.
 
-With the list off, screening against the OFAC list, the Chainalysis oracle and your own list goes on. One check does not depend on the setting or on the AML mode: the dashboard does not let you add a token of your own whose contract is on this list or is named in a document of the authorities.
+With the list off, screening against the OFAC list, the Chainalysis oracle and your own list goes on. One check does not depend on the setting or on the AML mode: the dashboard does not let you add a token of your own whose contract is on this list, on the OFAC list, or named in a document of the authorities.
 
 ---
 
 ## ✉️ Report an Address Listed in Error [#report-an-address]
 
-If an address on the list does not belong to the institution, write to [admin@tuwa.io](mailto:admin@tuwa.io), whether the address is yours or not. Give the address, its network and the reason it does not belong to the institution. A link to a public source helps. TUWA never asks for a private key or a recovery phrase.
+If an address on the list does not belong to the institution, write to [admin@tuwa.io](mailto:admin@tuwa.io), whether the address is yours or not. Give the address, its network and the reason it does not belong to the institution. A link to a public source helps. When you write to us, TUWA never asks for a private key or a recovery phrase.
 
-1. TUWA checks the address against its source.
+1. TUWA checks the address: its source and what you sent.
 2. If the address does not belong on the list, TUWA removes it. Quasar Cloud stops using it with its next update, and the next release of the Community Edition does not contain it. A Community Edition node uses it until you install that release.
 3. The address stays in earlier releases, in the public history of the repository and in the records of payments screened before. It can also stay in copies that others have made.
 
