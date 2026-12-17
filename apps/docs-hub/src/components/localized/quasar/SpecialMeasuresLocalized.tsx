@@ -91,8 +91,8 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
           січня 2027 року перевірка за цим списком нічого не знаходить.
         </P>
         <P>
-          Станом на 17 грудня 2026 року чинні ще п’ять наказів, які забороняють перекази, зокрема в криптовалюті: щодо
-          Bitzlato (<A href={OTHER_ORDERS.bitzlato}>88 FR 3919</A>), PM2BTC (
+          Станом на 17 грудня 2026 року чинні п’ять інших наказів, які забороняють перекази, зокрема в криптовалюті:
+          щодо Bitzlato (<A href={OTHER_ORDERS.bitzlato}>88 FR 3919</A>), PM2BTC (
           <A href={OTHER_ORDERS.pm2btc}>89 FR 82499</A>), CIBanco (<A href={OTHER_ORDERS.cibanco}>90 FR 27770</A>),
           Intercam (<A href={OTHER_ORDERS.intercam}>90 FR 27777</A>) і Vector (
           <A href={OTHER_ORDERS.vector}>90 FR 27764</A>). TUWA не знайшла відкритого джерела, яке називає гаманці цих
