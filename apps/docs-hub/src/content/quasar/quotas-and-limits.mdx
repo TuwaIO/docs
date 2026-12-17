@@ -41,18 +41,18 @@ Every sync request is counted, also one that Quasar answers with `duplicate: tru
 
 A Payments app pays for the outcome, never a percentage of the money, which goes straight to the merchant's wallet:
 
-| Operation                                                                                                                                                                                 | Units                 |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| An invoice that becomes paid: once, whatever its amount and however many payments paid it                                                                                                 | 88 (43 on a test app) |
-| A payment or refund that Quasar tracks and verifies, each                                                                                                                                 | 12 (7 on a test app)  |
-| An invoice issued or corrected, through the API or by hand in the dashboard                                                                                                               | 1                     |
-| Any other request to the Payments API with the secret key: reading an invoice, a document or the payment methods, a quote, a refund                                                       | 1                     |
-| An email to the buyer or to the merchant                                                                                                                                                  | 1                     |
-| An AML screening with the GoPlus key of the node, in the Community Edition (the same payer within 6 hours is free)                                                                        | 5                     |
-| An AML screening against the OFAC list, FinCEN special measures, the Chainalysis oracle and the merchant's own list, and in the Community Edition also with the merchant's own GoPlus key | 0                     |
-| Money events to webhooks, on the first 3 endpoints that subscribe to them                                                                                                                 | 0                     |
-| Other payment events to webhooks (issued, expired, cancelled, replaced), per delivery                                                                                                     | 1                     |
-| Checkout with its quotes, the payment page, making the documents of an invoice (PDF, UBL, Factur-X), other dashboard actions                                                              | 0                     |
+| Operation                                                                                                                                                                                                                        | Units                 |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| An invoice that becomes paid: once, whatever its amount and however many payments paid it                                                                                                                                        | 88 (43 on a test app) |
+| A payment or refund that Quasar tracks and verifies, each                                                                                                                                                                        | 12 (7 on a test app)  |
+| An invoice issued or corrected, through the API or by hand in the dashboard                                                                                                                                                      | 1                     |
+| Any other request to the Payments API with the secret key: reading an invoice, a document or the payment methods, a quote, a refund                                                                                              | 1                     |
+| An email to the buyer or to the merchant                                                                                                                                                                                         | 1                     |
+| An AML screening with the GoPlus key of the node, in the Community Edition (the same payer within 6 hours is free)                                                                                                               | 5                     |
+| An AML screening against the OFAC list, the [FinCEN special measures](/quasar/fincen-special-measures), the Chainalysis oracle and the merchant's own list, and in the Community Edition also with the merchant's own GoPlus key | 0                     |
+| Money events to webhooks, on the first 3 endpoints that subscribe to them                                                                                                                                                        | 0                     |
+| Other payment events to webhooks (issued, expired, cancelled, replaced), per delivery                                                                                                                                            | 1                     |
+| Checkout with its quotes, the payment page, making the documents of an invoice (PDF, UBL, Factur-X), other dashboard actions                                                                                                     | 0                     |
 
 An invoice paid in one payment therefore costs 101 units, and about 105 with the emails and notices the merchant turns on. Each request of your server that reads it costs 1 unit more.
 

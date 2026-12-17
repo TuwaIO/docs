@@ -149,7 +149,11 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
               <Td>5</Td>
             </Tr>
             <Tr>
-              <Td>AML-перевірка з власним ключем GoPlus мерчанта, OFAC, Chainalysis</Td>
+              <Td>
+                AML-перевірка за списком OFAC,{' '}
+                <A href="/quasar/fincen-special-measures">спеціальними заходами FinCEN</A>, оракулом Chainalysis і
+                власним списком мерчанта, а в Community Edition також із власним ключем GoPlus мерчанта
+              </Td>
               <Td>0</Td>
             </Tr>
             <Tr>
@@ -442,8 +446,8 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
           </Tr>
           <Tr>
             <Td>
-              依据 OFAC 名单、FinCEN 特别措施、Chainalysis 预言机和商户自己的名单进行的 AML 筛查；在 Community Edition
-              中也包括使用商户自己的 GoPlus 密钥的筛查
+              依据 OFAC 名单、<A href="/quasar/fincen-special-measures">FinCEN 特别措施</A>、Chainalysis
+              预言机和商户自己的名单进行的 AML 筛查；在 Community Edition 中也包括使用商户自己的 GoPlus 密钥的筛查
             </Td>
             <Td>0</Td>
           </Tr>

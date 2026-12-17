@@ -3,6 +3,7 @@ export default {
   'apps-and-keys': 'Apps & Keys',
   'quotas-and-limits': 'Quotas & Limits',
   webhooks: 'Webhooks',
+  'fincen-special-measures': 'FinCEN Special Measures',
   'self-hosting': 'Self-Hosting',
   'migrate-to-community': 'Move from Cloud',
   '--': {

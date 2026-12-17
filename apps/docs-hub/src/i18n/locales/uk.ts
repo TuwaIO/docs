@@ -1327,6 +1327,7 @@ export const uk: DocsHubLabels = {
       'starter-templates': 'Стартові шаблони',
       'apps-and-keys': 'Застосунки та ключі',
       webhooks: 'Вебхуки',
+      'fincen-special-measures': 'Спеціальні заходи FinCEN',
       'rpc-and-chains': 'RPC та мережі',
       'quotas-and-limits': 'Квоти та ліміти',
       api: 'Довідник API',
@@ -1493,6 +1494,8 @@ export const uk: DocsHubLabels = {
         'Організації, застосунки, секретні ключі (sk_live_...), ротація ключів і безпеки в Quasar Cloud та Community Edition.',
       'quasar/webhooks':
         'Підписані HMAC-SHA256 вебхуки Quasar, перевірка підпису x-quasar-signature, повторні спроби та локальне налагодження через CLI.',
+      'quasar/fincen-special-measures':
+        'Що це за список адрес за спеціальними заходами FinCEN, який веде TUWA, що з ним робить Quasar Payments і як повідомити про помилкову адресу.',
       'quasar/rpc-and-chains':
         'Підтримувані мережі EVM та Solana (CAIP-2), власні RPC-ендпоінти та ключі Alchemy/QuickNode у Quasar.',
       'quasar/quotas-and-limits':
@@ -1531,6 +1534,16 @@ export const uk: DocsHubLabels = {
       'verify-the-signature': '🔐 Перевірка підпису',
       'retries-and-delivery-logs': '🔁 Повторні спроби та логи доставки',
       'local-development': '💻 Локальна розробка',
+
+      // Quasar: FinCEN Special Measures
+      'what-the-list-is': '📋 Що це за список',
+      'where-the-addresses-come-from': 'Звідки беруться адреси',
+      'how-it-differs-from-the-ofac-list': '⚖️ Чим він відрізняється від списку OFAC',
+      'what-quasar-does': '🔎 Що робить Quasar',
+      'refunds-to-a-listed-address': 'Повернення на адресу зі списку',
+      'what-you-and-your-buyer-see': '👀 Що бачите ви та ваш покупець',
+      'turn-it-off-or-on': '🎚️ Як вимкнути чи ввімкнути',
+      'report-an-address': '✉️ Як повідомити про помилкову адресу',
 
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 Підключення SDK до власної ноди',

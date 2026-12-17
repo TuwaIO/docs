@@ -27,6 +27,7 @@ import { AppsKeysLocalized } from './localized/quasar/AppsKeysLocalized';
 import { MigrateCommunityLocalized } from './localized/quasar/MigrateCommunityLocalized';
 import { QuotasLimitsLocalized } from './localized/quasar/QuotasLimitsLocalized';
 import { SelfHostingLocalized } from './localized/quasar/SelfHostingLocalized';
+import { SpecialMeasuresLocalized } from './localized/quasar/SpecialMeasuresLocalized';
 import { WebhooksLocalized } from './localized/quasar/WebhooksLocalized';
 
 const GUIDE_HEADING_IDS: Record<string, string> = {
@@ -348,6 +349,9 @@ export function NextraLocalizedPage({ routeKey, children }: { routeKey: string; 
   }
   if (routeKey === 'quasar/webhooks') {
     return <WebhooksLocalized locale={locale} />;
+  }
+  if (routeKey === 'quasar/fincen-special-measures') {
+    return <SpecialMeasuresLocalized locale={locale} />;
   }
 
   // Guides section

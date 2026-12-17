@@ -1257,6 +1257,7 @@ export const zhCN: DocsHubLabels = {
       'starter-templates': '启动模板',
       'apps-and-keys': '应用与密钥管理',
       webhooks: 'Webhooks 回调',
+      'fincen-special-measures': 'FinCEN 特别措施',
       'rpc-and-chains': 'RPC 与支持的网络',
       'quotas-and-limits': '配额与速率限制',
       api: 'API 参考手册',
@@ -1414,6 +1415,8 @@ export const zhCN: DocsHubLabels = {
         '来自 Cosmos Playground 的即用型 Next.js 与 Vite 启动模板，以及用于快速创建项目的 CLI。',
       'quasar/apps-and-keys': 'Quasar Cloud 与社区版中的组织、应用、服务端私钥 (sk_live_...) 及密钥轮换规范。',
       'quasar/webhooks': 'HMAC-SHA256 签名 Webhook、x-quasar-signature 验签、自动重试策略与本地 CLI 转发调试。',
+      'quasar/fincen-special-measures':
+        'TUWA 维护的 FinCEN 特别措施地址名单是什么、Quasar Payments 如何使用它，以及如何报告误列的地址。',
       'quasar/rpc-and-chains': '支持的 EVM 与 Solana 网络 (CAIP-2)、自定义 RPC 节点以及 Alchemy/QuickNode 密钥配置。',
       'quasar/quotas-and-limits': 'Quasar 中的配额单位计算方式、公开测试版免费额度以及 API 速率限制。',
       'quasar/api': 'Quasar Engine API 的完整 HTTP 端点参考手册（交易同步、历史记录与健康检查）。',
@@ -1449,6 +1452,16 @@ export const zhCN: DocsHubLabels = {
       'verify-the-signature': '🔐 服务端 HMAC 验签与幂等处理',
       'retries-and-delivery-logs': '🔁 自动重试与投递审计日志',
       'local-development': '💻 本地无公网 IP 调试 (Local Relay)',
+
+      // Quasar: FinCEN Special Measures
+      'what-the-list-is': '📋 这份名单是什么',
+      'where-the-addresses-come-from': '地址从何而来',
+      'how-it-differs-from-the-ofac-list': '⚖️ 与 OFAC 名单有何不同',
+      'what-quasar-does': '🔎 Quasar 会做什么',
+      'refunds-to-a-listed-address': '向名单上的地址退款',
+      'what-you-and-your-buyer-see': '👀 您和买方会看到什么',
+      'turn-it-off-or-on': '🎚️ 关闭或开启',
+      'report-an-address': '✉️ 报告误列的地址',
 
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 将 SDK 指向自建节点',

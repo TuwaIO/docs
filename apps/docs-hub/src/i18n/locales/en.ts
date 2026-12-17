@@ -1290,6 +1290,7 @@ export const en: DocsHubLabels = {
       'starter-templates': 'Starter Templates',
       'apps-and-keys': 'Apps & Keys',
       webhooks: 'Webhooks',
+      'fincen-special-measures': 'FinCEN Special Measures',
       'rpc-and-chains': 'RPC & Chains',
       'quotas-and-limits': 'Quotas & Limits',
       api: 'API Reference',
@@ -1457,6 +1458,8 @@ export const en: DocsHubLabels = {
         'Organizations, applications, secret keys (sk_live_...), key rotation, and security in Quasar Cloud and Community Edition.',
       'quasar/webhooks':
         'HMAC-SHA256 signed Quasar webhooks, x-quasar-signature verification, retries, and local CLI forwarding.',
+      'quasar/fincen-special-measures':
+        "What TUWA's list of addresses under FinCEN special measures is, what Quasar Payments does with it, and how to report an address listed in error.",
       'quasar/rpc-and-chains':
         'Supported EVM and Solana networks (CAIP-2), custom RPC endpoints, and Alchemy/QuickNode keys in Quasar.',
       'quasar/quotas-and-limits':
@@ -1494,6 +1497,16 @@ export const en: DocsHubLabels = {
       'verify-the-signature': '🔐 Verify the Signature',
       'retries-and-delivery-logs': '🔁 Retries and Delivery Logs',
       'local-development': '💻 Local Development',
+
+      // Quasar: FinCEN Special Measures
+      'what-the-list-is': '📋 What the List Is',
+      'where-the-addresses-come-from': 'Where the Addresses Come From',
+      'how-it-differs-from-the-ofac-list': '⚖️ How It Differs from the OFAC List',
+      'what-quasar-does': '🔎 What Quasar Does',
+      'refunds-to-a-listed-address': 'Refunds to a Listed Address',
+      'what-you-and-your-buyer-see': '👀 What You and Your Buyer See',
+      'turn-it-off-or-on': '🎚️ Turn It Off or On',
+      'report-an-address': '✉️ Report an Address Listed in Error',
 
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 Point the SDK at Your Node',
