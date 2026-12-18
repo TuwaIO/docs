@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -75,6 +75,31 @@ describe('the root entry of @tuwaio/docs-ui', () => {
     const { peerDependenciesMeta } = JSON.parse(readFileSync(join(packageRoot, 'package.json'), 'utf8'));
     for (const name of ['next', 'nextra', 'nextra-theme-docs'])
       expect(peerDependenciesMeta[name]).toEqual({ optional: true });
+  });
+
+  // Nova Core is only inlined into index.css at build time; keeping it out of runtime dependencies avoids pulling
+  // Nova Core peers and heavy icon packages into non-UI documentation repositories.
+  it('has no runtime dependency or import on @tuwaio/nova-core', () => {
+    const pkg = JSON.parse(readFileSync(join(packageRoot, 'package.json'), 'utf8'));
+    expect(pkg.dependencies?.['@tuwaio/nova-core']).toBeUndefined();
+    expect(pkg.devDependencies?.['@tuwaio/nova-core']).toBeDefined();
+
+    const walkFiles = (dir: string, matcher: RegExp): string[] =>
+      readdirSync(dir).flatMap((entry) => {
+        const full = join(dir, entry);
+        if (statSync(full).isDirectory()) return walkFiles(full, matcher);
+        return matcher.test(entry) ? [full] : [];
+      });
+
+    const srcOffenders = walkFiles(src, /\.tsx?$/).filter((file) =>
+      runtimeImports(file).some((target) => target === '@tuwaio/nova-core' || target.startsWith('@tuwaio/nova-core/')),
+    );
+    expect(srcOffenders).toEqual([]);
+
+    const distOffenders = walkFiles(dist, /\.(?:js|cjs)$/).filter((file) =>
+      /(?:from\s+['"]|require\(\s*['"])@tuwaio\/nova-core(?:\/|['"])/.test(readFileSync(file, 'utf8')),
+    );
+    expect(distOffenders).toEqual([]);
   });
 });
 

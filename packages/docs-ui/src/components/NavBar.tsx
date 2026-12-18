@@ -1,7 +1,7 @@
-import { cn } from '@tuwaio/nova-core/utils';
 import { Navbar as NextraNavbar } from 'nextra-theme-docs';
 import { ReactNode } from 'react';
 
+import { cn } from '../cn';
 import { baseNavLinks, type SocialLink } from '../utils';
 import { NavbarScrollArrows } from './NavbarScrollArrows';
 

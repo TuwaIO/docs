@@ -1,6 +1,6 @@
-import { cn } from '@tuwaio/nova-core/utils';
 import { Footer as NextraFooter } from 'nextra-theme-docs';
 
+import { cn } from '../cn';
 import {
   footerPolicies,
   getPolicyPageUrl,

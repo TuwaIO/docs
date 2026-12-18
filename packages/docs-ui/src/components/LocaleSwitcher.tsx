@@ -1,6 +1,5 @@
 'use client';
 
-import { cn } from '@tuwaio/nova-core/utils';
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -11,6 +10,8 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
+
+import { cn } from '../cn';
 
 /** The colour of the glow of each built-in flag. */
 const FLAG_GLOWS: Record<string, string> = { en: '#3b82f6', uk: '#facc15', zh: '#ef4444' };
