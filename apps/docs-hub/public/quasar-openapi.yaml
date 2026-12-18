@@ -81,6 +81,16 @@ components:
       name: x-tuwa-secret-key
       description: Secret key of the Quasar app (`sk_live_...` for a live app, `sk_test_...` for a test app). Send it from
         your server only.
+    PublicKey:
+      type: apiKey
+      in: header
+      name: x-tuwa-public-key
+      description: Public key of the Quasar app (`pk_live_...` for a live app, `pk_test_...` for a test app). Read-only.
+    WebhookSecret:
+      type: apiKey
+      in: header
+      name: x-webhook-secret
+      description: Signing secret of an active localhost webhook endpoint (`whsec_...`), used by the local webhook relay CLI.
   schemas:
     PaymentWebhookEvent:
       type: object
@@ -2359,6 +2369,88 @@ components:
               description: Per-app block limit (100) when `scope` is `app`.
           required:
             - scope
+    RetryTrackingResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          enum:
+            - true
+        txKey:
+          type: string
+          description: Key of the transaction scheduled for tracking retry.
+        message:
+          type: string
+          example: Transaction tracking retry scheduled.
+      required:
+        - success
+        - txKey
+        - message
+    TestPingResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          enum:
+            - true
+        message:
+          type: string
+          example: Engine Connection Verified
+        timestamp:
+          type: number
+          description: Server Unix timestamp in milliseconds.
+        engine:
+          type: object
+          properties:
+            authenticated:
+              type: boolean
+              enum:
+                - true
+            publicKey:
+              type:
+                - string
+                - "null"
+              description: Public key header sent on the request, or `null`.
+            remainingQuota:
+              type: number
+              description: Remaining quota units for the organization.
+            credentialType:
+              type:
+                - string
+                - "null"
+              description: Authenticated credential kind (`public`, `secret`, or `internal`), or `null`.
+            environment:
+              type:
+                - string
+                - "null"
+              description: App environment (`live` or `test`), or `null`.
+          required:
+            - authenticated
+            - publicKey
+            - remainingQuota
+            - credentialType
+            - environment
+      required:
+        - success
+        - message
+        - timestamp
+        - engine
+    WebhookRelayReadyEvent:
+      type: object
+      properties:
+        endpointId:
+          type: string
+          description: ID of the active localhost webhook endpoint.
+        url:
+          type: string
+          description: Configured localhost forwarding URL of the endpoint.
+        timestamp:
+          type: number
+          description: Unix timestamp in milliseconds when the stream opened.
+      required:
+        - endpointId
+        - url
+        - timestamp
     PaymentsError:
       type: object
       properties:
@@ -4454,6 +4546,11 @@ components:
         - kind
         - chainId
         - confirmedAt
+    CheckoutRpcResponse:
+      type: object
+      additionalProperties: {}
+      description: JSON-RPC 2.0 response (`{ jsonrpc, id, result }` or `{ jsonrpc, id, error }`). Solana integers above `2^53`
+        are serialized as exact JSON numbers.
     CheckoutStatusEvent:
       type: object
       properties:
@@ -4580,6 +4677,77 @@ paths:
             `reason`, `hours` and `retryAfterSeconds`): `reason` is `organization_daily_limit` when the request does not
             fit in the organization's own limit, and `node_daily_limit` when it does not fit in the limit such
             organizations share. Neither applies once the organization has bought quota or TUWA has approved it."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+  /v1/engine/pulsar/sync/retry/{txKey}:
+    post:
+      summary: Retry transaction tracking
+      description: Re-enqueues a failed transaction, a `Replaced` transaction without a known replacement hash, or a pending
+        transaction stuck for at least 45 minutes. Costs the same quota as a sync once accepted (10 units on a live app,
+        5 on a test app); a refused call costs nothing. Rate-limited to once per minute per transaction.
+      tags:
+        - Pulsar
+      security:
+        - SecretKey: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 256
+            description: Unique key (`txKey`) of the transaction to re-track.
+          required: true
+          description: Unique key (`txKey`) of the transaction to re-track.
+          name: txKey
+          in: path
+      responses:
+        "201":
+          description: Tracking retry scheduled.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RetryTrackingResponse"
+        "400":
+          description: "`invalid_request`: missing `txKey`."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Missing or invalid key.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "402":
+          description: "`quota_exhausted`: the quota of the organization is used up past the sync allowance."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Public key (read-only), disabled app, app being deleted, IP address or origin not allowed, or
+            `data_processing_required`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: "`transaction_not_found`: this app has no transaction with this `txKey`."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "`retry_not_possible`: the transaction is still being tracked (pending less than 45 minutes) or already
+            reached a final `Success` or resolved `Replaced` status."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: "`retry_too_soon` (retried less than a minute ago), too many requests per second, or `node_daily_limit`."
           content:
             application/json:
               schema:
@@ -4947,6 +5115,79 @@ paths:
                 $ref: "#/components/schemas/HealthResponse"
         "503":
           description: The primary database or Redis does not respond.
+  /v1/engine/test-ping:
+    get:
+      summary: Verify API key connectivity
+      description: Confirms that a public or secret key reaches the engine and returns its credential type, app environment,
+        and remaining organization quota. Uses 0.01 quota units per call.
+      tags:
+        - Monitoring
+      security:
+        - SecretKey: []
+        - PublicKey: []
+      responses:
+        "200":
+          description: Authenticated engine connection details.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TestPingResponse"
+        "401":
+          description: "`missing_api_key` or `invalid_api_key`."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "402":
+          description: "`quota_exhausted`: the quota of the organization is used up."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Disabled app, app being deleted, or IP address or origin not allowed by the app settings.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Too many requests per second or daily limit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+  /v1/engine/webhooks/listen:
+    get:
+      summary: Stream localhost webhooks over SSE
+      description: Server-Sent Events stream for the local webhook relay (`npx @tuwaio/quasar-sdk listen`). Authenticates with
+        the signing secret of an active `localhost` webhook endpoint in the `x-webhook-secret` header (never in the
+        URL). Emits an initial `ready` event, forwarded webhook deliveries, periodic heartbeats, and a `revoked` event
+        if the secret is rolled or the endpoint is disabled. Streams close after 1 hour at most; at most 3 concurrent
+        listeners per endpoint.
+      tags:
+        - Webhooks
+      security:
+        - WebhookSecret: []
+      responses:
+        "200":
+          description: Server-Sent Events stream (`ready`, webhook delivery, and `revoked` events).
+          content:
+            text/event-stream:
+              schema:
+                $ref: "#/components/schemas/WebhookRelayReadyEvent"
+        "401":
+          description: Missing, malformed (must start with `whsec_`), invalid, or inactive localhost signing secret.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: "`rate_limited`: more than 10 invalid signing secret attempts from one address in 10 minutes, or the
+            endpoint already has 3 active listeners."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /v1/payments/invoices:
     post:
       tags:
@@ -7722,6 +7963,113 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaymentsError"
+  /v1/payments/checkout/{token}/rpc/{chain}:
+    post:
+      tags:
+        - Checkout
+      summary: Relay a read-only JSON-RPC call
+      description: "Forwards a single read-only JSON-RPC 2.0 request for a network enabled on the invoice through the app's
+        configured RPC providers so the buyer's browser makes no direct third-party RPC calls and no provider keys reach
+        the page. Batch arrays, write/sign/subscribe methods, contracts or wallets outside the invoice scope,
+        state/block overrides, `eth_getLogs` ranges over 2,000 blocks, and `getMultipleAccounts` calls over 10 accounts
+        are refused. No key: the token opens this invoice only; a browser may call from the app's domains (any, when it
+        lists none)."
+      parameters:
+        - schema:
+            type: string
+            description: The checkout token of the invoice.
+          required: true
+          description: The checkout token of the invoice.
+          name: token
+          in: path
+        - schema:
+            type: string
+            description: CAIP-2 chain ID of a network enabled for this invoice (for example `eip155:8453` or
+              `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`).
+          required: true
+          description: CAIP-2 chain ID of a network enabled for this invoice (for example `eip155:8453` or
+            `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`).
+          name: chain
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                jsonrpc:
+                  type: string
+                  enum:
+                    - "2.0"
+                id:
+                  anyOf:
+                    - type: string
+                    - type: number
+                    - type: "null"
+                method:
+                  type: string
+                  description: Allowed read-only EVM or Solana JSON-RPC method.
+                params:
+                  type: array
+                  items: {}
+                  description: Positional JSON-RPC parameters.
+              required:
+                - jsonrpc
+                - method
+      responses:
+        "200":
+          description: JSON-RPC 2.0 result or upstream node JSON-RPC error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutRpcResponse"
+        "400":
+          description: "JSON-RPC 2.0 error (`-32600` or `-32602`): batch request, invalid JSON-RPC payload, non-array `params`,
+            out-of-bounds `eth_getLogs` filter, or more than 10 accounts in `getMultipleAccounts`."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutRpcResponse"
+        "403":
+          description: JSON-RPC 2.0 error (`-32600`, `-32601`, or `-32602`) for a disallowed method, network, contract, or
+            override; or `PaymentsError` (`origin_not_allowed`, `payments_disabled`).
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: "#/components/schemas/CheckoutRpcResponse"
+                  - $ref: "#/components/schemas/PaymentsError"
+        "404":
+          description: "`checkout_not_found`: a wrong or replaced token."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentsError"
+        "409":
+          description: "JSON-RPC 2.0 error (`-32603`): the app has no RPC endpoint configured for this network."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutRpcResponse"
+        "413":
+          description: "JSON-RPC 2.0 error (`-32600`): the request exceeds the checkout RPC size limit."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutRpcResponse"
+        "429":
+          description: "`rate_limited`: 300 reads a minute per payment link, 600 a minute per client address, or 5,000 a minute
+            per app by default."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentsError"
+        "502":
+          description: "JSON-RPC 2.0 error (`-32603`): no upstream RPC provider answered, or the response exceeded 1 MiB."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutRpcResponse"
   /v1/payments/checkout/{token}/receipt:
     get:
       tags:

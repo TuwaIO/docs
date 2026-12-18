@@ -36,4 +36,16 @@ describe('Quasar OpenAPI specification', () => {
     expect(openApiYaml).toContain('PAYMENTS_MODE=on');
     expect(openApiYaml).toContain('PAYMENTS_MODE=admin');
   });
+
+  // Live integration and checkout /v1/ routes must stay published in quasar-openapi.yaml.
+  it('includes the live sync retry, test-ping, webhook relay listen, and checkout RPC routes', () => {
+    for (const routePath of [
+      '/v1/engine/pulsar/sync/retry/{txKey}:',
+      '/v1/engine/test-ping:',
+      '/v1/engine/webhooks/listen:',
+      '/v1/payments/checkout/{token}/rpc/{chain}:',
+    ]) {
+      expect(openApiYaml.includes(routePath), routePath).toBe(true);
+    }
+  });
 });
