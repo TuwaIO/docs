@@ -83,7 +83,7 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
         <P>
           Quasar генерує <strong>секрет підпису (signing secret)</strong>: рядок із префіксом <Code>whsec_</Code> та 64
           шістнадцятковими символами (32 криптографічні випадкові байти). Він зберігається в зашифрованому вигляді. Один
-          додаток може мати до 500 ендпоінтів.
+          додаток може мати до 20 ендпоінтів.
         </P>
         <Hr />
         <H2 id="the-request">📨 Формат запиту та корисне навантаження</H2>
@@ -299,7 +299,7 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
       </Table>
       <P>
         系统将为该节点生成独有的 <strong>签名密钥 (Signing Secret)</strong>：以 <Code>whsec_</Code> 开头的 64
-        位十六进制字符串（32 字节随机密钥），且端到端加密存储。每个应用最多可创建 500 个接收节点。
+        位十六进制字符串（32 字节随机密钥），且端到端加密存储。每个应用最多可创建 20 个接收节点。
       </P>
       <Hr />
       <H2 id="the-request">📨 回调请求规范与载荷结构</H2>

@@ -1,0 +1,27 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { describe, expect, it } from 'vitest';
+
+const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+describe('Quasar webhooks documentation limits', () => {
+  const webhooksMdx = readFileSync(resolve(srcDir, 'content/quasar/webhooks.mdx'), 'utf8');
+  const webhooksLocalized = readFileSync(resolve(srcDir, 'components/localized/quasar/WebhooksLocalized.tsx'), 'utf8');
+  const quotasMdx = readFileSync(resolve(srcDir, 'content/quasar/quotas-and-limits.mdx'), 'utf8');
+
+  // Enforced in Quasar by MAX_WEBHOOK_ENDPOINTS_PER_APP = 20; all localized docs must match quotas-and-limits.mdx.
+  it('documents the 20-endpoint per-app limit consistently in en, uk, and zh-CN', () => {
+    expect(quotasMdx).toMatch(/Webhook endpoints per app\s*\|\s*20\b/);
+
+    expect(webhooksMdx).toContain('An app can have up to 20 endpoints.');
+    expect(webhooksMdx).not.toMatch(/500\s+endpoints/i);
+
+    expect(webhooksLocalized).toContain('до 20 ендпоінтів.');
+    expect(webhooksLocalized).not.toMatch(/500\s+ендпоінтів/);
+
+    expect(webhooksLocalized).toContain('最多可创建 20 个接收节点。');
+    expect(webhooksLocalized).not.toMatch(/500\s*个接收节点/);
+  });
+});

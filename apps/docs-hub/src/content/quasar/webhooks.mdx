@@ -20,7 +20,7 @@ In the dashboard, open **Webhooks** and add an endpoint to an app:
 | **Transaction type filter** | `*` for every transaction, or one exact `type` of your Pulsar transactions (for example `SWAP`)                |
 | **Active**                  | Inactive endpoints get no deliveries and no retries                                                            |
 
-Quasar generates a **signing secret** for the endpoint: `whsec_` followed by 64 hexadecimal characters (32 random bytes). It is stored encrypted; revealing it or rolling it asks for your password. An app can have up to 500 endpoints.
+Quasar generates a **signing secret** for the endpoint: `whsec_` followed by 64 hexadecimal characters (32 random bytes). It is stored encrypted; revealing it or rolling it asks for your password. An app can have up to 20 endpoints.
 
 ---
 
