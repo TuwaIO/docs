@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const hubRoot = resolve(srcDir, '..');
 
 describe('Quasar webhooks documentation limits', () => {
   const webhooksMdx = readFileSync(resolve(srcDir, 'content/quasar/webhooks.mdx'), 'utf8');
@@ -23,5 +24,16 @@ describe('Quasar webhooks documentation limits', () => {
 
     expect(webhooksLocalized).toContain('最多可创建 20 个接收节点。');
     expect(webhooksLocalized).not.toMatch(/500\s*个接收节点/);
+  });
+});
+
+describe('Quasar OpenAPI specification', () => {
+  const openApiYaml = readFileSync(resolve(hubRoot, 'public/quasar-openapi.yaml'), 'utf8');
+
+  // Quasar ignores the former PAYMENTS_ENABLED variable and reads PAYMENTS_MODE (on | admin | off).
+  it('documents PAYMENTS_MODE instead of the ignored PAYMENTS_ENABLED variable', () => {
+    expect(openApiYaml.includes('PAYMENTS_ENABLED')).toBe(false);
+    expect(openApiYaml).toContain('PAYMENTS_MODE=on');
+    expect(openApiYaml).toContain('PAYMENTS_MODE=admin');
   });
 });
