@@ -6,10 +6,13 @@ import { describe, expect, it } from 'vitest';
 
 const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hubRoot = resolve(srcDir, '..');
+const normalizeWhitespace = (text: string) => text.replace(/\s+/g, ' ');
 
 describe('Quasar webhooks documentation limits', () => {
-  const webhooksMdx = readFileSync(resolve(srcDir, 'content/quasar/webhooks.mdx'), 'utf8');
-  const webhooksLocalized = readFileSync(resolve(srcDir, 'components/localized/quasar/WebhooksLocalized.tsx'), 'utf8');
+  const webhooksMdx = normalizeWhitespace(readFileSync(resolve(srcDir, 'content/quasar/webhooks.mdx'), 'utf8'));
+  const webhooksLocalized = normalizeWhitespace(
+    readFileSync(resolve(srcDir, 'components/localized/quasar/WebhooksLocalized.tsx'), 'utf8'),
+  );
   const quotasMdx = readFileSync(resolve(srcDir, 'content/quasar/quotas-and-limits.mdx'), 'utf8');
 
   // Enforced in Quasar by MAX_WEBHOOK_ENDPOINTS_PER_APP = 20; all localized docs must match quotas-and-limits.mdx.
@@ -24,6 +27,37 @@ describe('Quasar webhooks documentation limits', () => {
 
     expect(webhooksLocalized).toContain('最多可创建 20 个接收节点。');
     expect(webhooksLocalized).not.toMatch(/500\s*个接收节点/);
+  });
+
+  it('distinguishes automatic 1-minute webhook backoff from manual retry 2-second backoff in en, uk, and zh-CN', () => {
+    expect(webhooksMdx).toContain('starts at 1 minute');
+    expect(webhooksMdx).toContain('starting at 2 seconds');
+
+    expect(webhooksLocalized).toContain('від 1 хвилини');
+    expect(webhooksLocalized).toContain('від 2 секунд');
+
+    expect(webhooksLocalized).toContain('起始间隔 1 分钟');
+    expect(webhooksLocalized).toContain('起始间隔 2 秒');
+  });
+});
+
+describe('Quasar organization export and self-hosting docs', () => {
+  const migrateMdx = normalizeWhitespace(
+    readFileSync(resolve(srcDir, 'content/quasar/migrate-to-community.mdx'), 'utf8'),
+  );
+  const migrateLocalized = normalizeWhitespace(
+    readFileSync(resolve(srcDir, 'components/localized/quasar/MigrateCommunityLocalized.tsx'), 'utf8'),
+  );
+  const selfHostingMdx = readFileSync(resolve(srcDir, 'content/quasar/self-hosting.mdx'), 'utf8');
+
+  it('documents the 3-exports-per-day limit across en, uk, and zh-CN', () => {
+    expect(migrateMdx).toContain('up to 3 times per day');
+    expect(migrateLocalized).toContain('до 3 разів на добу');
+    expect(migrateLocalized).toContain('每天最多 3 次');
+  });
+
+  it('keeps the pending lawyer review note in self-hosting.mdx intact', () => {
+    expect(selfHostingMdx).toContain('_A lawyer has not yet reviewed this section._');
   });
 });
 
@@ -47,5 +81,9 @@ describe('Quasar OpenAPI specification', () => {
     ]) {
       expect(openApiYaml.includes(routePath), routePath).toBe(true);
     }
+  });
+
+  it('includes UAH in the PaymentsCurrency enum', () => {
+    expect(openApiYaml).toMatch(/PaymentsCurrency:[\s\S]*?- USD[\s\S]*?- EUR[\s\S]*?- UAH/);
   });
 });

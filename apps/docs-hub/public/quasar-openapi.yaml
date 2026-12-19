@@ -895,6 +895,7 @@ components:
       enum:
         - USD
         - EUR
+        - UAH
       description: Fiat currency.
     InvoiceLocale:
       type:

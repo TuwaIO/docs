@@ -77,6 +77,13 @@ describe('the root entry of @tuwaio/docs-ui', () => {
       expect(peerDependenciesMeta[name]).toEqual({ optional: true });
   });
 
+  it('declares Node >=22 in engines', () => {
+    const pkg = JSON.parse(readFileSync(join(packageRoot, 'package.json'), 'utf8')) as {
+      engines?: { node?: string };
+    };
+    expect(pkg.engines?.node).toBe('>=22');
+  });
+
   // Nova Core is only inlined into index.css at build time; keeping it out of runtime dependencies avoids pulling
   // Nova Core peers and heavy icon packages into non-UI documentation repositories.
   it('has no runtime dependency or import on @tuwaio/nova-core', () => {
