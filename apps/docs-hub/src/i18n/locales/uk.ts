@@ -44,17 +44,31 @@ export const uk: DocsHubLabels = {
   },
   home: {
     hero: {
-      badge: 'Інтерактивна Web3 документація',
+      badge: 'Документація Payments і Web3',
       titlePrefix: 'TUWA',
       // "Документація" took twice the width of the column and half the size of the title
       titleHighlight: 'Довідник',
       description:
-        'Open-source TypeScript пакети для EVM і Solana: підключення гаманців, вхід за стандартом CAIP-122 та відстеження транзакцій, з опціональними React-компонентами та хмарним або self-hosted бекендом.',
+        'Open-source TypeScript пакети та бекенд Quasar для прямих криптоплатежів на гаманець, підключення гаманців, входу за стандартом CAIP-122 і відстеження транзакцій у мережах EVM та Solana.',
       license: 'Усі пакети TUWA і Quasar Community Edition мають ліцензію Apache-2.0, і так залишиться.',
       searchAria: 'Пошук по всій документації TUWA',
       searchButton: 'Пошук по всій документації…',
       explorePackages: 'Огляд пакетів',
       tryPlayground: 'Спробувати в Пісочниці',
+    },
+    paymentsCard: {
+      kicker: 'Quasar Payments · EVM і Solana',
+      title: 'Налаштуйте Payments',
+      description:
+        'Виставляйте рахунки зі свого сервера, вбудовуйте форму оплати Nova Payments і перевіряйте кожен платіж у мережі прямо на власний гаманець.',
+      steps: {
+        invoice: 'Рахунок',
+        checkout: 'Оплата',
+        check: 'Перевірка в мережі',
+        receipt: 'Квитанція й повернення',
+      },
+      primaryCta: 'Документація Payments',
+      secondaryCta: 'Довідник Checkout і SDK',
     },
     plate: {
       ariaLabel: 'Проєкти TUWA',
@@ -858,9 +872,14 @@ export const uk: DocsHubLabels = {
       noTransactionsYet: 'Транзакцій ще немає.',
       syncedToQuasar: 'синхронізовано з Quasar',
       syncPending: 'очікує синхронізації',
+      actionGuide:
+        'Кожна дія запускає симульований виклик контракту через Pulsar. Виберіть результат або швидкість у панелі сценарію вище та натисніть кнопку, щоб перевірити запит гаманця, сповіщення, журнал подій і стан сторів.',
+      connectToRunHint: 'Підключіть симульований гаманець вище, щоб активувати ці дії.',
       actions: {
         MINT: {
           label: 'Смінтити NFT',
+          guide:
+            'Надсилає симульований мінт NFT (Orbit #42) через Pulsar: запитує підтвердження в гаманці, відстежує підтвердження блоків і записує результат в історію.',
           title: ['Мінтинг Orbit #42', 'Orbit #42 смінчено', 'Помилка мінтингу', 'Мінтинг замінено'],
           description: [
             'Мінтинг NFT із колекції TUWA Orbits',
@@ -871,6 +890,8 @@ export const uk: DocsHubLabels = {
         },
         SWAP: {
           label: 'Обмін (Swap)',
+          guide:
+            'Надсилає симульований обмін 100 USDC через Pulsar: відкриває підтвердження в гаманці й завершує транзакцію з результатом, вибраним у панелі сценарію.',
           title: ['Обмін 100 USDC', 'Обмін завершено', 'Помилка обміну', 'Обмін замінено'],
           description: [
             'Обмін 100 USDC на нативний токен мережі',
@@ -881,6 +902,8 @@ export const uk: DocsHubLabels = {
         },
         STAKE: {
           label: 'Стейкінг (Stake)',
+          guide:
+            'Надсилає симульований стейкінг 1.5 токенів через Pulsar: перевіряє відстеження в очікуванні, відновлення після оновлення сторінки, пришвидшення чи скасування в EVM та синхронізацію з Quasar.',
           title: ['Стейкінг 1.5 токенів', 'Застейкано', 'Помилка стейкінгу', 'Стейкінг замінено'],
           description: [
             'Блокування 1.5 токенів у пулі стейкінгу',

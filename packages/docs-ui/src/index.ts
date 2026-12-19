@@ -23,5 +23,6 @@ export * from './policies';
 export * from './preferences';
 export * from './projectIcons';
 export * from './scrollEdges';
+export * from './theme';
 export * from './useScrollArrows';
 export * from './utils';

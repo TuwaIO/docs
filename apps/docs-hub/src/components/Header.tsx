@@ -1,6 +1,6 @@
 'use client';
 
-import { LocaleSwitcher, ThemeSwitcher } from '@tuwaio/docs-ui';
+import { docsLabels, LocaleSwitcher, nextThemeValue, ThemeSwitcher, themeSwitchLabel } from '@tuwaio/docs-ui';
 import { pathWithoutLocale } from '@tuwaio/docs-ui/locale';
 import { useLocaleRouting } from '@tuwaio/docs-ui/routing';
 import { CloseIcon } from '@tuwaio/nova-core';
@@ -39,11 +39,14 @@ const menuLabelClassName =
  * @returns The header and the menu panel.
  */
 export function Header({ logo }: { logo: ReactNode }) {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, resolvedTheme, systemTheme, setTheme } = useTheme();
   const { locale, setLocale, resolved, t } = useI18n();
   const selectLocale = useLocaleRouting({ locale, setLocale, resolved, hasLanguageUrl });
   const pathname = pathWithoutLocale(usePathname());
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const currentTheme = resolvedTheme ?? 'light';
+  const isSystemTheme = theme === 'system';
+  const themeLabel = themeSwitchLabel(currentTheme, isSystemTheme, docsLabels[locale].themeState);
 
   const navLinks = [
     { href: '/guides', label: t.nav.guides },
@@ -76,7 +79,7 @@ export function Header({ logo }: { logo: ReactNode }) {
     };
   }, [isMenuOpen]);
 
-  const toggleTheme = () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
+  const toggleTheme = () => setTheme(nextThemeValue(currentTheme, systemTheme));
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
@@ -106,7 +109,13 @@ export function Header({ logo }: { logo: ReactNode }) {
         </div>
         <div className={`hidden lg:flex ${cellClassName}`}>
           {/* The switch renders a placeholder of its size while the page hydrates, so the header does not move */}
-          <ThemeSwitcher theme={resolvedTheme ?? 'light'} onToggle={toggleTheme} ariaLabel={t.nav.toggleTheme} />
+          <ThemeSwitcher
+            theme={currentTheme}
+            system={isSystemTheme}
+            onToggle={toggleTheme}
+            ariaLabel={themeLabel}
+            title={themeLabel}
+          />
         </div>
         <div className={`flex lg:hidden ${cellClassName}`}>
           <button
@@ -160,7 +169,13 @@ export function Header({ logo }: { logo: ReactNode }) {
         </div>
         <div className={menuRowClassName}>
           <span className={menuLabelClassName}>{t.nav.theme}</span>
-          <ThemeSwitcher theme={resolvedTheme ?? 'light'} onToggle={toggleTheme} ariaLabel={t.nav.toggleTheme} />
+          <ThemeSwitcher
+            theme={currentTheme}
+            system={isSystemTheme}
+            onToggle={toggleTheme}
+            ariaLabel={themeLabel}
+            title={themeLabel}
+          />
         </div>
       </div>
     </>

@@ -44,16 +44,30 @@ export const en: DocsHubLabels = {
   },
   home: {
     hero: {
-      badge: 'Interactive Web3 Documentation',
+      badge: 'Payments & Web3 documentation',
       titlePrefix: 'TUWA',
       titleHighlight: 'Docs',
       description:
-        'Open-source TypeScript packages for EVM and Solana: wallet connection, CAIP-122 sign-in and transaction tracking, with optional React components and a cloud or self-hosted backend.',
+        'Open-source TypeScript packages and Quasar backend for direct-to-wallet crypto payments, wallet connection, CAIP-122 sign-in and transaction tracking on EVM and Solana.',
       license: 'Every TUWA package and Quasar Community Edition is Apache-2.0, and it will stay Apache-2.0.',
       searchAria: 'Search all TUWA documentation',
       searchButton: 'Search all documentation…',
-      explorePackages: 'Explore Packages',
+      explorePackages: 'Explore packages',
       tryPlayground: 'Try in the Playground',
+    },
+    paymentsCard: {
+      kicker: 'Quasar Payments · EVM & Solana',
+      title: 'Set up Payments',
+      description:
+        'Issue invoices from your server, embed the Nova Payments checkout, and verify every payment on-chain straight to your own wallet.',
+      steps: {
+        invoice: 'Invoice',
+        checkout: 'Checkout',
+        check: 'On-chain check',
+        receipt: 'Receipt and refund',
+      },
+      primaryCta: 'Payments docs',
+      secondaryCta: 'Checkout & SDK reference',
     },
     plate: {
       ariaLabel: 'The TUWA projects',
@@ -829,9 +843,14 @@ export const en: DocsHubLabels = {
       noTransactionsYet: 'No transactions yet.',
       syncedToQuasar: 'synced to Quasar',
       syncPending: 'sync pending',
+      actionGuide:
+        'Each action runs a simulated contract call through Pulsar. Pick an outcome or speed in the scenario bar above, then trigger an action to inspect wallet prompts, live toasts, event logs and store state.',
+      connectToRunHint: 'Connect a simulated wallet above to enable these actions.',
       actions: {
         MINT: {
           label: 'Mint NFT',
+          guide:
+            'Sends a simulated NFT mint (Orbit #42) through Pulsar: asks the wallet to confirm, tracks block confirmations and records the result in history.',
           title: ['Minting Orbit #42', 'Orbit #42 minted', 'Mint failed', 'Mint replaced'],
           description: [
             'Minting an NFT of the TUWA Orbits collection',
@@ -842,6 +861,8 @@ export const en: DocsHubLabels = {
         },
         SWAP: {
           label: 'Swap',
+          guide:
+            'Sends a simulated 100 USDC token swap through Pulsar: triggers wallet confirmation and settles using the outcome picked in the scenario bar.',
           title: ['Swapping 100 USDC', 'Swap complete', 'Swap failed', 'Swap replaced'],
           description: [
             'Swapping 100 USDC for the native token',
@@ -852,6 +873,8 @@ export const en: DocsHubLabels = {
         },
         STAKE: {
           label: 'Stake',
+          guide:
+            'Sends a simulated 1.5-token stake through Pulsar: use it to test pending tracking, reload recovery, EVM speed-up or cancel, and Quasar sync.',
           title: ['Staking 1.5 tokens', 'Staked', 'Staking failed', 'Stake replaced'],
           description: [
             'Locking 1.5 tokens in the staking pool',

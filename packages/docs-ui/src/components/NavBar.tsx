@@ -2,7 +2,7 @@ import { Navbar as NextraNavbar } from 'nextra-theme-docs';
 import { ReactNode } from 'react';
 
 import { cn } from '../cn';
-import { baseNavLinks, type SocialLink } from '../utils';
+import { baseNavLinks, type SiteNavLink, type SocialLink } from '../utils';
 import { NavbarScrollArrows } from './NavbarScrollArrows';
 
 /**
@@ -11,6 +11,8 @@ import { NavbarScrollArrows } from './NavbarScrollArrows';
 export interface NavProps {
   /** Links rendered next to the logo (default: {@link baseNavLinks} in the navbar, {@link baseFooterLinks} in the footer) */
   links?: SocialLink[];
+  /** Optional text-only site navigation links (for example {@link siteNavLinks}: Payments · Quasar · Pricing · Services · Docs) */
+  siteLinks?: readonly SiteNavLink[];
   /** Logo of the site, for example `SiteLogo` */
   logo?: ReactNode;
   /** Where the logo of the navbar leads (default: `/`), for a site with languages in its URLs. The footer ignores it. */
@@ -33,10 +35,25 @@ export interface NavProps {
  * @param props - See {@link NavProps}.
  * @returns The navbar.
  */
-export function Navbar({ links, logo, logoLink, children }: NavProps) {
+export function Navbar({ links, siteLinks, logo, logoLink, children }: NavProps) {
   return (
     <NextraNavbar logo={logo} {...(logoLink && { logoLink })} className="tuwadocs:[&>:first-child]:shrink-0">
       <div className="tuwadocs:flex tuwadocs:shrink-0 tuwadocs:items-center tuwadocs:gap-3">
+        {siteLinks && siteLinks.length > 0 && (
+          <div className="tuwadocs:hidden tuwadocs:lg:flex tuwadocs:items-center tuwadocs:gap-1">
+            {siteLinks.map(({ id, title, href }) => (
+              <a
+                key={id}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tuwadocs:px-2.5 tuwadocs:py-1.5 tuwadocs:font-mono tuwadocs:text-xs tuwadocs:font-medium tuwadocs:uppercase tuwadocs:tracking-[0.12em] tuwadocs:whitespace-nowrap tuwadocs:transition-colors tuwadocs:text-[var(--tuwa-text-secondary)] tuwadocs:hover:text-[var(--tuwa-text-primary)]"
+              >
+                {title}
+              </a>
+            ))}
+          </div>
+        )}
         {(links ?? baseNavLinks).map(({ title, href, image, className }) => (
           <a
             key={title}

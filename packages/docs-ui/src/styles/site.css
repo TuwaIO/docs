@@ -171,6 +171,13 @@ hr.nextra-border,
   color: var(--tuwa-footer-text-secondary);
 }
 
+.tuwa-footer-tagline {
+  @apply tuwadocs:mt-7 tuwadocs:mb-0 tuwadocs:text-xs;
+  font-family: var(--tuwa-font-mono);
+  line-height: 1.4;
+  color: var(--tuwa-footer-text-primary);
+}
+
 .tuwa-footer-copyright {
   @apply tuwadocs:text-xs;
   font-family: var(--tuwa-font-mono);
@@ -634,6 +641,7 @@ article .nextra-border a:hover {
 }
 
 .tuwa-theme-switch__knob {
+  box-sizing: border-box;
   position: absolute;
   top: 50%;
   left: 2px;
@@ -836,6 +844,53 @@ article .nextra-border a:hover {
   }
 }
 
+/* The 4 × 4 pixel "Screen" badge in the bottom-right corner of the knob while following the operating-system theme:
+   step is half --pixel-step (1.25px on 26px knob, 1.5px on 34px knob); right and bottom edges extend 1px outside the
+   1px-bordered knob (x = y = 22px from top-left on a 26px knob). Uses var(--pixel) for consistent ink across themes. */
+.tuwa-theme-switch__system {
+  --badge-step: calc(var(--pixel-step) / 2);
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: calc(var(--badge-step) * 4);
+  height: calc(var(--badge-step) * 4);
+  pointer-events: none;
+}
+.tuwa-theme-switch__system-pixel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--badge-step) + 0.2px);
+  height: calc(var(--badge-step) + 0.2px);
+  background: var(--pixel);
+  transform: translate(calc(var(--x) * var(--badge-step)), calc(var(--y) * var(--badge-step)));
+  transition: background-color 300ms ease;
+}
+.tuwa-theme-switch__system--enter .tuwa-theme-switch__system-pixel {
+  animation: tuwa-system-pixel-in 560ms cubic-bezier(0.34, 1.35, 0.64, 1) var(--delay) both;
+}
+.tuwa-theme-switch__system--leave {
+  animation: tuwa-system-fade-out 200ms ease both;
+}
+@keyframes tuwa-system-pixel-in {
+  from {
+    opacity: 0;
+    transform: translate(calc((var(--x) - 5) * var(--badge-step)), calc((var(--y) - 5) * var(--badge-step)));
+  }
+  to {
+    opacity: 1;
+    transform: translate(calc(var(--x) * var(--badge-step)), calc(var(--y) * var(--badge-step)));
+  }
+}
+@keyframes tuwa-system-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 /* The language switch, a pair with the theme switch: the flag of the language on the same knob, a line in the colour
    of the flag along its lower edge, a small spring and a new flag coming in when the language changes */
 .tuwa-locale-switch__knob,
@@ -1001,10 +1056,16 @@ article .nextra-border a:hover {
   .tuwa-theme-switch__knob--to-dark .tuwa-theme-switch__pixel--twinkle,
   .tuwa-theme-switch__knob--to-light .tuwa-theme-switch__pixel--twinkle,
   .tuwa-theme-switch__knob--to-dark .tuwa-theme-switch__orbiter,
-  .tuwa-theme-switch__knob--to-light .tuwa-theme-switch__orbiter {
+  .tuwa-theme-switch__knob--to-light .tuwa-theme-switch__orbiter,
+  .tuwa-theme-switch__system--enter .tuwa-theme-switch__system-pixel,
+  .tuwa-theme-switch__system--leave {
     animation: none;
   }
+  .tuwa-theme-switch__system--leave {
+    opacity: 0;
+  }
   .tuwa-theme-switch__pixel,
+  .tuwa-theme-switch__system-pixel,
   .tuwa-theme-switch__glow {
     transition: none;
   }
