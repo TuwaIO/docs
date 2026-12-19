@@ -8,6 +8,7 @@ import { EcosystemBoard } from '../../../components/home/EcosystemBoard';
 import { HomeFlightPlan } from '../../../components/home/HomeFlightPlan';
 import { homeContentClassName, homeFrameClassName } from '../../../components/home/homeLayout';
 import { HomePixelHandoff } from '../../../components/home/HomePixelHandoff';
+import { PaymentsStartCard } from '../../../components/home/PaymentsStartCard';
 import { CrossMark } from '../../../components/home/SectionHead';
 import { StageLedgers } from '../../../components/home/StageLedgers';
 import { JsonLd } from '../../../components/JsonLd';
@@ -58,6 +59,7 @@ export default async function DocsHubPage({ params }: LanguagePageProps) {
           <CrossMark x="left" y="top" />
           <CrossMark x="right" y="top" />
           <HeroSection />
+          <PaymentsStartCard />
           <EcosystemBoard />
           <StageLedgers releases={getReleases()} packages={getPackageDetails()} />
           <QuickStartSection />

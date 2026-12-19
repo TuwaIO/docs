@@ -44,16 +44,29 @@ export const zhCN: DocsHubLabels = {
   },
   home: {
     hero: {
-      badge: '交互式 Web3 技术文档',
+      badge: 'Payments 与 Web3 文档',
       titlePrefix: 'TUWA',
       titleHighlight: '文档',
       description:
-        '面向 EVM 与 Solana 的开源 TypeScript 工具包：钱包连接、CAIP-122 签名登录与交易生命周期追踪，配以可选 React 组件库以及托管云或自部署后端。',
+        '面向 EVM 与 Solana 的开源 TypeScript 软件包与 Quasar 后端，用于直达钱包加密支付、钱包连接、CAIP-122 签名登录与交易追踪。',
       license: '所有 TUWA 软件包及 Quasar Community Edition 均采用 Apache-2.0 许可证，并将始终保持 Apache-2.0。',
       searchAria: '搜索全部 TUWA 文档',
       searchButton: '搜索全部文档…',
       explorePackages: '浏览软件包',
       tryPlayground: '在演练场中体验',
+    },
+    paymentsCard: {
+      kicker: 'Quasar Payments · EVM 与 Solana',
+      title: '接入 Payments',
+      description: '由您的服务器开具发票，嵌入 Nova Payments 结账界面，并在链上核验每笔直达您钱包的付款。',
+      steps: {
+        invoice: '发票',
+        checkout: '结账',
+        check: '链上核验',
+        receipt: '收据与退款',
+      },
+      primaryCta: 'Payments 文档',
+      secondaryCta: '结账与 SDK 参考',
     },
     plate: {
       ariaLabel: 'TUWA 项目',
@@ -808,9 +821,13 @@ export const zhCN: DocsHubLabels = {
       noTransactionsYet: '暂无交易记录。',
       syncedToQuasar: '已同步至 Quasar',
       syncPending: '等待同步',
+      actionGuide:
+        '每项操作都会通过 Pulsar 发起一笔模拟合约调用。在上方场景栏中选择交易结果与速度，再点击按钮查看钱包确认弹窗、实时通知、事件流与状态变化。',
+      connectToRunHint: '请先在上方连接模拟钱包以启用这些操作。',
       actions: {
         MINT: {
           label: '铸造 NFT',
+          guide: '通过 Pulsar 发送模拟 NFT 铸造交易（Orbit #42）：请求钱包确认，追踪区块确认进度并将结果写入历史记录。',
           title: ['正在铸造 Orbit #42', 'Orbit #42 铸造成功', '铸造失败', '铸造交易已替换'],
           description: [
             '正在铸造 TUWA Orbits 系列 NFT',
@@ -821,6 +838,7 @@ export const zhCN: DocsHubLabels = {
         },
         SWAP: {
           label: '代币兑换 (Swap)',
+          guide: '通过 Pulsar 发送模拟 100 USDC 兑换交易：触发钱包确认，并按场景栏中选定的结果完成结算。',
           title: ['正在兑换 100 USDC', '兑换完成', '兑换失败', '兑换交易已替换'],
           description: [
             '正在将 100 USDC 兑换为原生代币',
@@ -831,6 +849,8 @@ export const zhCN: DocsHubLabels = {
         },
         STAKE: {
           label: '质押代币 (Stake)',
+          guide:
+            '通过 Pulsar 发送模拟 1.5 代币质押交易：用于测试待确认追踪、页面刷新恢复、EVM 加速或取消以及 Quasar 同步。',
           title: ['正在质押 1.5 个代币', '质押完成', '质押失败', '质押交易已替换'],
           description: [
             '正在将 1.5 个代币锁定至质押池',

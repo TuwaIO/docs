@@ -233,14 +233,7 @@ export interface DocsHubLabels {
     /** The link past the header to the content, the first stop of the keyboard */
     skipToContent: string;
   };
-  footer: {
-    description: string;
-    license: string;
-    policiesAriaLabel: string;
-    allPolicies: string;
-    copyright: string;
-    policyTitles: Record<PolicySlug, string>;
-  };
+  footer: DocsLabels['footer'];
   common: {
     /** The flight plan of a page (`FlightPlan` of docs-ui): its texts are those of docs-ui, the same on every site */
     flight: DocsLabels['flight'];
@@ -267,6 +260,20 @@ export interface DocsHubLabels {
       searchButton: string;
       explorePackages: string;
       tryPlayground: string;
+    };
+    /** First featured entry card on the hub home page: leads straight to the Payments docs. */
+    paymentsCard: {
+      kicker: string;
+      title: string;
+      description: string;
+      steps: {
+        invoice: string;
+        checkout: string;
+        check: string;
+        receipt: string;
+      };
+      primaryCta: string;
+      secondaryCta: string;
     };
     /** The plate of the projects in the hero: their links around the count of the packages */
     plate: {
@@ -528,10 +535,16 @@ export interface DocsHubLabels {
       noTransactionsYet: string;
       syncedToQuasar: string;
       syncPending: string;
+      /** Plain-text summary explaining how the simulated stage actions interact with Pulsar, the scenario bar and Quasar. */
+      actionGuide: string;
+      /** Shown beneath disabled action buttons when no simulated wallet is connected yet. */
+      connectToRunHint: string;
       actions: Record<
         'MINT' | 'SWAP' | 'STAKE',
         {
           label: string;
+          /** Clear plain-text explanation of what clicking this playground action does. */
+          guide: string;
           title: [string, string, string, string];
           description: [string, string, string, string];
         }

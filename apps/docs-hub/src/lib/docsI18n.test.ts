@@ -321,7 +321,7 @@ describe('DocsLayout', () => {
     // Language first, then theme: the one theme switch of the page sits in the header, as on the hub and the website
     // (after them, the hidden anchor of the arrows of the row of pages, which takes no place)
     expect(html).toMatch(
-      /<nav><img alt="TUWA"\/>.*<button data-locale="uk" aria-label="Оберіть мову"><\/button><button data-theme-switch="light" aria-label="Перемкнути тему"><\/button><span hidden=""><\/span><\/div><\/nav>/,
+      /<nav><img alt="TUWA"\/>.*<button data-locale="uk" aria-label="Оберіть мову"><\/button><button data-theme-switch="light" aria-label="Тема: світла"><\/button><span hidden=""><\/span><\/div><\/nav>/,
     );
     expect(html).toContain(`placeholder="${docsLabels.uk.nextra.searchPlaceholder}"`);
     expect(html).toContain(docsLabels.uk.footer.description);
@@ -366,7 +366,7 @@ describe('DocsLayout', () => {
       }),
     );
     expect(html).toContain(`aria-label="${docsLabels['zh-CN'].selectLanguage}"`);
-    expect(html).toContain(`aria-label="${docsLabels['zh-CN'].toggleTheme}"`);
+    expect(html).toContain(`aria-label="${docsLabels['zh-CN'].themeState.light}"`);
     expect(html).toContain(docsLabels['zh-CN'].footer.description);
     const props = propsOf(html);
     expect(props.darkMode).toBe(false);

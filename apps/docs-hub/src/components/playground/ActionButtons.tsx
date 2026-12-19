@@ -67,23 +67,30 @@ export function ActionButtons({ withTrackedModal }: { withTrackedModal: boolean 
   };
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-      {ACTIONS.map((action) => {
-        const localized = t.playground.stage.actions[action.type];
-        return (
-          <button
-            key={action.type}
-            type="button"
-            onClick={() => run(action)}
-            disabled={!family || isInitializing}
-            className="group flex flex-col items-start gap-2 rounded-[var(--tuwa-rounded-corners)] border border-[var(--tuwa-border-primary)] bg-[var(--tuwa-bg-secondary)] p-4 text-left transition-colors hover:border-[var(--tuwa-text-accent)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
-          >
-            <action.icon className="h-4 w-4 text-[var(--tuwa-text-accent)]" aria-hidden="true" />
-            <span className="text-sm font-semibold text-[var(--tuwa-text-primary)]">{localized.label}</span>
-            <span className="text-xs text-[var(--tuwa-text-secondary)]">{localized.description[0]}</span>
-          </button>
-        );
-      })}
+    <div className="flex flex-col gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {ACTIONS.map((action) => {
+          const localized = t.playground.stage.actions[action.type];
+          return (
+            <button
+              key={action.type}
+              type="button"
+              onClick={() => run(action)}
+              disabled={!family || isInitializing}
+              className="group flex flex-col items-start gap-2 rounded-[var(--tuwa-rounded-corners)] border border-[var(--tuwa-border-primary)] bg-[var(--tuwa-bg-secondary)] p-4 text-left transition-colors hover:border-[var(--tuwa-text-accent)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+            >
+              <action.icon className="h-4 w-4 text-[var(--tuwa-text-accent)]" aria-hidden="true" />
+              <span className="text-sm font-semibold text-[var(--tuwa-text-primary)]">{localized.label}</span>
+              <span className="text-xs leading-relaxed text-[var(--tuwa-text-secondary)]">{localized.guide}</span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="m-0 text-xs leading-relaxed text-[var(--tuwa-text-secondary)]">
+        {family
+          ? t.playground.stage.actionGuide
+          : `${t.playground.stage.connectToRunHint} ${t.playground.stage.actionGuide}`}
+      </p>
     </div>
   );
 }
