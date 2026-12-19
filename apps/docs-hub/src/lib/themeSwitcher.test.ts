@@ -110,14 +110,15 @@ describe('accessible theme switch labels', () => {
 });
 
 describe('ThemeSwitcher rendering, badge presence, and custom tooltip', () => {
-  it('renders the 22-pixel monitor badge and tooltip dot when system is true, with aria-describedby and no native title', () => {
+  it('renders the 22-pixel SVG monitor badge and tooltip dot when system is true, with aria-describedby and no native title', () => {
     renderState.onClient = true;
     const darkSystem = renderToStaticMarkup(
       createElement(ThemeSwitcher, { theme: 'dark', system: true, onToggle: () => {} }),
     );
     expect(darkSystem).toContain('tuwa-theme-switch-wrap');
     expect(darkSystem).toContain('tuwa-theme-switch__system');
-    expect(darkSystem.match(/class="tuwa-theme-switch__system-pixel"/g)).toHaveLength(22);
+    expect(darkSystem).toContain('<svg viewBox="0 0 7 6" aria-hidden="true" class="tuwa-theme-switch__system-svg">');
+    expect(darkSystem.match(/<rect class="tuwa-theme-switch__system-pixel"[^>]*fill="currentColor"/g)).toHaveLength(22);
     expect(darkSystem).toContain('aria-label="Theme: follows system (dark)"');
     expect(darkSystem).not.toMatch(/<button[^>]*\btitle=/);
 
@@ -131,7 +132,10 @@ describe('ThemeSwitcher rendering, badge presence, and custom tooltip', () => {
       createElement(ThemeSwitcher, { theme: 'light', system: true, onToggle: () => {} }),
     );
     expect(lightSystem).toContain('tuwa-theme-switch__system');
-    expect(lightSystem.match(/class="tuwa-theme-switch__system-pixel"/g)).toHaveLength(22);
+    expect(lightSystem).toContain('<svg viewBox="0 0 7 6" aria-hidden="true" class="tuwa-theme-switch__system-svg">');
+    expect(lightSystem.match(/<rect class="tuwa-theme-switch__system-pixel"[^>]*fill="currentColor"/g)).toHaveLength(
+      22,
+    );
     expect(lightSystem).toContain('aria-label="Theme: follows system (light)"');
     expect(lightSystem).not.toMatch(/<button[^>]*\btitle=/);
     expect(lightSystem).toContain('tuwa-theme-switch__tooltip-dot');
@@ -224,7 +228,7 @@ describe('monitor badge tile, tooltip styles, and reduced motion', () => {
     ['source', 'src/styles/site.css'],
     ['dist site.css', 'dist/site.css'],
     ['dist index.css', 'dist/index.css'],
-  ])('styles the 7x6 framed paper monitor tile and pure-CSS right-aligned tooltip (%s)', (_, file) => {
+  ])('styles the 7x6 framed paper SVG monitor tile and pure-CSS right-aligned tooltip (%s)', (_, file) => {
     const css = readUi(file);
     expect(css).toMatch(/\.tuwa-theme-switch-wrap\s*\{[^}]*position:\s*relative/);
     expect(css).toMatch(/\.tuwa-theme-switch__system\s*\{[^}]*--badge-step:\s*2px;[^}]*--badge-pad:\s*2px;/);
@@ -233,9 +237,11 @@ describe('monitor badge tile, tooltip styles, and reduced motion', () => {
     );
     expect(css).toMatch(/\.tuwa-theme-switch__system\s*\{[^}]*border:\s*1px solid var\(--tuwa-border-primary\)/);
     expect(css).toMatch(/\.tuwa-theme-switch__system\s*\{[^}]*background:\s*var\(--tuwa-bg-primary\)/);
+    expect(css).toMatch(/\.tuwa-theme-switch__system\s*\{[^}]*color:\s*var\(--pixel\)/);
     expect(css).toMatch(
-      /\.tuwa-theme-switch__system-pixel\s*\{[^}]*top:\s*var\(--badge-pad\);[^}]*left:\s*var\(--badge-pad\);[^}]*background:\s*var\(--pixel\)/,
+      /\.tuwa-theme-switch__system-svg\s*\{[^}]*display:\s*block;[^}]*width:\s*100%;[^}]*height:\s*100%;[^}]*overflow:\s*visible/,
     );
+    expect(css).toMatch(/\.tuwa-theme-switch__system-pixel\s*\{[^}]*transition:\s*fill 300ms ease/);
     expect(css).toMatch(/\.tuwa-theme-switch__tooltip\s*\{[^}]*top:\s*calc\(100%\s*\+\s*8px\);[^}]*right:\s*0;/);
     expect(css).toMatch(/\.tuwa-theme-switch__tooltip:{1,2}before\s*\{[^}]*height:\s*8px/);
     expect(css).toMatch(/\.tuwa-theme-switch__tooltip-dot\s*\{[^}]*width:\s*6px;[^}]*height:\s*6px;/);
@@ -244,6 +250,7 @@ describe('monitor badge tile, tooltip styles, and reduced motion', () => {
     const desktopIndex = css.indexOf('--badge-step: 1.5px;', baseIndex);
     expect(baseIndex).toBeGreaterThan(-1);
     expect(desktopIndex).toBeGreaterThan(baseIndex);
+    expect(css.slice(desktopIndex, desktopIndex + 60)).toContain('--badge-pad: 1.5px;');
   });
 
   it('animates pixel fly-in on enter and 200ms fade-out on manual leave', () => {

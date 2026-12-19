@@ -214,19 +214,21 @@ export function ThemeSwitcher({ theme, system = false, onToggle, ariaLabel, titl
               )}
               onAnimationEnd={badgePhase === 'leaving' ? () => setBadgePhase('idle') : undefined}
             >
-              {SYSTEM_BADGE_PIXELS.map(([x, y], index) => (
-                <span
-                  key={index}
-                  className="tuwa-theme-switch__system-pixel"
-                  style={
-                    {
-                      '--x': x,
-                      '--y': y,
-                      '--delay': `${index * 14}ms`,
-                    } as CSSProperties
-                  }
-                />
-              ))}
+              {/* Inline SVG rects avoid Blink subpixel rounding gaps on fractional pixel steps */}
+              <svg viewBox="0 0 7 6" aria-hidden="true" className="tuwa-theme-switch__system-svg">
+                {SYSTEM_BADGE_PIXELS.map(([x, y], index) => (
+                  <rect
+                    key={index}
+                    className="tuwa-theme-switch__system-pixel"
+                    x={x}
+                    y={y}
+                    width={1.04}
+                    height={1.04}
+                    fill="currentColor"
+                    style={{ '--delay': `${index * 14}ms` } as CSSProperties}
+                  />
+                ))}
+              </svg>
             </span>
           )}
         </span>
