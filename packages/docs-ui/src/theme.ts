@@ -27,28 +27,28 @@ export interface ThemeStateLabels {
  * Default English state labels for {@link ThemeSwitcher}.
  */
 export const DEFAULT_THEME_LABELS: Readonly<ThemeStateLabels> = {
-  systemDark: 'Theme: system (dark now)',
-  systemLight: 'Theme: system (light now)',
+  systemDark: 'Theme: follows system (dark)',
+  systemLight: 'Theme: follows system (light)',
   dark: 'Theme: dark',
   light: 'Theme: light',
 };
 
 /**
- * 4 × 4 pixel bitmap of the "Screen" badge rendered on the bottom-right corner of the theme knob while following the
- * system theme (`#` = lit pixel, `.` = empty; 12 lit pixels).
+ * 7 × 6 pixel bitmap of the desktop monitor badge rendered on the bottom-right corner of the theme knob while
+ * following the system theme (`#` = lit pixel, `.` = empty; 22 lit pixels).
  */
-export const SYSTEM_BADGE_ROWS = ['####', '#..#', '####', '.##.'] as const;
+export const SYSTEM_BADGE_ROWS = ['#######', '#.....#', '#.....#', '#######', '...#...', '..###..'] as const;
 
-/** A single coordinate on the 4 × 4 system badge pixel grid. */
+/** A single coordinate on the 7 × 6 system badge pixel grid. */
 export type BadgePixel = readonly [x: number, y: number];
 
 /**
- * The 12 lit pixels of the "Screen" badge, ordered by angle around the grid centre `(1.5, 1.5)` so each pixel travels
+ * The 22 lit pixels of the monitor badge, ordered by angle around the grid centre `(3, 2.5)` so each pixel travels
  * along a short, consistent stagger path when switching into system mode.
  */
 export const SYSTEM_BADGE_PIXELS: readonly BadgePixel[] = SYSTEM_BADGE_ROWS.flatMap((row, y) =>
   [...row].flatMap((cell, x) => (cell === '#' ? ([[x, y]] as const) : [])),
-).sort(([ax, ay], [bx, by]) => Math.atan2(ay - 1.5, ax - 1.5) - Math.atan2(by - 1.5, bx - 1.5));
+).sort(([ax, ay], [bx, by]) => Math.atan2(ay - 2.5, ax - 3) - Math.atan2(by - 2.5, bx - 3));
 
 /**
  * Computes the next `next-themes` preference when the two-state theme switch is toggled.
@@ -71,7 +71,7 @@ export function nextThemeValue(resolvedTheme: string | undefined, systemTheme?: 
  * @param resolvedTheme - The currently rendered theme (`'dark'` or anything else for light).
  * @param system - Whether the preference is `'system'` (following the OS theme).
  * @param labels - Localized state labels (default: {@link DEFAULT_THEME_LABELS}).
- * @returns State label string (e.g. `'Theme: system (dark now)'`, `'Theme: dark'`, `'Theme: light'`).
+ * @returns State label string (e.g. `'Theme: follows system (dark)'`, `'Theme: dark'`, `'Theme: light'`).
  */
 export function themeSwitchLabel(
   resolvedTheme: string,

@@ -1,6 +1,6 @@
 'use client';
 
-import { type CSSProperties, useEffect, useState, useSyncExternalStore } from 'react';
+import { type CSSProperties, useEffect, useId, useState, useSyncExternalStore } from 'react';
 
 import { dropAnchor } from '../anchor';
 import { cn } from '../cn';
@@ -18,16 +18,16 @@ function prefersReducedMotion(): boolean {
 export interface ThemeSwitcherProps {
   /** The resolved theme of the site; `'dark'` selects the moon, anything else the sun */
   theme: string;
-  /** Whether the site follows the operating-system theme; shows the 4 × 4 pixel screen badge on the knob */
+  /** Whether the site follows the operating-system theme; shows the 7 × 6 pixel monitor badge on the knob */
   system?: boolean;
   /** Called when the switch is clicked; switch the theme of the site here (for example with `next-themes`) */
   onToggle: () => void;
   /**
    * Accessible name of the switch button. When omitted, derived from `theme`, `system` and `labels`
-   * (e.g. `'Theme: system (dark now)'`, `'Theme: dark'`, `'Theme: light'`).
+   * (e.g. `'Theme: follows system (dark)'`, `'Theme: dark'`, `'Theme: light'`).
    */
   ariaLabel?: string;
-  /** Tooltip text of the switch button (defaults to the computed accessible label) */
+  /** Tooltip text rendered in the pure-CSS hover/focus tooltip (defaults to the computed accessible label) */
   title?: string;
   /** Localized state labels used to build the accessible label and tooltip when `ariaLabel` is omitted */
   labels?: ThemeStateLabels;
@@ -76,9 +76,13 @@ const COUNT = Math.max(MOON_PATH.length, SUN_PATH.length);
  * edge of the knob, the accent under it in the dark and warm amber over it in the light.
  *
  * When `system` is true (following the operating-system theme without a third slider stop or a separate storage key), a
- * 4 × 4 pixel "Screen" badge sits at the bottom-right corner of the knob in `var(--pixel)`: its 12 pixels fly in with
- * the sun/moon when returning to system mode, fade out in 200ms when switching to a manual theme, and appear/disappear
- * without motion under `prefers-reduced-motion: reduce`.
+ * framed 7 × 6 pixel monitor badge sits at the bottom-right corner of the knob in `var(--pixel)`: its 22 pixels fly in
+ * with the sun/moon when returning to system mode, fade out in 200ms when switching to a manual theme, and
+ * appear/disappear without motion under `prefers-reduced-motion: reduce`.
+ *
+ * A pure-CSS paper-and-ink tooltip (`role="tooltip"`, linked via `aria-describedby`) appears immediately on hover or
+ * keyboard focus without a native HTML `title` attribute, supports hovering over the tooltip itself, and dismisses on
+ * `Escape` (WCAG 1.4.13).
  *
  * Flat, in the TUWA style: the borders, backgrounds and radius of the theme. Only CSS (`site.css`), nothing to install;
  * still at once for reduced motion. It stores no theme itself: pass the resolved theme, whether system mode is active,
@@ -88,7 +92,7 @@ const COUNT = Math.max(MOON_PATH.length, SUN_PATH.length);
  * shows at once.
  *
  * @param props - See {@link ThemeSwitcherProps}.
- * @returns The switch button.
+ * @returns The switch button and its tooltip wrapper.
  */
 export function ThemeSwitcher({ theme, system = false, onToggle, ariaLabel, title, labels }: ThemeSwitcherProps) {
   // A placeholder only while the page hydrates: a switch rendered on the client (the next page after a language
@@ -98,9 +102,12 @@ export function ThemeSwitcher({ theme, system = false, onToggle, ariaLabel, titl
     () => true,
     () => false,
   );
+  const tooltipId = useId();
   // The first render places the knob without moving it; the moves of later toggles play
   const [moved, setMoved] = useState(false);
-  // Track transitions into and out of system mode so the screen badge flies in on return and fades out over 200ms
+  // WCAG 1.4.13: Escape dismisses the hover/focus tooltip until pointer leaves or focus blurs
+  const [tooltipDismissed, setTooltipDismissed] = useState(false);
+  // Track transitions into and out of system mode so the monitor badge flies in on return and fades out over 200ms
   const [prevSystem, setPrevSystem] = useState(system);
   const [badgePhase, setBadgePhase] = useState<'idle' | 'entering' | 'leaving'>('idle');
 
@@ -129,89 +136,105 @@ export function ThemeSwitcher({ theme, system = false, onToggle, ariaLabel, titl
   const isDark = theme === 'dark';
   const pixels = isDark ? MOON_PATH : SUN_PATH;
   const computedLabel = ariaLabel ?? themeSwitchLabel(theme, system, labels);
+  const tooltipText = title ?? computedLabel;
   const showBadge = system || badgePhase === 'leaving';
 
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={isDark}
-      aria-label={computedLabel}
-      title={title ?? computedLabel}
-      onClick={() => {
-        setMoved(true);
-        // A change of the theme leaves the page where it is, without the anchor a link of the page opened
-        dropAnchor();
-        onToggle();
-      }}
-      className={cn(
-        'tuwa-theme-switch tuwa-switch-appear',
-        isDark ? 'tuwa-theme-switch--dark' : 'tuwa-theme-switch--light',
-      )}
+    <span
+      className={
+        tooltipDismissed ? 'tuwa-theme-switch-wrap tuwa-theme-switch-wrap--dismissed' : 'tuwa-theme-switch-wrap'
+      }
+      onMouseLeave={() => setTooltipDismissed(false)}
     >
-      <span
-        aria-hidden
+      <button
+        type="button"
+        role="switch"
+        aria-checked={isDark}
+        aria-label={computedLabel}
+        aria-describedby={tooltipId}
+        onBlur={() => setTooltipDismissed(false)}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') setTooltipDismissed(true);
+        }}
+        onClick={() => {
+          setMoved(true);
+          // A change of the theme leaves the page where it is, without the anchor a link of the page opened
+          dropAnchor();
+          onToggle();
+        }}
         className={cn(
-          'tuwa-theme-switch__knob',
-          moved && (isDark ? 'tuwa-theme-switch__knob--to-dark' : 'tuwa-theme-switch__knob--to-light'),
+          'tuwa-theme-switch tuwa-switch-appear',
+          isDark ? 'tuwa-theme-switch--dark' : 'tuwa-theme-switch--light',
         )}
       >
-        <span className="tuwa-theme-switch__glow tuwa-theme-switch__glow--top" />
-        <span className="tuwa-theme-switch__glow tuwa-theme-switch__glow--bottom" />
-        <span className="tuwa-theme-switch__pixels">
-          {Array.from({ length: COUNT }, (_, index) => {
-            const pixel = pixels[index];
-            const mark = pixel?.[2];
-            return (
-              <span
-                key={index}
-                className={cn(
-                  'tuwa-theme-switch__pixel',
-                  mark === 'twinkle' && 'tuwa-theme-switch__pixel--twinkle',
-                  mark && mark !== 'twinkle' && `tuwa-theme-switch__pixel--${mark}`,
-                )}
-                style={
-                  {
-                    '--x': pixel ? pixel[0] : 3,
-                    '--y': pixel ? pixel[1] : 3,
-                    '--delay': `${index * 14}ms`,
-                    '--twinkle-delay': `${(index % 4) * 600}ms`,
-                    opacity: pixel ? 1 : 0,
-                  } as CSSProperties
-                }
-              />
-            );
-          })}
-        </span>
-        {/* A satellite around the moon, a planet around the sun: on a tilted orbit */}
-        <span className="tuwa-theme-switch__orbit">
-          <span className="tuwa-theme-switch__orbiter" />
-        </span>
-        {showBadge && (
-          <span
-            className={cn(
-              'tuwa-theme-switch__system',
-              badgePhase === 'entering' && 'tuwa-theme-switch__system--enter',
-              badgePhase === 'leaving' && 'tuwa-theme-switch__system--leave',
-            )}
-            onAnimationEnd={badgePhase === 'leaving' ? () => setBadgePhase('idle') : undefined}
-          >
-            {SYSTEM_BADGE_PIXELS.map(([x, y], index) => (
-              <span
-                key={index}
-                className="tuwa-theme-switch__system-pixel"
-                style={
-                  {
-                    '--x': x,
-                    '--y': y,
-                    '--delay': `${index * 14}ms`,
-                  } as CSSProperties
-                }
-              />
-            ))}
+        <span
+          aria-hidden
+          className={cn(
+            'tuwa-theme-switch__knob',
+            moved && (isDark ? 'tuwa-theme-switch__knob--to-dark' : 'tuwa-theme-switch__knob--to-light'),
+          )}
+        >
+          <span className="tuwa-theme-switch__glow tuwa-theme-switch__glow--top" />
+          <span className="tuwa-theme-switch__glow tuwa-theme-switch__glow--bottom" />
+          <span className="tuwa-theme-switch__pixels">
+            {Array.from({ length: COUNT }, (_, index) => {
+              const pixel = pixels[index];
+              const mark = pixel?.[2];
+              return (
+                <span
+                  key={index}
+                  className={cn(
+                    'tuwa-theme-switch__pixel',
+                    mark === 'twinkle' && 'tuwa-theme-switch__pixel--twinkle',
+                    mark && mark !== 'twinkle' && `tuwa-theme-switch__pixel--${mark}`,
+                  )}
+                  style={
+                    {
+                      '--x': pixel ? pixel[0] : 3,
+                      '--y': pixel ? pixel[1] : 3,
+                      '--delay': `${index * 14}ms`,
+                      '--twinkle-delay': `${(index % 4) * 600}ms`,
+                      opacity: pixel ? 1 : 0,
+                    } as CSSProperties
+                  }
+                />
+              );
+            })}
           </span>
-        )}
+          {/* A satellite around the moon, a planet around the sun: on a tilted orbit */}
+          <span className="tuwa-theme-switch__orbit">
+            <span className="tuwa-theme-switch__orbiter" />
+          </span>
+          {showBadge && (
+            <span
+              className={cn(
+                'tuwa-theme-switch__system',
+                badgePhase === 'entering' && 'tuwa-theme-switch__system--enter',
+                badgePhase === 'leaving' && 'tuwa-theme-switch__system--leave',
+              )}
+              onAnimationEnd={badgePhase === 'leaving' ? () => setBadgePhase('idle') : undefined}
+            >
+              {SYSTEM_BADGE_PIXELS.map(([x, y], index) => (
+                <span
+                  key={index}
+                  className="tuwa-theme-switch__system-pixel"
+                  style={
+                    {
+                      '--x': x,
+                      '--y': y,
+                      '--delay': `${index * 14}ms`,
+                    } as CSSProperties
+                  }
+                />
+              ))}
+            </span>
+          )}
+        </span>
+      </button>
+      <span id={tooltipId} role="tooltip" className="tuwa-theme-switch__tooltip">
+        {system && <span aria-hidden className="tuwa-theme-switch__tooltip-dot" />}
+        {tooltipText}
       </span>
-    </button>
+    </span>
   );
 }

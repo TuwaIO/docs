@@ -63,15 +63,15 @@ describe('system theme toggle logic', () => {
   });
 });
 
-describe('4x4 pixel screen badge geometry', () => {
-  it('matches the exact 4x4 screen bitmap with 12 lit pixels', () => {
-    expect(SYSTEM_BADGE_ROWS).toEqual(['####', '#..#', '####', '.##.']);
-    expect(SYSTEM_BADGE_PIXELS).toHaveLength(12);
+describe('7x6 pixel monitor badge geometry', () => {
+  it('matches the exact 7x6 desktop monitor bitmap with 22 lit pixels', () => {
+    expect(SYSTEM_BADGE_ROWS).toEqual(['#######', '#.....#', '#.....#', '#######', '...#...', '..###..']);
+    expect(SYSTEM_BADGE_PIXELS).toHaveLength(22);
     for (const [x, y] of SYSTEM_BADGE_PIXELS) {
       expect(x).toBeGreaterThanOrEqual(0);
-      expect(x).toBeLessThanOrEqual(3);
+      expect(x).toBeLessThanOrEqual(6);
       expect(y).toBeGreaterThanOrEqual(0);
-      expect(y).toBeLessThanOrEqual(3);
+      expect(y).toBeLessThanOrEqual(5);
       expect(SYSTEM_BADGE_ROWS[y]?.[x]).toBe('#');
     }
   });
@@ -79,63 +79,99 @@ describe('4x4 pixel screen badge geometry', () => {
 
 describe('accessible theme switch labels', () => {
   it('formats English state labels in sentence case for system, dark, and light', () => {
-    expect(themeSwitchLabel('dark', true)).toBe('Theme: system (dark now)');
-    expect(themeSwitchLabel('light', true)).toBe('Theme: system (light now)');
+    expect(themeSwitchLabel('dark', true)).toBe('Theme: follows system (dark)');
+    expect(themeSwitchLabel('light', true)).toBe('Theme: follows system (light)');
     expect(themeSwitchLabel('dark', false)).toBe('Theme: dark');
     expect(themeSwitchLabel('light', false)).toBe('Theme: light');
   });
 
   it('provides localized theme state labels in en, uk, and zh-CN', () => {
-    expect(themeSwitchLabel('dark', true, docsLabels.en.themeState)).toBe('Theme: system (dark now)');
-    expect(themeSwitchLabel('light', true, docsLabels.en.themeState)).toBe('Theme: system (light now)');
+    expect(themeSwitchLabel('dark', true, docsLabels.en.themeState)).toBe('Theme: follows system (dark)');
+    expect(themeSwitchLabel('light', true, docsLabels.en.themeState)).toBe('Theme: follows system (light)');
     expect(themeSwitchLabel('dark', false, docsLabels.en.themeState)).toBe('Theme: dark');
     expect(themeSwitchLabel('light', false, docsLabels.en.themeState)).toBe('Theme: light');
 
-    for (const locale of ['uk', 'zh-CN'] as const) {
-      const state = docsLabels[locale].themeState;
-      expect(state.systemDark.length).toBeGreaterThan(4);
-      expect(state.systemLight.length).toBeGreaterThan(4);
-      expect(state.dark.length).toBeGreaterThan(4);
-      expect(state.light.length).toBeGreaterThan(4);
-      expect(new Set([state.systemDark, state.systemLight, state.dark, state.light]).size).toBe(4);
-    }
+    expect(docsLabels.uk.themeState).toEqual({
+      systemDark: 'Тема: підхоплюється з системи (зараз темна)',
+      systemLight: 'Тема: підхоплюється з системи (зараз світла)',
+      dark: 'Тема: темна',
+      light: 'Тема: світла',
+    });
+
+    expect(docsLabels['zh-CN'].themeState).toEqual({
+      systemDark: '主题：跟随系统设置（深色）',
+      systemLight: '主题：跟随系统设置（浅色）',
+      dark: '主题：深色',
+      light: '主题：浅色',
+    });
+
     expect(JSON.stringify(docsLabels.uk.themeState)).not.toMatch(/руші|обрати|оберіть/i);
   });
 });
 
-describe('ThemeSwitcher rendering and badge presence', () => {
-  it('renders the 12-pixel screen badge when system is true and sets matching title and aria-label', () => {
+describe('ThemeSwitcher rendering, badge presence, and custom tooltip', () => {
+  it('renders the 22-pixel monitor badge and tooltip dot when system is true, with aria-describedby and no native title', () => {
     renderState.onClient = true;
     const darkSystem = renderToStaticMarkup(
       createElement(ThemeSwitcher, { theme: 'dark', system: true, onToggle: () => {} }),
     );
+    expect(darkSystem).toContain('tuwa-theme-switch-wrap');
     expect(darkSystem).toContain('tuwa-theme-switch__system');
-    expect(darkSystem.match(/class="tuwa-theme-switch__system-pixel"/g)).toHaveLength(12);
-    expect(darkSystem).toContain('aria-label="Theme: system (dark now)"');
-    expect(darkSystem).toContain('title="Theme: system (dark now)"');
+    expect(darkSystem.match(/class="tuwa-theme-switch__system-pixel"/g)).toHaveLength(22);
+    expect(darkSystem).toContain('aria-label="Theme: follows system (dark)"');
+    expect(darkSystem).not.toMatch(/<button[^>]*\btitle=/);
+
+    const darkTooltipId = darkSystem.match(/aria-describedby="([^"]+)"/)?.[1];
+    expect(darkTooltipId).toBeTruthy();
+    expect(darkSystem).toContain(
+      `<span id="${darkTooltipId}" role="tooltip" class="tuwa-theme-switch__tooltip"><span aria-hidden="true" class="tuwa-theme-switch__tooltip-dot"></span>Theme: follows system (dark)</span>`,
+    );
 
     const lightSystem = renderToStaticMarkup(
       createElement(ThemeSwitcher, { theme: 'light', system: true, onToggle: () => {} }),
     );
     expect(lightSystem).toContain('tuwa-theme-switch__system');
-    expect(lightSystem.match(/class="tuwa-theme-switch__system-pixel"/g)).toHaveLength(12);
-    expect(lightSystem).toContain('aria-label="Theme: system (light now)"');
-    expect(lightSystem).toContain('title="Theme: system (light now)"');
+    expect(lightSystem.match(/class="tuwa-theme-switch__system-pixel"/g)).toHaveLength(22);
+    expect(lightSystem).toContain('aria-label="Theme: follows system (light)"');
+    expect(lightSystem).not.toMatch(/<button[^>]*\btitle=/);
+    expect(lightSystem).toContain('tuwa-theme-switch__tooltip-dot');
+    expect(lightSystem).toContain('Theme: follows system (light)</span>');
   });
 
-  it('omits the screen badge when system is false and reports manual dark or light state', () => {
+  it('omits the monitor badge and tooltip dot when system is false and reports manual dark or light state', () => {
     renderState.onClient = true;
     const manualDark = renderToStaticMarkup(
       createElement(ThemeSwitcher, { theme: 'dark', system: false, onToggle: () => {} }),
     );
     expect(manualDark).not.toContain('tuwa-theme-switch__system');
+    expect(manualDark).not.toContain('tuwa-theme-switch__tooltip-dot');
+    expect(manualDark).not.toMatch(/<button[^>]*\btitle=/);
     expect(manualDark).toContain('aria-label="Theme: dark"');
-    expect(manualDark).toContain('title="Theme: dark"');
+    expect(manualDark).toContain('role="tooltip" class="tuwa-theme-switch__tooltip">Theme: dark</span>');
 
     const manualLight = renderToStaticMarkup(createElement(ThemeSwitcher, { theme: 'light', onToggle: () => {} }));
     expect(manualLight).not.toContain('tuwa-theme-switch__system');
+    expect(manualLight).not.toContain('tuwa-theme-switch__tooltip-dot');
+    expect(manualLight).not.toMatch(/<button[^>]*\btitle=/);
     expect(manualLight).toContain('aria-label="Theme: light"');
-    expect(manualLight).toContain('title="Theme: light"');
+    expect(manualLight).toContain('role="tooltip" class="tuwa-theme-switch__tooltip">Theme: light</span>');
+  });
+
+  it('renders custom title text inside the tooltip span instead of a native title attribute', () => {
+    renderState.onClient = true;
+    const html = renderToStaticMarkup(
+      createElement(ThemeSwitcher, { theme: 'dark', system: false, onToggle: () => {}, title: 'Custom tooltip' }),
+    );
+    expect(html).not.toMatch(/<button[^>]*\btitle=/);
+    expect(html).toContain('role="tooltip" class="tuwa-theme-switch__tooltip">Custom tooltip</span>');
+  });
+
+  it('dismisses the tooltip on Escape and resets dismissal on blur and mouse leave (WCAG 1.4.13)', () => {
+    const source = readUi('src/components/ThemeSwitcher.tsx');
+    expect(source).toContain("if (event.key === 'Escape') setTooltipDismissed(true)");
+    expect(source).toContain('onBlur={() => setTooltipDismissed(false)}');
+    expect(source).toContain('onMouseLeave={() => setTooltipDismissed(false)}');
+    expect(source).toContain('tuwa-theme-switch-wrap--dismissed');
   });
 
   it('renders the hydration placeholder on the server', () => {
@@ -149,7 +185,7 @@ describe('ThemeSwitcher rendering and badge presence', () => {
 });
 
 describe('NavbarThemeSwitch integration', () => {
-  it('wires system state and localized labels from useTheme', () => {
+  it('wires system state and localized labels from useTheme into aria-label and custom tooltip', () => {
     renderState.onClient = true;
     nextraTheme.theme = 'system';
     nextraTheme.resolvedTheme = 'dark';
@@ -157,15 +193,18 @@ describe('NavbarThemeSwitch integration', () => {
 
     const html = renderToStaticMarkup(createElement(NavbarThemeSwitch, { labels: docsLabels.en.themeState }));
     expect(html).toContain('tuwa-theme-switch__system');
-    expect(html).toContain('aria-label="Theme: system (dark now)"');
-    expect(html).toContain('title="Theme: system (dark now)"');
+    expect(html).toContain('aria-label="Theme: follows system (dark)"');
+    expect(html).toContain('tuwa-theme-switch__tooltip-dot');
+    expect(html).toContain('Theme: follows system (dark)</span>');
+    expect(html).not.toMatch(/<button[^>]*\btitle=/);
 
     nextraTheme.theme = 'light';
     nextraTheme.resolvedTheme = 'light';
     const manualHtml = renderToStaticMarkup(createElement(NavbarThemeSwitch, { labels: docsLabels.uk.themeState }));
     expect(manualHtml).not.toContain('tuwa-theme-switch__system');
+    expect(manualHtml).not.toContain('tuwa-theme-switch__tooltip-dot');
     expect(manualHtml).toContain(`aria-label="${docsLabels.uk.themeState.light}"`);
-    expect(manualHtml).toContain(`title="${docsLabels.uk.themeState.light}"`);
+    expect(manualHtml).toContain(`${docsLabels.uk.themeState.light}</span>`);
   });
 
   it('calls setTheme with nextThemeValue so clicking the OS side returns to system', () => {
@@ -180,20 +219,32 @@ describe('NavbarThemeSwitch integration', () => {
   });
 });
 
-describe('screen badge styles and reduced motion', () => {
+describe('monitor badge tile, tooltip styles, and reduced motion', () => {
   it.each([
     ['source', 'src/styles/site.css'],
     ['dist site.css', 'dist/site.css'],
     ['dist index.css', 'dist/index.css'],
-  ])(
-    'positions the 4x4 grid at half --pixel-step extending 1px outside the knob edge in var(--pixel) (%s)',
-    (_, file) => {
-      const css = readUi(file);
-      expect(css).toMatch(/\.tuwa-theme-switch__system\s*\{[^}]*--badge-step:\s*calc\(var\(--pixel-step\)\s*\/\s*2\)/);
-      expect(css).toMatch(/\.tuwa-theme-switch__system\s*\{[^}]*right:\s*-2px;[^}]*bottom:\s*-2px;/);
-      expect(css).toMatch(/\.tuwa-theme-switch__system-pixel\s*\{[^}]*background:\s*var\(--pixel\)/);
-    },
-  );
+  ])('styles the 7x6 framed paper monitor tile and pure-CSS right-aligned tooltip (%s)', (_, file) => {
+    const css = readUi(file);
+    expect(css).toMatch(/\.tuwa-theme-switch-wrap\s*\{[^}]*position:\s*relative/);
+    expect(css).toMatch(/\.tuwa-theme-switch__system\s*\{[^}]*--badge-step:\s*2px;[^}]*--badge-pad:\s*2px;/);
+    expect(css).toMatch(
+      /\.tuwa-theme-switch__system\s*\{[^}]*width:\s*calc\(var\(--badge-step\)\s*\*\s*7\);[^}]*height:\s*calc\(var\(--badge-step\)\s*\*\s*6\);/,
+    );
+    expect(css).toMatch(/\.tuwa-theme-switch__system\s*\{[^}]*border:\s*1px solid var\(--tuwa-border-primary\)/);
+    expect(css).toMatch(/\.tuwa-theme-switch__system\s*\{[^}]*background:\s*var\(--tuwa-bg-primary\)/);
+    expect(css).toMatch(
+      /\.tuwa-theme-switch__system-pixel\s*\{[^}]*top:\s*var\(--badge-pad\);[^}]*left:\s*var\(--badge-pad\);[^}]*background:\s*var\(--pixel\)/,
+    );
+    expect(css).toMatch(/\.tuwa-theme-switch__tooltip\s*\{[^}]*top:\s*calc\(100%\s*\+\s*8px\);[^}]*right:\s*0;/);
+    expect(css).toMatch(/\.tuwa-theme-switch__tooltip:{1,2}before\s*\{[^}]*height:\s*8px/);
+    expect(css).toMatch(/\.tuwa-theme-switch__tooltip-dot\s*\{[^}]*width:\s*6px;[^}]*height:\s*6px;/);
+    // The desktop 26px knob override must appear after the base mobile rule so CSS cascade applies it
+    const baseIndex = css.indexOf('.tuwa-theme-switch__system {');
+    const desktopIndex = css.indexOf('--badge-step: 1.5px;', baseIndex);
+    expect(baseIndex).toBeGreaterThan(-1);
+    expect(desktopIndex).toBeGreaterThan(baseIndex);
+  });
 
   it('animates pixel fly-in on enter and 200ms fade-out on manual leave', () => {
     const css = readUi('src/styles/site.css');
@@ -203,7 +254,7 @@ describe('screen badge styles and reduced motion', () => {
     expect(css).toMatch(/\.tuwa-theme-switch__system--leave\s*\{[^}]*animation:\s*tuwa-system-fade-out\s+200ms/);
   });
 
-  it('disables badge motion under prefers-reduced-motion: reduce', () => {
+  it('disables badge and tooltip motion under prefers-reduced-motion: reduce', () => {
     const css = readUi('src/styles/site.css');
     const reducedIndex = css.indexOf(
       '@media (prefers-reduced-motion: reduce)',
@@ -211,8 +262,10 @@ describe('screen badge styles and reduced motion', () => {
     );
     expect(reducedIndex).toBeGreaterThan(-1);
     const reducedBlock = css.slice(reducedIndex, css.indexOf('\n}\n', reducedIndex) + 3);
+    expect(reducedBlock).toContain('.tuwa-theme-switch__system');
     expect(reducedBlock).toContain('.tuwa-theme-switch__system--enter .tuwa-theme-switch__system-pixel');
     expect(reducedBlock).toContain('.tuwa-theme-switch__system--leave');
     expect(reducedBlock).toContain('.tuwa-theme-switch__system-pixel');
+    expect(reducedBlock).toContain('.tuwa-theme-switch__tooltip');
   });
 });

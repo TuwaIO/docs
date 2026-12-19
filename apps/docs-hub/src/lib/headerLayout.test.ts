@@ -273,6 +273,7 @@ describe('the size of the switches on narrow phones', () => {
       '.nextra-navbar .tuwa-locale-switch',
       '.nextra-navbar .tuwa-locale-switch__knob',
       '.nextra-navbar .tuwa-theme-switch',
+      '.nextra-navbar .tuwa-theme-switch__system',
     ]);
     const narrowest = [...mediaRules('max-width: 360px').matchAll(/^\s*([.\w][^{}\n]*) \{$/gm)].map((match) =>
       (match[1] ?? '').trim(),

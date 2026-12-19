@@ -124,8 +124,8 @@ const en: DocsLabels = {
   selectLanguage: 'Select language',
   toggleTheme: 'Toggle theme',
   themeState: {
-    systemDark: 'Theme: system (dark now)',
-    systemLight: 'Theme: system (light now)',
+    systemDark: 'Theme: follows system (dark)',
+    systemLight: 'Theme: follows system (light)',
     dark: 'Theme: dark',
     light: 'Theme: light',
   },
@@ -200,8 +200,8 @@ const uk: DocsLabels = {
   selectLanguage: 'Оберіть мову',
   toggleTheme: 'Перемкнути тему',
   themeState: {
-    systemDark: 'Тема: системна (зараз темна)',
-    systemLight: 'Тема: системна (зараз світла)',
+    systemDark: 'Тема: підхоплюється з системи (зараз темна)',
+    systemLight: 'Тема: підхоплюється з системи (зараз світла)',
     dark: 'Тема: темна',
     light: 'Тема: світла',
   },
@@ -281,8 +281,8 @@ const zhCN: DocsLabels = {
   selectLanguage: '选择语言',
   toggleTheme: '切换主题',
   themeState: {
-    systemDark: '主题：跟随系统（当前为深色）',
-    systemLight: '主题：跟随系统（当前为浅色）',
+    systemDark: '主题：跟随系统设置（深色）',
+    systemLight: '主题：跟随系统设置（浅色）',
     dark: '主题：深色',
     light: '主题：浅色',
   },
