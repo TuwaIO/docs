@@ -5,7 +5,12 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { getPolicyFileUrl, getPolicyPageUrl, publishedPolicies } from '../../../../packages/docs-ui/src/policies';
+import {
+  footerPolicies,
+  getPolicyFileUrl,
+  getPolicyPageUrl,
+  publishedPolicies,
+} from '../../../../packages/docs-ui/src/policies';
 import { PoliciesContent } from '../components/PoliciesContent';
 import { en, I18nProvider } from '../i18n';
 
@@ -70,7 +75,22 @@ describe('the policies page', () => {
   });
 
   it('reads in every language of the hub', () => {
+    expect(render('uk').match(/<li class="grid /g)).toHaveLength(publishedPolicies.length);
     expect(render('uk').match(/<h1/g)).toHaveLength(1);
     expect(render('zh-CN').match(/<li class="grid /g)).toHaveLength(publishedPolicies.length);
+  });
+
+  // Refund Policy is in force alongside Terms, Privacy, Cookie, Security and DPA; GDPR transfer annexes stay linked
+  // from the DPA rather than appearing in the top-level policy registry or site footers
+  it('publishes all six core policies including Refund Policy in publishedPolicies and footerPolicies', () => {
+    const expectedSlugs = ['terms', 'privacy', 'cookie', 'refund', 'security', 'dpa'];
+    expect(publishedPolicies.map((policy) => policy.slug)).toEqual(expectedSlugs);
+    expect(footerPolicies.map((policy) => policy.slug)).toEqual(expectedSlugs);
+    for (const annex of ['scc-module-2', 'scc-module-3', 'transfer-assessment']) {
+      expect(footerPolicies.map((policy) => policy.slug)).not.toContain(annex);
+    }
+    expect(markup).toContain('Refund Policy');
+    expect(markup).toContain(`href="${getPolicyPageUrl('refund')}"`);
+    expect(markup).toContain(`href="${getPolicyFileUrl('refund', 'pdf')}"`);
   });
 });

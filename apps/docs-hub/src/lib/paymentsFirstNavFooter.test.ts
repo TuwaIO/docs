@@ -90,6 +90,29 @@ describe('Payments-first footer in @tuwaio/docs-ui', () => {
     );
     expect(zhHtml).toContain('从买方的钱包到卖方的收据。');
   });
+
+  it('links all six published policies including Refund Policy and excludes GDPR annexes', () => {
+    const enHtml = renderToStaticMarkup(createElement(DocsUiFooter, { logo: null }));
+    for (const slug of ['terms', 'privacy', 'cookie', 'refund', 'security', 'dpa']) {
+      expect(enHtml).toContain(`href="https://tuwa.io/${slug}"`);
+    }
+    expect(enHtml).toContain('Refund Policy');
+    for (const annex of ['scc-module-2', 'scc-module-3', 'transfer-assessment']) {
+      expect(enHtml).not.toContain(annex);
+    }
+
+    const ukHtml = renderToStaticMarkup(
+      createElement(DocsUiFooter, { logo: null, labels: docsLabels.uk.footer, policyLanguage: 'uk' }),
+    );
+    expect(ukHtml).toContain('href="https://tuwa.io/refund?lang=uk"');
+    expect(ukHtml).toContain(docsLabels.uk.footer.policyTitles.refund);
+
+    const zhHtml = renderToStaticMarkup(
+      createElement(DocsUiFooter, { logo: null, labels: docsLabels['zh-CN'].footer }),
+    );
+    expect(zhHtml).toContain('href="https://tuwa.io/refund"');
+    expect(zhHtml).toContain(docsLabels['zh-CN'].footer.policyTitles.refund);
+  });
 });
 
 describe('Payments-first footer and cookie policy in apps/docs-hub', () => {
@@ -101,18 +124,25 @@ describe('Payments-first footer and cookie policy in apps/docs-hub', () => {
     expect(enHtml).toContain('https://tuwa.io/payments');
     expect(enHtml).toContain('href="/quasar"');
     expect(enHtml).toContain('https://tuwa.io/services');
+    expect(enHtml).toContain('href="https://tuwa.io/refund"');
+    expect(enHtml).toContain('Refund Policy');
+    for (const annex of ['scc-module-2', 'scc-module-3', 'transfer-assessment']) {
+      expect(enHtml).not.toContain(annex);
+    }
 
     const ukHtml = renderToStaticMarkup(
       createElement(I18nProvider, { initialLocale: 'uk', children: createElement(HubFooter, { framed: false }) }),
     );
     expect(ukHtml).toContain('Від гаманця покупця до квитанції продавця.');
     expect(ukHtml).toContain('href="/uk/quasar"');
+    expect(ukHtml).toContain('href="https://tuwa.io/refund?lang=uk"');
 
     const zhHtml = renderToStaticMarkup(
       createElement(I18nProvider, { initialLocale: 'zh-CN', children: createElement(HubFooter, { framed: false }) }),
     );
     expect(zhHtml).toContain('从买方的钱包到卖方的收据。');
     expect(zhHtml).toContain('href="/zh-CN/quasar"');
+    expect(zhHtml).toContain('href="https://tuwa.io/refund"');
   });
 
   it('never writes a tuwa-locale cookie in docs-hub', () => {

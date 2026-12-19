@@ -55,9 +55,8 @@ async function versionDate(policy: Policy): Promise<string | undefined> {
 
 /**
  * `/policies`: every published TUWA policy (`publishedPolicies` of `@tuwaio/docs-ui`), each with what it covers, the
- * date of its version and links to its page on tuwa.io and its PDF. A policy that is not in force, such as the Refund
- * Policy while Quota purchases are paused, is not listed. Then where to report a vulnerability and ask legal
- * questions. The dates are read at build time.
+ * date of its version and links to its page on tuwa.io and its PDF. Draft policies that are not in force are omitted.
+ * Then where to report a vulnerability and ask legal questions. The dates are read at build time.
  */
 export default async function PoliciesPage({ params }: LanguagePageProps) {
   const { lang } = await params;
