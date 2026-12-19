@@ -1,5 +1,6 @@
 import type { TuwaLocale } from './locale';
 import type { PolicySlug } from './policies';
+import type { ThemeStateLabels } from './theme';
 
 /**
  * Texts of the interface of a TUWA documentation site (the Nextra chrome, the footer, the language switch and the
@@ -11,6 +12,16 @@ export interface DocsLabels {
   selectLanguage: string;
   /** Accessible name of the theme switch in the navbar. */
   toggleTheme: string;
+  /** Accessible names and tooltips for the four states of the theme switch (system dark/light, manual dark/light). */
+  themeState: ThemeStateLabels;
+  /** Localized labels for the top-level TUWA site links (Payments, Quasar, Pricing, Services, Docs). */
+  siteNav: {
+    payments: string;
+    quasar: string;
+    pricing: string;
+    services: string;
+    docs: string;
+  };
   /** The parts of the Nextra layout, passed to its props by `DocsLayout`. */
   nextra: {
     /** Title of the table of contents. */
@@ -53,6 +64,29 @@ export interface DocsLabels {
     description: string;
     /** License notice. */
     license: string;
+    /** Payment-path caption rendered above the copyright rule. */
+    tagline: string;
+    /** Column headings for the Payments-first footer groups. */
+    groups: {
+      payments: string;
+      ecosystem: string;
+      company: string;
+      policies: string;
+    };
+    /** Link labels inside the Payments-first footer groups. */
+    links: {
+      paymentsOverview: string;
+      paymentsDocs: string;
+      demoStore: string;
+      quasar: string;
+      pricing: string;
+      docs: string;
+      comparisons: string;
+      quasarCommunity: string;
+      services: string;
+      brand: string;
+      status: string;
+    };
     /** Accessible name of the policies nav. */
     policiesAriaLabel: string;
     /** The link to all policies. */
@@ -89,6 +123,19 @@ export interface DocsLabels {
 const en: DocsLabels = {
   selectLanguage: 'Select language',
   toggleTheme: 'Toggle theme',
+  themeState: {
+    systemDark: 'Theme: system (dark now)',
+    systemLight: 'Theme: system (light now)',
+    dark: 'Theme: dark',
+    light: 'Theme: light',
+  },
+  siteNav: {
+    payments: 'Payments',
+    quasar: 'Quasar',
+    pricing: 'Pricing',
+    services: 'Services',
+    docs: 'Docs',
+  },
   nextra: {
     onThisPage: 'On This Page',
     scrollToTop: 'Scroll to top',
@@ -107,6 +154,26 @@ const en: DocsLabels = {
     description:
       'Open-source TypeScript packages and backend software for self-custodial apps and direct-to-wallet crypto payments on EVM and Solana.',
     license: 'Licensed under Apache 2.0. Open source and free to use.',
+    tagline: "From the buyer's wallet to the seller's receipt.",
+    groups: {
+      payments: 'Payments',
+      ecosystem: 'Ecosystem',
+      company: 'Company',
+      policies: 'Policies',
+    },
+    links: {
+      paymentsOverview: 'Overview',
+      paymentsDocs: 'Documentation',
+      demoStore: 'Demo store',
+      quasar: 'Quasar',
+      pricing: 'Pricing',
+      docs: 'Docs',
+      comparisons: 'Comparisons',
+      quasarCommunity: 'Quasar Community',
+      services: 'Services',
+      brand: 'Brand',
+      status: 'Status',
+    },
     policiesAriaLabel: 'Policies',
     allPolicies: 'All policies',
     copyright: 'All rights reserved.',
@@ -132,6 +199,19 @@ const en: DocsLabels = {
 const uk: DocsLabels = {
   selectLanguage: 'Оберіть мову',
   toggleTheme: 'Перемкнути тему',
+  themeState: {
+    systemDark: 'Тема: системна (зараз темна)',
+    systemLight: 'Тема: системна (зараз світла)',
+    dark: 'Тема: темна',
+    light: 'Тема: світла',
+  },
+  siteNav: {
+    payments: 'Payments',
+    quasar: 'Quasar',
+    pricing: 'Тарифи',
+    services: 'Послуги',
+    docs: 'Документація',
+  },
   nextra: {
     onThisPage: 'На цій сторінці',
     scrollToTop: 'Прокрутити вгору',
@@ -150,6 +230,26 @@ const uk: DocsLabels = {
     description:
       'Open-source TypeScript пакети та бекенд для self-custodial застосунків і прямих криптоплатежів на гаманець у мережах EVM і Solana.',
     license: 'Ліцензовано під Apache 2.0. Відкритий код та безкоштовне використання.',
+    tagline: 'Від гаманця покупця до квитанції продавця.',
+    groups: {
+      payments: 'Payments',
+      ecosystem: 'Екосистема',
+      company: 'Про TUWA',
+      policies: 'Політики',
+    },
+    links: {
+      paymentsOverview: 'Огляд',
+      paymentsDocs: 'Документація',
+      demoStore: 'Демо-магазин',
+      quasar: 'Quasar',
+      pricing: 'Тарифи',
+      docs: 'Документація',
+      comparisons: 'Порівняння',
+      quasarCommunity: 'Quasar Community',
+      services: 'Послуги',
+      brand: 'Бренд',
+      status: 'Стан систем',
+    },
     policiesAriaLabel: 'Політики',
     allPolicies: 'Усі політики',
     copyright: 'Усі права захищено.',
@@ -180,6 +280,19 @@ const uk: DocsLabels = {
 const zhCN: DocsLabels = {
   selectLanguage: '选择语言',
   toggleTheme: '切换主题',
+  themeState: {
+    systemDark: '主题：跟随系统（当前为深色）',
+    systemLight: '主题：跟随系统（当前为浅色）',
+    dark: '主题：深色',
+    light: '主题：浅色',
+  },
+  siteNav: {
+    payments: 'Payments',
+    quasar: 'Quasar',
+    pricing: '定价',
+    services: '服务',
+    docs: '文档',
+  },
   nextra: {
     onThisPage: '本页目录',
     scrollToTop: '返回顶部',
@@ -197,6 +310,26 @@ const zhCN: DocsLabels = {
   footer: {
     description: '面向 EVM 与 Solana 上非托管应用及直达钱包加密支付的开源 TypeScript 包和后端软件。',
     license: '基于 Apache 2.0 协议开源。完全免费使用。',
+    tagline: '从买方的钱包到卖方的收据。',
+    groups: {
+      payments: 'Payments',
+      ecosystem: '生态',
+      company: '关于',
+      policies: '法律与安全政策',
+    },
+    links: {
+      paymentsOverview: '概览',
+      paymentsDocs: '文档',
+      demoStore: '演示商店',
+      quasar: 'Quasar',
+      pricing: '定价',
+      docs: '文档',
+      comparisons: '对比分析',
+      quasarCommunity: 'Quasar Community',
+      services: '服务',
+      brand: '品牌',
+      status: '系统状态',
+    },
     policiesAriaLabel: '法律与安全政策',
     allPolicies: '全部政策',
     copyright: '保留所有权利。',

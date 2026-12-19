@@ -1,11 +1,16 @@
 'use client';
 
-import { type CSSProperties, useState, useSyncExternalStore } from 'react';
+import { type CSSProperties, useEffect, useState, useSyncExternalStore } from 'react';
 
 import { dropAnchor } from '../anchor';
 import { cn } from '../cn';
+import { SYSTEM_BADGE_PIXELS, type ThemeStateLabels, themeSwitchLabel } from '../theme';
 
 const subscribeNothing = () => () => {};
+
+function prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+}
 
 /**
  * Props of {@link ThemeSwitcher}.
@@ -13,10 +18,19 @@ const subscribeNothing = () => () => {};
 export interface ThemeSwitcherProps {
   /** The resolved theme of the site; `'dark'` selects the moon, anything else the sun */
   theme: string;
+  /** Whether the site follows the operating-system theme; shows the 4 × 4 pixel screen badge on the knob */
+  system?: boolean;
   /** Called when the switch is clicked; switch the theme of the site here (for example with `next-themes`) */
   onToggle: () => void;
-  /** Accessible name of the switch button (default: `'Toggle theme'`) */
+  /**
+   * Accessible name of the switch button. When omitted, derived from `theme`, `system` and `labels`
+   * (e.g. `'Theme: system (dark now)'`, `'Theme: dark'`, `'Theme: light'`).
+   */
   ariaLabel?: string;
+  /** Tooltip text of the switch button (defaults to the computed accessible label) */
+  title?: string;
+  /** Localized state labels used to build the accessible label and tooltip when `ariaLabel` is omitted */
+  labels?: ThemeStateLabels;
 }
 
 /**
@@ -59,17 +73,24 @@ const COUNT = Math.max(MOON_PATH.length, SUN_PATH.length);
  * pixel crescent moon with stars in the dark and a solid pixel sun with a round disc and a warm halo in the light, each
  * pixel travelling to its place when the theme changes; for about two seconds after a change the stars dim and shine
  * once and a satellite or a planet passes slowly on its orbit, then all is still (it sits in a header); a glow along an
- * edge of the knob, the accent under it in the dark and warm amber over it in the light. Flat, in the TUWA style: the
- * borders, backgrounds and radius of the theme. Only CSS (`site.css`), nothing to install; still at once for reduced
- * motion. It stores no theme itself: pass the resolved theme and a toggle. A click removes the anchor (`#…`) from the
- * address, keeping the page where it is (it replaces the current entry of the browser history). While the page hydrates it renders an
- * invisible placeholder of the same size, so the server output does not depend on the theme; rendered on the client
- * (as after a change of language) it shows at once.
+ * edge of the knob, the accent under it in the dark and warm amber over it in the light.
+ *
+ * When `system` is true (following the operating-system theme without a third slider stop or a separate storage key), a
+ * 4 × 4 pixel "Screen" badge sits at the bottom-right corner of the knob in `var(--pixel)`: its 12 pixels fly in with
+ * the sun/moon when returning to system mode, fade out in 200ms when switching to a manual theme, and appear/disappear
+ * without motion under `prefers-reduced-motion: reduce`.
+ *
+ * Flat, in the TUWA style: the borders, backgrounds and radius of the theme. Only CSS (`site.css`), nothing to install;
+ * still at once for reduced motion. It stores no theme itself: pass the resolved theme, whether system mode is active,
+ * and a toggle callback. A click removes the anchor (`#…`) from the address, keeping the page where it is (it replaces
+ * the current entry of the browser history). While the page hydrates it renders an invisible placeholder of the same
+ * size, so the server output does not depend on the theme; rendered on the client (as after a change of language) it
+ * shows at once.
  *
  * @param props - See {@link ThemeSwitcherProps}.
  * @returns The switch button.
  */
-export function ThemeSwitcher({ theme, onToggle, ariaLabel = 'Toggle theme' }: ThemeSwitcherProps) {
+export function ThemeSwitcher({ theme, system = false, onToggle, ariaLabel, title, labels }: ThemeSwitcherProps) {
   // A placeholder only while the page hydrates: a switch rendered on the client (the next page after a language
   // change, a separate root layout) shows at once, with nothing blinking
   const mounted = useSyncExternalStore(
@@ -79,6 +100,27 @@ export function ThemeSwitcher({ theme, onToggle, ariaLabel = 'Toggle theme' }: T
   );
   // The first render places the knob without moving it; the moves of later toggles play
   const [moved, setMoved] = useState(false);
+  // Track transitions into and out of system mode so the screen badge flies in on return and fades out over 200ms
+  const [prevSystem, setPrevSystem] = useState(system);
+  const [badgePhase, setBadgePhase] = useState<'idle' | 'entering' | 'leaving'>('idle');
+
+  if (prevSystem !== system) {
+    setPrevSystem(system);
+    if (system) {
+      setBadgePhase('entering');
+    } else if (!prefersReducedMotion()) {
+      setBadgePhase('leaving');
+    } else {
+      setBadgePhase('idle');
+    }
+  }
+
+  useEffect(() => {
+    if (badgePhase !== 'leaving') return;
+    // Safety cleanup if animationend does not fire (for example when reduced motion is enabled mid-fade)
+    const timer = window.setTimeout(() => setBadgePhase('idle'), 220);
+    return () => window.clearTimeout(timer);
+  }, [badgePhase]);
 
   if (!mounted) {
     return <div aria-hidden className="tuwa-theme-switch tuwa-theme-switch--placeholder" />;
@@ -86,13 +128,16 @@ export function ThemeSwitcher({ theme, onToggle, ariaLabel = 'Toggle theme' }: T
 
   const isDark = theme === 'dark';
   const pixels = isDark ? MOON_PATH : SUN_PATH;
+  const computedLabel = ariaLabel ?? themeSwitchLabel(theme, system, labels);
+  const showBadge = system || badgePhase === 'leaving';
 
   return (
     <button
       type="button"
       role="switch"
       aria-checked={isDark}
-      aria-label={ariaLabel}
+      aria-label={computedLabel}
+      title={title ?? computedLabel}
       onClick={() => {
         setMoved(true);
         // A change of the theme leaves the page where it is, without the anchor a link of the page opened
@@ -142,6 +187,30 @@ export function ThemeSwitcher({ theme, onToggle, ariaLabel = 'Toggle theme' }: T
         <span className="tuwa-theme-switch__orbit">
           <span className="tuwa-theme-switch__orbiter" />
         </span>
+        {showBadge && (
+          <span
+            className={cn(
+              'tuwa-theme-switch__system',
+              badgePhase === 'entering' && 'tuwa-theme-switch__system--enter',
+              badgePhase === 'leaving' && 'tuwa-theme-switch__system--leave',
+            )}
+            onAnimationEnd={badgePhase === 'leaving' ? () => setBadgePhase('idle') : undefined}
+          >
+            {SYSTEM_BADGE_PIXELS.map(([x, y], index) => (
+              <span
+                key={index}
+                className="tuwa-theme-switch__system-pixel"
+                style={
+                  {
+                    '--x': x,
+                    '--y': y,
+                    '--delay': `${index * 14}ms`,
+                  } as CSSProperties
+                }
+              />
+            ))}
+          </span>
+        )}
       </span>
     </button>
   );
