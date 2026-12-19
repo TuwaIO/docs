@@ -1,7 +1,7 @@
-import { cn } from '@tuwaio/nova-core/utils';
 import { ArrowDownTrayIcon } from '@tuwaio/nova-icons/24/outline';
 import parse, { type DOMNode, Element, Text } from 'html-react-parser';
 
+import { cn } from '../cn';
 import {
   formatPolicyDate,
   getPolicyFileUrl,

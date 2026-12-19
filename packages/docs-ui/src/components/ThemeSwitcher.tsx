@@ -1,9 +1,9 @@
 'use client';
 
-import { cn } from '@tuwaio/nova-core/utils';
 import { type CSSProperties, useState, useSyncExternalStore } from 'react';
 
 import { dropAnchor } from '../anchor';
+import { cn } from '../cn';
 
 const subscribeNothing = () => () => {};
 

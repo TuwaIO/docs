@@ -5,6 +5,9 @@
   "author": "Oleksandr Tkach",
   "license": "Apache-2.0",
   "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=22"
+  },
   "description": "Monorepo for the unified documentation infrastructure for the TUWA Ecosystem.",
   "scripts": {
     "build": "pnpm --filter \"./packages/**\" build",

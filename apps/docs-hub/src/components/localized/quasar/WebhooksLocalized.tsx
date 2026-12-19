@@ -83,7 +83,7 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
         <P>
           Quasar генерує <strong>секрет підпису (signing secret)</strong>: рядок із префіксом <Code>whsec_</Code> та 64
           шістнадцятковими символами (32 криптографічні випадкові байти). Він зберігається в зашифрованому вигляді. Один
-          додаток може мати до 500 ендпоінтів.
+          додаток може мати до 20 ендпоінтів.
         </P>
         <Hr />
         <H2 id="the-request">📨 Формат запиту та корисне навантаження</H2>
@@ -206,6 +206,7 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           </Li>
           <Li>
             Ви можете вручну повторити невдалу доставку прямо зі списку записів у панелі, не частіше разу на хвилину.
+            Якщо ручний повтор не вдався, його повторні спроби виконуються з експоненційним інтервалом від 2 секунд.
           </Li>
           <Li>
             <strong>Надіслати тест</strong> на сторінці ендпоінта доставляє підписану подію <Code>webhook.test</Code>{' '}
@@ -299,7 +300,7 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
       </Table>
       <P>
         系统将为该节点生成独有的 <strong>签名密钥 (Signing Secret)</strong>：以 <Code>whsec_</Code> 开头的 64
-        位十六进制字符串（32 字节随机密钥），且端到端加密存储。每个应用最多可创建 500 个接收节点。
+        位十六进制字符串（32 字节随机密钥），且端到端加密存储。每个应用最多可创建 20 个接收节点。
       </P>
       <Hr />
       <H2 id="the-request">📨 回调请求规范与载荷结构</H2>
@@ -408,7 +409,10 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
       <Ul>
         <Li>因网络超时或返回非 2xx 状态码失败的投递，系统将进行最多 5 次指数退避重试（起始间隔 1 分钟）。</Li>
         <Li>控制台 Webhook Deliveries 页面记录全量请求流水，敏感关键词（如 secret, key, token）将自动脱敏。</Li>
-        <Li>在调试或故障恢复后，可在控制台日志条目上点击一键重新投递，同一投递每分钟最多一次。</Li>
+        <Li>
+          在调试或故障恢复后，可在控制台日志条目上点击一键重新投递，同一投递每分钟最多一次；若手动重发失败，其重试将采用起始间隔
+          2 秒的指数退避。
+        </Li>
         <Li>
           端点页面上的<strong>发送测试</strong>会通过与真实事件相同的工作进程投递一个已签名的 <Code>webhook.test</Code>{' '}
           事件（请求头 <Code>x-quasar-event: webhook.test</Code>），便于立即检查刚配置的接收端。请以 <Code>2xx</Code>{' '}
