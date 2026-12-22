@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { SiteLogo } from '../../../../packages/docs-ui/src/components/Logo';
 import { Navbar } from '../../../../packages/docs-ui/src/components/NavBar';
 
-// The headers of the documentation sites never cover the page (owner request 2026-10-28: on phones the header
+// The headers of the documentation sites never cover the page (on phones the header once
 // overlapped the content). The layout itself is checked in the browser at 320-2560px; these tests keep the parts that
 // make it work: a header of paper a little clear over a light blur, under which the page shows only as a haze, a logo
 // that never shrinks under the next items, navbar links that show only their icons below 1440px, and the switches of
