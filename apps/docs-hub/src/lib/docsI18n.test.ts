@@ -428,7 +428,7 @@ describe('Footer', () => {
     );
     expect(copyright?.props.suppressHydrationWarning).toBe(true);
     expect(copyright?.props.children).toBe(
-      `© 2025 - ${new Date().getFullYear()} TUWA. ${docsLabels.uk.footer.copyright}`,
+      `© 2025–${new Date().getFullYear()} TUWA. ${docsLabels.uk.footer.copyright}`,
     );
   });
 

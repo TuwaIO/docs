@@ -153,7 +153,7 @@ export function Footer({ links, logo, labels, policyLanguage = 'en', columns = b
             {/* The year is read on render: a page prerendered in one year and hydrated in the next keeps the year of
                 its HTML instead of failing hydration (one text node, so React accepts the difference) */}
             <div className="tuwa-footer-copyright" suppressHydrationWarning>
-              {`© 2025 - ${new Date().getFullYear()} TUWA. ${labels?.copyright ?? 'All rights reserved.'}`}
+              {`© 2025–${new Date().getFullYear()} TUWA. ${labels?.copyright ?? 'All rights reserved.'}`}
             </div>
           </div>
         </div>
