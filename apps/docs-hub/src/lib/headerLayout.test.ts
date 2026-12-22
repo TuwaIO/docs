@@ -127,6 +127,35 @@ describe('the Nextra header of @tuwaio/docs-ui', () => {
     }
   });
 
+  // The row ends at its right padding: on phones up to 345px the logo, both switches and the menu button were wider than
+  // their place, and at 320px the logo began 2px past the left edge of the screen
+  it.each([
+    ['source', 'src/styles/site.css'],
+    ['build', 'dist/index.css'],
+  ])('fits the logo, both switches and the menu button into the row of a phone of 320px (%s)', (_, file) => {
+    const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '');
+    /** The pixels a rule gives a property in the block for windows up to `width`; NaN when no rule does. */
+    const upTo = (width: string, selector: string, property: string) => {
+      const blocks = [...css.matchAll(/@media\s*([^{]+)\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g)]
+        .filter(([, query]) => query!.trim() === `(max-width: ${width})`)
+        .flatMap(([, , body]) => [...body!.matchAll(/([^{}]+)\{([^{}]*)\}/g)]);
+      const rule = blocks.find(([, name]) => name!.trim() === selector)?.[2] ?? '';
+      const [, value, unit] = rule.match(new RegExp(`(?:^|[;\\s])${property}:[^;]*?([\\d.]+)(rem|px)`)) ?? [];
+      return Number(value ?? NaN) * (unit === 'rem' ? 16 : 1);
+    };
+    const logo = 110;
+    const menuButton = 24;
+    const switches =
+      upTo('360px', '.nextra-navbar .tuwa-locale-switch', 'width') +
+      12 +
+      upTo('399.98px', '.nextra-navbar .tuwa-theme-switch', 'width');
+    const sides = ['left', 'right'].map((side) => upTo('360px', '.nextra-navbar nav', `padding-${side}`));
+    // The sides of the page under the header, so that the logo stands over its text
+    expect(sides).toEqual([16, 16]);
+    const gaps = 2 * upTo('360px', '.nextra-navbar nav', 'gap');
+    expect(logo + switches + menuButton + gaps + sides[0]! + sides[1]!).toBeLessThanOrEqual(320);
+  });
+
   it('keeps a width it is given, for the headers that size the logo themselves', () => {
     const images = renderToStaticMarkup(createElement(SiteLogo, { width: 126 })).match(/<img [^>]*>/g) ?? [];
     expect(images).toHaveLength(2);

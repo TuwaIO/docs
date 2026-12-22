@@ -1031,6 +1031,13 @@ article .nextra-border a:hover {
   }
 }
 @media (max-width: 360px) {
+  /* The row takes the sides of the page under it and half its gaps: it ends at its right side, so what does not fit
+     runs past the left edge of the screen, the logo first */
+  .nextra-navbar nav {
+    gap: 0.5rem;
+    padding-left: max(env(safe-area-inset-left), 1rem);
+    padding-right: max(env(safe-area-inset-right), 1rem);
+  }
   .nextra-navbar .tuwa-locale-switch {
     width: 3.75rem;
   }
