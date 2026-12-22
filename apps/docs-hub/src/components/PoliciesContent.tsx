@@ -115,7 +115,7 @@ export function PoliciesContent({ dates }: { dates: (string | undefined)[] }) {
           <h2 id="contacts" className="sr-only">
             {t.policies.securityContactTitle}
           </h2>
-          <div className={`px-4 py-8 md:px-8 md:py-10 md:pr-8 xl:pl-12 min-[1600px]:pl-14`}>
+          <div className={`px-4 py-8 md:px-8 md:py-10 md:pr-8 xl:pl-12 min-[100rem]:pl-14`}>
             <p className={`m-0 text-[var(--tuwa-text-primary)] ${capsClassName}`}>{extra.vulnTitle}</p>
             <p className="m-0 mt-2.5 max-w-[480px] text-sm leading-normal text-[var(--tuwa-text-secondary)]">
               {extra.vulnBeforeLink}{' '}
@@ -126,7 +126,7 @@ export function PoliciesContent({ dates }: { dates: (string | undefined)[] }) {
             </p>
           </div>
           <div
-            className={`border-t px-4 py-8 md:border-t-0 md:border-l md:px-8 md:py-10 xl:pr-12 min-[1600px]:pr-14 ${lineClassName}`}
+            className={`border-t px-4 py-8 md:border-t-0 md:border-l md:px-8 md:py-10 xl:pr-12 min-[100rem]:pr-14 ${lineClassName}`}
           >
             <p className={`m-0 text-[var(--tuwa-text-primary)] ${capsClassName}`}>{extra.legalTitle}</p>
             <p className="m-0 mt-2.5 max-w-[480px] text-sm leading-normal text-[var(--tuwa-text-secondary)]">

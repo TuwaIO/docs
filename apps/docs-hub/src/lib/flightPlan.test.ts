@@ -604,7 +604,7 @@ describe('the flight plan on the page', () => {
     const column = markup.match(/data-flight-column="" aria-hidden="true" class="([^"]*)"/)?.[1] ?? '';
     const home = read('components/home/homeLayout.ts');
     // The column of the hub is the default of the flight plan: the same widths as the column of the main page
-    for (const width of ['max-w-[1120px]', 'min-[1600px]:max-w-[1232px]', 'mx-auto', 'w-full']) {
+    for (const width of ['max-w-[1120px]', 'min-[100rem]:max-w-[1232px]', 'mx-auto', 'w-full']) {
       expect(column.split(' ')).toContain(`tuwadocs:${width}`);
       expect(home).toContain(width);
     }

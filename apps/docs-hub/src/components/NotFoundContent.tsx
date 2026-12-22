@@ -145,7 +145,7 @@ export function NotFoundContent() {
                 >
                   <Link
                     href={href}
-                    className="group flex h-full flex-col gap-2 px-4 py-6 transition-colors hover:bg-[color-mix(in_srgb,var(--tuwa-text-primary)_3.5%,transparent)] md:px-8 xl:px-12 min-[1600px]:px-14"
+                    className="group flex h-full flex-col gap-2 px-4 py-6 transition-colors hover:bg-[color-mix(in_srgb,var(--tuwa-text-primary)_3.5%,transparent)] md:px-8 xl:px-12 min-[100rem]:px-14"
                   >
                     <span className="flex items-center justify-between gap-3 font-mono text-base leading-[1.25] font-bold text-[var(--tuwa-text-primary)]">
                       {destination?.title ?? href}

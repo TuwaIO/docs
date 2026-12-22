@@ -14,7 +14,7 @@ export const ledgerRowPadding = 'lg:pr-3 lg:pl-4';
  * the columns use the same split.
  */
 export const ledgerProductGrid =
-  'lg:grid lg:grid-cols-[260px_minmax(0,1fr)] min-[1440px]:grid-cols-[300px_minmax(0,1fr)]';
+  'lg:grid lg:grid-cols-[260px_minmax(0,1fr)] min-[90rem]:grid-cols-[300px_minmax(0,1fr)]';
 
 /** A label in mono caps, as the heads of the columns and the markers of the rows. */
 export const ledgerCaps = 'font-mono text-[11px] font-bold uppercase leading-none tracking-[0.12em]';
