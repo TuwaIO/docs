@@ -1155,6 +1155,10 @@ export const uk: DocsHubLabels = {
         title: 'Quasar',
         description: 'Серверне відстеження транзакцій, вебхуки, довідник API та self-hosting.',
       },
+      '/countries': {
+        title: 'Країни',
+        description: 'Публічні нотатки для бізнесу, який приймає криптоплатежі: за країнами, з офіційними джерелами.',
+      },
       '/comparisons': {
         title: 'Порівняння',
         description: 'Порівняння TUWA з RainbowKit, AppKit, Privy, Dynamic, thirdweb, Alchemy та The Graph.',

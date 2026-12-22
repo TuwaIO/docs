@@ -1118,6 +1118,10 @@ export const en: DocsHubLabels = {
         title: 'Quasar',
         description: 'Server-side transaction tracking, webhooks, API reference, and self-hosting.',
       },
+      '/countries': {
+        title: 'Countries',
+        description: 'Public notes for businesses that accept crypto payments, by country, with official sources.',
+      },
       '/comparisons': {
         title: 'Comparisons',
         description: 'How TUWA compares to RainbowKit, AppKit, Privy, Dynamic, thirdweb, Alchemy, and The Graph.',

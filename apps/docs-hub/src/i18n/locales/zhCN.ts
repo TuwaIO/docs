@@ -1084,6 +1084,10 @@ export const zhCN: DocsHubLabels = {
         title: 'Quasar',
         description: '服务端交易追踪、Webhook、API 参考手册与私有化自部署指南。',
       },
+      '/countries': {
+        title: '国家和地区',
+        description: '按国家和地区整理的公开说明，面向以加密资产收款的企业，附官方来源。',
+      },
       '/comparisons': {
         title: '对比分析',
         description: 'TUWA 与 RainbowKit、AppKit、Privy、Dynamic、thirdweb、Alchemy 及 The Graph 的深度对比。',

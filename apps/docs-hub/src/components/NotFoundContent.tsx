@@ -28,20 +28,23 @@ const destinationHrefs = [
   '/payments',
   '/guides',
   '/quasar',
+  '/countries',
   '/configurator',
   '/playground',
   '/comparisons',
   '/policies',
 ] as const;
 
-/**
- * The place of a section among the cells: seven of them would leave one alone in the last row, so the first one takes a
- * row of its own and the others stand two by two, then three in a row, with a line to the right of all but the last.
- */
+/** The place of a section among the cells, two in a row, then four: a line to the right of all but the last of a row. */
 const cellClassName = (index: number) =>
-  index === 0
-    ? 'sm:max-lg:col-span-2 lg:col-span-3'
-    : `${index % 2 === 1 ? 'sm:max-lg:border-r' : ''} ${index % 3 === 0 ? '' : 'lg:border-r'}`;
+  `${index % 2 === 1 ? '' : 'sm:max-lg:border-r'} ${index % 4 === 3 ? '' : 'lg:border-r'}`;
+
+/**
+ * The margins of the text in a cell: those of the column at the sides of the frame, and closer to the line between two
+ * cells where four stand in a row.
+ */
+const cellMarginClassName = (index: number) =>
+  `${index % 4 === 0 ? homeMarginLeftClassName : 'pl-4 md:pl-8 lg:pl-6'} ${index % 4 === 3 ? homeMarginRightClassName : 'pr-4 md:pr-8 lg:pr-6'}`;
 
 // The reference sites of the projects (absolute URLs only; Quasar lives in this hub)
 const projectSites = productsInOrder()
@@ -149,7 +152,7 @@ export function NotFoundContent() {
           >
             {t.ui.notFoundExtra.hubSectionsHeading}
           </h2>
-          <ul className="m-0 grid list-none grid-cols-1 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="m-0 grid list-none grid-cols-1 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {destinationHrefs.map((href, index) => {
               const destination =
                 href === '/policies'
@@ -159,7 +162,7 @@ export function NotFoundContent() {
                 <li key={href} className={`border-b ${lineClassName} ${cellClassName(index)}`}>
                   <Link
                     href={href}
-                    className="group flex h-full flex-col gap-2 px-4 py-6 transition-colors hover:bg-[color-mix(in_srgb,var(--tuwa-text-primary)_3.5%,transparent)] md:px-8 xl:px-12 min-[100rem]:px-14"
+                    className={`group flex h-full flex-col gap-2 py-6 transition-colors hover:bg-[color-mix(in_srgb,var(--tuwa-text-primary)_3.5%,transparent)] ${cellMarginClassName(index)}`}
                   >
                     <span className="flex items-center justify-between gap-3 font-mono text-base leading-[1.25] font-bold text-[var(--tuwa-text-primary)]">
                       {destination?.title ?? href}

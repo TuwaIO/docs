@@ -5,6 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
+import { homeMarginLeftClassName, homeMarginRightClassName } from '../components/home/homeLayout';
 import { NotFoundContent } from '../components/NotFoundContent';
 import { en, I18nProvider, uk } from '../i18n';
 import { layers } from './ecosystem';
@@ -60,11 +61,22 @@ describe('the 404 page', () => {
     }));
 
   it('leads to the sections of the hub in the language of the reader, Payments first', () => {
-    const sections = ['/payments', '/guides', '/quasar', '/configurator', '/playground', '/comparisons', '/policies'];
+    const sections = [
+      ...['/payments', '/guides', '/quasar', '/countries'],
+      ...['/configurator', '/playground', '/comparisons', '/policies'],
+    ];
     expect(cells(markup).map(({ href }) => href)).toEqual(sections);
     expect(cells(render('uk')).map(({ href }) => href)).toEqual(sections.map((href) => `/uk${href}`));
     expect(render('uk')).toContain(`${uk.notFound.heading}</h1>`);
     expect(markup).toContain(`href="/"`);
+  });
+
+  // Whoever came to a page that is not there looks for a section by its name in the header
+  it('leads to every section of the header', () => {
+    const links = [...read('components/Header.tsx').matchAll(/\{ href: '(\/[a-z]+)', label: t\.nav\./g)];
+    expect(links.length).toBeGreaterThan(4);
+    const shown = cells(markup).map(({ href }) => href);
+    for (const [, href] of links) expect(shown).toContain(href);
   });
 
   it('says in every language what each section holds', () => {
@@ -74,29 +86,41 @@ describe('the 404 page', () => {
         .split('<li')
         .slice(1)
         .map((cell) => cell.match(/<span class="text-sm[^"]*">([^<]*)<\/span>/)?.[1]);
-      expect(texts, locale).toHaveLength(7);
+      expect(texts, locale).toHaveLength(8);
       for (const text of texts) expect(text?.length, `${locale}: ${texts.join(' | ')}`).toBeGreaterThan(8);
-      expect(new Set(texts).size, locale).toBe(7);
+      expect(new Set(texts).size, locale).toBe(8);
     }
   });
 
-  // Seven cells in rows of two or three would leave one alone beside an empty place: the first one takes a row
+  // Eight cells: two in a row, four in a row, and no place left empty
   it('fills every row of its cells, with a line between two cells and none at the side of the frame', () => {
     const list = markup.match(/<ul class="([^"]*)"><li class="[^"]*border-b/)![1]!.split(' ');
+    const shown = cells(markup);
     for (const [columns, width] of [
       [2, 'sm:max-lg'],
-      [3, 'lg'],
+      [4, 'lg'],
     ] as const) {
       expect(list).toContain(`${width === 'lg' ? 'lg' : 'sm'}:grid-cols-${columns}`);
-      let place = 0;
-      for (const { classes, href } of cells(markup)) {
-        const span = classes.includes(`${width}:col-span-${columns}`) ? columns : 1;
-        place = (place % columns) + span;
-        expect(place, `${href} at ${width}`).toBeLessThanOrEqual(columns);
-        expect(classes.includes(`${width}:border-r`), `${href} at ${width}`).toBe(place < columns);
-      }
-      expect(place, `the last row at ${width}`).toBe(columns);
+      expect(shown.length % columns, `the last row at ${width}`).toBe(0);
+      shown.forEach(({ classes, href }, index) =>
+        expect(classes.includes(`${width}:border-r`), `${href} at ${width}`).toBe(index % columns < columns - 1),
+      );
     }
+  });
+
+  // Four in a row are narrow: only the texts at the sides of the frame keep to the margins of the column
+  it('starts the first text of a row on the margin of the column, and ends the last one on it', () => {
+    const links = [...markup.matchAll(/<li class="[^"]*border-b[^"]*"><a class="([^"]*)"/g)].map(([, classes]) =>
+      classes!.split(' '),
+    );
+    expect(links).toHaveLength(8);
+    links.forEach((classes, index) => {
+      const has = (names: string) => names.split(' ').every((name) => classes.includes(name));
+      expect(has(homeMarginLeftClassName), `left of ${index}`).toBe(index % 4 === 0);
+      expect(has(homeMarginRightClassName), `right of ${index}`).toBe(index % 4 === 3);
+      expect(classes.includes('lg:pl-6'), `left of ${index}`).toBe(index % 4 !== 0);
+      expect(classes.includes('lg:pr-6'), `right of ${index}`).toBe(index % 4 !== 3);
+    });
   });
 
   it('links the reference site of every project that has one, in a new tab', () => {
