@@ -179,6 +179,10 @@ export interface NextraSectionLabels {
       cloud: string;
       community: string;
     }[];
+    /** Whom each edition is for, around the link to the Terms of Service: the approved words, not to be rephrased */
+    editionsBusinessPart1: string;
+    editionsTermsLink: string;
+    editionsBusinessPart2: string;
     editionsNotePart1: string;
     editionsMigrateLink: string;
     editionsNotePart2: string;

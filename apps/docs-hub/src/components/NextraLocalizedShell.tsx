@@ -1,6 +1,6 @@
 'use client';
 
-import { docsLabels, localizePageMap, prefixPageMapRoutes } from '@tuwaio/docs-ui';
+import { docsLabels, getPolicyPageUrl, localizePageMap, prefixPageMapRoutes } from '@tuwaio/docs-ui';
 import { localeOfPath, localizedPath } from '@tuwaio/docs-ui/locale';
 import { NextraDocsLayout } from '@tuwaio/docs-ui/nextra';
 import { useLocaleRouting } from '@tuwaio/docs-ui/routing';
@@ -9,7 +9,7 @@ import type { $NextraMetadata, Heading, PageMapItem } from 'nextra';
 import { Callout } from 'nextra/components';
 import { type ReactNode, useMemo } from 'react';
 
-import { type DocsHubLabels, useI18n } from '@/i18n';
+import { type DocsHubLabels, policyLanguageOf, useI18n } from '@/i18n';
 import { headingTranslation } from '@/lib/headingTranslation';
 import { hasLanguageUrl } from '@/lib/languageUrls';
 import { useMDXComponents } from '@/mdx-components';
@@ -146,6 +146,7 @@ function GuidesOverviewLocalized({ labels }: { labels: DocsHubLabels['nextra']['
 }
 
 function QuasarIndexLocalized({ labels }: { labels: DocsHubLabels['nextra']['quasarIndex'] }) {
+  const { locale } = useI18n();
   const mdx = useMDXComponents();
   const H1 = mdx.h1 ?? 'h1';
   const H2 = mdx.h2 ?? 'h2';
@@ -275,6 +276,11 @@ function QuasarIndexLocalized({ labels }: { labels: DocsHubLabels['nextra']['qua
           ))}
         </tbody>
       </Table>
+      <P>
+        {labels.editionsBusinessPart1}
+        <A href={getPolicyPageUrl('terms', undefined, policyLanguageOf(locale))}>{labels.editionsTermsLink}</A>
+        {labels.editionsBusinessPart2}
+      </P>
       <P>
         {labels.editionsNotePart1}
         <A href="/quasar/migrate-to-community">{labels.editionsMigrateLink}</A>

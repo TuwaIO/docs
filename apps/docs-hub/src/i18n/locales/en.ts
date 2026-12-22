@@ -1928,6 +1928,10 @@ export const en: DocsHubLabels = {
           community: 'None',
         },
       ],
+      editionsBusinessPart1:
+        'Quasar Cloud is for businesses only: companies and other organizations, and people acting for their trade, business or profession (',
+      editionsTermsLink: 'Terms of Service',
+      editionsBusinessPart2: ', Section 1). The Community Edition is open to everyone.',
       editionsNotePart1:
         'Every new organization in Quasar Cloud gets 1,000 free quota units and can buy more when Billing in the dashboard offers them. Features, limits and the free units may change. The Community Edition has no SIWX sign-in, no passkeys, no transactional email, no billing and no customer portal. To move an organization from Quasar Cloud to your node with its keys and history, see ',
       editionsMigrateLink: 'Move from Quasar Cloud to Community',

@@ -43,8 +43,9 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
             <strong>
               Ваша організація може купити більше одиниць, коли їх пропонує розділ «Оплата» в панелі керування.
             </strong>{' '}
-            Доти Quasar Cloud надається безоплатно: якщо вам потрібно більше одиниць, напишіть на{' '}
-            <A href="mailto:admin@tuwa.io">admin@tuwa.io</A> з пошти свого облікового запису.
+            Доти Quasar Cloud надається безоплатно. Якщо більше одиниць потрібно раніше, попросіть про них на{' '}
+            <A href="mailto:admin@tuwa.io">admin@tuwa.io</A> з пошти свого облікового запису: TUWA розглядає кожен запит
+            окремо.
           </Li>
           <Li>
             Функції, ліміти та безкоштовні одиниці можуть змінюватися. Про які зміни TUWA повідомляє електронною поштою
@@ -352,7 +353,8 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
         </Li>
         <Li>
           <strong>控制台的账单页面开放购买后，您的组织可以购买更多单位。</strong>在此之前，Quasar Cloud
-          免费：如果您需要更多单位，请用您账户的邮箱写信至 <A href="mailto:admin@tuwa.io">admin@tuwa.io</A>。
+          免费。如果您在此之前需要更多单位，请用您账户的邮箱写信至 <A href="mailto:admin@tuwa.io">admin@tuwa.io</A>{' '}
+          申请，TUWA 会逐一审核。
         </Li>
         <Li>
           功能、限制和免费单位可能会变更。哪些变更 TUWA 会至少提前 30 天通过电子邮件通知，见
