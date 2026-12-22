@@ -54,7 +54,7 @@ export const uk: DocsHubLabels = {
       searchAria: 'Пошук по всій документації TUWA',
       searchButton: 'Пошук по всій документації…',
       explorePackages: 'Огляд пакетів',
-      tryPlayground: 'Спробувати в Пісочниці',
+      tryPlayground: 'Спробувати в пісочниці',
     },
     paymentsCard: {
       kicker: 'Quasar Payments · EVM і Solana',
@@ -308,7 +308,7 @@ export const uk: DocsHubLabels = {
         'Кожна з шести осей радара складається з трьох критеріїв. Продукт отримує 1 бал за «Так», 0.5 за «Частково» і 0 за «Ні»; оцінка осі дорівнює сумі балів, поділеній на 3, у відсотках.',
       howScoresWorkP2:
         '«Частково» означає, що функція охоплює лише частину продукту: наприклад, події транзакцій доступні лише для вбудованих гаманців самого вендора, або клієнтська бібліотека без власного бекенду все одно залежить від пропрієтарного релея.',
-      whyOnboardingTitle: 'Чому TUWA має 0% за Онбординг',
+      whyOnboardingTitle: 'Чому TUWA має 0% за онбординг',
       whyOnboardingP1:
         'Дві з шести осей — Онбординг і Покриття мереж — грають на користь керованих платформ вбудованих гаманців та RPC. Це зроблено свідомо: порівняння, де TUWA перемагає на кожній осі, не допомогло б вам зробити чесний технічний вибір.',
       whyOnboardingP2:
@@ -744,7 +744,7 @@ export const uk: DocsHubLabels = {
       step1Title: '1. Ваш стек',
       copyShareLink: 'Скопіювати посилання',
       linkCopied: 'Посилання скопійовано',
-      tryInPlayground: 'Спробувати в Пісочниці',
+      tryInPlayground: 'Спробувати в пісочниці',
       copyPromptForAi: 'Скопіювати промпт для ШІ',
       promptCopied: 'Промпт скопійовано',
       promptTitle: 'Скопіювати стек як промпт для Claude Code, Cursor або іншого ШІ-агента',
@@ -781,7 +781,7 @@ export const uk: DocsHubLabels = {
       'Relay Quasar webhooks to localhost': 'Пересилати вебхуки Quasar на localhost',
     },
     guideTitles: {
-      'Full-Stack React App': 'Full-Stack React застосунок',
+      'Full-Stack React App': 'Full-stack React застосунок',
       'Transaction Tracking in React': 'Відстеження транзакцій у React',
       'Satellite Connect without React': 'Satellite Connect без React',
       'Pulsar trackers standalone': 'Автономні трекери Pulsar',
@@ -791,7 +791,7 @@ export const uk: DocsHubLabels = {
       'TUWA_AGENTS.md': 'TUWA_AGENTS.md',
       'Sovereign Account Abstraction (ERC-4337)': 'Некастодіальна абстракція акаунтів (ERC-4337)',
       'Why Web3 Tx State is Broken': 'Чому стан Web3-транзакцій зламаний',
-      'Self-Hosting': 'Self-Hosting (Community Edition)',
+      'Self-Hosting': 'Self-hosting (Community Edition)',
       Quasar: 'Quasar',
       'Choose Your Packages': 'Оберіть свої пакети',
     },
@@ -1026,7 +1026,7 @@ export const uk: DocsHubLabels = {
         passObjectsNote:
           'Передайте об’єкти з customization.tsx у провайдери та компоненти Nova, як показано в перших рядках файлу.',
         customizationFilesAria: 'Файли кастомізації',
-        openInConfigurator: 'Відкрити в Конфігураторі стеку',
+        openInConfigurator: 'Відкрити в конфігураторі стеку',
         openInStackblitz: 'Відкрити шаблон Vite у StackBlitz',
       },
     },
@@ -1237,7 +1237,7 @@ export const uk: DocsHubLabels = {
       },
       readyHeading: 'Готові спробувати?',
       startFromTemplate: 'Почати з шаблону',
-      fullStackGuide: 'Full-Stack посібник',
+      fullStackGuide: 'Full-stack посібник',
       compareTuwaWith: 'Порівняти TUWA з',
       radarAxesAria: 'Осі радара',
       favorsHostedOnboarding:
@@ -1299,7 +1299,7 @@ export const uk: DocsHubLabels = {
     playgroundExtra: {
       subnote:
         'Справжні сховища TUWA та компоненти Nova працюють у вашому браузері на симульованих гаманцях та симульованому блокчейні: нічого не підписується і не відправляється в реальну мережу.',
-      loadingAria: 'Завантаження Пісочниці',
+      loadingAria: 'Завантаження пісочниці',
       connectButtonGroup: 'Кнопка підключення',
       iconsGroup: 'Іконки',
       minimal: 'Мінімальна',
@@ -1318,7 +1318,7 @@ export const uk: DocsHubLabels = {
       cancel: 'Скасувати',
       otherDeviceShort: 'Інший пристрій',
       resetShort: 'Скинути',
-      resetTitle: 'Скинути Пісочницю: нова сесія з налаштуваннями за замовчуванням',
+      resetTitle: 'Скинути пісочницю: нова сесія з налаштуваннями за замовчуванням',
       setupButton: 'Налаштування',
       closeSetup: 'Закрити налаштування',
       scrollButton: 'Прокрутка',
@@ -1396,7 +1396,7 @@ export const uk: DocsHubLabels = {
       index: 'Огляд',
       'choose-packages': 'Оберіть свої пакети',
       'why-web3-transaction-state-is-broken': 'Чому стан Web3-транзакцій зламаний',
-      'full-stack-react': 'Full-Stack React застосунок',
+      'full-stack-react': 'Full-stack React застосунок',
       'react-transaction-tracking': 'Відстеження транзакцій у React',
       'multi-chain-auth-siwx-caip122': 'Мультичейн-автентифікація з SIWX',
       'erc-4337-sovereign-account-abstraction': 'Некастодіальна абстракція акаунтів (ERC-4337)',
@@ -1410,7 +1410,7 @@ export const uk: DocsHubLabels = {
       'rpc-and-chains': 'RPC та мережі',
       'quotas-and-limits': 'Квоти та ліміти',
       api: 'Довідник API',
-      'self-hosting': 'Self-Hosting (Community Edition)',
+      'self-hosting': 'Self-hosting (Community Edition)',
       'migrate-to-community': 'Перехід із Cloud на Community',
       policies: 'Політики TUWA',
     },
@@ -1478,7 +1478,7 @@ export const uk: DocsHubLabels = {
         {
           href: '/guides/full-stack-react',
           emoji: '🧱',
-          title: 'Створення Full-Stack React застосунку з TUWA SDK',
+          title: 'Створення full-stack React застосунку з TUWA SDK',
           description:
             'Застосунок Next.js на @tuwaio/sdk для EVM або Solana: підключення гаманців із модальними вікнами Nova Connect, вхід SIWX із серверними сесіями, стор транзакцій Pulsar із модальними вікнами та тостами Nova Transactions і Server Action із перевіркою авторизованого гаманця.',
           meta1Label: 'Пакети:',
@@ -1539,7 +1539,7 @@ export const uk: DocsHubLabels = {
           body: ' Фронтенди залишаються некастодіальними і не потребують закритих пропрієтарних WaaS-платформ. Клієнтські застосунки зберігають стійкий локальний стан і можуть підключати Quasar для міжпристроєвої індексації, доставки вебхуків та серверної оркестрації — як керовану хмару або як відкриту self-hosted Community Edition (Apache-2.0) — ніколи не беручи під контроль ключі користувачів.',
         },
         {
-          lead: 'Безголове (Headless) розділення відповідальності:',
+          lead: 'Безголове (headless) розділення відповідальності:',
           body: ' Базова бізнес-логіка живе у сховищах, не прив’язаних до фреймворку (satellite, pulsar), і низькорівневих протокольних адаптерах (orbit). Відображення живе у змінних UI-компонентах (nova). Зміни стилізації ніколи не загрожують роботі базових Web3-машин станів.',
         },
         {
@@ -1647,7 +1647,7 @@ export const uk: DocsHubLabels = {
         '🛡️ Деконструкція ERC-4337: некастодіальна абстракція акаунтів без WaaS',
       'step-by-step-guides': 'Покрокові інструкції',
       'track-transactions-in-react-with-pulsar': '🧭 Відстеження транзакцій у React з Pulsar',
-      'build-a-full-stack-react-app-with-the-tuwa-sdk': '🧱 Full-Stack React застосунок на базі TUWA SDK',
+      'build-a-full-stack-react-app-with-the-tuwa-sdk': '🧱 Full-stack React застосунок на базі TUWA SDK',
       'sync-transactions-to-quasar': '☁️ Синхронізація транзакцій із Quasar',
       'hand-a-siwx-sign-in-to-external-auth-with-jwt-and-jwks':
         '🔑 Передача входу SIWX у зовнішні системи через JWT та JWKS',
@@ -1788,7 +1788,7 @@ export const uk: DocsHubLabels = {
         },
         {
           href: '/guides/full-stack-react',
-          title: 'Full-Stack React застосунок',
+          title: 'Full-stack React застосунок',
           whatYouBuild:
             'Підключення гаманця, вхід через SIWX, відстеження транзакцій із Pulsar та синхронізація з Quasar в одному Next.js застосунку',
           layersUsed: 'SIWX, Satellite, Pulsar, Quasar, Nova, SDK',
@@ -1817,7 +1817,7 @@ export const uk: DocsHubLabels = {
       whereToStart: {
         newAppLead: 'Створюєте новий React dApp?',
         newAppBeforeLink: 'Почніть із посібника ',
-        newAppLink: 'Full-Stack React застосунок',
+        newAppLink: 'Full-stack React застосунок',
         newAppAfterLink: ' — він поєднує всі рівні в одному проєкті.',
         existingAppLead: 'Додаєте одну функцію до існуючого застосунку?',
         existingAppBeforeFirst: 'Оберіть спеціалізований посібник: ',
@@ -1967,7 +1967,7 @@ export const uk: DocsHubLabels = {
         'Кожна нова організація у Quasar Cloud отримує 1 000 безкоштовних одиниць квоти й може купити більше, коли їх пропонує розділ «Оплата» в панелі керування. Функції, ліміти та безкоштовні одиниці можуть змінюватися. Community Edition не містить входу через SIWX, passkeys, транзакційних листів і білінгу. Щоб перенести організацію з Quasar Cloud на власний сервер разом із ключами та історією, див. ',
       editionsMigrateLink: 'Перехід із Quasar Cloud на Community',
       editionsNotePart2: '; щоб розгорнути вузол з нуля — ',
-      editionsSelfHostLink: 'Self-Hosting',
+      editionsSelfHostLink: 'Self-hosting',
       whichPathHeading: 'Який шлях підходить вашому стеку',
       whichPaths: {
         serverlessLead: 'Serverless або edge-бекенди (Vercel, Cloudflare Workers):',
@@ -1987,7 +1987,7 @@ export const uk: DocsHubLabels = {
         syncPrefix: 'Синхронізуйте транзакції вашого React-застосунку: ',
         syncLink1: 'Посібник із синхронізації транзакцій Quasar',
         syncMiddle: ', або повний приклад у посібнику ',
-        syncLink2: 'Full-Stack React застосунок',
+        syncLink2: 'Full-stack React застосунок',
         webhooksPrefix: 'Приймайте вебхуки, зокрема на localhost: ',
         webhooksLink: 'Вебхуки',
         apiPrefix: 'Перегляньте ендпоінти у ',

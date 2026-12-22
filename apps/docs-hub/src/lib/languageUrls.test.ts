@@ -127,7 +127,7 @@ describe('language in the URL', () => {
     const english = { title: 'Webhooks', description: 'English' };
     expect(languageTexts('/comparisons', 'uk', english).title).toContain('порівняно');
     expect(languageTexts('/guides/full-stack-react', 'uk', english)).toEqual({
-      title: 'Full-Stack React застосунок',
+      title: 'Full-stack React застосунок',
       description: expect.stringContaining('Повна інтеграція'),
     });
     expect(languageTexts('/guides/nothing-like-this', 'uk', english)).toEqual(english);

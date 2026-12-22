@@ -70,7 +70,7 @@ export function Erc4337Localized({ locale }: { locale: Locale }) {
   if (locale === 'uk') {
     return (
       <>
-        <H1>Деконструкція ERC-4337: Некастодіальна абстракція акаунтів без WaaS</H1>
+        <H1>Деконструкція ERC-4337: некастодіальна абстракція акаунтів без WaaS</H1>
         <P>
           Технологія Account Abstraction (ERC-4337) кардинально покращує користувацький досвід Web3, усуваючи
           необхідність зберігати сид-фрази, підтримуючи спонсорство газу (Paymaster) та пакетні транзакції (Batched
@@ -424,7 +424,7 @@ export function Erc4337Localized({ locale }: { locale: Locale }) {
             <A href="https://orbit.docs.tuwa.io/">Документація Orbit EVM</A>: хелпери EntryPoint v0.7 та Solady.
           </Li>
           <Li>
-            <A href="/guides/full-stack-react">Full-Stack React застосунок</A>: інтеграція з UI Nova.
+            <A href="/guides/full-stack-react">Full-stack React застосунок</A>: інтеграція з UI Nova.
           </Li>
         </Ul>
       </>

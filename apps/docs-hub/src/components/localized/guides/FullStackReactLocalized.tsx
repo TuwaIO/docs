@@ -27,7 +27,7 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
   if (locale === 'uk') {
     return (
       <>
-        <H1>Створення Full-Stack React застосунку на базі TUWA SDK</H1>
+        <H1>Створення full-stack React застосунку на базі TUWA SDK</H1>
         <P>
           Цей посібник крок за кроком описує створення Next.js додатку на базі{' '}
           <A href="https://sdk.docs.tuwa.io/">TUWA SDK</A>. За підсумком ви отримаєте:

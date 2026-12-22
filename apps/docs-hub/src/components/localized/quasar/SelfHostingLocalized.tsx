@@ -23,7 +23,7 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
   if (locale === 'uk') {
     return (
       <>
-        <H1>Self-Hosting (Власне розміщення)</H1>
+        <H1>Self-hosting (власне розміщення)</H1>
         <P>
           <strong>Quasar Community Edition</strong> — це версія Quasar під ліцензією Apache-2.0, опублікована в{' '}
           <A href="https://github.com/TuwaIO/quasar-community">TuwaIO/quasar-community</A> з Docker-образами на GHCR.

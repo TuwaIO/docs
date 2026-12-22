@@ -23,6 +23,7 @@ import {
   loadNextraSlugger,
 } from '../../../../packages/docs-ui/src/translationCheck';
 import { en, uk, zhCN } from '../i18n';
+import countryTitles from '../i18n/uk/countries/_meta';
 
 // The project documentation sites (Orbit, SIWX, Satellite Connect, Pulsar, SDK) are in English, Ukrainian and
 // Simplified Chinese (owner decision 2026-10-28): the hub model (one URL, the language kept in `tuwa-locale`), with the
@@ -175,6 +176,49 @@ describe('the interface texts of the documentation sites', () => {
     expect(sources.length).toBeGreaterThan(200);
     const translated = sources.filter((file) => readFileSync(join(root, file), 'utf8').includes('社区版'));
     expect(translated).toEqual([]);
+  });
+
+  // A Ukrainian title has one capital letter, that of its first word: names keep their own, a common word never takes the
+  // capital it has in an English title, nor one after a colon or a bracket
+  it('write a Ukrainian title as a Ukrainian sentence', () => {
+    const root = resolve(__dirname, '..');
+    const pages = readdirSync(join(root, 'components/localized'), { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.tsx'))
+      .map((file) => readFileSync(join(root, 'components/localized', file), 'utf8'));
+    const pageTitles = pages.flatMap((source) =>
+      [...source.matchAll(/<H1>([^<]*[а-яіїєґ][^<]*)<\/H1>/g)].map(([, title]) => title!),
+    );
+    expect(pageTitles.length).toBeGreaterThan(10);
+    // The names of countries keep all their capitals
+    const countries = Object.values<unknown>(countryTitles);
+    const textsOf = (value: unknown, key = ''): [key: string, text: string][] =>
+      typeof value === 'string'
+        ? [[key, value]]
+        : Object.entries(value ?? {}).flatMap(([name, inner]) => textsOf(inner, name));
+    const texts = [...textsOf(uk), ...textsOf(docsLabels.uk)];
+    const titles = [
+      ...pageTitles,
+      ...texts.filter(([key]) => /title|label|aria|^[a-z]+(?:-[a-z]+)+$/i.test(key)).map(([, title]) => title),
+    ].filter((title) => !countries.includes(title) && !title.endsWith('.'));
+    expect(titles.length).toBeGreaterThan(200);
+    // A numbered part has a title of its own after its number
+    const part = /^(?:\d+\. |(?:[\d.]+ )?(?:Крок|Етап|Збій|Частина|Варіант|Опція) \S+(?: —)? )/;
+    const wrong = titles.filter((title) => {
+      const [, ...rest] = title
+        .replace(/^[^\p{L}\d]+/u, '')
+        .replace(part, '')
+        .split(' ');
+      return rest.some((word) => /^[(«]?[А-ЯІЇЄҐ][а-яіїєґ]/.test(word));
+    });
+    expect(wrong).toEqual([]);
+
+    const everywhere = [
+      ...texts.map(([, text]) => text),
+      ...pages.flatMap((source) => source.split('\n').filter((line) => /[а-яіїєґ]/.test(line))),
+    ];
+    const capitals =
+      /.{0,30}(?:Full-Stack|Self-Host|Open-Source|Local-First|[а-яіїєґ] (?:Пісочниц|Конфігуратор)).{0,30}/g;
+    expect(everywhere.flatMap((text) => text.match(capitals) ?? [])).toEqual([]);
   });
 
   // 自托管 is said of a wallet whose keys the person keeps; a node of one's own is 自部署, as everywhere in these docs

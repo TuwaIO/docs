@@ -60,7 +60,7 @@ export function SiwxJwtLocalized({ locale }: { locale: Locale }) {
         <H2 id="before-you-start">Перед початком</H2>
         <Ul>
           <Li>
-            <strong>Додаток з посібника Full-Stack React</strong>, з маршрутами SIWX та файлом{' '}
+            <strong>Додаток з посібника Full-stack React</strong>, з маршрутами SIWX та файлом{' '}
             <Code>src/lib/authStores.ts</Code>.
           </Li>
           <Li>
@@ -245,7 +245,7 @@ export function SiwxJwtLocalized({ locale }: { locale: Locale }) {
             <A href="/guides/siwx-supabase">Supabase RLS із SIWX</A>
           </Li>
           <Li>
-            <A href="/guides/full-stack-react">Full-Stack React застосунок</A>
+            <A href="/guides/full-stack-react">Full-stack React застосунок</A>
           </Li>
         </Ul>
       </>

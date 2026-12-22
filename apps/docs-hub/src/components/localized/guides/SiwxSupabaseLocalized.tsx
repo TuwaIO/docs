@@ -88,7 +88,7 @@ export function SiwxSupabaseLocalized({ locale }: { locale: Locale }) {
         <H2 id="before-you-start">Перед початком</H2>
         <Ul>
           <Li>
-            <strong>Додаток з посібника Full-Stack React</strong>, з маршрутами SIWX та{' '}
+            <strong>Додаток з посібника Full-stack React</strong>, з маршрутами SIWX та{' '}
             <Code>src/lib/authStores.ts</Code>.
           </Li>
           <Li>

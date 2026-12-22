@@ -400,7 +400,7 @@ export function MultiChainAuthLocalized({ locale }: { locale: Locale }) {
             SIWX із машиною станів Pulsar.
           </Li>
           <Li>
-            <A href="/guides/full-stack-react">Full-Stack React на TUWA SDK</A>: побудова повноцінного Next.js
+            <A href="/guides/full-stack-react">Full-stack React на TUWA SDK</A>: побудова повноцінного Next.js
             застосунку.
           </Li>
         </Ul>

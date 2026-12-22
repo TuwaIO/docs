@@ -22,7 +22,7 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
   if (locale === 'uk') {
     return (
       <>
-        <H1>Синхронізація транзакцій із Quasar Cloud або Self-Hosted нодою</H1>
+        <H1>Синхронізація транзакцій із Quasar Cloud або self-hosted нодою</H1>
         <P>
           Цей посібник демонструє, як підключити хмарний або self-hosted індексатор <strong>Quasar</strong> до вашого
           Next.js застосунку. Завдяки Quasar транзакції користувача синхронізуються між усіма пристроями, відстежуються
@@ -34,7 +34,7 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
         <H2 id="before-you-start">Перед початком</H2>
         <Ul>
           <Li>
-            <strong>Застосунок із посібника Full-Stack React</strong>, налаштований із маршрутами SIWX та сховищем
+            <strong>Застосунок із посібника Full-stack React</strong>, налаштований із маршрутами SIWX та сховищем
             сесій. Браузер ніколи не бачить секретний ключ Quasar: запити надсилаються через безпечні Server Actions.
           </Li>
           <Li>
@@ -140,7 +140,7 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
             <A href="/quasar/quotas-and-limits">Квоти та ліміти</A>: правила витрат та оптимізація запитів.
           </Li>
           <Li>
-            <A href="/quasar/self-hosting">Self-Hosting Quasar</A>: запуск власної ноди в Docker.
+            <A href="/quasar/self-hosting">Self-hosting Quasar</A>: запуск власної ноди в Docker.
           </Li>
         </Ul>
       </>
