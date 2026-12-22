@@ -10,7 +10,7 @@ import { ORGANIZATION, SITE_URL, WEBSITE_ID, withPageMetadata } from '../../../.
 const ROUTE = '/payments';
 const TITLE = 'Quasar Payments Docs: Invoices, Checkout, SDK and Webhooks';
 const DESCRIPTION =
-  'How a payment works in Quasar Payments and where to start: the payment link and the Nova Payments component for the buyer, the SDK and webhooks for your server.';
+  'How a payment works in Quasar Payments and where to start: payment link, Nova Payments component, server SDK and webhooks. Docs only, not live in production.';
 
 export const metadata: Metadata = withPageMetadata({ title: TITLE, description: DESCRIPTION }, ROUTE);
 

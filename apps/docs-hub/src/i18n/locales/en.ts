@@ -1817,7 +1817,7 @@ export const en: DocsHubLabels = {
       introPart1:
         'Quasar is the backend of TUWA (Stage 3, "Backend & Sync"). Pulsar tracks a transaction in the browser while the tab is open; Quasar tracks the same transaction on a server until it reaches a final status, keeps the history of your app for every device, and notifies your backend with signed webhooks. Your server talks to it with ',
       introPart2: '.',
-      paymentsPart1: 'The docs of Quasar Payments (invoices, checkout, refunds) start on the ',
+      paymentsPart1: 'The docs for Quasar Payments (invoices, checkout, refunds) start on the ',
       paymentsPart2: ' page.',
       howFitsHeading: '🔄 How Quasar Fits In',
       howFitsIntro:

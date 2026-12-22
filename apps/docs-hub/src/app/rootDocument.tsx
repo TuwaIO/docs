@@ -13,7 +13,7 @@ import { Providers } from './providers';
 /** The main page in the tab, in search results and in the previews of links to it. */
 const TITLE = `${SITE_NAME}: Quasar Payments and packages for EVM and Solana`;
 const DESCRIPTION =
-  'Documentation of Quasar Payments and of the TUWA packages: SIWX, Orbit, Satellite, Pulsar, Nova, Quasar (managed cloud or self-hosted Community Edition) and the TUWA SDK.';
+  'Documentation for Quasar Payments, the Quasar backend (cloud or self-hosted Community Edition) and TUWA packages: SIWX, Orbit, Satellite, Pulsar, Nova and the TUWA SDK.';
 
 /** The metadata of the whole site. */
 export const rootMetadata: Metadata = {

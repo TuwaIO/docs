@@ -61,6 +61,8 @@ const partOf = (html: string, id: string) => {
 };
 
 const REFERENCE = 'https://payments.docs.tuwa.io/';
+/** What the notice of the page says in every language, and what goes with it on the day Payments is live. */
+const NOT_LIVE = { en: 'not live in production', uk: 'у продакшні ще не працює', 'zh-CN': '尚未在生产环境上线' };
 
 describe('the Payments page', () => {
   it('stands on the frame of the main page, and the footer takes the sides of that frame', () => {
@@ -100,10 +102,7 @@ describe('the Payments page', () => {
 
   it.each(LANGUAGES)('says under its title that Payments is not live yet: %s', (locale) => {
     const header = render(locale).split('</header>')[0]!;
-    const notice = { en: 'not live in production', uk: 'у продакшні ще не працює', 'zh-CN': '尚未在生产环境上线' }[
-      locale
-    ];
-    expect(header.slice(header.indexOf('<aside>'))).toContain(notice);
+    expect(header.slice(header.indexOf('<aside>'))).toContain(NOT_LIVE[locale]);
   });
 
   it.each(LANGUAGES)('leads from its title to the reference and to the API: %s', (locale, labels, prefix) => {
@@ -245,6 +244,8 @@ describe('the address of the Payments page', () => {
       titles.add(metadata.title);
       expect(metadata.title).toContain('Quasar Payments');
       expect(metadata.description).toContain('Quasar Payments');
+      // A search result and the preview of a link are read without the page and its notice
+      expect(metadata.description).toContain(NOT_LIVE[locale]);
       // A search result cuts a longer title or description off
       expect((metadata.title as string).length).toBeLessThanOrEqual(65);
       expect(metadata.description!.length).toBeLessThanOrEqual(170);
