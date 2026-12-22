@@ -56,6 +56,22 @@ describe('Quasar organization export and self-hosting docs', () => {
     expect(migrateLocalized).toContain('每天最多 3 次');
   });
 
+  // The sentence is the same in every language: what TUWA has to do with a node somebody runs, and the one exception
+  it('says that TUWA neither runs a node of somebody else nor reaches it, but under a contract', () => {
+    expect(normalizeWhitespace(selfHostingMdx)).toContain(
+      'TUWA does not run your node and has no access to it, unless you hire TUWA to work on it under a separate contract. The node sends no data to TUWA.',
+    );
+    const localized = normalizeWhitespace(
+      readFileSync(resolve(srcDir, 'components/localized/quasar/SelfHostingLocalized.tsx'), 'utf8'),
+    );
+    expect(localized).toContain(
+      'TUWA не експлуатує вашу ноду й не має до неї доступу, хіба що ви замовите в TUWA роботи з нею за окремим договором. Нода не надсилає TUWA жодних даних.',
+    );
+    expect(localized).toContain(
+      'TUWA 不运行您的节点，也无法访问它，除非您另行签订合同，委托 TUWA 为该节点提供服务。节点不会向 TUWA 发送任何数据。',
+    );
+  });
+
   it('keeps the pending lawyer review note in self-hosting.mdx intact', () => {
     expect(selfHostingMdx).toContain('_A lawyer has not yet reviewed this section._');
   });
