@@ -171,6 +171,11 @@ function QuasarIndexLocalized({ labels }: { labels: DocsHubLabels['nextra']['qua
         </A>
         {labels.introPart2}
       </P>
+      <P>
+        {labels.paymentsPart1}
+        <A href="/payments">Payments</A>
+        {labels.paymentsPart2}
+      </P>
       <Hr />
       <H2>{labels.howFitsHeading}</H2>
       <P>{labels.howFitsIntro}</P>

@@ -19,11 +19,10 @@ const anchors = new Map(
     new Set([...read(file).matchAll(/^#{1,6} .*\[#([^\]]+)\] *$/gm)].map(([, id]) => id)),
   ]),
 );
-const links = [...files(content, /\.mdx?$/), ...files(path.join(src, 'components/localized'), /\.tsx$/)].flatMap(
-  (file) =>
-    [...read(file).matchAll(/["'(](\/(?:quasar|guides|countries)[a-z0-9/-]*)#([a-z0-9-]+)["')]/g)].map(
-      ([, page, anchor]) => ({ from: path.relative(src, file), page: page!, anchor: anchor! }),
-    ),
+const links = [...files(content, /\.mdx?$/), ...files(path.join(src, 'components'), /\.tsx$/)].flatMap((file) =>
+  [...read(file).matchAll(/["'(](\/(?:quasar|guides|countries)[a-z0-9/-]*)#([a-z0-9-]+)["')]/g)].map(
+    ([, page, anchor]) => ({ from: path.relative(src, file), page: page!, anchor: anchor! }),
+  ),
 );
 
 describe('a link to a section of another page', () => {

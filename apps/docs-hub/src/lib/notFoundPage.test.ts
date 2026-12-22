@@ -53,14 +53,50 @@ describe('the 404 page', () => {
     expect(source).toContain('useSyncExternalStore(noSubscription, readPath, noPath)');
   });
 
-  it('leads to the sections of the hub in the language of the reader', () => {
-    const sections = ['/guides', '/quasar', '/configurator', '/playground', '/comparisons', '/policies'];
-    const cells = (page: string) =>
-      [...page.matchAll(/<li class="border-b[^"]*"><a[^>]* href="([^"]+)"/g)].map((match) => match[1]);
-    expect(cells(markup)).toEqual(sections);
-    expect(cells(render('uk'))).toEqual(sections.map((href) => `/uk${href}`));
+  const cells = (page: string) =>
+    [...page.matchAll(/<li class="([^"]*border-b[^"]*)"><a[^>]* href="([^"]+)"/g)].map(([, classes, href]) => ({
+      classes: classes!.split(' '),
+      href,
+    }));
+
+  it('leads to the sections of the hub in the language of the reader, Payments first', () => {
+    const sections = ['/payments', '/guides', '/quasar', '/configurator', '/playground', '/comparisons', '/policies'];
+    expect(cells(markup).map(({ href }) => href)).toEqual(sections);
+    expect(cells(render('uk')).map(({ href }) => href)).toEqual(sections.map((href) => `/uk${href}`));
     expect(render('uk')).toContain(`${uk.notFound.heading}</h1>`);
     expect(markup).toContain(`href="/"`);
+  });
+
+  it('says in every language what each section holds', () => {
+    for (const locale of ['en', 'uk', 'zh-CN'] as const) {
+      const list = render(locale).match(/<ul class="[^"]*"><li class="[^"]*border-b.*?<\/ul>/)![0];
+      const texts = list
+        .split('<li')
+        .slice(1)
+        .map((cell) => cell.match(/<span class="text-sm[^"]*">([^<]*)<\/span>/)?.[1]);
+      expect(texts, locale).toHaveLength(7);
+      for (const text of texts) expect(text?.length, `${locale}: ${texts.join(' | ')}`).toBeGreaterThan(8);
+      expect(new Set(texts).size, locale).toBe(7);
+    }
+  });
+
+  // Seven cells in rows of two or three would leave one alone beside an empty place: the first one takes a row
+  it('fills every row of its cells, with a line between two cells and none at the side of the frame', () => {
+    const list = markup.match(/<ul class="([^"]*)"><li class="[^"]*border-b/)![1]!.split(' ');
+    for (const [columns, width] of [
+      [2, 'sm:max-lg'],
+      [3, 'lg'],
+    ] as const) {
+      expect(list).toContain(`${width === 'lg' ? 'lg' : 'sm'}:grid-cols-${columns}`);
+      let place = 0;
+      for (const { classes, href } of cells(markup)) {
+        const span = classes.includes(`${width}:col-span-${columns}`) ? columns : 1;
+        place = (place % columns) + span;
+        expect(place, `${href} at ${width}`).toBeLessThanOrEqual(columns);
+        expect(classes.includes(`${width}:border-r`), `${href} at ${width}`).toBe(place < columns);
+      }
+      expect(place, `the last row at ${width}`).toBe(columns);
+    }
   });
 
   it('links the reference site of every project that has one, in a new tab', () => {

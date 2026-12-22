@@ -28,7 +28,7 @@ describe('Payments-first home card on the docs hub', () => {
     expect(boardIndex).toBeLessThan(ledgersIndex);
   });
 
-  it('renders "Set up Payments" leading to the Payments docs section in EN, UK, and ZH-CN', () => {
+  it('renders "Set up Payments" leading to the Payments page in EN, UK, and ZH-CN', () => {
     const visibleText = (html: string) =>
       html
         .replace(/<[^>]+>/g, ' ')
@@ -39,7 +39,7 @@ describe('Payments-first home card on the docs hub', () => {
       createElement(I18nProvider, { initialLocale: 'en', children: createElement(PaymentsStartCard) }),
     );
     expect(enHtml).toContain('Set up Payments');
-    expect(enHtml).toContain('href="/quasar"');
+    expect(enHtml).toContain('href="/payments"');
     expect(visibleText(enHtml)).not.toMatch(BANNED_PAYMENTS_WORDING);
     expect(visibleText(enHtml)).not.toMatch(BANNED_SLOP);
 
@@ -47,7 +47,7 @@ describe('Payments-first home card on the docs hub', () => {
       createElement(I18nProvider, { initialLocale: 'uk', children: createElement(PaymentsStartCard) }),
     );
     expect(ukHtml).toContain(uk.home.paymentsCard.title);
-    expect(ukHtml).toContain('href="/uk/quasar"');
+    expect(ukHtml).toContain('href="/uk/payments"');
     expect(visibleText(ukHtml)).not.toMatch(BANNED_UK_WORDS);
     expect(visibleText(ukHtml)).not.toContain('!');
 
@@ -55,7 +55,7 @@ describe('Payments-first home card on the docs hub', () => {
       createElement(I18nProvider, { initialLocale: 'zh-CN', children: createElement(PaymentsStartCard) }),
     );
     expect(zhHtml).toContain(zhCN.home.paymentsCard.title);
-    expect(zhHtml).toContain('href="/zh-CN/quasar"');
+    expect(zhHtml).toContain('href="/zh-CN/payments"');
     expect(visibleText(zhHtml)).not.toContain('!');
   });
 

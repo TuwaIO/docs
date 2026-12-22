@@ -64,7 +64,7 @@ export function PaymentsStartCard() {
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-3 lg:flex-col lg:items-stretch">
-          <Link href="/quasar" className={`${buttonClassName} justify-center ${primaryButtonClassName}`}>
+          <Link href="/payments" className={`${buttonClassName} justify-center ${primaryButtonClassName}`}>
             {card.primaryCta}
             <PixelArt
               art={ARROW_RIGHT}

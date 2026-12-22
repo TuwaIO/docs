@@ -151,6 +151,7 @@ apps/docs-hub/
 │   │   ├── (home)/
 │   │   │   ├── layout.tsx           # Header + Footer shell of the main screen
 │   │   │   ├── page.tsx             # Main screen: hero, timeline, quick start
+│   │   │   ├── payments/page.tsx    # Quasar Payments: how a payment goes, the ways to start, what to read next
 │   │   │   ├── comparisons/page.tsx # TUWA against eight products, with the radar
 │   │   │   ├── configurator/page.tsx # Stack Configurator
 │   │   │   └── playground/page.tsx  # Interactive Web3 Playground
@@ -183,6 +184,7 @@ apps/docs-hub/
 │   │   ├── PackageDialog.tsx        # Details of an npm package (Dialog of @tuwaio/nova-core)
 │   │   ├── PackagePreview.tsx       # Hover preview of an npm package
 │   │   ├── PageBackground.tsx       # Paper with Nova's scanlines under the hub pages
+│   │   ├── PaymentsContent.tsx      # Content of /payments
 │   │   ├── playground/              # Studio: controls, stage, inspector; nova/: copyable Nova customization
 │   │   ├── QuickStartSection.tsx    # Cosmos Playground CLI quick start, compact Stack Configurator
 │   │   ├── QuasarApiReference.tsx   # Scalar reference of the Quasar API (client only, not in the barrel)

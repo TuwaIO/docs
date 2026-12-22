@@ -12,12 +12,12 @@ import { Footer } from './Footer';
 import { Header } from './Header';
 
 /** The pages whose column has the frame of the main page: under them the footer takes the sides of that frame. */
-const FRAMED_PAGES = ['/', '/comparisons', '/configurator', '/policies', '/playground'];
+const FRAMED_PAGES = ['/', '/payments', '/comparisons', '/configurator', '/policies', '/playground'];
 
 /**
- * The frame of the React pages of the Docs Hub (the main page, comparisons, configurator, playground, policies and the
- * 404 page): a link past the header to the content, first for the keyboard, the fixed header with the logo, the content
- * under the header and the footer; the links to anchors of the page scroll smoothly (`SmoothAnchors`) and the pixels
+ * The frame of the React pages of the Docs Hub (the main page, Payments, comparisons, configurator, playground, policies
+ * and the 404 page): a link past the header to the content, first for the keyboard, the fixed header with the logo, the
+ * content under the header and the footer; the links to anchors of the page scroll smoothly (`SmoothAnchors`) and the pixels
  * of the logo tremble under the pointer (`LogoMotion`). Under a page
  * whose column has the frame of the main page, in every language, the footer takes the sides of that frame (`framed`).
  *

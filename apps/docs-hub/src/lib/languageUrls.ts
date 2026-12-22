@@ -1,6 +1,15 @@
 import { DEFAULT_LOCALE, localizedPath, type TuwaLocale } from '@tuwaio/docs-ui/locale';
 
-const SECTIONS = ['/guides', '/quasar', '/countries', '/comparisons', '/configurator', '/playground', '/policies'];
+const SECTIONS = [
+  '/payments',
+  '/guides',
+  '/quasar',
+  '/countries',
+  '/comparisons',
+  '/configurator',
+  '/playground',
+  '/policies',
+];
 
 /**
  * Whether a route of the hub has its translations at their own URLs (`/uk/quasar/webhooks`): every page does, not the files next

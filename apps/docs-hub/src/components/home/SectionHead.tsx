@@ -49,18 +49,31 @@ export function CrossMark({ x, y }: { x: 'left' | 'right'; y: 'top' | 'bottom' }
  * @param props.number - The number of the section, from 1.
  * @param props.name - The name of the section.
  * @param props.meta - The parts of what the section holds, set apart by dots.
+ * @param props.titleId - The id of the name in a section with no other title: the name is then its heading (`h2`) and
+ * names it (`aria-labelledby`). Without it the name is a line of text over the title of the section.
  * @returns The bar.
  */
-export function SectionBar({ number, name, meta }: { number: number; name: ReactNode; meta: ReactNode[] }) {
+export function SectionBar({
+  number,
+  name,
+  meta,
+  titleId,
+}: {
+  number: number;
+  name: ReactNode;
+  meta: ReactNode[];
+  titleId?: string;
+}) {
+  const Name = titleId ? 'h2' : 'p';
   return (
     <div
       className={`sticky top-[56px] z-30 flex min-h-12 flex-wrap items-center justify-between gap-x-6 gap-y-1.5 border-y border-[var(--tuwa-border-primary)] tuwa-docs-glass tuwa-docs-scan py-3 font-mono text-xs uppercase leading-[1.3] tracking-[0.12em] ${homeBleedClassName}`}
     >
       <CrossMark x="left" y="top" />
       <CrossMark x="right" y="top" />
-      <p className="m-0 font-medium text-[var(--tuwa-text-primary)]">
+      <Name id={titleId} className="m-0 font-medium text-[var(--tuwa-text-primary)]">
         <span className="text-[var(--tuwa-text-secondary)]">{String(number).padStart(2, '0')} /</span> {name}
-      </p>
+      </Name>
       <p className="m-0 text-[var(--tuwa-text-secondary)]">
         {meta.map((part, index) => (
           <span key={index}>

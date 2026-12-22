@@ -975,6 +975,57 @@ export const zhCN: DocsHubLabels = {
       },
     },
   },
+  payments: {
+    kicker: 'Quasar Payments · EVM 与 Solana',
+    title: 'Payments',
+    lead: '您开具发票，买方用自己的钱包付款，Quasar 在链上核验这笔付款。资金从买方的钱包直达您的钱包。',
+    reference: '结账与 SDK 参考',
+    api: 'API 参考',
+    bars: {
+      steps: '付款流程',
+      start: '从哪里开始',
+      next: '继续阅读',
+    },
+    meta: {
+      steps: '4 个步骤',
+      parts: '4 个部分',
+      pages: '4 个页面',
+    },
+    steps: {
+      invoice: { name: '发票', text: '您的服务器通过 API 开具发票，并获得付款链接和结账令牌。' },
+      checkout: { name: '结账', text: '买方用自己的钱包付款：在收银页上，或在您的应用内。' },
+      check: { name: '链上核验', text: 'Quasar 在链上核验金额、资产和收款方，然后将发票标记为已付款。' },
+      receipt: { name: '收据与退款', text: 'Quasar 为买方开具收据，退款由您从自己的钱包发出。' },
+    },
+    groups: {
+      buyer: { name: '买方在哪里付款', note: '选择其一，也可以两种都用。' },
+      server: { name: '您的服务器做什么', note: '两种方式相同。' },
+    },
+    entries: {
+      link: {
+        name: '付款链接',
+        text: '把链接发给买方，买方在 Quasar 收银页付款，您无需自建结账界面。',
+        action: '发票 API',
+      },
+      component: {
+        name: 'Nova Payments 组件',
+        text: '在您的应用内使用 React 结账组件：弹窗、页面内嵌或独立页面。',
+        action: '组件文档',
+      },
+      sdk: {
+        name: '服务器 SDK',
+        text: '开具和读取发票，发起退款。它使用应用的密钥，因此只能在服务器上运行。',
+        action: 'SDK 文档',
+      },
+      webhooks: {
+        name: 'Webhook',
+        text: '发票已付款、已过期或已退款时，Quasar 会通知您的服务器。请先验证签名，收到 invoice.paid 后再发货。',
+        action: '付款事件',
+      },
+    },
+    quota: 'Payments 的配额',
+    countries: '国家和地区',
+  },
   policies: {
     badge: '法律与安全合规',
     title: '法律与安全政策',
@@ -1023,6 +1074,10 @@ export const zhCN: DocsHubLabels = {
     packageRefHeading: '正在查找某个软件包的 API 手册？',
     packageRefDescription: '每个 TUWA 核心库均托管有独立的 API 参考文档站点：',
     destinations: {
+      '/payments': {
+        title: 'Payments',
+        description: 'Quasar Payments 的发票、结账界面、服务器 SDK 与 Webhook。',
+      },
       '/': {
         title: '主屏幕',
         description: '探索 TUWA 五阶段生态架构与所有开源 npm 软件包。',
@@ -1700,6 +1755,8 @@ export const zhCN: DocsHubLabels = {
       introPart1:
         ' 是 TUWA 生态的服务端引擎（第 3 阶段，“服务端与状态同步”）。Pulsar 在浏览器标签页打开期间追踪交易；Quasar 则在服务器上持续追踪同一笔交易直至到达最终状态，为每个设备维护应用历史记录，并通过签名 Webhook 通知您的后端。您的服务器通过 ',
       introPart2: ' 与其通信。',
+      paymentsPart1: 'Quasar Payments（发票、结账、退款）的文档从 ',
+      paymentsPart2: ' 页面开始。',
       howFitsHeading: '🔄 Quasar 在架构中的位置',
       howFitsIntro:
         'Quasar 同时支持来自浏览器的钱包签名交易（充值、兑换、合约调用）和来自您后端的服务端签名交易（提现、自动化派奖、服务端中继），无需依赖浏览器的 localStorage 存储。',

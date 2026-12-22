@@ -129,6 +129,9 @@ export interface NextraSectionLabels {
     title: string;
     introPart1: string;
     introPart2: string;
+    /** The line that leads to `/payments`, around the link named after the page */
+    paymentsPart1: string;
+    paymentsPart2: string;
     howFitsHeading: string;
     howFitsIntro: string;
     bullets: {
@@ -613,6 +616,27 @@ export interface DocsHubLabels {
         openInStackblitz: string;
       };
     };
+  };
+  payments: {
+    kicker: string;
+    title: string;
+    lead: string;
+    /** The reference of the checkout and the SDK: a button under the title and the first row of "Read next" */
+    reference: string;
+    /** The reference of the API of Quasar: the second button and the second row */
+    api: string;
+    /** The names of the three parts of the page, on their bars */
+    bars: { steps: string; start: string; next: string };
+    /** What each part holds, on the right of its bar; each begins with how many */
+    meta: { steps: string; parts: string; pages: string };
+    /** How a payment goes, in the order of the page */
+    steps: Record<'invoice' | 'checkout' | 'check' | 'receipt', { name: string; text: string }>;
+    /** The ways to start, by who takes part: the buyer, who pays, and the server of the merchant */
+    groups: Record<'buyer' | 'server', { name: string; note: string }>;
+    entries: Record<'link' | 'component' | 'sdk' | 'webhooks', { name: string; text: string; action: string }>;
+    /** The rows of "Read next" after the two references */
+    quota: string;
+    countries: string;
   };
   policies: {
     badge: string;

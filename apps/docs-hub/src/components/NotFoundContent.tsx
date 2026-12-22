@@ -24,7 +24,24 @@ import {
 } from './home/homeLayout';
 import { CrossMark, Kicker } from './home/SectionHead';
 
-const destinationHrefs = ['/guides', '/quasar', '/configurator', '/playground', '/comparisons', '/policies'] as const;
+const destinationHrefs = [
+  '/payments',
+  '/guides',
+  '/quasar',
+  '/configurator',
+  '/playground',
+  '/comparisons',
+  '/policies',
+] as const;
+
+/**
+ * The place of a section among the cells: seven of them would leave one alone in the last row, so the first one takes a
+ * row of its own and the others stand two by two, then three in a row, with a line to the right of all but the last.
+ */
+const cellClassName = (index: number) =>
+  index === 0
+    ? 'sm:max-lg:col-span-2 lg:col-span-3'
+    : `${index % 2 === 1 ? 'sm:max-lg:border-r' : ''} ${index % 3 === 0 ? '' : 'lg:border-r'}`;
 
 // The reference sites of the projects (absolute URLs only; Quasar lives in this hub)
 const projectSites = productsInOrder()
@@ -133,16 +150,13 @@ export function NotFoundContent() {
             {t.ui.notFoundExtra.hubSectionsHeading}
           </h2>
           <ul className="m-0 grid list-none grid-cols-1 p-0 sm:grid-cols-2 lg:grid-cols-3">
-            {destinationHrefs.map((href) => {
+            {destinationHrefs.map((href, index) => {
               const destination =
                 href === '/policies'
                   ? { title: t.ui.notFoundExtra.policiesTitle, description: t.ui.notFoundExtra.policiesDescription }
                   : t.notFound.destinations[href];
               return (
-                <li
-                  key={href}
-                  className={`border-b sm:max-lg:odd:border-r lg:border-r lg:[&:nth-child(3n)]:border-r-0 ${lineClassName}`}
-                >
+                <li key={href} className={`border-b ${lineClassName} ${cellClassName(index)}`}>
                   <Link
                     href={href}
                     className="group flex h-full flex-col gap-2 px-4 py-6 transition-colors hover:bg-[color-mix(in_srgb,var(--tuwa-text-primary)_3.5%,transparent)] md:px-8 xl:px-12 min-[100rem]:px-14"

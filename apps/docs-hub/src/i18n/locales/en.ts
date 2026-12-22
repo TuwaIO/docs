@@ -999,6 +999,66 @@ export const en: DocsHubLabels = {
       },
     },
   },
+  payments: {
+    kicker: 'Quasar Payments · EVM & Solana',
+    title: 'Payments',
+    lead: 'You issue an invoice, the buyer pays it from their own wallet, and Quasar checks the payment on-chain. The money goes straight from the buyer’s wallet to yours.',
+    reference: 'Checkout & SDK reference',
+    api: 'API reference',
+    bars: {
+      steps: 'How a payment works',
+      start: 'Where to start',
+      next: 'Read next',
+    },
+    meta: {
+      steps: '4 steps',
+      parts: '4 parts',
+      pages: '4 pages',
+    },
+    steps: {
+      invoice: {
+        name: 'Invoice',
+        text: 'Your server creates an invoice through the API and gets its payment link and checkout token.',
+      },
+      checkout: { name: 'Checkout', text: 'The buyer pays from their own wallet, on the payment page or in your app.' },
+      check: {
+        name: 'On-chain check',
+        text: 'Quasar checks the amount, the asset and the recipient on-chain, then marks the invoice as paid.',
+      },
+      receipt: {
+        name: 'Receipt and refund',
+        text: 'Quasar issues a receipt for the buyer, and you send refunds from your own wallet.',
+      },
+    },
+    groups: {
+      buyer: { name: 'Where the buyer pays', note: 'Choose one, or use both.' },
+      server: { name: 'What your server does', note: 'The same for both.' },
+    },
+    entries: {
+      link: {
+        name: 'Payment link',
+        text: 'Send the buyer a link: they pay on the Quasar payment page, and you have no checkout to build.',
+        action: 'Invoice API',
+      },
+      component: {
+        name: 'Nova Payments component',
+        text: 'A React checkout in your app: in a window, inside a page or as a page of its own.',
+        action: 'Component docs',
+      },
+      sdk: {
+        name: 'Server SDK',
+        text: 'Create invoices, read them and start refunds. It uses the secret key of your app, so run it on your server only.',
+        action: 'SDK docs',
+      },
+      webhooks: {
+        name: 'Webhooks',
+        text: 'Quasar tells your server when an invoice is paid, expires or is refunded. Verify the signature first, and ship the order on invoice.paid.',
+        action: 'Payment events',
+      },
+    },
+    quota: 'Quota for Payments',
+    countries: 'Countries',
+  },
   policies: {
     badge: 'Legal & Security',
     title: 'Policies',
@@ -1048,6 +1108,10 @@ export const en: DocsHubLabels = {
     packageRefHeading: 'Looking for a package reference?',
     packageRefDescription: 'Each TUWA library hosts its own API reference and guides:',
     destinations: {
+      '/payments': {
+        title: 'Payments',
+        description: 'Invoices, the checkout, the server SDK and webhooks of Quasar Payments.',
+      },
       '/': {
         title: 'Main Screen',
         description: 'Explore the 5-stage TUWA ecosystem architecture and all packages.',
@@ -1759,6 +1823,8 @@ export const en: DocsHubLabels = {
       introPart1:
         'Quasar is the backend of TUWA (Stage 3, "Backend & Sync"). Pulsar tracks a transaction in the browser while the tab is open; Quasar tracks the same transaction on a server until it reaches a final status, keeps the history of your app for every device, and notifies your backend with signed webhooks. Your server talks to it with ',
       introPart2: '.',
+      paymentsPart1: 'The docs of Quasar Payments (invoices, checkout, refunds) start on the ',
+      paymentsPart2: ' page.',
       howFitsHeading: '🔄 How Quasar Fits In',
       howFitsIntro:
         'Quasar supports both wallet-signed transactions from the browser (deposits, swaps, contract calls) and server-signed transactions from your backend (withdrawals, automated payouts, server relayers) without requiring a browser localStorage store.',

@@ -35,7 +35,7 @@ export function Footer({ framed = false }: { framed?: boolean }) {
       title: t.footer.groups.payments,
       links: [
         { href: 'https://tuwa.io/payments', label: t.footer.links.paymentsOverview, external: true },
-        { href: '/quasar', label: t.footer.links.paymentsDocs, external: false },
+        { href: '/payments', label: t.footer.links.paymentsDocs, external: false },
         { href: 'https://tuwa.io/#demo', label: t.footer.links.demoStore, external: true },
       ],
     },

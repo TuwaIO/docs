@@ -11,6 +11,11 @@ export const PAGE_METADATA: Partial<Record<TuwaLocale, Record<string, { title: s
       description:
         'Документація Quasar Payments і пакетів TUWA: SIWX, Orbit, Satellite, Pulsar, Nova, Quasar (керована хмара або Community Edition на власних серверах) і TUWA SDK.',
     },
+    '/payments': {
+      title: 'Документація Quasar Payments: рахунки, оплата, SDK і вебхуки',
+      description:
+        'Як проходить платіж у Quasar Payments і з чого почати: посилання на оплату й компонент Nova Payments для покупця, SDK і вебхуки для вашого сервера.',
+    },
     '/comparisons': {
       title: 'TUWA порівняно з RainbowKit, Privy, Dynamic, thirdweb та іншими',
       description:
@@ -37,6 +42,11 @@ export const PAGE_METADATA: Partial<Record<TuwaLocale, Record<string, { title: s
       title: 'TUWA Docs Hub：Quasar Payments 与 EVM、Solana 软件包',
       description:
         'Quasar Payments 与 TUWA 软件包的文档：SIWX、Orbit、Satellite、Pulsar、Nova、Quasar（托管云或自部署的 Community Edition）以及 TUWA SDK。',
+    },
+    '/payments': {
+      title: 'Quasar Payments 文档：发票、结账、SDK 与 Webhook',
+      description:
+        'Quasar Payments 的付款流程以及从哪里开始：面向买方的付款链接和 Nova Payments 组件，面向您服务器的 SDK 与 Webhook。',
     },
     '/comparisons': {
       title: 'TUWA 与 RainbowKit、Privy、Dynamic、thirdweb 等的对比',

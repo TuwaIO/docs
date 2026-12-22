@@ -120,6 +120,7 @@ This is the index of the ${SITE_NAME} (${SITE_URL}): guides that combine several
 
 ## Start here
 
+- [Payments](${SITE_URL}/payments): Quasar Payments, documented ahead of its launch and not live in production yet: how a payment works and where to start (the payment link, the Nova Payments component, the server SDK, webhooks)
 - [TUWA_AGENTS.md](${TUWA_AGENTS_URL}): Stack, install commands, setup code and rules for AI coding agents that build apps with TUWA
 - [Stack Configurator](${SITE_URL}/configurator): Install command and setup files for Next.js, Vite or Vanilla TS, EVM and/or Solana, Nova UI or headless, SIWX and Quasar; each stack is type-checked against the published packages
 - [Interactive Web3 Playground](${SITE_URL}/playground): The TUWA stores and Nova UI Kit on simulated wallets and a simulated chain: connect, sign in with SIWX, send transactions that succeed, revert or get replaced, sync them to Quasar, customize Nova (theme, class names, components, texts, options); nothing is signed or sent
