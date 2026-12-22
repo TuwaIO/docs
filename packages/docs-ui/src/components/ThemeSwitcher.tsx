@@ -107,6 +107,8 @@ export function ThemeSwitcher({ theme, system = false, onToggle, ariaLabel, titl
   const [moved, setMoved] = useState(false);
   // WCAG 1.4.13: Escape dismisses the hover/focus tooltip until pointer leaves or focus blurs
   const [tooltipDismissed, setTooltipDismissed] = useState(false);
+  // The pointer is over the switch or its tooltip
+  const [hovered, setHovered] = useState(false);
   // Track transitions into and out of system mode so the monitor badge flies in on return and fades out over 200ms
   const [prevSystem, setPrevSystem] = useState(system);
   const [badgePhase, setBadgePhase] = useState<'idle' | 'entering' | 'leaving'>('idle');
@@ -121,6 +123,14 @@ export function ThemeSwitcher({ theme, system = false, onToggle, ariaLabel, titl
       setBadgePhase('idle');
     }
   }
+
+  // A key reaches the switch only while it has the focus: under the pointer alone the page is listened to
+  useEffect(() => {
+    if (!hovered) return;
+    const dismissOnEscape = (event: KeyboardEvent) => event.key === 'Escape' && setTooltipDismissed(true);
+    document.addEventListener('keydown', dismissOnEscape);
+    return () => document.removeEventListener('keydown', dismissOnEscape);
+  }, [hovered]);
 
   useEffect(() => {
     if (badgePhase !== 'leaving') return;
@@ -144,7 +154,11 @@ export function ThemeSwitcher({ theme, system = false, onToggle, ariaLabel, titl
       className={
         tooltipDismissed ? 'tuwa-theme-switch-wrap tuwa-theme-switch-wrap--dismissed' : 'tuwa-theme-switch-wrap'
       }
-      onMouseLeave={() => setTooltipDismissed(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => {
+        setHovered(false);
+        setTooltipDismissed(false);
+      }}
     >
       <button
         type="button"
@@ -152,7 +166,10 @@ export function ThemeSwitcher({ theme, system = false, onToggle, ariaLabel, titl
         aria-checked={isDark}
         aria-label={computedLabel}
         aria-describedby={tooltipId}
-        onBlur={() => setTooltipDismissed(false)}
+        onBlur={() => {
+          // Under a resting pointer the tooltip would come back as the focus goes on
+          if (!hovered) setTooltipDismissed(false);
+        }}
         onKeyDown={(event) => {
           if (event.key === 'Escape') setTooltipDismissed(true);
         }}

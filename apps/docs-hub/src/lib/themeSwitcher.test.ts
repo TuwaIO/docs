@@ -173,9 +173,25 @@ describe('ThemeSwitcher rendering, badge presence, and custom tooltip', () => {
   it('dismisses the tooltip on Escape and resets dismissal on blur and mouse leave (WCAG 1.4.13)', () => {
     const source = readUi('src/components/ThemeSwitcher.tsx');
     expect(source).toContain("if (event.key === 'Escape') setTooltipDismissed(true)");
-    expect(source).toContain('onBlur={() => setTooltipDismissed(false)}');
-    expect(source).toContain('onMouseLeave={() => setTooltipDismissed(false)}');
+    expect(source).toMatch(/onMouseLeave=\{\(\) => \{\s*setHovered\(false\);\s*setTooltipDismissed\(false\);\s*\}\}/);
     expect(source).toContain('tuwa-theme-switch-wrap--dismissed');
+  });
+
+  // A key reaches the switch only while it has the focus: under the pointer alone Escape did nothing
+  it('hears Escape under the pointer too, whatever has the focus, and listens to the page only then', () => {
+    const source = readUi('src/components/ThemeSwitcher.tsx');
+    expect(source).toContain('onMouseEnter={() => setHovered(true)}');
+    const effect = source.match(/useEffect\(\(\) => \{\s*if \(!hovered\) return;([\s\S]*?)\n  \}, \[hovered\]\);/)?.[1];
+    expect(effect).toContain("event.key === 'Escape' && setTooltipDismissed(true);");
+    expect(effect).toContain("document.addEventListener('keydown', dismissOnEscape);");
+    expect(effect).toContain("return () => document.removeEventListener('keydown', dismissOnEscape);");
+  });
+
+  // The focus that goes on from under a resting pointer brought the tooltip back
+  it('keeps the tooltip dismissed while the pointer stays, though the focus goes', () => {
+    expect(readUi('src/components/ThemeSwitcher.tsx')).toMatch(
+      /onBlur=\{\(\) => \{[^}]*\n\s*if \(!hovered\) setTooltipDismissed\(false\);\s*\}\}/,
+    );
   });
 
   it('renders the hydration placeholder on the server', () => {
