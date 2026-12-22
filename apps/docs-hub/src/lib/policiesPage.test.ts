@@ -18,11 +18,23 @@ import { en, I18nProvider } from '../i18n';
 // with small buttons to the page and the PDF of each, and the contacts on a shared line
 
 const source = readFileSync(path.resolve(__dirname, '../components/PoliciesContent.tsx'), 'utf8');
-const dates = publishedPolicies.map((_, index) => `2026-10-${String(10 + index).padStart(2, '0')}`);
-const render = (locale: 'en' | 'uk' | 'zh-CN' = 'en') =>
+// Written out, as the policies state them: as text, December comes before October
+const dates = [
+  'October 14, 2026',
+  'November 29, 2026',
+  'December 3, 2026',
+  'October 14, 2026',
+  'October 16, 2026',
+  'October 17, 2026',
+];
+const render = (locale: 'en' | 'uk' | 'zh-CN' = 'en', versions: (string | undefined)[] = dates) =>
   renderToStaticMarkup(
-    createElement(I18nProvider, { initialLocale: locale, children: createElement(PoliciesContent, { dates }) }),
+    createElement(I18nProvider, {
+      initialLocale: locale,
+      children: createElement(PoliciesContent, { dates: versions }),
+    }),
   );
+const kickerOf = (html: string) => html.slice(0, html.indexOf('<h1'));
 const markup = render();
 
 describe('the policies page', () => {
@@ -40,9 +52,18 @@ describe('the policies page', () => {
 
   // The kicker dates the page by the latest version among the policies
   it('says when the latest policy was updated', () => {
-    const kicker = markup.slice(0, markup.indexOf('<h1'));
-    expect(kicker).toContain(en.policies.badge.replace(/&/g, '&amp;'));
-    expect(kicker).toContain(`October ${10 + publishedPolicies.length - 1}, 2026`);
+    expect(dates).toHaveLength(publishedPolicies.length);
+    expect(kickerOf(markup)).toContain(en.policies.badge.replace(/&/g, '&amp;'));
+    expect(kickerOf(markup)).toContain('December 3, 2026');
+    // The next year comes after December, and the first of a month before its ninth
+    expect(kickerOf(render('en', ['December 9, 2026', 'January 2, 2027', 'January 12, 2027']))).toContain(
+      'January 12, 2027',
+    );
+  });
+
+  it('passes over a policy whose date could not be read, and names no date where none could', () => {
+    expect(kickerOf(render('en', [undefined, 'November 29, 2026', undefined]))).toContain('November 29, 2026');
+    expect(kickerOf(render('en', []))).not.toMatch(/20\d\d/);
   });
 
   it('lists every published policy as a row of a ledger, with its number, date, page and PDF', () => {

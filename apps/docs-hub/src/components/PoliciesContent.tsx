@@ -5,6 +5,7 @@ import { ExternalLinkIcon } from '@tuwaio/nova-core';
 import { ArrowDownTrayIcon } from '@tuwaio/sdk/nova-icons/24/outline';
 
 import { formatLabel, policyLanguageOf, useI18n } from '@/i18n';
+import { latestPolicyDate } from '@/lib/policyDates';
 
 import { secondaryButtonClassName, smallButtonClassName } from './buttonStyles';
 import { homeBleedClassName, homeContentClassName, homeFrameClassName } from './home/homeLayout';
@@ -29,11 +30,7 @@ export function PoliciesContent({ dates }: { dates: (string | undefined)[] }) {
   const { locale, t } = useI18n();
   const policyLanguage = policyLanguageOf(locale);
   const extra = t.ui.policiesExtra;
-  // ISO dates sort as text: the latest version of all
-  const latest = dates
-    .filter((date): date is string => !!date)
-    .sort()
-    .at(-1);
+  const latest = latestPolicyDate(dates);
 
   return (
     <div className="relative z-10">
