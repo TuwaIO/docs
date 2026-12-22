@@ -33,6 +33,14 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='8'%3E%3Crect width='1' height='2' fill='%238e8e90' fill-opacity='0.7'/%3E%3C/svg%3E");
 }
 
+/* The pixel icons of a part the reader has not reached yet (`useAssemblyInSight`) wait without their pixels. An
+   animation that is taken away and given back starts from its first frame, so the icons assemble as the part comes into
+   sight, not unseen while the page loads */
+[data-assembly='waiting'] .tuwa-pixel-art--assemble rect {
+  animation: none;
+  opacity: 0;
+}
+
 /* Monospace font: uses --tuwa-font-mono, which docs-ui sets to Geist Mono */
 .font-geist-mono {
   font-family: var(--tuwa-font-mono) !important;

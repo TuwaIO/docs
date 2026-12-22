@@ -7,7 +7,6 @@ import { HeroSection } from '../../../components/HeroSection';
 import { EcosystemBoard } from '../../../components/home/EcosystemBoard';
 import { HomeFlightPlan } from '../../../components/home/HomeFlightPlan';
 import { homeContentClassName, homeFrameClassName } from '../../../components/home/homeLayout';
-import { HomePixelHandoff } from '../../../components/home/HomePixelHandoff';
 import { PaymentsStartCard } from '../../../components/home/PaymentsStartCard';
 import { CrossMark } from '../../../components/home/SectionHead';
 import { StageLedgers } from '../../../components/home/StageLedgers';
@@ -52,7 +51,6 @@ export default async function DocsHubPage({ params }: LanguagePageProps) {
       <HomeFlightPlan />
 
       <div className="relative z-10">
-        <HomePixelHandoff />
         {/* The frame of the column: its sides meet the line under the header with a cross and run on into the footer
             (`Footer framed`), so it has no bottom line of its own */}
         <div className={`${homeContentClassName} ${homeFrameClassName}`}>

@@ -26,6 +26,7 @@ import {
 import { type BoardTrace, boardTraces, type NodeBox, traceEnds, tracePath } from '@/lib/ecosystemBoard';
 import { formatPlural } from '@/lib/plural';
 
+import { useAssemblyInSight } from './assemblyInSight';
 import { homeSectionLayer } from './homeLayout';
 import { SectionBar, SectionHead } from './SectionHead';
 
@@ -123,9 +124,11 @@ const packageCount = (entry: StagedEntry) =>
  * square ends run from each project to the projects that build on it, measured in the browser: solid where a project
  * cannot work without the other, dotted where the link is optional. Under the pointer or the keyboard a project lights
  * its traces and its neighbours. From 600px a stage lists its projects two by two, on phones one under another on a
- * dotted line. The traces are hidden from assistive technology, which reads a list of what builds on what instead.
+ * dotted line. The icon of a project assembles as its node comes into sight, once. The traces are hidden from assistive
+ * technology, which reads a list of what builds on what instead.
  *
- * Side effects: a `ResizeObserver` on the board and a listener of the 1024px media query while it is mounted.
+ * Side effects: a `ResizeObserver` on the board and a listener of the 1024px media query while it is mounted, and an
+ * `IntersectionObserver` on the nodes the reader has not seen yet.
  *
  * @returns The section.
  */
@@ -134,6 +137,7 @@ export function EcosystemBoard() {
   const board = t.home.board;
   const boardRef = useRef<HTMLDivElement>(null);
   const { traces, width, height } = useBoardTraces(boardRef);
+  useAssemblyInSight(boardRef, '[data-node]');
   const [active, setActive] = useState<string | null>(null);
 
   const entries = stagedEntries();
@@ -289,7 +293,6 @@ export function EcosystemBoard() {
                           art={projectIconArt[entry.icon]}
                           assemble
                           motion={entry.icon}
-                          data-handoff-to={entry.id}
                           className="h-[27px] w-[27px]"
                         />
                       </span>
