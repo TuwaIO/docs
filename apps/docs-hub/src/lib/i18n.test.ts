@@ -1,6 +1,7 @@
 import { publishedPolicies } from '@tuwaio/docs-ui';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import * as locales from '../../../../packages/docs-ui/src/locale';
 import { en, formatLabel, LOCALE_STORAGE_KEY, normalizeLocale, resolveClientLocale, uk, zhCN } from '../i18n';
 import { AXES, COMPETITORS, CRITERIA, SEGMENTS, TUWA } from './comparisons';
 import { layers } from './ecosystem';
@@ -60,6 +61,33 @@ describe('docs-hub i18n', () => {
       languages: ['uk-UA', 'en-US'],
     });
     expect(resolveClientLocale()).toBe('uk');
+  });
+
+  // A 404 is prerendered once, in English, for every address: only the browser can read the language its address names
+  it('puts the language an address names before the choice of the reader and the browser', () => {
+    const { detectLocale } = locales;
+    const reader = { stored: 'zh-CN', languages: ['en-US'], timeZone: 'Asia/Shanghai' };
+    expect(detectLocale({ ...reader, path: '/uk/nowhere' })).toBe('uk');
+    expect(detectLocale({ languages: ['uk-UA'], timeZone: 'Europe/Kyiv', path: '/zh-CN/quasar/nowhere' })).toBe(
+      'zh-CN',
+    );
+    // An address with no language leaves the choice to the reader
+    for (const path of ['/nowhere', '/', '/ukraine', '/countries/uk', undefined]) {
+      expect(detectLocale({ ...reader, path }), path).toBe('zh-CN');
+      expect(detectLocale({ languages: ['en-US'], timeZone: 'UTC', path }), path).toBe('en');
+    }
+  });
+
+  it('reads the address of the page, where the browser gives one', () => {
+    const { resolveClientLocale } = locales;
+    const localStorage = { getItem: () => 'zh-CN' };
+    vi.stubGlobal('navigator', { language: 'en-US', languages: ['en-US'] });
+    vi.stubGlobal('window', { localStorage, location: { pathname: '/uk/guides/nowhere' } });
+    expect(resolveClientLocale()).toBe('uk');
+    vi.stubGlobal('window', { localStorage, location: { pathname: '/guides/nowhere' } });
+    expect(resolveClientLocale()).toBe('zh-CN');
+    vi.stubGlobal('window', { localStorage });
+    expect(resolveClientLocale()).toBe('zh-CN');
   });
 
   it('maintains identical recursive key structure across en, uk, and zh-CN', () => {

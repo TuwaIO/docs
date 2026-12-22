@@ -2,8 +2,8 @@
  * Locale primitives shared by the TUWA sites (docs hub, website, Quasar dashboard). Pure functions without React and
  * without a `'use client'` directive, so server code (metadata, sitemaps) can call them too.
  *
- * Privacy: the locale is resolved from signals the browser already has (Local Storage, `navigator.languages`, the
- * time zone). No GeoIP lookup, no cookie and no request is ever made.
+ * Privacy: the locale is resolved from signals the browser already has (the address of the page, Local Storage,
+ * `navigator.languages`, the time zone). No GeoIP lookup, no cookie and no request is ever made.
  */
 
 /** A locale of the TUWA sites. */
@@ -126,6 +126,8 @@ export function normalizeLocale(tag: string | null | undefined): TuwaLocale | nu
  * Browser signals read by {@link detectLocale}. Each is optional, so tests and server code can pass what they have.
  */
 export interface LocaleSignals {
+  /** The path of the page, `window.location.pathname`; its prefix names a language ({@link localeOfPath}). */
+  path?: string;
   /** The locale saved under {@link LOCALE_STORAGE_KEY}. */
   stored?: string | null;
   /** `navigator.languages`, or `[navigator.language]`. */
@@ -142,17 +144,22 @@ export interface LocaleSignals {
 
 /**
  * Picks the locale from browser signals, in this order:
- * 1. The locale the visitor picked (`stored`).
- * 2. Ukrainian or Simplified Chinese in the browser languages, in the order the visitor ranked them.
- * 3. A Ukrainian time zone, or a language or system locale with the region Ukraine (`ru-UA`, `en-UA`).
- * 4. A mainland China time zone or system locale.
- * 5. Russian with a masked time zone (UTC) and the Eastern European offsets (UTC+2 in winter, UTC+3 in summer).
- * 6. English.
+ * 1. The language the address names (`path`). A page rendered in that language knows it from its layout; a 404 is
+ *    prerendered once, in English, for every address, and only the browser can read which one was asked for.
+ * 2. The locale the visitor picked (`stored`).
+ * 3. Ukrainian or Simplified Chinese in the browser languages, in the order the visitor ranked them.
+ * 4. A Ukrainian time zone, or a language or system locale with the region Ukraine (`ru-UA`, `en-UA`).
+ * 5. A mainland China time zone or system locale.
+ * 6. Russian with a masked time zone (UTC) and the Eastern European offsets (UTC+2 in winter, UTC+3 in summer).
+ * 7. English.
  *
  * @param signals - What the browser exposes.
  * @returns The resolved {@link TuwaLocale}.
  */
 export function detectLocale(signals: LocaleSignals): TuwaLocale {
+  const named = localeOfPath(signals.path ?? '');
+  if (named) return named;
+
   const stored = normalizeLocale(signals.stored);
   if (stored) return stored;
 
@@ -197,6 +204,11 @@ export function resolveClientLocale(storageKey: string = LOCALE_STORAGE_KEY): Tu
   if (typeof window === 'undefined') return DEFAULT_LOCALE;
   const signals: LocaleSignals = {};
 
+  try {
+    signals.path = window.location.pathname;
+  } catch {
+    // No address
+  }
   try {
     signals.stored = window.localStorage.getItem(storageKey);
   } catch {
