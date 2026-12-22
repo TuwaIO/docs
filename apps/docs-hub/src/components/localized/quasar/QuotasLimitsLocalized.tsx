@@ -161,7 +161,11 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
               <Td>0</Td>
             </Tr>
             <Tr>
-              <Td>Інші платіжні події на вебхуки (виставлення, прострочення, скасування, заміна), за доставку</Td>
+              <Td>
+                Інші платіжні події на вебхуки (рахунок виставлено, прострочено, скасовано чи замінено; переказ без
+                рахунку: <Code>invoice.transfer_unmatched</Code>, <Code>invoice.transfer_unmatched_voided</Code>), за
+                доставку
+              </Td>
               <Td>1</Td>
             </Tr>
             <Tr>
@@ -456,7 +460,10 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
             <Td>0</Td>
           </Tr>
           <Tr>
-            <Td>发送到 Webhook 的其他付款事件（已开具、已过期、已取消、已替换），按每次投递</Td>
+            <Td>
+              发送到 Webhook 的其他付款事件（发票已开具、已过期、已取消、已替换；无发票转账：
+              <Code>invoice.transfer_unmatched</Code>、<Code>invoice.transfer_unmatched_voided</Code>），按每次投递
+            </Td>
             <Td>1</Td>
           </Tr>
           <Tr>
