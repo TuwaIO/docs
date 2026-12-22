@@ -150,7 +150,7 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
   // zh-CN
   return (
     <>
-      <H1>同步交易至 Quasar（云端或自托管节点）</H1>
+      <H1>同步交易至 Quasar（云端或自部署节点）</H1>
       <P>
         本指南介绍如何将 <strong>Quasar</strong> 交易索引层无缝接入 Next.js
         应用，实现跨设备历史记录同步与后台持久化跟踪。

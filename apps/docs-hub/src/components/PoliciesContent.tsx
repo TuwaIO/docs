@@ -122,10 +122,10 @@ export function PoliciesContent({ dates }: { dates: (string | undefined)[] }) {
           <div className={`px-4 py-8 md:px-8 md:py-10 md:pr-8 xl:pl-12 min-[100rem]:pl-14`}>
             <p className={`m-0 text-[var(--tuwa-text-primary)] ${capsClassName}`}>{extra.vulnTitle}</p>
             <p className="m-0 mt-2.5 max-w-[480px] text-sm leading-normal text-[var(--tuwa-text-secondary)]">
-              {extra.vulnBeforeLink}{' '}
+              {extra.vulnBeforeLink}
               <a href="mailto:security@tuwa.io" className={mailClassName}>
                 security@tuwa.io
-              </a>{' '}
+              </a>
               {extra.vulnAfterLink}
             </p>
           </div>
@@ -134,7 +134,7 @@ export function PoliciesContent({ dates }: { dates: (string | undefined)[] }) {
           >
             <p className={`m-0 text-[var(--tuwa-text-primary)] ${capsClassName}`}>{extra.legalTitle}</p>
             <p className="m-0 mt-2.5 max-w-[480px] text-sm leading-normal text-[var(--tuwa-text-secondary)]">
-              {extra.legalBeforeLink}{' '}
+              {extra.legalBeforeLink}
               <a href="mailto:admin@tuwa.io" className={mailClassName}>
                 admin@tuwa.io
               </a>

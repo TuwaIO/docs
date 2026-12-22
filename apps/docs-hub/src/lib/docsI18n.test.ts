@@ -177,6 +177,21 @@ describe('the interface texts of the documentation sites', () => {
     expect(translated).toEqual([]);
   });
 
+  // 自托管 is said of a wallet whose keys the person keeps; a node of one's own is 自部署, as everywhere in these docs
+  it('tell a node of one’s own from a wallet of one’s own keys in Chinese', () => {
+    const root = resolve(__dirname, '..');
+    const lines = readdirSync(root, { recursive: true, encoding: 'utf8' })
+      .filter((file) => /\.(mdx|tsx?)$/.test(file) && !file.endsWith('.test.ts'))
+      .flatMap((file) =>
+        readFileSync(join(root, file), 'utf8')
+          .split('\n')
+          .map((line, index) => `${file}:${index + 1} ${line.trim()}`),
+      )
+      .filter((line) => line.includes('自托管'));
+    expect(lines.length).toBeGreaterThan(3);
+    expect(lines.filter((line) => /Quasar|Community|云端|节点/.test(line.slice(line.indexOf(' '))))).toEqual([]);
+  });
+
   it('are the texts of the docs hub, kept in one place', () => {
     for (const [locale, hub] of [
       ['en', en],

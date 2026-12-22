@@ -650,9 +650,6 @@ export interface DocsHubLabels {
     read: string;
     pdf: string;
     securityContactTitle: string;
-    securityContactText: string;
-    securityContactSuffix: string;
-    legalPrivacyTitle: string;
     /** What each policy covers; its name is that of the footer (`footer.policyTitles`), so that a document has one name */
     items: Record<PolicySlug, { description: string }>;
   };
@@ -660,8 +657,6 @@ export interface DocsHubLabels {
     heading: string;
     description: string;
     backToMain: string;
-    browseGuides: string;
-    destinationsAria: string;
     packageRefHeading: string;
     packageRefDescription: string;
     destinations: Record<string, { title: string; description: string }>;

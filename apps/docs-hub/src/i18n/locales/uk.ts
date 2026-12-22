@@ -1103,9 +1103,6 @@ export const uk: DocsHubLabels = {
     read: 'Читати',
     pdf: 'PDF',
     securityContactTitle: 'Контакт з питань безпеки:',
-    securityContactText: 'повідомляйте про вразливості на',
-    securityContactSuffix: '(область дії та цільовий час реакції описані в Політиці безпеки).',
-    legalPrivacyTitle: 'Юридичні питання та приватність:',
     items: {
       terms: {
         description:
@@ -1134,18 +1131,12 @@ export const uk: DocsHubLabels = {
     heading: 'Сторінку не знайдено',
     description: 'За цією адресою немає жодної сторінки в центрі документації TUWA.',
     backToMain: 'На головну',
-    browseGuides: 'Переглянути посібники',
-    destinationsAria: 'Основні розділи документації',
     packageRefHeading: 'Шукаєте довідник конкретного пакета?',
     packageRefDescription: 'Кожна бібліотека TUWA має власний сайт із довідником API та прикладами:',
     destinations: {
       '/payments': {
         title: 'Payments',
         description: 'Рахунки, оформлення оплати, SDK для сервера та вебхуки Quasar Payments.',
-      },
-      '/': {
-        title: 'Головна',
-        description: 'Огляд 5-рівневої архітектури екосистеми TUWA та всіх npm-пакетів.',
       },
       '/guides': {
         title: 'Посібники',

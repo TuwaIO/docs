@@ -1035,9 +1035,6 @@ export const zhCN: DocsHubLabels = {
     read: '在线阅读',
     pdf: '下载 PDF',
     securityContactTitle: '安全漏洞报告：',
-    securityContactText: '请将安全问题发送至',
-    securityContactSuffix: '（测试范围与响应时间目标请参阅《安全政策》）。',
-    legalPrivacyTitle: '法务与隐私联系：',
     items: {
       terms: {
         description: '使用 TUWA 网站与文档、Quasar Cloud、Quasar Community Edition 以及各开源软件包的适用规则。',
@@ -1063,18 +1060,12 @@ export const zhCN: DocsHubLabels = {
     heading: '未找到页面',
     description: '该地址不对应 TUWA 文档中心内的任何页面。',
     backToMain: '返回主屏幕',
-    browseGuides: '浏览开发指南',
-    destinationsAria: '文档中心主要入口',
     packageRefHeading: '正在查找某个软件包的 API 手册？',
     packageRefDescription: '每个 TUWA 核心库均托管有独立的 API 参考文档站点：',
     destinations: {
       '/payments': {
         title: 'Payments',
         description: 'Quasar Payments 的发票、结账界面、服务器 SDK 与 Webhook。',
-      },
-      '/': {
-        title: '主屏幕',
-        description: '探索 TUWA 五阶段生态架构与所有开源 npm 软件包。',
       },
       '/guides': {
         title: '指南',

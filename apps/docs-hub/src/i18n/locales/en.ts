@@ -1068,9 +1068,6 @@ export const en: DocsHubLabels = {
     read: 'Read',
     pdf: 'PDF',
     securityContactTitle: 'Security contact:',
-    securityContactText: 'report vulnerabilities to',
-    securityContactSuffix: '(see the Security Policy for scope and response targets).',
-    legalPrivacyTitle: 'Legal & privacy:',
     items: {
       terms: {
         description:
@@ -1097,18 +1094,12 @@ export const en: DocsHubLabels = {
     heading: 'Page not found',
     description: 'This address does not match any page in the TUWA documentation hub.',
     backToMain: 'Back to Main Screen',
-    browseGuides: 'Browse Guides',
-    destinationsAria: 'Documentation destinations',
     packageRefHeading: 'Looking for a package reference?',
     packageRefDescription: 'Each TUWA library hosts its own API reference and guides:',
     destinations: {
       '/payments': {
         title: 'Payments',
         description: 'Invoices, the checkout, the server SDK and webhooks of Quasar Payments.',
-      },
-      '/': {
-        title: 'Main Screen',
-        description: 'Explore the 5-stage TUWA ecosystem architecture and all packages.',
       },
       '/guides': {
         title: 'Guides',

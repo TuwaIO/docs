@@ -39,6 +39,24 @@ const kickerOf = (html: string) => html.slice(0, html.indexOf('<h1'));
 const markup = render();
 
 describe('the policies page', () => {
+  // The texts carry their own spaces: one put after the address in the page stood before a comma of a translation
+  it.each([
+    ['en', 'Email security@tuwa.io with the affected package', 'Email admin@tuwa.io, including requests'],
+    ['uk', 'Напишіть на security@tuwa.io, вказавши пакет', 'Напишіть на admin@tuwa.io, зокрема щодо запитів'],
+    ['zh-CN', '请发送邮件至 security@tuwa.io，附上受影响的包', '请发送邮件至 admin@tuwa.io，包括访问或删除'],
+  ] as const)('sets the two addresses into their sentences: %s', (locale, vulnerability, legal) => {
+    const contacts = render(locale).split('<h2 id="contacts"')[1]!;
+    const [first, second] = [...contacts.matchAll(/<p class="m-0 mt-2\.5[^"]*">(.*?)<\/p>/g)].map(([, text]) =>
+      text!.replace(/<[^>]+>/g, ''),
+    );
+    expect(first!.startsWith(vulnerability), first).toBe(true);
+    expect(second!.startsWith(legal), second).toBe(true);
+  });
+
+  it('has no text in its dictionary that the page does not show', () => {
+    for (const key of Object.keys(en.policies)) expect(source, key).toMatch(new RegExp(`t\\.policies\\.${key}\\b`));
+  });
+
   it('stands on the frame of the main page, and the footer takes the sides of that frame', () => {
     expect(source).toContain('<div className={`${homeContentClassName} ${homeFrameClassName}`}>');
     const shell = readFileSync(path.resolve(__dirname, '../components/HubShell.tsx'), 'utf8');

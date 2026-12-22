@@ -533,11 +533,11 @@ export function Erc4337Localized({ locale }: { locale: Locale }) {
       <P>需要完全自定义数据模型的团队可以监听 EntryPoint v0.7 合约事件并将状态同步至数据库：</P>
       <CodeSnippet index={8} />
       <H3 id="option-b-non-custodial-sync-with-quasar-cloud-or-self-hosted">
-        方案 B：采用 Quasar 非托管云端/自托管同步
+        方案 B：采用 Quasar 非托管云端/自部署同步
       </H3>
       <P>
         对于不愿自建事件索引器的团队，Quasar 提供了开箱即用的非托管同步与 Webhook 引擎。两种发行版（Quasar Cloud
-        与开源自托管 Quasar Community Edition）提供完全一致的 API：
+        与开源自部署 Quasar Community Edition）提供完全一致的 API：
       </P>
       <CodeSnippet index={9} />
 
@@ -679,7 +679,7 @@ export function Erc4337Localized({ locale }: { locale: Locale }) {
               <strong>自建开源事件索引器（Ponder / Envio + 数据库）</strong>
             </Td>
             <Td>
-              <strong>Local-First 本地优先 + 可选 Quasar（云端或自托管）</strong>
+              <strong>Local-First 本地优先 + 可选 Quasar（云端或自部署）</strong>
             </Td>
           </Tr>
           <Tr>
@@ -692,7 +692,7 @@ export function Erc4337Localized({ locale }: { locale: Locale }) {
               <strong>完全自主开发与自运维</strong>
             </Td>
             <Td>
-              <strong>Quasar Cloud 云端服务或自托管 Community Edition</strong>
+              <strong>Quasar Cloud 云端服务或自部署 Community Edition</strong>
             </Td>
           </Tr>
           <Tr>
@@ -705,7 +705,7 @@ export function Erc4337Localized({ locale }: { locale: Locale }) {
               <strong>100% 开源 (MIT / Apache-2.0)</strong>
             </Td>
             <Td>
-              <strong>Apache-2.0 SDK 与可自托管 Quasar；托管 Quasar Cloud 可选</strong>
+              <strong>Apache-2.0 SDK 与可自部署 Quasar；托管 Quasar Cloud 可选</strong>
             </Td>
           </Tr>
         </Tbody>

@@ -80,6 +80,12 @@ describe('the 404 page', () => {
     expect(markup).toContain(`href="/"`);
   });
 
+  it('has no text in its dictionary that the page does not show', () => {
+    for (const key of Object.keys(en.notFound)) expect(source, key).toMatch(new RegExp(`t\\.notFound\\.${key}\\b`));
+    const shown = cells(markup).map(({ href }) => href);
+    for (const href of Object.keys(en.notFound.destinations)) expect(shown).toContain(href);
+  });
+
   // Whoever came to a page that is not there looks for a section by its name in the header
   it('leads to every section of the header', () => {
     const links = [...read('components/Header.tsx').matchAll(/\{ href: '(\/[a-z]+)', label: t\.nav\./g)];
