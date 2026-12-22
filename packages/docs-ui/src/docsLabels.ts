@@ -158,7 +158,7 @@ const en: DocsLabels = {
     groups: {
       payments: 'Payments',
       ecosystem: 'Ecosystem',
-      company: 'Company',
+      company: 'About',
       policies: 'Policies',
     },
     links: {
@@ -314,7 +314,7 @@ const zhCN: DocsLabels = {
     groups: {
       payments: 'Payments',
       ecosystem: '生态',
-      company: '关于',
+      company: '关于 TUWA',
       policies: '法律与安全政策',
     },
     links: {

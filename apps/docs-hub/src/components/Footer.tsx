@@ -14,7 +14,7 @@ const linkClassName = `${capsClassName} block py-1 font-medium text-[var(--tuwa-
 /**
  * The footer of the hub pages, in paper and ink: a line of 1px above, in the grey of every rule of the page (a line of
  * ink drew too much attention); the logo, at the size of the logo of tuwa.io, and the description of TUWA on the left;
- * Payments-first link groups (Payments, Ecosystem, Company) alongside the policies in force on tuwa.io and all policies
+ * Payments-first link groups (Payments, Ecosystem, About) alongside the policies in force on tuwa.io and all policies
  * (`/policies`, in ink) on the right, in mono caps; the payment-path caption and the copyright with the address of the
  * hub in mono below a line of 1px. On phones the parts stack and the links wrap.
  *

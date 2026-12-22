@@ -119,7 +119,8 @@ export const baseFooterLinks: SocialLink[] = [
 ];
 
 /**
- * The default Payments-first navigation groups of `Footer`: Payments, Ecosystem, and Company (followed by Policies).
+ * The default Payments-first navigation groups of `Footer`: Payments, Ecosystem, and About (followed by Policies). The
+ * id of the last one is `company`: it names the label in {@link DocsLabels}, which sites give in their own languages.
  */
 export const baseFooterColumns: readonly FooterNavColumn[] = [
   {
@@ -144,7 +145,7 @@ export const baseFooterColumns: readonly FooterNavColumn[] = [
   },
   {
     id: 'company',
-    title: 'Company',
+    title: 'About',
     links: [
       { id: 'services', title: 'Services', href: 'https://tuwa.io/services' },
       { id: 'brand', title: 'Brand', href: 'https://tuwa.io/brand' },

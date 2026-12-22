@@ -56,7 +56,7 @@ const columnLinkClassName =
 /**
  * The footer of a TUWA documentation site, in paper and ink: the `Footer` of `nextra-theme-docs` on the paper with a
  * line of 1px above, the logo and external brand links (mono caps, pixel marks), the TUWA description and the license,
- * the Payments-first navigation groups (Payments, Ecosystem, Company) alongside links to the policies in force on
+ * the Payments-first navigation groups (Payments, Ecosystem, About) alongside links to the policies in force on
  * tuwa.io (`footerPolicies`) and all policies on the docs hub, the payment-path caption, and the copyright line in
  * mono below (the current year is read on render; while a prerendered page hydrates, the year of its HTML stays
  * without a hydration error). Render it in the `footer` prop of the Nextra `Layout`.

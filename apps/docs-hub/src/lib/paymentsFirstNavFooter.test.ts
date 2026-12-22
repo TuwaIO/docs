@@ -61,8 +61,33 @@ describe('Payments-first footer in @tuwaio/docs-ui', () => {
     expect(baseFooterLinks.find((link) => link.title === 'NPM')?.href).toBe('https://npmjs.com/org/tuwaio');
   });
 
-  it('defines Payments-first footer groups (Payments, Ecosystem, Company)', () => {
+  // One group has one name on every TUWA site: this is the one of the footer of tuwa.io
+  it.each([
+    ['en', 'About'],
+    ['uk', 'Про TUWA'],
+    ['zh-CN', '关于 TUWA'],
+  ] as const)('names the group of the services, the brand and the status as tuwa.io does: %s', (locale, about) => {
+    const labels = docsLabels[locale].footer;
+    const footers = [
+      renderToStaticMarkup(createElement(DocsUiFooter, { logo: null, labels })),
+      renderToStaticMarkup(
+        createElement(I18nProvider, { initialLocale: locale, children: createElement(HubFooter, { framed: true }) }),
+      ),
+    ];
+    for (const html of footers) {
+      const group = html.slice(html.indexOf(`<nav aria-label="${about}">`)).split('</nav>')[0];
+      expect(group).toContain(`>${about}</p>`);
+      expect([...group!.matchAll(/ href="([^"]+)"/g)].map(([, href]) => href)).toEqual([
+        'https://tuwa.io/services',
+        'https://tuwa.io/brand',
+        'https://tuwa.io/status',
+      ]);
+    }
+  });
+
+  it('defines Payments-first footer groups (Payments, Ecosystem, About)', () => {
     expect(baseFooterColumns.map((col) => col.id)).toEqual(['payments', 'ecosystem', 'company']);
+    expect(baseFooterColumns.map((col) => col.title)).toEqual(['Payments', 'Ecosystem', 'About']);
     expect(baseFooterColumns[0]?.links.map((link) => link.href)).toEqual([
       'https://tuwa.io/payments',
       'https://docs.tuwa.io/payments',
