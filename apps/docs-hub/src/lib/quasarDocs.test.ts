@@ -83,7 +83,9 @@ describe('Quasar OpenAPI specification', () => {
     }
   });
 
-  it('includes UAH in the PaymentsCurrency enum', () => {
-    expect(openApiYaml).toMatch(/PaymentsCurrency:[\s\S]*?- USD[\s\S]*?- EUR[\s\S]*?- UAH/);
+  // The API answers 400 to an invoice in any other currency: the file offered hryvnia too
+  it('offers an invoice only the currencies the API takes', () => {
+    const currency = openApiYaml.match(/^ {4}PaymentsCurrency:\n((?: {6}.*\n)+)/m)?.[1] ?? '';
+    expect([...currency.matchAll(/^ {8}- (\w+)$/gm)].map(([, code]) => code)).toEqual(['USD', 'EUR']);
   });
 });
