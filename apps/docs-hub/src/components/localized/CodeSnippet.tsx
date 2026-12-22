@@ -1,10 +1,11 @@
 'use client';
 
 import { Pre, withIcons } from 'nextra/components';
-import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, Fragment, type ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import type { HighlighterCore } from 'shiki/core';
 
 import { CODE_COLOR_REPLACEMENTS } from '@/lib/codeColors';
+import { highlightedLines } from '@/lib/highlightedLines';
 import { extractMdxCodeBlocks, type MdxCodeBlock } from '@/lib/mdxCodeBlocks';
 
 const NextraPre = withIcons(Pre);
@@ -104,16 +105,17 @@ export function CodeSnippet({
     void getHighlighter().then((shiki) => {
       if (cancelled) return;
       try {
-        const fullHtml = shiki.codeToHtml(code, {
-          lang: normLang,
-          themes: { light: 'github-light', dark: 'github-dark' },
-          defaultColor: false,
-          colorReplacements: CODE_COLOR_REPLACEMENTS,
-        });
-        const match = fullHtml.match(/<code[^>]*>([\s\S]*?)<\/code>/);
-        const inner = (match ? match[1] : code).replace(/<\/span>\n<span class="line">/g, '</span><span class="line">');
-        htmlCache.set(cacheKey, inner);
-        setAsyncHtml({ key: cacheKey, html: inner });
+        const lines = highlightedLines(
+          shiki.codeToHtml(code, {
+            lang: normLang,
+            themes: { light: 'github-light', dark: 'github-dark' },
+            defaultColor: false,
+            colorReplacements: CODE_COLOR_REPLACEMENTS,
+          }),
+        );
+        if (lines === null) return;
+        htmlCache.set(cacheKey, lines);
+        setAsyncHtml({ key: cacheKey, html: lines });
       } catch {
         // Fallback to unhighlighted code on grammar error
       }
@@ -133,9 +135,10 @@ export function CodeSnippet({
       ) : (
         <code className="nextra-code" dir="ltr">
           {lines.map((line, idx) => (
-            <span key={idx} className="line">
-              {line || ' '}
-            </span>
+            <Fragment key={idx}>
+              {idx > 0 && '\n'}
+              <span className="line">{line || ' '}</span>
+            </Fragment>
           ))}
         </code>
       )}
