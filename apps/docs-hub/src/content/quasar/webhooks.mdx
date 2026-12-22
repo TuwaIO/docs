@@ -111,6 +111,8 @@ Answer with a `2xx` status quickly and do slow work afterwards: Quasar waits at 
 
 **Destination checks:** Quasar resolves the host of the URL before every attempt and refuses private, loopback and link-local addresses (also when the connection is made), so a webhook URL cannot reach the internal network of Quasar.
 
+**Redirects:** Quasar follows a redirect only within the same origin (scheme, host and port). A redirect to another origin, such as from `example.com` to `www.example.com`, is refused and the attempt counts as failed, so give the endpoint its final URL.
+
 ---
 
 ## 💻 Local Development [#local-development]
