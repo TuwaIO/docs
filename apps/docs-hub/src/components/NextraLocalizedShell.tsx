@@ -10,6 +10,7 @@ import { Callout } from 'nextra/components';
 import { type ReactNode, useMemo } from 'react';
 
 import { type DocsHubLabels, useI18n } from '@/i18n';
+import { headingTranslation } from '@/lib/headingTranslation';
 import { hasLanguageUrl } from '@/lib/languageUrls';
 import { useMDXComponents } from '@/mdx-components';
 
@@ -447,40 +448,8 @@ export function NextraPageWrapper({
   const localizedToc = useMemo(() => {
     if (translated || locale === 'en' || !Array.isArray(toc)) return toc;
     return toc.map((item: Heading) => {
-      if (!item || typeof item !== 'object') return item;
-      const rawId = typeof item.id === 'string' ? item.id : '';
-      const normalizedId = rawId.replace(/^[^\w]+/, '');
-      const singleDashId = rawId.replace(/--+/g, '-');
-      const normalizedSingleDash = normalizedId.replace(/--+/g, '-');
-      const rawValue = typeof item.value === 'string' ? item.value : '';
-      const strippedValue = rawValue.replace(/^[\p{Emoji}\s]+/u, '').trim();
-      const slugifiedRaw = rawValue
-        .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
-        .trim()
-        .replace(/\s+/g, '-');
-      const slugifiedStripped = strippedValue
-        .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
-        .trim()
-        .replace(/\s+/g, '-');
-      const translated =
-        t.nextra.headings[`${routeKey}#${rawId}`] ??
-        t.nextra.headings[`${routeKey}#${singleDashId}`] ??
-        t.nextra.headings[`${routeKey}#${normalizedId}`] ??
-        t.nextra.headings[`${routeKey}#${normalizedSingleDash}`] ??
-        t.nextra.headings[`${routeKey}#${rawValue}`] ??
-        t.nextra.headings[`${routeKey}#${slugifiedRaw}`] ??
-        t.nextra.headings[`${routeKey}#${slugifiedStripped}`] ??
-        t.nextra.headings[rawId] ??
-        t.nextra.headings[singleDashId] ??
-        t.nextra.headings[normalizedId] ??
-        t.nextra.headings[normalizedSingleDash] ??
-        t.nextra.headings[rawValue] ??
-        t.nextra.headings[strippedValue] ??
-        t.nextra.headings[slugifiedRaw] ??
-        t.nextra.headings[slugifiedStripped];
-      return translated ? { ...item, value: translated } : item;
+      const translation = headingTranslation(t.nextra.headings, routeKey, item.id);
+      return translation ? { ...item, value: translation } : item;
     });
   }, [toc, routeKey, locale, t, translated]);
 

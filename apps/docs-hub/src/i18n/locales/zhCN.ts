@@ -1462,6 +1462,7 @@ export const zhCN: DocsHubLabels = {
       // Quasar: Quotas & Limits
       'public-beta': '🧪 公开测试版政策',
       'what-costs-quota': '🧮 配额消耗费率表',
+      'quasar/quotas-and-limits#payments': '💳 Payments',
       'when-the-quota-is-used-up': '📉 配额用尽后',
       'other-limits': '🚦 平台其他安全限额',
       'free-organizations': '免费组织',
@@ -1471,7 +1472,10 @@ export const zhCN: DocsHubLabels = {
       'the-request': '📨 回调请求规范与载荷结构',
       'verify-the-signature': '🔐 服务端 HMAC 验签与幂等处理',
       'retries-and-delivery-logs': '🔁 自动重试与投递审计日志',
+      'payment-events': '💳 付款事件',
       'local-development': '💻 本地无公网 IP 调试 (Local Relay)',
+      'guides/siwx-jwt-external-auth#local-development': '本地调试建议',
+      'guides/siwx-supabase#local-development': '本地开发注意项',
 
       // Quasar: FinCEN Special Measures
       'what-the-list-is': '📋 这份名单是什么',
@@ -1486,6 +1490,7 @@ export const zhCN: DocsHubLabels = {
 
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 将 SDK 指向自建节点',
+      'who-is-responsible': '⚖️ 责任归属',
       'export-the-organization': '📦 导出组织数据',
       'import-it-into-your-node': '📥 导入自建社区版节点',
       'switch-over': '🔁 生产流量平滑割接',

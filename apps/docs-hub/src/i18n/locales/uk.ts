@@ -1547,6 +1547,7 @@ export const uk: DocsHubLabels = {
       // Quasar: Quotas & Limits
       'public-beta': '🧪 Публічна бета',
       'what-costs-quota': '🧮 Що витрачає квоту',
+      'quasar/quotas-and-limits#payments': '💳 Payments',
       'when-the-quota-is-used-up': '📉 Коли квоту вичерпано',
       'other-limits': '🚦 Інші ліміти',
       'free-organizations': 'Безкоштовні організації',
@@ -1556,7 +1557,10 @@ export const uk: DocsHubLabels = {
       'the-request': '📨 Формат запиту',
       'verify-the-signature': '🔐 Перевірка підпису',
       'retries-and-delivery-logs': '🔁 Повторні спроби та логи доставки',
+      'payment-events': '💳 Події оплати',
       'local-development': '💻 Локальна розробка',
+      'guides/siwx-jwt-external-auth#local-development': 'Локальна розробка',
+      'guides/siwx-supabase#local-development': 'Локальна розробка',
 
       // Quasar: FinCEN Special Measures
       'what-the-list-is': '📋 Що це за список',
@@ -1571,6 +1575,7 @@ export const uk: DocsHubLabels = {
 
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 Підключення SDK до власної ноди',
+      'who-is-responsible': '⚖️ Хто за що відповідає',
       'export-the-organization': '📦 Експорт організації',
       'import-it-into-your-node': '📥 Імпорт у власну ноду',
       'switch-over': '🔁 Перемикання',

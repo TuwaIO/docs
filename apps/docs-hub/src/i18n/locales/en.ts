@@ -1510,6 +1510,7 @@ export const en: DocsHubLabels = {
       // Quasar: Quotas & Limits
       'public-beta': '🧪 Public Beta',
       'what-costs-quota': '🧮 What Costs Quota',
+      'quasar/quotas-and-limits#payments': '💳 Payments',
       'when-the-quota-is-used-up': '📉 When the Quota Is Used Up',
       'other-limits': '🚦 Other Limits',
       'free-organizations': 'Free Organizations',
@@ -1519,7 +1520,10 @@ export const en: DocsHubLabels = {
       'the-request': '📨 The Request',
       'verify-the-signature': '🔐 Verify the Signature',
       'retries-and-delivery-logs': '🔁 Retries and Delivery Logs',
+      'payment-events': '💳 Payment Events',
       'local-development': '💻 Local Development',
+      'guides/siwx-jwt-external-auth#local-development': 'Local Development',
+      'guides/siwx-supabase#local-development': 'Local Development',
 
       // Quasar: FinCEN Special Measures
       'what-the-list-is': '📋 What the List Is',
@@ -1534,6 +1538,7 @@ export const en: DocsHubLabels = {
 
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 Point the SDK at Your Node',
+      'who-is-responsible': '⚖️ Who Is Responsible',
       'export-the-organization': '📦 Export the Organization',
       'import-it-into-your-node': '📥 Import It into Your Node',
       'switch-over': '🔁 Switch Over',
