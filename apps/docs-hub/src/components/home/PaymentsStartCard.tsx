@@ -7,13 +7,16 @@ import { InvoiceIcon } from '@tuwaio/sdk/nova-icons/tuwa';
 import Link from '@/components/LocaleNextLink';
 import { useI18n } from '@/i18n';
 
-import { primaryButtonClassName, secondaryButtonClassName } from '../buttonStyles';
+import {
+  buttonArrowClassName,
+  largeButtonClassName,
+  primaryButtonClassName,
+  secondaryButtonClassName,
+  wrappingButtonClassName,
+} from '../buttonStyles';
 
-const buttonClassName =
-  'group inline-flex h-11 items-center gap-2.5 whitespace-nowrap px-[18px] font-mono text-xs font-bold uppercase leading-none tracking-[0.12em] transition-colors';
-
-const arrowClassName =
-  'h-3.5 w-3.5 [--tuwa-pixel-ink:currentColor] transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:!translate-none';
+// The card is narrower than the page: on a phone of 320px the longest texts of the buttons take two lines
+const buttonClassName = `${largeButtonClassName} ${wrappingButtonClassName} justify-center`;
 
 /**
  * First featured entry card on the Docs Hub home page, directly beneath the hero and ahead of the ecosystem board and
@@ -64,18 +67,18 @@ export function PaymentsStartCard() {
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-3 lg:flex-col lg:items-stretch">
-          <Link href="/payments" className={`${buttonClassName} justify-center ${primaryButtonClassName}`}>
+          <Link href="/payments" className={`${buttonClassName} ${primaryButtonClassName}`}>
             {card.primaryCta}
             <PixelArt
               art={ARROW_RIGHT}
-              className={`${arrowClassName} group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px]`}
+              className={`${buttonArrowClassName} shrink-0 group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px]`}
             />
           </Link>
           <a
             href="https://payments.docs.tuwa.io/"
             target="_blank"
             rel="noopener noreferrer"
-            className={`${buttonClassName} justify-center ${secondaryButtonClassName}`}
+            className={`${buttonClassName} ${secondaryButtonClassName}`}
           >
             {card.secondaryCta}
             <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

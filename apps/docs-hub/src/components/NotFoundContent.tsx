@@ -15,6 +15,7 @@ import {
   primaryButtonClassName,
   secondaryButtonClassName,
   smallButtonClassName,
+  wrappingButtonClassName,
 } from './buttonStyles';
 import {
   homeContentClassName,
@@ -143,7 +144,7 @@ export function NotFoundContent() {
               target="_blank"
               rel="noopener noreferrer"
               // On the narrowest phones the longest of its texts (Ukrainian) is wider than the screen: it takes two lines
-              className={`${largeButtonClassName} ${secondaryButtonClassName} max-w-full max-[400px]:h-auto max-[400px]:min-h-11 max-[400px]:py-2.5 max-[400px]:leading-[1.35] max-[400px]:whitespace-normal`}
+              className={`${largeButtonClassName} ${secondaryButtonClassName} ${wrappingButtonClassName}`}
             >
               {t.ui.notFoundExtra.reportBrokenLink}
               <ExternalLinkIcon className="h-3 w-3 shrink-0" />

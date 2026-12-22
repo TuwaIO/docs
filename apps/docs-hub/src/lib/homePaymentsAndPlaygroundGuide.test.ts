@@ -5,6 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
+import * as buttons from '../components/buttonStyles';
 import { PaymentsStartCard } from '../components/home/PaymentsStartCard';
 import { en, I18nProvider, uk, zhCN } from '../i18n';
 
@@ -26,6 +27,21 @@ describe('Payments-first home card on the docs hub', () => {
     expect(cardIndex).toBeGreaterThan(heroIndex);
     expect(cardIndex).toBeLessThan(boardIndex);
     expect(boardIndex).toBeLessThan(ledgersIndex);
+  });
+
+  // On a phone of 320px the longest texts are wider than the card: in English the reference, in Ukrainian both
+  it.each(['en', 'uk', 'zh-CN'] as const)('lets its buttons take two lines on the narrowest phones: %s', (locale) => {
+    const html = renderToStaticMarkup(
+      createElement(I18nProvider, { initialLocale: locale, children: createElement(PaymentsStartCard) }),
+    );
+    const links = [...html.matchAll(/<a [^>]*class="([^"]*)"[^>]*>(.*?)<\/a>/g)];
+    expect(links).toHaveLength(2);
+    for (const [, classes, inside] of links) {
+      expect(classes).toContain(buttons.wrappingButtonClassName);
+      // The icon keeps its size beside two lines
+      expect(inside!.match(/<svg[^>]* class="([^"]*)"/)![1]!.split(' ')).toContain('shrink-0');
+    }
+    expect(read('components/NotFoundContent.tsx')).toContain('${wrappingButtonClassName}');
   });
 
   it('renders "Set up Payments" leading to the Payments page in EN, UK, and ZH-CN', () => {
