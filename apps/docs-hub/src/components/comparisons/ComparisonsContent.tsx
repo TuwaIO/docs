@@ -105,7 +105,7 @@ export function ComparisonsContent() {
     <>
       {/* Outside the page below: its strip lies over the line of the header */}
       <PageFlightPlan waypoints={waypoints} />
-      <div className="relative z-10">
+      <div data-pagefind-body className="relative z-10">
         <div className={`${homeContentClassName} ${homeFrameClassName}`}>
           <CrossMark x="left" y="top" />
           <CrossMark x="right" y="top" />

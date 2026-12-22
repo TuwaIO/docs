@@ -33,7 +33,7 @@ export function PoliciesContent({ dates }: { dates: (string | undefined)[] }) {
   const latest = latestPolicyDate(dates);
 
   return (
-    <div className="relative z-10">
+    <div data-pagefind-body className="relative z-10">
       <div className={`${homeContentClassName} ${homeFrameClassName}`}>
         <CrossMark x="left" y="top" />
         <CrossMark x="right" y="top" />

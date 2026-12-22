@@ -37,7 +37,8 @@ const linkClassName = 'text-[var(--tuwa-text-accent)] underline decoration-1 und
 
 /**
  * The head of `/configurator`, in paper and ink: the kicker (how many stacks the configurator generates), the title in
- * large mono and the lead.
+ * large mono and the lead. It is what the search of the documentation knows of the page: the options and the files of
+ * the tool below would answer for the guides.
  *
  * @returns The head.
  */
@@ -45,7 +46,7 @@ export function ConfiguratorHeader() {
   const { locale, t } = useI18n();
   const count = allStackOptions().length;
   return (
-    <header className="pt-12 pb-14 md:pt-16 md:pb-16 xl:pt-20">
+    <header data-pagefind-body className="pt-12 pb-14 md:pt-16 md:pb-16 xl:pt-20">
       <Kicker>
         <DottedParts parts={[t.configurator.badge, formatPlural(t.configurator.stacks, count, locale)]} />
       </Kicker>
