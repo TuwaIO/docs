@@ -304,10 +304,6 @@ components:
                     - string
                     - "null"
                   description: CAIP-2 chain of the transaction.
-                senders:
-                  type: array
-                  items:
-                    type: string
                 late:
                   type: boolean
                   enum:
@@ -324,9 +320,10 @@ components:
                 - reason
                 - txHash
                 - chainId
-              description: "`invoice.needs_review`: why (`reason`), its transaction and network, the senders, `late`, and for
-                `unverified_arrival` the addresses its transaction shows. The money is already in your wallet: the
-                status does not mean that TUWA has it."
+              description: "`invoice.needs_review`: why (`reason`), its transaction and network, `late`, and for `unverified_arrival`
+                the addresses its transaction shows. The wallets that sent the money are in `payments`, with every
+                transfer credited so far. The money is already in your wallet: the status does not mean that TUWA has
+                it."
             unmatchedTransfer:
               anyOf:
                 - type: object
@@ -895,7 +892,6 @@ components:
       enum:
         - USD
         - EUR
-        - UAH
       description: Fiat currency.
     InvoiceLocale:
       type:
@@ -1456,6 +1452,8 @@ components:
                   maxLength: 256
                 - type: string
                   maxLength: 256
+              minItems: 4
+              maxItems: 4
           description: User-facing description. Single string or [pending, success, error, replaced] (at most 256 characters each).
         error:
           $ref: "#/components/schemas/TuwaErrorState"
@@ -1500,6 +1498,8 @@ components:
                   maxLength: 256
                 - type: string
                   maxLength: 256
+              minItems: 4
+              maxItems: 4
           description: User-facing title. Single string or [pending, success, error, replaced] (at most 256 characters each).
         tracker:
           $ref: "#/components/schemas/TransactionTracker"
@@ -1651,6 +1651,8 @@ components:
                   maxLength: 256
                 - type: string
                   maxLength: 256
+              minItems: 4
+              maxItems: 4
           description: User-facing description. Single string or [pending, success, error, replaced] (at most 256 characters each).
         error:
           $ref: "#/components/schemas/TuwaErrorState"
@@ -1695,6 +1697,8 @@ components:
                   maxLength: 256
                 - type: string
                   maxLength: 256
+              minItems: 4
+              maxItems: 4
           description: User-facing title. Single string or [pending, success, error, replaced] (at most 256 characters each).
         tracker:
           $ref: "#/components/schemas/TransactionTracker"
@@ -1797,6 +1801,8 @@ components:
                   maxLength: 256
                 - type: string
                   maxLength: 256
+              minItems: 4
+              maxItems: 4
           description: User-facing description. Single string or [pending, success, error, replaced] (at most 256 characters each).
         error:
           $ref: "#/components/schemas/TuwaErrorState"
@@ -1841,6 +1847,8 @@ components:
                   maxLength: 256
                 - type: string
                   maxLength: 256
+              minItems: 4
+              maxItems: 4
           description: User-facing title. Single string or [pending, success, error, replaced] (at most 256 characters each).
         tracker:
           $ref: "#/components/schemas/TransactionTracker"
