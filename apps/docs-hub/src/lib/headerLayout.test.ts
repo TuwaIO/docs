@@ -11,7 +11,7 @@ import { Navbar } from '../../../../packages/docs-ui/src/components/NavBar';
 // The headers of the documentation sites never cover the page (owner request 2026-10-28: on phones the header
 // overlapped the content). The layout itself is checked in the browser at 320-2560px; these tests keep the parts that
 // make it work: a header of paper a little clear over a light blur, under which the page shows only as a haze, a logo
-// that never shrinks under the next items, navbar links that show only their icons below 1024px, and the switches of
+// that never shrinks under the next items, navbar links that show only their icons below 1440px, and the switches of
 // the hub header in its menu on phones.
 
 vi.mock('nextra-theme-docs', () => ({
@@ -133,16 +133,19 @@ describe('the Nextra header of @tuwaio/docs-ui', () => {
     for (const image of images) expect(image).toContain('width:126px');
   });
 
-  it('does not let the logo link shrink, and shows the link titles from 1024px with the title as their name', () => {
+  // From 1024px the titles of the links took the room of the pages: at 1280px a reader saw four sections of the six
+  it('does not let the logo link shrink, and shows the link titles from 1440px with the title as their name', () => {
     const html = renderToStaticMarkup(
       createElement(Navbar, {
         links: [{ title: 'Storybook', href: 'https://stories.tuwa.io', image: createElement('svg') }],
         children: createElement('button', { type: 'button' }, 'EN'),
       }),
     );
+    // Icons alone stand closer: in a window of 1280px the six sections then fit beside a scrollbar too
+    expect(html).toMatch(/<a [^>]*title="Storybook"[^>]* class="[^"]*tuwadocs:px-1\.5 tuwadocs:min-\[90rem\]:px-3 /);
     expect(html).toContain('<nav class="tuwadocs:[&amp;&gt;:first-child]:shrink-0">');
     expect(html).toMatch(
-      /<a [^>]*title="Storybook"[^>]*><svg><\/svg><span class="tuwadocs:sr-only tuwadocs:lg:not-sr-only">Storybook<\/span><\/a>/,
+      /<a [^>]*title="Storybook"[^>]*><svg><\/svg><span class="tuwadocs:sr-only tuwadocs:min-\[90rem\]:not-sr-only">Storybook<\/span><\/a>/,
     );
     expect(html).toMatch(
       /<div class="[^"]*tuwadocs:shrink-0[^"]*">.*<button type="button">EN<\/button><span hidden=""><\/span><\/div>/,
