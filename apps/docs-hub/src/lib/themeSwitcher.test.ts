@@ -92,8 +92,8 @@ describe('accessible theme switch labels', () => {
     expect(themeSwitchLabel('light', false, docsLabels.en.themeState)).toBe('Theme: light');
 
     expect(docsLabels.uk.themeState).toEqual({
-      systemDark: 'Тема: підхоплюється з системи (зараз темна)',
-      systemLight: 'Тема: підхоплюється з системи (зараз світла)',
+      systemDark: 'Тема: як у системі (зараз темна)',
+      systemLight: 'Тема: як у системі (зараз світла)',
       dark: 'Тема: темна',
       light: 'Тема: світла',
     });

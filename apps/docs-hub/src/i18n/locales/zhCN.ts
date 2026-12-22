@@ -48,7 +48,7 @@ export const zhCN: DocsHubLabels = {
       titlePrefix: 'TUWA',
       titleHighlight: '文档',
       description:
-        '面向 EVM 与 Solana 的开源 TypeScript 软件包与 Quasar 后端，用于直达钱包加密支付、钱包连接、CAIP-122 签名登录与交易追踪。',
+        '面向 EVM 与 Solana 的开源 TypeScript 软件包与 Quasar 后端，用于直接付到您钱包的加密货币付款、钱包连接、CAIP-122 签名登录与交易追踪。',
       license: '所有 TUWA 软件包及 Quasar Community Edition 均采用 Apache-2.0 许可证，并将始终保持 Apache-2.0。',
       searchAria: '搜索全部 TUWA 文档',
       searchButton: '搜索全部文档…',

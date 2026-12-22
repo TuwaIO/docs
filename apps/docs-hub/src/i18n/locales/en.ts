@@ -48,7 +48,7 @@ export const en: DocsHubLabels = {
       titlePrefix: 'TUWA',
       titleHighlight: 'Docs',
       description:
-        'Open-source TypeScript packages and Quasar backend for direct-to-wallet crypto payments, wallet connection, CAIP-122 sign-in and transaction tracking on EVM and Solana.',
+        'Open-source TypeScript packages and the Quasar backend for crypto payments straight to your wallet, wallet connection, CAIP-122 sign-in and transaction tracking on EVM and Solana.',
       license: 'Every TUWA package and Quasar Community Edition is Apache-2.0, and it will stay Apache-2.0.',
       searchAria: 'Search all TUWA documentation',
       searchButton: 'Search all documentation…',
@@ -59,7 +59,7 @@ export const en: DocsHubLabels = {
       kicker: 'Quasar Payments · EVM & Solana',
       title: 'Set up Payments',
       description:
-        'Issue invoices from your server, embed the Nova Payments checkout, and verify every payment on-chain straight to your own wallet.',
+        'Issue invoices from your server, embed the Nova Payments checkout and check every payment on-chain. The money goes straight to your own wallet.',
       steps: {
         invoice: 'Invoice',
         checkout: 'Checkout',
@@ -844,7 +844,7 @@ export const en: DocsHubLabels = {
       syncedToQuasar: 'synced to Quasar',
       syncPending: 'sync pending',
       actionGuide:
-        'Each action runs a simulated contract call through Pulsar. Pick an outcome or speed in the scenario bar above, then trigger an action to inspect wallet prompts, live toasts, event logs and store state.',
+        'Each action runs a simulated contract call through Pulsar. Pick an outcome or a speed in the scenario bar above, press a button and watch the wallet prompt, the toasts, the event log and the state of the stores.',
       connectToRunHint: 'Connect a simulated wallet above to enable these actions.',
       actions: {
         MINT: {
@@ -862,7 +862,7 @@ export const en: DocsHubLabels = {
         SWAP: {
           label: 'Swap',
           guide:
-            'Sends a simulated 100 USDC token swap through Pulsar: triggers wallet confirmation and settles using the outcome picked in the scenario bar.',
+            'Sends a simulated swap of 100 USDC through Pulsar: the wallet asks for confirmation, and the transaction ends with the outcome picked in the scenario bar.',
           title: ['Swapping 100 USDC', 'Swap complete', 'Swap failed', 'Swap replaced'],
           description: [
             'Swapping 100 USDC for the native token',

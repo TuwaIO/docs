@@ -200,8 +200,8 @@ const uk: DocsLabels = {
   selectLanguage: 'Оберіть мову',
   toggleTheme: 'Перемкнути тему',
   themeState: {
-    systemDark: 'Тема: підхоплюється з системи (зараз темна)',
-    systemLight: 'Тема: підхоплюється з системи (зараз світла)',
+    systemDark: 'Тема: як у системі (зараз темна)',
+    systemLight: 'Тема: як у системі (зараз світла)',
     dark: 'Тема: темна',
     light: 'Тема: світла',
   },

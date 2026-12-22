@@ -51,7 +51,7 @@ describe('Quasar organization export and self-hosting docs', () => {
   const selfHostingMdx = readFileSync(resolve(srcDir, 'content/quasar/self-hosting.mdx'), 'utf8');
 
   it('documents the 3-exports-per-day limit across en, uk, and zh-CN', () => {
-    expect(migrateMdx).toContain('up to 3 times per day');
+    expect(migrateMdx).toContain('up to 3 times a day');
     expect(migrateLocalized).toContain('до 3 разів на добу');
     expect(migrateLocalized).toContain('每天最多 3 次');
   });

@@ -262,8 +262,8 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
           Secret Key 查询数据，并严格比对 SIWX 会话仅向用户呈现其已签名的钱包历史。
         </Li>
         <Li>
-          <strong>加密存储与哈希检索：</strong>Quasar 对 Secret Key 进行端到端加密存储，并通过 SHA-256
-          哈希进行极速索引匹配。在控制台明文查看密钥必须通过账户密码及 2FA 双重身份验证。
+          <strong>加密存储与哈希检索：</strong>Quasar 对 Secret Key 加密存储，并通过其 SHA-256
+          哈希进行查找。在控制台明文查看密钥必须通过账户密码及 2FA 双重身份验证。
         </Li>
         <Li>
           <strong>密钥紧急轮换 (Key Rolling)：</strong>
