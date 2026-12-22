@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 
 import { homeBleedClassName } from './homeLayout';
 
@@ -14,6 +14,30 @@ export function Kicker({ children }: { children: ReactNode }) {
       <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-[var(--tuwa-docs-lit)]" />
       {children}
     </p>
+  );
+}
+
+/**
+ * The parts of a line, set apart by dots (`27 packages · 9 products`). A line longer than the screen breaks between two
+ * of them, after the dot: a number stays with its word, and a date or a name in one piece. A part breaks inside only
+ * where it is longer than the line itself.
+ *
+ * @param props.parts - The parts, in their order.
+ * @returns The line, without a block of its own.
+ */
+export function DottedParts({ parts }: { parts: ReactNode[] }) {
+  return (
+    <span>
+      {parts.map((part, index) => (
+        <Fragment key={index}>
+          {index > 0 && ' '}
+          <span className="inline-block">
+            {part}
+            {index < parts.length - 1 && <span aria-hidden="true">&nbsp;·</span>}
+          </span>
+        </Fragment>
+      ))}
+    </span>
   );
 }
 
@@ -48,7 +72,7 @@ export function CrossMark({ x, y }: { x: 'left' | 'right'; y: 'top' | 'bottom' }
  *
  * @param props.number - The number of the section, from 1.
  * @param props.name - The name of the section.
- * @param props.meta - The parts of what the section holds, set apart by dots.
+ * @param props.meta - The parts of what the section holds, set apart by dots ({@link DottedParts}).
  * @param props.titleId - The id of the name in a section with no other title: the name is then its heading (`h2`) and
  * names it (`aria-labelledby`). Without it the name is a line of text over the title of the section.
  * @returns The bar.
@@ -75,12 +99,7 @@ export function SectionBar({
         <span className="text-[var(--tuwa-text-secondary)]">{String(number).padStart(2, '0')} /</span> {name}
       </Name>
       <p className="m-0 text-[var(--tuwa-text-secondary)]">
-        {meta.map((part, index) => (
-          <span key={index}>
-            {index > 0 && <span aria-hidden="true"> · </span>}
-            {part}
-          </span>
-        ))}
+        <DottedParts parts={meta} />
       </p>
     </div>
   );

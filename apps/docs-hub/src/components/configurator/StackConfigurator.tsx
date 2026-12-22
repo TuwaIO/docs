@@ -23,7 +23,7 @@ import { replaceQuery, useQueryString } from '@/lib/queryState';
 import { secondaryButtonClassName, smallButtonClassName } from '../buttonStyles';
 import { CommandLine, PackageManagerSwitch } from '../CommandLine';
 import { homeEdgeToEdgeClassName, homeMarginLeftClassName, homeMarginRightClassName } from '../home/homeLayout';
-import { CrossMark, Kicker } from '../home/SectionHead';
+import { CrossMark, DottedParts, Kicker } from '../home/SectionHead';
 import { FileTabs } from './FileTabs';
 import { StackOptionsForm } from './StackOptionsForm';
 
@@ -47,7 +47,7 @@ export function ConfiguratorHeader() {
   return (
     <header className="pt-12 pb-14 md:pt-16 md:pb-16 xl:pt-20">
       <Kicker>
-        {t.configurator.badge} · {formatPlural(t.configurator.stacks, count, locale)}
+        <DottedParts parts={[t.configurator.badge, formatPlural(t.configurator.stacks, count, locale)]} />
       </Kicker>
       <h1
         className={`mt-5 font-mono text-[clamp(36px,6.2vw,76px)] leading-[0.98] font-medium text-[var(--tuwa-text-primary)] ${locale === 'uk' ? 'tracking-normal' : 'tracking-[-0.04em]'}`}

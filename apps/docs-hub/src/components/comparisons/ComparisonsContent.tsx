@@ -15,7 +15,7 @@ import {
   secondaryButtonClassName,
 } from '../buttonStyles';
 import { homeContentClassName, homeFrameClassName } from '../home/homeLayout';
-import { CrossMark, Kicker, SectionBar, SectionHead } from '../home/SectionHead';
+import { CrossMark, DottedParts, Kicker, SectionBar, SectionHead } from '../home/SectionHead';
 import { PageFlightPlan } from '../PageFlightPlan';
 import { BundleSizes } from './BundleSizes';
 import { ChooseInstead } from './ChooseInstead';
@@ -112,7 +112,7 @@ export function ComparisonsContent() {
 
           <header id="overview" className="scroll-mt-24 pt-12 md:pt-16 xl:pt-20">
             <Kicker>
-              {verified} · {products} · {criteria}
+              <DottedParts parts={[verified, products, criteria]} />
             </Kicker>
             <h1
               className={`mt-5 max-w-[960px] font-mono text-[clamp(36px,6.2vw,76px)] leading-[0.98] font-medium text-[var(--tuwa-text-primary)] ${locale === 'uk' ? 'tracking-normal' : 'tracking-[-0.04em]'}`}

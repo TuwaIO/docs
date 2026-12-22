@@ -9,7 +9,7 @@ import { latestPolicyDate } from '@/lib/policyDates';
 
 import { secondaryButtonClassName, smallButtonClassName } from './buttonStyles';
 import { homeBleedClassName, homeContentClassName, homeFrameClassName } from './home/homeLayout';
-import { CrossMark, Kicker } from './home/SectionHead';
+import { CrossMark, DottedParts, Kicker } from './home/SectionHead';
 
 const lineClassName = 'border-[var(--tuwa-border-primary)]';
 const capsClassName = 'font-mono text-[11px] font-bold uppercase leading-[1.35] tracking-[0.12em]';
@@ -40,8 +40,12 @@ export function PoliciesContent({ dates }: { dates: (string | undefined)[] }) {
 
         <header className="pt-12 pb-14 md:pt-16 md:pb-16 xl:pt-20">
           <Kicker>
-            {t.policies.badge}
-            {latest && <> · {formatLabel(extra.lastUpdated, { date: formatPolicyDate(latest, locale) })}</>}
+            <DottedParts
+              parts={[
+                t.policies.badge,
+                ...(latest ? [formatLabel(extra.lastUpdated, { date: formatPolicyDate(latest, locale) })] : []),
+              ]}
+            />
           </Kicker>
           <h1
             className={`mt-5 font-mono text-[clamp(36px,6.2vw,76px)] leading-[0.98] font-medium text-[var(--tuwa-text-primary)] ${locale === 'uk' ? 'tracking-normal' : 'tracking-[-0.04em]'}`}
