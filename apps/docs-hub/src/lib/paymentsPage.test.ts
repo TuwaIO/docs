@@ -184,6 +184,16 @@ describe('the Payments page', () => {
     },
   );
 
+  // The footer starts right under the last line of the page, and the sides of the frame it runs on would lie over the
+  // lower half of a cross there
+  it('ends on a line from side to side of the frame, with no cross cut in half', () => {
+    const part = partOf(render('en'), 'next');
+    const [bar, list] = [part.slice(0, part.indexOf('<ul')), part.slice(part.indexOf('<ul'))];
+    expect(bar.match(/ -top-\[6px\]"/g)).toHaveLength(2);
+    expect(list).not.toMatch(/ -(?:top|bottom)-\[6px\]"/);
+    expect(list.match(/<li class="([^"]*)"/g)!.at(-1)).toContain('border-b');
+  });
+
   it('opens another site in a new tab and a page of the hub in this one', () => {
     const anchors = [...render('uk').matchAll(/<a [^>]*>/g)].map(([anchor]) => anchor);
     expect(anchors).toHaveLength(10);

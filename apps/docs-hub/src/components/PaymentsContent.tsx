@@ -246,33 +246,31 @@ export function PaymentsContent() {
         </Part>
 
         <Part id="next" number={3} name={texts.bars.next} meta={texts.meta.pages}>
-          <div className={`relative ${homeEdgeToEdgeClassName}`}>
-            <ul role="list" className="m-0 list-none p-0">
-              {NEXT.map(({ id, href, address }) => (
-                <li key={id} className={`border-b ${lineClassName}`}>
-                  <PageLink
-                    href={href}
-                    className={`group/row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 py-4 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--tuwa-text-accent)] md:grid-cols-[minmax(0,1fr)_auto_auto] ${ledgerHover} ${homeMarginLeftClassName} ${homeMarginRightClassName}`}
-                  >
-                    <span className="text-[15px] leading-[1.3] font-medium text-[var(--tuwa-text-primary)] transition-colors group-hover/row:text-[var(--tuwa-text-accent)]">
-                      {texts[id]}
-                    </span>
-                    <span className="col-start-1 font-mono text-xs leading-[1.4] text-[var(--tuwa-text-secondary)] md:col-start-2 md:row-start-1">
-                      {address}
-                    </span>
-                    <span className="col-start-2 row-span-2 row-start-1 text-[var(--tuwa-text-secondary)] md:col-start-3 md:row-span-1">
-                      <LinkMark
-                        href={href}
-                        className="group-hover/row:translate-x-[3px] group-focus-visible/row:translate-x-[3px]"
-                      />
-                    </span>
-                  </PageLink>
-                </li>
-              ))}
-            </ul>
-            <CrossMark x="left" y="bottom" />
-            <CrossMark x="right" y="bottom" />
-          </div>
+          {/* No crosses where its last line meets the frame: the footer starts right under it, and the sides of the frame
+              that it runs on would lie over their lower half */}
+          <ul role="list" className={`m-0 list-none p-0 ${homeEdgeToEdgeClassName}`}>
+            {NEXT.map(({ id, href, address }) => (
+              <li key={id} className={`border-b ${lineClassName}`}>
+                <PageLink
+                  href={href}
+                  className={`group/row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 py-4 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--tuwa-text-accent)] md:grid-cols-[minmax(0,1fr)_auto_auto] ${ledgerHover} ${homeMarginLeftClassName} ${homeMarginRightClassName}`}
+                >
+                  <span className="text-[15px] leading-[1.3] font-medium text-[var(--tuwa-text-primary)] transition-colors group-hover/row:text-[var(--tuwa-text-accent)]">
+                    {texts[id]}
+                  </span>
+                  <span className="col-start-1 font-mono text-xs leading-[1.4] text-[var(--tuwa-text-secondary)] md:col-start-2 md:row-start-1">
+                    {address}
+                  </span>
+                  <span className="col-start-2 row-span-2 row-start-1 text-[var(--tuwa-text-secondary)] md:col-start-3 md:row-span-1">
+                    <LinkMark
+                      href={href}
+                      className="group-hover/row:translate-x-[3px] group-focus-visible/row:translate-x-[3px]"
+                    />
+                  </span>
+                </PageLink>
+              </li>
+            ))}
+          </ul>
         </Part>
       </div>
     </div>
