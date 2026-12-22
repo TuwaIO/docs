@@ -17,6 +17,7 @@ vi.mock('./hubPages', () => ({ getHubPages: async () => [] }));
 
 const { PaymentsContent } = await import('../components/PaymentsContent');
 const { SectionBar } = await import('../components/home/SectionHead');
+const { homeEdgeToEdgeClassName } = await import('../components/home/homeLayout');
 const englishRoute = await import('../app/(default)/(home)/payments/page');
 const languageRoute = await import('../app/[lang]/(home)/payments/page');
 const { default: sitemap } = await import('../app/sitemap');
@@ -191,6 +192,7 @@ describe('the Payments page', () => {
     const [bar, list] = [part.slice(0, part.indexOf('<ul')), part.slice(part.indexOf('<ul'))];
     expect(bar.match(/ -top-\[6px\]"/g)).toHaveLength(2);
     expect(list).not.toMatch(/ -(?:top|bottom)-\[6px\]"/);
+    expect(list.match(/^<ul role="list" class="([^"]*)"/)![1]).toContain(homeEdgeToEdgeClassName);
     expect(list.match(/<li class="([^"]*)"/g)!.at(-1)).toContain('border-b');
   });
 
