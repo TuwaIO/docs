@@ -178,7 +178,7 @@ function QuasarIndexLocalized({ labels }: { labels: DocsHubLabels['nextra']['qua
         {labels.paymentsPart2}
       </P>
       <Hr />
-      <H2>{labels.howFitsHeading}</H2>
+      <H2 id="how-quasar-fits-in">{labels.howFitsHeading}</H2>
       <P>{labels.howFitsIntro}</P>
       <CodeSnippet index={0} />
       <Ul>
@@ -287,7 +287,7 @@ function QuasarIndexLocalized({ labels }: { labels: DocsHubLabels['nextra']['qua
         {labels.editionsNotePart2}
         <A href="/quasar/self-hosting">{labels.editionsSelfHostLink}</A>.
       </P>
-      <H3>{labels.whichPathHeading}</H3>
+      <H3 id="which-path-fits-your-stack">{labels.whichPathHeading}</H3>
       <Ul>
         <Li>
           <strong>{labels.whichPaths.serverlessLead}</strong> {labels.whichPaths.serverlessBody}
@@ -300,7 +300,7 @@ function QuasarIndexLocalized({ labels }: { labels: DocsHubLabels['nextra']['qua
         </Li>
       </Ul>
       <Hr />
-      <H2>{labels.nextStepsHeading}</H2>
+      <H2 id="next-steps">{labels.nextStepsHeading}</H2>
       <Ul>
         <Li>
           {labels.nextSteps.appsKeysPrefix}

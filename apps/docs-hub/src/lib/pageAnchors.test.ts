@@ -3,8 +3,8 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-// A link to a section of another page opened the top of that page: its anchor kept the dash an emoji of the heading
-// leaves in an id, and the heading has an id of its own
+// A link to a section led nowhere, and one to a section of another page opened the top of that page: its anchor kept the
+// dash an emoji of the heading leaves in an id, and the heading has an id of its own
 const src = path.resolve(__dirname, '..');
 const content = path.join(src, 'content');
 const read = (file: string) => readFileSync(file, 'utf8');
@@ -24,6 +24,19 @@ const links = [...files(content, /\.mdx?$/), ...files(path.join(src, 'components
     ([, page, anchor]) => ({ from: path.relative(src, file), page: page!, anchor: anchor! }),
   ),
 );
+
+describe('a link to a section of the same page', () => {
+  it('leads to a section the page has', () => {
+    const own = files(content, /\.mdx?$/).flatMap((file) =>
+      [...read(file).matchAll(/\]\(#([^)]+)\)|href="#([^"]+)"/g)].map(([, inText, inTag]) => ({
+        page: `/${path.relative(content, file).replace(/\.mdx?$/, '')}`.replace(/\/index$/, ''),
+        anchor: (inText ?? inTag)!,
+      })),
+    );
+    expect(own.length).toBeGreaterThan(5);
+    expect(own.filter(({ page, anchor }) => !anchors.get(page)?.has(anchor))).toEqual([]);
+  });
+});
 
 describe('a link to a section of another page', () => {
   it('leads to a section that page has', () => {

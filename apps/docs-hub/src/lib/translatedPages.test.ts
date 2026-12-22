@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { createElement, type ReactNode } from 'react';
@@ -14,9 +14,10 @@ vi.mock('nextra-theme-docs', () => ({
   Link: ({ href, children }: { href: string; children: ReactNode }) => createElement('a', { href }, children),
 }));
 vi.mock('@tuwaio/docs-ui/nextra', () => ({ NextraDocsLayout: () => null }));
-vi.mock('nextra/components', () => ({
-  Callout: ({ children }: { children: ReactNode }) => createElement('aside', null, children),
-}));
+vi.mock('nextra/components', () => {
+  const Part = ({ children }: { children?: ReactNode }) => createElement('div', null, children);
+  return { Callout: Part, Mermaid: () => null, Tabs: Object.assign(Part, { Tab: Part }) };
+});
 vi.mock('../components/localized/CodeSnippet', () => ({
   CodeSnippet: () => null,
   MdxCodeBlocksProvider: ({ children }: { children: ReactNode }) => children,
@@ -24,21 +25,45 @@ vi.mock('../components/localized/CodeSnippet', () => ({
 
 const { NextraLocalizedPage } = await import('../components/NextraLocalizedShell');
 
-// The pages of the Quasar docs, written in MDX in English and from the dictionaries or components in the other languages
+// The pages of the documentation, written in MDX in English and from the dictionaries or components in the other languages
 
-const read = (page: string) => readFileSync(path.resolve(__dirname, `../content/quasar/${page}.mdx`), 'utf8');
-const translated = (page: string, locale: 'uk' | 'zh-CN') =>
+const content = path.resolve(__dirname, '../content');
+const read = (route: string) => readFileSync(path.join(content, `${route}.mdx`), 'utf8');
+const translated = (route: string, locale: 'uk' | 'zh-CN') =>
   renderToStaticMarkup(
     createElement(I18nProvider, {
       initialLocale: locale,
-      children: createElement(NextraLocalizedPage, { routeKey: `quasar/${page}`, children: null }),
+      children: createElement(NextraLocalizedPage, { routeKey: route, children: null }),
     }),
   ).replaceAll('&nbsp;', ' ');
 
+// The reference of the API is English in every language
+const routes = ['quasar', 'guides'].flatMap((section) =>
+  readdirSync(path.join(content, section))
+    .filter((file) => file.endsWith('.mdx') && file !== 'api.mdx')
+    .map((file) => `${section}/${file.replace(/\.mdx$/, '')}`),
+);
+
+// The list of contents of a translated page is that of the English one: its line led nowhere where the translated
+// heading had no id, or another one
+describe.each(routes)('the translated page of %s', (route) => {
+  it.each(['uk', 'zh-CN'] as const)(
+    'has every section that its list of contents and its links lead to, in %s',
+    (locale) => {
+      const html = translated(route, locale);
+      const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id));
+      const contents = [...read(route).matchAll(/^#{2,6} .*\[#([^\]]+)\] *$/gm)].map(([, id]) => id!);
+      const links = [...html.matchAll(/ href="#([^"]+)"/g)].map(([, id]) => id!);
+      expect(contents.length).toBeGreaterThan(0);
+      expect([...new Set([...contents, ...links])].filter((id) => !ids.has(id))).toEqual([]);
+    },
+  );
+});
+
 describe('the first page of the Quasar docs', () => {
-  const english = read('index');
-  const uk = translated('index', 'uk');
-  const zh = translated('index', 'zh-CN');
+  const english = read('quasar/index');
+  const uk = translated('quasar/index', 'uk');
+  const zh = translated('quasar/index', 'zh-CN');
 
   // The docs of Payments are on this page's neighbours, and the page itself speaks of transactions only
   it('leads to the Payments page before its first section', () => {
@@ -68,13 +93,13 @@ describe('the quotas page', () => {
   // Asking is no promise: TUWA adds units on request, or does not
   it('does not promise more units to whoever asks', () => {
     const units = (page: string, from: string, to: string) => page.split(from)[1]!.split(to)[0]!;
-    expect(units(read('quotas-and-limits'), '[#free-units]', '\n---\n')).toContain(
+    expect(units(read('quasar/quotas-and-limits'), '[#free-units]', '\n---\n')).toContain(
       'Until then, Quasar Cloud is free of charge. If you need more units before that, ask for them at [admin@tuwa.io](mailto:admin@tuwa.io) from the email address of your account: TUWA decides on each request.\n',
     );
-    expect(units(translated('quotas-and-limits', 'uk'), 'id="free-units"', '<hr/>')).toContain(
+    expect(units(translated('quasar/quotas-and-limits', 'uk'), 'id="free-units"', '<hr/>')).toContain(
       'Доти Quasar Cloud надається безоплатно. Якщо більше одиниць потрібно раніше, попросіть про них на <a href="mailto:admin@tuwa.io">admin@tuwa.io</a> з пошти свого облікового запису: TUWA розглядає кожен запит окремо.</li>',
     );
-    expect(units(translated('quotas-and-limits', 'zh-CN'), 'id="free-units"', '<hr/>')).toContain(
+    expect(units(translated('quasar/quotas-and-limits', 'zh-CN'), 'id="free-units"', '<hr/>')).toContain(
       '在此之前，Quasar Cloud 免费。如果您在此之前需要更多单位，请用您账户的邮箱写信至 <a href="mailto:admin@tuwa.io">admin@tuwa.io</a> 申请，TUWA 会逐一审核。</li>',
     );
   });
