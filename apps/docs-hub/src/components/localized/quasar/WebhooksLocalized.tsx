@@ -2,6 +2,7 @@
 
 import { Callout } from 'nextra/components';
 
+import { PaymentsNotLive } from '@/components/PaymentsNotLive';
 import type { Locale } from '@/i18n';
 import { useMDXComponents } from '@/mdx-components';
 
@@ -32,6 +33,10 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           секретом ендпоінта за алгоритмом HMAC-SHA256, що дозволяє вашому бекенду безпечно оновлювати замовлення,
           баланси та надсилати сповіщення без постійного опитування блокчейну (polling).
         </P>
+        <P>
+          Застосунки Quasar Payments, який ще не працює в продакшні, отримують також{' '}
+          <A href="#payment-events">події оплати</A>.
+        </P>
         <Hr />
         <H2 id="register-an-endpoint">🛠️ Реєстрація ендпоінта</H2>
         <P>
@@ -60,7 +65,8 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
               </Td>
               <Td>
                 Маска <Code>*</Code> (всі події), або окремі події: <Code>transaction:success</Code>,{' '}
-                <Code>transaction:failed</Code>, <Code>transaction:replaced</Code>.
+                <Code>transaction:failed</Code>, <Code>transaction:replaced</Code>; у застосунку Payments також{' '}
+                <A href="#payment-events">події оплати</A>.
               </Td>
             </Tr>
             <Tr>
@@ -235,6 +241,124 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           </Li>
         </Ul>
         <Hr />
+        <H2 id="payment-events">💳 Події оплати</H2>
+        <PaymentsNotLive locale="uk" />
+        <P>
+          Застосунок Quasar Payments отримує ще й події про свої рахунки, платежі та повернення. Підпис і повтори ті
+          самі, що описані вище. Тіло має іншу будову, <Code>payments.v1</Code>, а <Code>x-quasar-event</Code> містить
+          тип події, наприклад <Code>invoice.paid</Code>.
+        </P>
+        <Table>
+          <thead>
+            <Tr>
+              <Th>Події</Th>
+              <Th>Що сталося</Th>
+            </Tr>
+          </thead>
+          <tbody>
+            <Tr>
+              <Td>
+                <Code>invoice.issued</Code>, <Code>invoice.expired</Code>, <Code>invoice.cancelled</Code>,{' '}
+                <Code>invoice.replaced</Code>
+              </Td>
+              <Td>Рахунок виставлено, прострочено або скасовано, або його замінив виправлений рахунок.</Td>
+            </Tr>
+            <Tr>
+              <Td>
+                <Code>invoice.processing</Code>, <Code>invoice.paid</Code>, <Code>invoice.underpaid</Code>
+              </Td>
+              <Td>Платіж знайдено в мережі; він оплатив рахунок, або надійшло менше, ніж треба за рахунком.</Td>
+            </Tr>
+            <Tr>
+              <Td>
+                <Code>invoice.needs_review</Code>, <Code>invoice.payment_accepted</Code>
+              </Td>
+              <Td>Платіж чекає на ваше рішення; ви його прийняли.</Td>
+            </Tr>
+            <Tr>
+              <Td>
+                <Code>invoice.transfer_unmatched</Code>, <Code>invoice.transfer_unmatched_voided</Code>
+              </Td>
+              <Td>
+                Надійшов переказ без рахунку, його треба повернути; виявилося, що він оплатив інший рахунок, тож
+                повертати нічого.
+              </Td>
+            </Tr>
+            <Tr>
+              <Td>
+                <Code>refund.confirmed</Code>, <Code>refund.failed</Code>, <Code>refund.reverted</Code>
+              </Td>
+              <Td>Повернення підтверджено, воно не вдалося, або мережа скасувала його вже після підтвердження.</Td>
+            </Tr>
+            <Tr>
+              <Td>
+                <Code>invoice.refunded</Code>, <Code>invoice.partially_refunded</Code>
+              </Td>
+              <Td>Кошти за рахунком повернуто повністю або частково.</Td>
+            </Tr>
+            <Tr>
+              <Td>
+                <Code>payment.unverified</Code>, <Code>payment.reverted</Code>
+              </Td>
+              <Td>Quasar не зміг перевірити або зарахувати те, що надійшло; зарахований платіж зник із мережі.</Td>
+            </Tr>
+          </tbody>
+        </Table>
+        <P>
+          У полі <strong>Events</strong> ендпоінта подію оплати записують через двокрапку, наприклад{' '}
+          <Code>invoice:paid</Code>. <Code>invoice:*</Code> охоплює всі події рахунків і платежів, <Code>refund:*</Code>{' '}
+          усі події повернень, а <Code>*</Code> усі події взагалі. Фільтр за типом транзакції на події оплати не діє.
+        </P>
+        <P>
+          Скорочене тіло <Code>invoice.paid</Code>:
+        </P>
+        <CodeSnippet index={3} />
+        <Ul>
+          <Li>
+            <strong>
+              Відправляйте замовлення після <Code>invoice.paid</Code>
+            </strong>{' '}
+            і знаходьте його за <Code>metadata</Code>, які ви передали в рахунку.
+          </Li>
+          <Li>
+            <strong>
+              Відкидайте повтори за <Code>id</Code>
+            </strong>
+            : він однаковий у кожній доставці події.
+          </Li>
+          <Li>
+            <strong>
+              Упорядковуйте події рахунку за <Code>seq</Code>
+            </strong>
+            , бо вони можуть прийти не по черзі. Номери можуть іти з пропусками: кроки, про які вебхук не надсилається,
+            теж рахуються.
+          </Li>
+          <Li>
+            <strong>
+              <Code>data.invoice</Code> показує рахунок на момент доставки
+            </strong>
+            , тому в повторній доставці статус може бути новішим, ніж сама подія.
+          </Li>
+          <Li>
+            <strong>
+              <Code>verifyWebhook</Code>
+            </strong>{' '}
+            з <Code>@tuwaio/quasar-sdk</Code> перевіряє підпис і відхиляє доставку, надіслану понад 5 хвилин тому (
+            <Code>sentAt</Code>).
+          </Li>
+          <Li>
+            <strong>Квота:</strong> перша спроба доставки коштує 1 одиницю для <Code>invoice.issued</Code>,{' '}
+            <Code>invoice.expired</Code>, <Code>invoice.cancelled</Code>, <Code>invoice.replaced</Code>,{' '}
+            <Code>invoice.transfer_unmatched</Code> і <Code>invoice.transfer_unmatched_voided</Code>. Решта подій
+            безкоштовна для перших 3 ендпоінтів, що на них підписані, і коштує 1 одиницю для кожного наступного
+            (дивіться <A href="/quasar/quotas-and-limits#payments">Квоти та ліміти</A>).
+          </Li>
+        </Ul>
+        <P>
+          Повний перелік подій і всі поля тіла є в <A href="/quasar/api#api-1/tag/webhooks">довіднику API</A>{' '}
+          (англійською).
+        </P>
+        <Hr />
         <H2 id="local-development">💻 Локальна розробка без ngrok</H2>
         <P>
           Хмарний Quasar не має прямого доступу до вашого <Code>localhost</Code>. Для локального тестування додайте
@@ -243,7 +367,7 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           отримує їх через захищений потік Server-Sent Events і пересилає на ваш локальний сервер з оригінальними
           заголовками підпису:
         </P>
-        <CodeSnippet index={3} />
+        <CodeSnippet index={4} />
       </>
     );
   }
@@ -256,6 +380,9 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
         当同步至 Quasar 的交易在链上达成终态（成功、失败或被加速替换）时，Quasar 会自动向您应用配置的 Webhook
         终端节点发起加密签名的 HTTP <Code>POST</Code> 请求。每个请求均采用独立的 Endpoint 密钥进行 HMAC-SHA256
         验签，使得您的后端可以在无需轮询链上节点的前提下，实现确定性的订单核销与余额变更。
+      </P>
+      <P>
+        Quasar Payments（尚未上线）的应用还会收到<A href="#payment-events">付款事件</A>。
       </P>
       <Hr />
       <H2 id="register-an-endpoint">🛠️ 注册与管理 Webhook 节点</H2>
@@ -283,7 +410,7 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
             </Td>
             <Td>
               支持全选 <Code>*</Code>，或针对性订阅：<Code>transaction:success</Code>, <Code>transaction:failed</Code>,{' '}
-              <Code>transaction:replaced</Code>。
+              <Code>transaction:replaced</Code>；Payments 应用还可订阅<A href="#payment-events">付款事件</A>。
             </Td>
           </Tr>
           <Tr>
@@ -440,12 +567,123 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
         </Li>
       </Ul>
       <Hr />
+      <H2 id="payment-events">💳 付款事件</H2>
+      <PaymentsNotLive locale="zh-CN" />
+      <P>
+        Quasar Payments 应用还会收到有关其发票、付款和退款的事件。签名和重试与上文相同。请求体采用另一种结构{' '}
+        <Code>payments.v1</Code>，<Code>x-quasar-event</Code> 为事件类型，例如 <Code>invoice.paid</Code>。
+      </P>
+      <Table>
+        <thead>
+          <Tr>
+            <Th>事件</Th>
+            <Th>含义</Th>
+          </Tr>
+        </thead>
+        <tbody>
+          <Tr>
+            <Td>
+              <Code>invoice.issued</Code>、<Code>invoice.expired</Code>、<Code>invoice.cancelled</Code>、
+              <Code>invoice.replaced</Code>
+            </Td>
+            <Td>发票已开具、已过期或已取消，或已被更正后的发票取代。</Td>
+          </Tr>
+          <Tr>
+            <Td>
+              <Code>invoice.processing</Code>、<Code>invoice.paid</Code>、<Code>invoice.underpaid</Code>
+            </Td>
+            <Td>已在链上找到付款；付款付清了发票，或到账金额低于发票所需。</Td>
+          </Tr>
+          <Tr>
+            <Td>
+              <Code>invoice.needs_review</Code>、<Code>invoice.payment_accepted</Code>
+            </Td>
+            <Td>付款等待您的决定；您已接受该付款。</Td>
+          </Tr>
+          <Tr>
+            <Td>
+              <Code>invoice.transfer_unmatched</Code>、<Code>invoice.transfer_unmatched_voided</Code>
+            </Td>
+            <Td>收到一笔无发票转账，需要您退款；后来确认它支付了另一张发票，因此无需退款。</Td>
+          </Tr>
+          <Tr>
+            <Td>
+              <Code>refund.confirmed</Code>、<Code>refund.failed</Code>、<Code>refund.reverted</Code>
+            </Td>
+            <Td>退款已确认、退款失败，或退款在确认后又被网络丢弃。</Td>
+          </Tr>
+          <Tr>
+            <Td>
+              <Code>invoice.refunded</Code>、<Code>invoice.partially_refunded</Code>
+            </Td>
+            <Td>发票已全额退款或部分退款。</Td>
+          </Tr>
+          <Tr>
+            <Td>
+              <Code>payment.unverified</Code>、<Code>payment.reverted</Code>
+            </Td>
+            <Td>Quasar 无法核验或入账收到的款项；已入账的付款从链上消失。</Td>
+          </Tr>
+        </tbody>
+      </Table>
+      <P>
+        在端点的 <strong>Events</strong> 中，付款事件用冒号书写，例如 <Code>invoice:paid</Code>。<Code>invoice:*</Code>{' '}
+        包含所有发票和付款事件，<Code>refund:*</Code> 包含所有退款事件，<Code>*</Code>{' '}
+        包含全部事件。交易类型过滤器对付款事件不起作用。
+      </P>
+      <P>
+        <Code>invoice.paid</Code> 的请求体（节选）：
+      </P>
+      <CodeSnippet index={3} />
+      <Ul>
+        <Li>
+          <strong>
+            收到 <Code>invoice.paid</Code> 后再发货
+          </strong>
+          ，并通过您写入发票的 <Code>metadata</Code> 找到订单。
+        </Li>
+        <Li>
+          <strong>
+            按 <Code>id</Code> 去重
+          </strong>
+          ：同一事件的每次投递 <Code>id</Code> 都相同。
+        </Li>
+        <Li>
+          <strong>
+            按 <Code>seq</Code> 排列同一发票的事件
+          </strong>
+          ，因为它们可能不按顺序到达。编号可能不连续：不发送 webhook 的步骤也会计数。
+        </Li>
+        <Li>
+          <strong>
+            <Code>data.invoice</Code> 是投递时的发票
+          </strong>
+          ，因此重试中的状态可能比事件本身更新。
+        </Li>
+        <Li>
+          <strong>
+            <Code>verifyWebhook</Code>
+          </strong>
+          （来自 <Code>@tuwaio/quasar-sdk</Code>）会验证签名，并拒绝 5 分钟之前发送的投递（<Code>sentAt</Code>）。
+        </Li>
+        <Li>
+          <strong>配额：</strong>
+          <Code>invoice.issued</Code>、<Code>invoice.expired</Code>、<Code>invoice.cancelled</Code>、
+          <Code>invoice.replaced</Code>、<Code>invoice.transfer_unmatched</Code> 和{' '}
+          <Code>invoice.transfer_unmatched_voided</Code> 的首次投递尝试消耗 1 个配额点数。其他事件对订阅它们的前 3
+          个端点免费，之后的每个端点消耗 1 个（参见 <A href="/quasar/quotas-and-limits#payments">配额与速率限制</A>）。
+        </Li>
+      </Ul>
+      <P>
+        完整的事件列表和请求体的所有字段见 <A href="/quasar/api#api-1/tag/webhooks">API 参考</A>（英文）。
+      </P>
+      <Hr />
       <H2 id="local-development">💻 本地无公网 IP 调试 (Local Relay)</H2>
       <P>
         Quasar Cloud 无法直连本地 <Code>localhost</Code>。您可以在控制台配置唯一的本地节点（例如{' '}
         <Code>http://localhost:3000/api/webhooks/quasar</Code>），并通过官方 CLI 的 SSE 中继服务实现无缝转发：
       </P>
-      <CodeSnippet index={3} />
+      <CodeSnippet index={4} />
     </>
   );
 }

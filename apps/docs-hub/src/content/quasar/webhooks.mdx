@@ -3,9 +3,13 @@ title: Webhooks
 description: Receive a signed HTTP request from Quasar when a tracked transaction succeeds, fails or is replaced, verify it, and test it on localhost with the quasar-sdk CLI.
 ---
 
+import { PaymentsNotLive } from '@/components/PaymentsNotLive';
+
 # Webhooks
 
 When a transaction synced to Quasar reaches a final status, Quasar sends an HTTP `POST` to the webhook endpoints of the app, signed with the secret of each endpoint. Your backend can then update orders, balances or notifications without polling.
+
+Apps of Quasar Payments, which is not live yet, also get [payment events](#payment-events).
 
 ---
 
@@ -13,12 +17,12 @@ When a transaction synced to Quasar reaches a final status, Quasar sends an HTTP
 
 In the dashboard, open **Webhooks** and add an endpoint to an app:
 
-| Field                       | Meaning                                                                                                        |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **URL**                     | Where Quasar posts. Must be `https://`, except a `localhost` URL for [local development](#-local-development). |
-| **Events**                  | `*` (all), `transaction:success`, `transaction:failed`, `transaction:replaced`                                 |
-| **Transaction type filter** | `*` for every transaction, or one exact `type` of your Pulsar transactions (for example `SWAP`)                |
-| **Active**                  | Inactive endpoints get no deliveries and no retries                                                            |
+| Field                       | Meaning                                                                                                                                  |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **URL**                     | Where Quasar posts. Must be `https://`, except a `localhost` URL for [local development](#local-development).                            |
+| **Events**                  | `*` (all), `transaction:success`, `transaction:failed`, `transaction:replaced`; in a Payments app also [payment events](#payment-events) |
+| **Transaction type filter** | `*` for every transaction, or one exact `type` of your Pulsar transactions (for example `SWAP`)                                          |
+| **Active**                  | Inactive endpoints get no deliveries and no retries                                                                                      |
 
 Quasar generates a **signing secret** for the endpoint: `whsec_` followed by 64 hexadecimal characters (32 random bytes). It is stored encrypted; revealing it or rolling it asks for your password. An app can have up to 20 endpoints.
 
@@ -112,6 +116,65 @@ Answer with a `2xx` status quickly and do slow work afterwards: Quasar waits at 
 **Destination checks:** Quasar resolves the host of the URL before every attempt and refuses private, loopback and link-local addresses (also when the connection is made), so a webhook URL cannot reach the internal network of Quasar.
 
 **Redirects:** Quasar follows a redirect only within the same origin (scheme, host and port). A redirect to another origin, such as from `example.com` to `www.example.com`, is refused and the attempt counts as failed, so give the endpoint its final URL.
+
+---
+
+## 💳 Payment Events [#payment-events]
+
+<PaymentsNotLive />
+
+An app of Quasar Payments also gets events about its invoices, payments and refunds. The signature and the retries are the same as above. The body has another shape, `payments.v1`, and `x-quasar-event` carries the type of the event, such as `invoice.paid`.
+
+| Events                                                                       | What happened                                                                                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `invoice.issued`, `invoice.expired`, `invoice.cancelled`, `invoice.replaced` | The invoice was issued, expired or was cancelled, or a corrected invoice took its place                                                        |
+| `invoice.processing`, `invoice.paid`, `invoice.underpaid`                    | A payment was found on-chain; it paid the invoice, or less than the invoice asks for arrived                                                   |
+| `invoice.needs_review`, `invoice.payment_accepted`                           | A payment waits for your decision; you accepted it                                                                                             |
+| `invoice.transfer_unmatched`, `invoice.transfer_unmatched_voided`            | A transfer reached you that is tied to no invoice, so you refund it; it turned out to have paid another invoice, so there is nothing to refund |
+| `refund.confirmed`, `refund.failed`, `refund.reverted`                       | A refund was confirmed or failed, or the network dropped it after it was confirmed                                                             |
+| `invoice.refunded`, `invoice.partially_refunded`                             | The invoice is refunded in full or in part                                                                                                     |
+| `payment.unverified`, `payment.reverted`                                     | Quasar could not verify or credit what arrived; a payment it had credited is gone from the chain                                               |
+
+In the endpoint's **Events**, a payment event is written with a colon, such as `invoice:paid`. `invoice:*` takes every invoice and payment event, `refund:*` every refund event, and `*` everything. The transaction type filter does not apply to payment events.
+
+A shortened body of `invoice.paid`:
+
+```json
+{
+  "id": "b7c1…",
+  "object": "event",
+  "apiVersion": "payments.v1",
+  "type": "invoice.paid",
+  "createdAt": "2026-12-22T10:15:30.000Z",
+  "seq": 6,
+  "sentAt": "2026-12-22T10:15:31.000Z",
+  "environment": "test",
+  "data": {
+    "invoice": {
+      "id": "9f2e…",
+      "number": "INV-2026-1",
+      "status": "paid",
+      "currency": "USD",
+      "total": "49.00",
+      "metadata": { "orderId": "1042" }
+    },
+    "settlement": {
+      "chainId": "eip155:84532",
+      "txHash": "0x3a5f…",
+      "amountPaid": "49000000"
+    }
+  }
+}
+```
+
+- **Ship the order on `invoice.paid`**, and find it by the `metadata` you gave the invoice.
+- **Deduplicate by `id`**: it is the same in every delivery of an event.
+- **Order the events of an invoice by `seq`**, as they can arrive out of order. The numbers can skip: steps that send no webhook are counted too.
+- **`data.invoice` is the invoice at the time of the delivery**, so a retry can show a newer status than the event itself.
+- **`verifyWebhook`** of `@tuwaio/quasar-sdk` checks the signature and refuses a delivery sent more than 5 minutes ago (`sentAt`).
+- **Quota:** the first attempt of a delivery costs 1 unit for `invoice.issued`, `invoice.expired`, `invoice.cancelled`, `invoice.replaced`, `invoice.transfer_unmatched` and `invoice.transfer_unmatched_voided`. The other events are free on the first 3 endpoints that subscribe to them and cost 1 unit on each further one (see [Quotas & Limits](/quasar/quotas-and-limits#payments)).
+
+The [API Reference](/quasar/api#api-1/tag/webhooks) has the full list of events and every field of the body.
 
 ---
 
