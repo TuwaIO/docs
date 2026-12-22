@@ -36,7 +36,9 @@ const ACTIONS: PlaygroundAction[] = [
 
 /**
  * The transactions of the simulated dApp. Each button calls `executeTxAction` of the Pulsar store: the simulated
- * wallet asks for a confirmation and the simulated chain ends the transaction according to the Scenario panel.
+ * wallet asks for a confirmation and the simulated chain ends the transaction according to the Scenario panel. Until a
+ * wallet is connected the buttons wait in quiet ink, and what each of them does can be read; the stage says how to
+ * connect one.
  * @param props.withTrackedModal - Whether Nova's tracking modal opens for the transaction.
  */
 export function ActionButtons({ withTrackedModal }: { withTrackedModal: boolean }) {
@@ -77,20 +79,21 @@ export function ActionButtons({ withTrackedModal }: { withTrackedModal: boolean 
               type="button"
               onClick={() => run(action)}
               disabled={!family || isInitializing}
-              className="group flex flex-col items-start gap-2 rounded-[var(--tuwa-rounded-corners)] border border-[var(--tuwa-border-primary)] bg-[var(--tuwa-bg-secondary)] p-4 text-left transition-colors hover:border-[var(--tuwa-text-accent)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="group flex flex-col items-start gap-2 rounded-[var(--tuwa-rounded-corners)] border border-[var(--tuwa-border-primary)] bg-[var(--tuwa-bg-secondary)] p-4 text-left transition-colors enabled:cursor-pointer enabled:hover:border-[var(--tuwa-text-accent)] disabled:cursor-not-allowed disabled:bg-transparent"
             >
-              <action.icon className="h-4 w-4 text-[var(--tuwa-text-accent)]" aria-hidden="true" />
-              <span className="text-sm font-semibold text-[var(--tuwa-text-primary)]">{localized.label}</span>
+              <action.icon
+                className="h-4 w-4 text-[var(--tuwa-text-accent)] group-disabled:text-[var(--tuwa-text-secondary)]"
+                aria-hidden="true"
+              />
+              <span className="text-sm font-semibold text-[var(--tuwa-text-primary)] group-disabled:text-[var(--tuwa-text-secondary)]">
+                {localized.label}
+              </span>
               <span className="text-xs leading-relaxed text-[var(--tuwa-text-secondary)]">{localized.guide}</span>
             </button>
           );
         })}
       </div>
-      <p className="m-0 text-xs leading-relaxed text-[var(--tuwa-text-secondary)]">
-        {family
-          ? t.playground.stage.actionGuide
-          : `${t.playground.stage.connectToRunHint} ${t.playground.stage.actionGuide}`}
-      </p>
+      <p className="m-0 text-xs leading-relaxed text-[var(--tuwa-text-secondary)]">{t.playground.stage.actionGuide}</p>
     </div>
   );
 }

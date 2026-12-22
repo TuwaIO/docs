@@ -101,8 +101,26 @@ describe('Playground action guide descriptions', () => {
 
   it('renders localized action guides and the stage action summary in ActionButtons', () => {
     expect(actionButtonsSource).toContain('localized.guide');
-    expect(actionButtonsSource).toContain('t.playground.stage.actionGuide');
-    expect(actionButtonsSource).toContain('t.playground.stage.connectToRunHint');
+    expect(actionButtonsSource).toContain('{t.playground.stage.actionGuide}');
     expect(actionButtonsSource).not.toContain('localized.description[0]');
+  });
+
+  // What an action does is read before a wallet is connected, while the actions still wait for one: at half the
+  // opacity its words stood on the paper at 2:1
+  it('keeps the words of an action readable while it waits for a wallet', () => {
+    expect(actionButtonsSource).not.toMatch(/disabled:opacity/);
+    expect(actionButtonsSource).toMatch(/disabled:cursor-not-allowed disabled:bg-transparent/);
+    expect(actionButtonsSource).toMatch(
+      /group-disabled:text-\[var\(--tuwa-text-secondary\)\]">\s*\{localized\.label\}/,
+    );
+  });
+
+  // Nova's stage asks for a wallet under its heading, and the line under the actions asked for one again
+  it('asks for a wallet once on each stage', () => {
+    expect(actionButtonsSource).not.toContain('connectToRunHint');
+    expect(read('components/playground/NovaStage.tsx')).toContain('t.playground.stage.novaConnectHint');
+    expect(read('components/playground/NovaStage.tsx')).not.toContain('connectToRunHint');
+    const headless = read('components/playground/HeadlessStage.tsx');
+    expect(headless.indexOf('{t.playground.stage.connectToRunHint}')).toBeGreaterThan(headless.indexOf('<Wallets />'));
   });
 });
