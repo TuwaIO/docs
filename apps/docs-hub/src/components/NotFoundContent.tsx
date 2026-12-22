@@ -2,10 +2,11 @@
 
 import { ARROW_RIGHT, PixelArt } from '@tuwaio/docs-ui';
 import { ExternalLinkIcon } from '@tuwaio/nova-core';
-import { useSyncExternalStore } from 'react';
+import { useLayoutEffect, useSyncExternalStore } from 'react';
 
 import Link from '@/components/LocaleNextLink';
 import { useI18n } from '@/i18n';
+import { drawTexts } from '@/lib/addressLanguage';
 import { productsInOrder } from '@/lib/ecosystem';
 
 import {
@@ -84,12 +85,19 @@ const noPath = () => '';
  * The address is read in the browser after the page has loaded: a 404 is prerendered once for every address of its
  * language, so the server does not know it.
  *
+ * Side effect: draws the texts of the page once its language is known ({@link drawTexts}).
+ *
  * @returns The page.
  */
 export function NotFoundContent() {
-  const { locale, t } = useI18n();
+  const { locale, resolved, t } = useI18n();
   const path = useSyncExternalStore(noSubscription, readPath, noPath);
   const shownPath = path.length > PATH_LENGTH ? `${path.slice(0, PATH_LENGTH)}…` : path;
+
+  // The page is in the language of its address now: its texts, held until then, are drawn with this very change
+  useLayoutEffect(() => {
+    if (resolved) drawTexts();
+  }, [resolved]);
 
   return (
     <div className="relative z-10">

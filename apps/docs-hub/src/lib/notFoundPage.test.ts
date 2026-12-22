@@ -31,6 +31,15 @@ describe('the 404 page', () => {
     expect(read('components/HubShell.tsx')).toContain('const isFramed = framed || FRAMED_PAGES.includes(');
   });
 
+  // Rendered on the request, a 404 is sent as an empty document: no text and no language until the scripts have run
+  it('is the prerendered page in every section, for a page that does not exist', () => {
+    for (const root of ['(default)', '[lang]'])
+      for (const section of ['guides', 'quasar', 'countries'])
+        expect(read(`app/${root}/${section}/[[...mdxPath]]/page.tsx`), `${root}/${section}`).toContain(
+          'export const dynamicParams = false;',
+        );
+  });
+
   it('has one title in ink, with no gradient, no card in a blur, no round corner and no heroicons', () => {
     expect(markup.match(/<h1/g)).toHaveLength(1);
     expect(markup).toContain(`${en.notFound.heading}</h1>`);
