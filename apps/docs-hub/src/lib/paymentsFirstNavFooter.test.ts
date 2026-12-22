@@ -65,7 +65,7 @@ describe('Payments-first footer in @tuwaio/docs-ui', () => {
     expect(baseFooterColumns.map((col) => col.id)).toEqual(['payments', 'ecosystem', 'company']);
     expect(baseFooterColumns[0]?.links.map((link) => link.href)).toEqual([
       'https://tuwa.io/payments',
-      'https://docs.tuwa.io/quasar',
+      'https://docs.tuwa.io/payments',
       'https://tuwa.io/#demo',
     ]);
   });

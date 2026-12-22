@@ -127,7 +127,7 @@ export const baseFooterColumns: readonly FooterNavColumn[] = [
     title: 'Payments',
     links: [
       { id: 'paymentsOverview', title: 'Overview', href: 'https://tuwa.io/payments' },
-      { id: 'paymentsDocs', title: 'Documentation', href: 'https://docs.tuwa.io/quasar' },
+      { id: 'paymentsDocs', title: 'Documentation', href: 'https://docs.tuwa.io/payments' },
       { id: 'demoStore', title: 'Demo store', href: 'https://tuwa.io/#demo' },
     ],
   },
