@@ -181,7 +181,9 @@ describe('ThemeSwitcher rendering, badge presence, and custom tooltip', () => {
   it('hears Escape under the pointer too, whatever has the focus, and listens to the page only then', () => {
     const source = readUi('src/components/ThemeSwitcher.tsx');
     expect(source).toContain('onMouseEnter={() => setHovered(true)}');
-    const effect = source.match(/useEffect\(\(\) => \{\s*if \(!hovered\) return;([\s\S]*?)\n  \}, \[hovered\]\);/)?.[1];
+    const effect = source.match(
+      /useEffect\(\(\) => \{\s*if \(!hovered\) return;([\s\S]*?)\n {2}\}, \[hovered\]\);/,
+    )?.[1];
     expect(effect).toContain("event.key === 'Escape' && setTooltipDismissed(true);");
     expect(effect).toContain("document.addEventListener('keydown', dismissOnEscape);");
     expect(effect).toContain("return () => document.removeEventListener('keydown', dismissOnEscape);");
