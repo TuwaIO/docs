@@ -34,19 +34,21 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
           окремого вузла.
         </P>
         <Hr />
-        <H2 id="public-beta">🧪 Публічна бета-версія</H2>
-        <P>Наразі Quasar Cloud перебуває на етапі відкритого тестування і надається безкоштовно:</P>
+        <H2 id="free-units">🎁 Безкоштовні одиниці та як отримати більше</H2>
         <Ul>
           <Li>
-            <strong>Кожна нова організація отримує 1 000 безкоштовних одиниць квоти</strong> одразу після створення.
+            <strong>Кожна організація отримує 1&nbsp;000 безкоштовних одиниць квоти</strong> під час створення.
           </Li>
           <Li>
-            <strong>Придбання додаткової квоти заблоковано</strong> під час бета-тесту. Якщо вашому проекту потрібно
-            більше одиниць, надішліть запит на адресу <A href="mailto:admin@tuwa.io">admin@tuwa.io</A> з поштової
-            скриньки власника організації.
+            <strong>
+              Ваша організація може купити більше одиниць, коли їх пропонує розділ «Оплата» в панелі керування.
+            </strong>{' '}
+            Доти Quasar Cloud надається безоплатно: якщо вам потрібно більше одиниць, напишіть на{' '}
+            <A href="mailto:admin@tuwa.io">admin@tuwa.io</A> з пошти свого облікового запису.
           </Li>
           <Li>
-            У період бета-тестування функціонал, ліміти швидкості та розмір безкоштовної квоти можуть змінюватися.
+            Функції, ліміти та безкоштовні одиниці можуть змінюватися. Про які зміни TUWA повідомляє електронною поштою
+            щонайменше за 30 днів, сказано в <A href="https://tuwa.io/terms?lang=uk">Умовах надання послуг</A>.
           </Li>
         </Ul>
         <Hr />
@@ -220,8 +222,7 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
         <Callout type="warning">
           Запас невеликий, тому стежте за використанням квоти в панелі керування. Коли в організації лишається менш ніж
           100 одиниць, Quasar Cloud надсилає листа її власнику: цього вистачить менш ніж на 10 синхронізацій застосунку
-          Live. Якщо під час публічної бети потрібно більше одиниць, напишіть на{' '}
-          <A href="mailto:admin@tuwa.io">admin@tuwa.io</A>.
+          Live. <A href="#free-units">Як отримати більше одиниць</A>.
         </Callout>
         <Hr />
         <H2 id="other-limits">🚦 Інші ліміти платформи</H2>
@@ -284,8 +285,8 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
         </P>
         <H3 id="free-organizations">Безкоштовні організації</H3>
         <P>
-          У Quasar Cloud ліміти організації нижчі, доки вона не купить квоту або доки її не схвалить TUWA. Під час
-          публічної бети купити квоту не можна: якщо ці ліміти вам заважають, напишіть на{' '}
+          У Quasar Cloud ліміти організації нижчі, доки вона не купить квоту або доки її не схвалить TUWA. Якщо ці
+          ліміти вам заважають, а розділ «Оплата» не пропонує одиниць, напишіть на{' '}
           <A href="mailto:admin@tuwa.io">admin@tuwa.io</A> з пошти свого облікового запису.
         </P>
         <Table>
@@ -344,17 +345,19 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
         次请求上限），完全不会对独立自建节点构成约束。
       </P>
       <Hr />
-      <H2 id="public-beta">🧪 公开测试版政策</H2>
-      <P>Quasar Cloud 当前处于公开测试阶段，面向所有开发者免费开放：</P>
+      <H2 id="free-units">🎁 免费单位与获取更多单位</H2>
       <Ul>
         <Li>
-          <strong>每个新创建的组织自动获得 1,000 个免费配额点数</strong>。
+          <strong>每个组织在创建时获得 1,000 个免费配额单位</strong>。
         </Li>
         <Li>
-          <strong>公测期间暂停点数充值通道</strong>。如果您的应用即将耗尽配额，请使用账户注册邮箱直接致信{' '}
-          <A href="mailto:admin@tuwa.io">admin@tuwa.io</A> 申请免费扩容。
+          <strong>控制台的账单页面开放购买后，您的组织可以购买更多单位。</strong>在此之前，Quasar Cloud
+          免费：如果您需要更多单位，请用您账户的邮箱写信至 <A href="mailto:admin@tuwa.io">admin@tuwa.io</A>。
         </Li>
-        <Li>测试期间，平台功能特性、并发限流指标及赠送额度可能会根据网络负载动态调整。</Li>
+        <Li>
+          功能、限制和免费单位可能会变更。哪些变更 TUWA 会至少提前 30 天通过电子邮件通知，见
+          <A href="https://tuwa.io/terms">服务条款</A>（英文）。
+        </Li>
       </Ul>
       <Hr />
       <H2 id="what-costs-quota">🧮 配额消耗费率表</H2>
@@ -510,8 +513,7 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
       </Ul>
       <Callout type="warning">
         可超出的额度不多，请在控制台留意组织的配额用量。剩余不足 100 个单位时，Quasar Cloud
-        会向组织所有者发送电子邮件：这些单位不够生产环境 App 同步 10 次。公测期间如需更多配额，请写信至{' '}
-        <A href="mailto:admin@tuwa.io">admin@tuwa.io</A>。
+        会向组织所有者发送电子邮件：这些单位不够生产环境 App 同步 10 次。<A href="#free-units">如何获取更多单位</A>。
       </Callout>
       <Hr />
       <H2 id="other-limits">🚦 平台其他安全限额</H2>
@@ -575,7 +577,7 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
       <H3 id="free-organizations">免费组织</H3>
       <P>
         在 Quasar Cloud 中，组织在购买配额或获得 TUWA 批准（例如其 <A href="#payments">Payments</A>{' '}
-        访问申请获批）之前，适用较低的限额。公测期间无法购买配额：如果这些限额影响您的使用，请用您账户的邮箱写信至{' '}
+        访问申请获批）之前，适用较低的限额。如果这些限额影响您的使用，而账单页面尚未开放购买，请用您账户的邮箱写信至{' '}
         <A href="mailto:admin@tuwa.io">admin@tuwa.io</A>。
       </P>
       <Table>

@@ -11,13 +11,11 @@ Quasar Cloud meters usage per organization in **quota units**. The Community Edi
 
 ---
 
-## 🧪 Public Beta [#public-beta]
-
-Quasar Cloud is in public beta and free of charge:
+## 🎁 Free Units and How to Get More [#free-units]
 
 - **Every organization receives 1,000 free quota units** when it is created.
-- **Quota cannot be bought** during the beta. If your organization needs more units, write to [admin@tuwa.io](mailto:admin@tuwa.io) from the email address of your account.
-- During the beta, features, limits and the free units may change.
+- **Your organization can buy more units when Billing in the dashboard offers them.** Until then, Quasar Cloud is free of charge: if you need more units, write to [admin@tuwa.io](mailto:admin@tuwa.io) from the email address of your account.
+- Features, limits and the free units may change. The [Terms of Service](https://tuwa.io/terms) say which changes TUWA announces by email at least 30 days ahead.
 
 ---
 
@@ -66,7 +64,7 @@ An invoice paid in one payment therefore costs 101 units, and about 105 with the
 - **In a [Payments](#payments) app**, buyers can still pay the invoices already issued, but no new invoice can be issued. You can read your invoices, refunds and documents, and report a refund that your wallet has already sent. A sync that names the invoice it pays (`appInvoiceId`) is accepted past the 500 units too, while that invoice waits for a payment and for a day after: up to 50 for one invoice and 1,000 for the organization in 30 days.
 - **Emails to buyers stop.** While the quota is used up, Quasar Cloud sends the buyer no invoice, receipt, credit note or refund email, and does not send it later either. The card of the invoice in the dashboard says which email was skipped: send the buyer the document or the payment link yourself.
 
-The allowance is small, so watch the usage of your organization in the dashboard. Quasar Cloud emails the owner when fewer than 100 units are left: that is fewer than 10 syncs of a live app. During the public beta, write to [admin@tuwa.io](mailto:admin@tuwa.io) for more units.
+The allowance is small, so watch the usage of your organization in the dashboard. Quasar Cloud emails the owner when fewer than 100 units are left: that is fewer than 10 syncs of a live app. [How to get more units](#free-units).
 
 ---
 
@@ -79,7 +77,7 @@ The allowance is small, so watch the usage of your organization in the dashboard
 | History depth                          | Pages reach 10,000 transactions back; deeper pages answer `400 page_too_deep` (filter by status, chain, wallet or `txKey` instead)                                                                                    |
 | Apps per organization                  | 10                                                                                                                                                                                                                    |
 | Webhook endpoints per app              | 20                                                                                                                                                                                                                    |
-| `localhost` webhook endpoints          | 1 per organization (see [Webhooks](/quasar/webhooks#local-development))                                                                                                                                              |
+| `localhost` webhook endpoints          | 1 per organization (see [Webhooks](/quasar/webhooks#local-development))                                                                                                                                               |
 | Webhook test events                    | 50 a day (UTC) per app, and one every 10 seconds per endpoint                                                                                                                                                         |
 | Requests to erase or export an address | 10 a minute per app, and in Quasar Cloud also 60 an hour per app (fewer for [free organizations](#free-organizations)). Each page of an export through the API is a request; a dry run counts towards the minute only |
 | Webhook response time                  | 10 seconds per delivery attempt                                                                                                                                                                                       |
@@ -88,7 +86,7 @@ A synced transaction must also pass the safety limits of Pulsar (sizes of the te
 
 ### Free Organizations [#free-organizations]
 
-In Quasar Cloud, an organization has lower limits until it buys quota or TUWA approves it, for example its request for access to [Payments](#payments). Quota cannot be bought during the public beta: if these limits hold you back, write to [admin@tuwa.io](mailto:admin@tuwa.io) from the email address of your account.
+In Quasar Cloud, an organization has lower limits until it buys quota or TUWA approves it, for example its request for access to [Payments](#payments). If these limits hold you back while Billing offers no units, write to [admin@tuwa.io](mailto:admin@tuwa.io) from the email address of your account.
 
 | Limit                                  | Value                                                                                                                          |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |

@@ -214,7 +214,7 @@ export const TUWA: Product = {
   summary: 'Headless, open-source packages for sign-in, wallet connection and transaction tracking, plus Quasar.',
   license: 'Apache-2.0',
   pricing: {
-    text: 'Client packages free. Quasar Cloud: free public beta, 1,000 free quota units per organization. Community Edition: free.',
+    text: 'Client packages: free. Quasar Cloud: 1,000 free quota units for every new organization, more units are paid once Billing offers them. Community Edition: free.',
     sourceUrl: TUWA_SOURCES.pricing,
     checkedAt: CHECKED,
   },
@@ -249,7 +249,7 @@ export const TUWA: Product = {
     ),
     'free-to-ship': fact(
       'yes',
-      'The client packages are free; Quasar Cloud is free during its public beta, with 1,000 free quota units per organization.',
+      'The client packages and the Community Edition are free; Quasar Cloud gives every new organization 1,000 free quota units.',
       TUWA_SOURCES.pricing,
     ),
     'no-mau-billing': fact(

@@ -417,7 +417,7 @@ export const en: DocsHubLabels = {
         summary: 'Headless, open-source packages for sign-in, wallet connection and transaction tracking, plus Quasar.',
         license: 'Apache-2.0',
         pricingText:
-          'Client packages free. Quasar Cloud: free public beta, 1,000 free quota units per organization. Community Edition: free.',
+          'Client packages: free. Quasar Cloud: 1,000 free quota units for every new organization, more units are paid once Billing offers them. Community Edition: free.',
         chooseWhen: '',
         tuwaDifference: '',
         facts: {
@@ -431,7 +431,7 @@ export const en: DocsHubLabels = {
           'no-vendor-key':
             'Only WalletConnect, if you enable it, needs a free Reown project ID. A self-hosted Quasar needs no TUWA key.',
           'free-to-ship':
-            'The client packages are free; Quasar Cloud is free during its public beta, with 1,000 free quota units per organization.',
+            'The client packages and the Community Edition are free; Quasar Cloud gives every new organization 1,000 free quota units.',
           'no-mau-billing': 'Quasar Cloud counts quota units per tracked transaction and webhook delivery, not users.',
           'free-self-host': 'Community Edition: free, Apache-2.0.',
           'tracks-to-final':
@@ -1486,7 +1486,7 @@ export const en: DocsHubLabels = {
       'quasar/rpc-and-chains':
         'Supported EVM and Solana networks (CAIP-2), custom RPC endpoints, and Alchemy/QuickNode keys in Quasar.',
       'quasar/quotas-and-limits':
-        'How quota units are metered, public beta free limits, and API rate limits in Quasar.',
+        'What costs quota units in Quasar, the free units of a new organization, what happens when they run out, and the other limits of the API.',
       'quasar/api': 'Complete HTTP endpoint reference for the Quasar Engine API (sync, history, and health).',
       'quasar/self-hosting': 'Deploy Quasar Community Edition (Apache-2.0) on your own server with Docker Compose.',
       'quasar/migrate-to-community':
@@ -1508,7 +1508,7 @@ export const en: DocsHubLabels = {
       'isolation-between-apps': '🏢 Isolation Between Apps',
 
       // Quasar: Quotas & Limits
-      'public-beta': '🧪 Public Beta',
+      'free-units': '🎁 Free Units and How to Get More',
       'what-costs-quota': '🧮 What Costs Quota',
       'quasar/quotas-and-limits#payments': '💳 Payments',
       'when-the-quota-is-used-up': '📉 When the Quota Is Used Up',
@@ -1848,8 +1848,7 @@ export const en: DocsHubLabels = {
         },
         {
           label: 'Quotas',
-          cloud:
-            'Metered per organization; free during the public beta, with 1,000 free quota units for every organization',
+          cloud: 'Metered per organization; every new organization gets 1,000 free quota units',
           community: 'Set so high that they do not limit a single node',
         },
         {
@@ -1864,7 +1863,7 @@ export const en: DocsHubLabels = {
         },
       ],
       editionsNotePart1:
-        'Quasar Cloud is in public beta and free of charge: paid quota is not available, and during the beta its features, limits and the free units may change. The Community Edition has no SIWX sign-in, no passkeys, no transactional email, no billing and no customer portal. To move an organization from Quasar Cloud to your node with its keys and history, see ',
+        'Every new organization in Quasar Cloud gets 1,000 free quota units and can buy more when Billing in the dashboard offers them. Features, limits and the free units may change. The Community Edition has no SIWX sign-in, no passkeys, no transactional email, no billing and no customer portal. To move an organization from Quasar Cloud to your node with its keys and history, see ',
       editionsMigrateLink: 'Move from Quasar Cloud to Community',
       editionsNotePart2: '; to set up a node, see ',
       editionsSelfHostLink: 'Self-Hosting',

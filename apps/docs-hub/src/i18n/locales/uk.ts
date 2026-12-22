@@ -433,7 +433,7 @@ export const uk: DocsHubLabels = {
           'Headless open-source пакети для входу, підключення гаманців і відстеження транзакцій, плюс бекенд Quasar.',
         license: 'Apache-2.0',
         pricingText:
-          'Клієнтські пакети безкоштовні. Quasar Cloud: безкоштовна публічна бета, 1 000 безкоштовних одиниць квоти на організацію. Community Edition: безкоштовно.',
+          'Клієнтські пакети безкоштовні. Quasar Cloud: 1 000 безкоштовних одиниць квоти для кожної нової організації, додаткові одиниці платні, коли їх пропонує розділ «Оплата». Community Edition: безкоштовно.',
         chooseWhen: '',
         tuwaDifference: '',
         facts: {
@@ -447,7 +447,7 @@ export const uk: DocsHubLabels = {
           'no-vendor-key':
             'Лише WalletConnect, якщо ви його вмикаєте, потребує безкоштовного Reown project ID. Self-hosted Quasar не потребує жодного ключа TUWA.',
           'free-to-ship':
-            'Клієнтські пакети безкоштовні; Quasar Cloud безкоштовний під час публічної бети (1 000 одиниць квоти на організацію).',
+            'Клієнтські пакети й Community Edition безкоштовні; Quasar Cloud дає кожній новій організації 1 000 безкоштовних одиниць квоти.',
           'no-mau-billing':
             'Quasar Cloud рахує одиниці квоти за відстежені транзакції та доставлені вебхуки, а не за користувачів.',
           'free-self-host': 'Community Edition: безкоштовно, Apache-2.0.',
@@ -1522,7 +1522,7 @@ export const uk: DocsHubLabels = {
       'quasar/rpc-and-chains':
         'Підтримувані мережі EVM та Solana (CAIP-2), власні RPC-ендпоінти та ключі Alchemy/QuickNode у Quasar.',
       'quasar/quotas-and-limits':
-        'Як розраховуються одиниці квоти, ліміти публічної бети та обмеження частоти запитів (rate limits) у Quasar.',
+        'Що в Quasar коштує одиниць квоти, скільки безкоштовних одиниць отримує нова організація, що буде, коли вони закінчаться, та інші ліміти API.',
       'quasar/api': 'Повний довідник HTTP-ендпоінтів Quasar Engine API для синхронізації, історії та моніторингу.',
       'quasar/self-hosting':
         'Розгортання Quasar Community Edition (Apache-2.0) на власному сервері через Docker Compose.',
@@ -1545,7 +1545,7 @@ export const uk: DocsHubLabels = {
       'isolation-between-apps': '🏢 Сувора ізоляція між додатками',
 
       // Quasar: Quotas & Limits
-      'public-beta': '🧪 Публічна бета',
+      'free-units': '🎁 Безкоштовні одиниці та як отримати більше',
       'what-costs-quota': '🧮 Що витрачає квоту',
       'quasar/quotas-and-limits#payments': '💳 Payments',
       'when-the-quota-is-used-up': '📉 Коли квоту вичерпано',
@@ -1886,7 +1886,7 @@ export const uk: DocsHubLabels = {
         },
         {
           label: 'Квоти',
-          cloud: 'Облік на організацію; безкоштовно під час публічної бети (1 000 одиниць квоти на кожну організацію)',
+          cloud: 'Облік на організацію; кожна нова організація отримує 1 000 безкоштовних одиниць квоти',
           community: 'Встановлені так високо, що не обмежують роботу окремого вузла',
         },
         {
@@ -1902,7 +1902,7 @@ export const uk: DocsHubLabels = {
         },
       ],
       editionsNotePart1:
-        'Quasar Cloud перебуває у статусі безкоштовної публічної бети: платна квота наразі недоступна, а під час бети функції та ліміти можуть змінюватися. Community Edition не містить входу через SIWX, passkeys, транзакційних листів і білінгу. Щоб перенести організацію з Quasar Cloud на власний сервер разом із ключами та історією, див. ',
+        'Кожна нова організація у Quasar Cloud отримує 1 000 безкоштовних одиниць квоти й може купити більше, коли їх пропонує розділ «Оплата» в панелі керування. Функції, ліміти та безкоштовні одиниці можуть змінюватися. Community Edition не містить входу через SIWX, passkeys, транзакційних листів і білінгу. Щоб перенести організацію з Quasar Cloud на власний сервер разом із ключами та історією, див. ',
       editionsMigrateLink: 'Перехід із Quasar Cloud на Community',
       editionsNotePart2: '; щоб розгорнути вузол з нуля — ',
       editionsSelfHostLink: 'Self-Hosting',

@@ -412,7 +412,8 @@ export const zhCN: DocsHubLabels = {
       tuwa: {
         summary: '用于签名登录、钱包连接和交易追踪的无头开源工具包，以及 Quasar 后端。',
         license: 'Apache-2.0',
-        pricingText: '客户端包完全免费。Quasar Cloud：公开测试期间免费，每个组织赠 1,000 免费配额单位。社区版：免费。',
+        pricingText:
+          '客户端包免费。Quasar Cloud：每个新组织可获得 1,000 个免费配额单位，账单页面开放购买后，更多单位需付费。社区版：免费。',
         chooseWhen: '',
         tuwaDifference: '',
         facts: {
@@ -424,7 +425,7 @@ export const zhCN: DocsHubLabels = {
           'oss-client': 'Apache-2.0。',
           'oss-backend': 'Quasar 社区版采用 Apache-2.0 协议，可通过 Docker Compose 一键运行。',
           'no-vendor-key': '仅在启用 WalletConnect 时需要免费的 Reown Project ID。自部署 Quasar 无需任何 TUWA 密钥。',
-          'free-to-ship': '客户端包免费；Quasar Cloud 在公测期间免费，每个组织享有 1,000 免费配额单位。',
+          'free-to-ship': '客户端包和社区版免费；Quasar Cloud 为每个新组织提供 1,000 个免费配额单位。',
           'no-mau-billing': 'Quasar Cloud 按追踪的交易笔数和 Webhook 投递次数计算配额，绝不按用户数计费。',
           'free-self-host': '社区版：免费，Apache-2.0 协议。',
           'tracks-to-final':
@@ -1438,7 +1439,8 @@ export const zhCN: DocsHubLabels = {
       'quasar/fincen-special-measures':
         '哪些地址据 TUWA 判断属于 FinCEN 特别措施所针对的机构、Quasar Payments 如何处理它们，以及如何报告误列的地址。',
       'quasar/rpc-and-chains': '支持的 EVM 与 Solana 网络 (CAIP-2)、自定义 RPC 节点以及 Alchemy/QuickNode 密钥配置。',
-      'quasar/quotas-and-limits': 'Quasar 中的配额单位计算方式、公开测试版免费额度以及 API 速率限制。',
+      'quasar/quotas-and-limits':
+        'Quasar 中哪些操作消耗配额单位、新组织的免费单位、配额用完后的情况，以及 API 的其他限制。',
       'quasar/api': 'Quasar Engine API 的完整 HTTP 端点参考手册（交易同步、历史记录与健康检查）。',
       'quasar/self-hosting': '使用 Docker Compose 在您自己的服务器上部署 Quasar 社区版 (Apache-2.0)。',
       'quasar/migrate-to-community':
@@ -1460,7 +1462,7 @@ export const zhCN: DocsHubLabels = {
       'isolation-between-apps': '🏢 应用间多租户严格隔离',
 
       // Quasar: Quotas & Limits
-      'public-beta': '🧪 公开测试版政策',
+      'free-units': '🎁 免费单位与获取更多单位',
       'what-costs-quota': '🧮 配额消耗费率表',
       'quasar/quotas-and-limits#payments': '💳 Payments',
       'when-the-quota-is-used-up': '📉 配额用尽后',
@@ -1785,7 +1787,7 @@ export const zhCN: DocsHubLabels = {
         },
         {
           label: '配额管理',
-          cloud: '按组织计量；公开测试期间免费，每个组织享有 1,000 免费配额单位',
+          cloud: '按组织计量；每个新组织可获得 1,000 个免费配额单位',
           community: '默认配额上限极高，不会限制单节点的正常使用',
         },
         {
@@ -1800,7 +1802,7 @@ export const zhCN: DocsHubLabels = {
         },
       ],
       editionsNotePart1:
-        'Quasar Cloud 目前处于公开测试阶段且完全免费：暂不提供付费配额购买，公测期间其功能、限制及免费额度可能会有所调整。社区版不包含 SIWX 登录、Passkey、事务性邮件、计费系统与客户门户。如需将组织及其密钥、历史数据从 Quasar Cloud 迁移至您自己的节点，请参阅 ',
+        'Quasar Cloud 的每个新组织可获得 1,000 个免费配额单位；控制台的账单页面开放购买后，可以购买更多。功能、限制和免费单位可能会变更。社区版不包含 SIWX 登录、Passkey、事务性邮件、计费系统与客户门户。如需将组织及其密钥、历史数据从 Quasar Cloud 迁移至您自己的节点，请参阅 ',
       editionsMigrateLink: '从 Quasar Cloud 迁移至社区版',
       editionsNotePart2: '；如需从零搭建节点，请参阅 ',
       editionsSelfHostLink: '私有化自部署指南',
