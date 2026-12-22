@@ -4,7 +4,8 @@ import type { Locale } from '@/i18n';
 
 /**
  * Says that Quasar Payments is documented ahead of its launch: these pages are public to be read and indexed, and must not read
- * as a product a reader can use. Remove it, and its uses, when Payments reach production.
+ * as a product a reader can use. Remove it, and its uses, when Payments reach production, with what `lib/llms.ts` says of it to
+ * AI agents.
  *
  * @param props - The language of the page (English by default).
  * @returns The notice.

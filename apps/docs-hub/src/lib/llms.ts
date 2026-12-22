@@ -14,6 +14,10 @@ import { SITE_NAME, SITE_URL, TUWA_AGENTS_URL, TUWA_SUMMARY } from './site';
 
 const OPENAPI_URL = `${SITE_URL}/quasar-openapi.yaml`;
 
+/** What the component `PaymentsNotLive` says on a page, as Markdown: an agent must not offer Payments as a product to use yet */
+const PAYMENTS_NOT_LIVE =
+  '> **Docs only, not live in production.** Quasar Payments is still being built: what these pages describe is not available yet and may change.';
+
 const absolute = (url: string) => (url.startsWith('/') ? `${SITE_URL}${url}` : url);
 
 function installCommand(details: PackageDetails): string {
@@ -165,8 +169,8 @@ ${sites.join('\n')}
 /**
  * Turns the MDX source of a hub page into plain Markdown: no front matter and imports, the tabs of `<Tabs>` labeled
  * (`**EVM:**`) and their text unindented (indented text would be a code block in Markdown), the API reference
- * component replaced by the OpenAPI document, custom heading ids (`## Title [#id]`) removed and links to the hub made
- * absolute. Code blocks are kept as they are.
+ * component replaced by the OpenAPI document, the notice that Payments is not live by its words, custom heading ids
+ * (`## Title [#id]`) removed and links to the hub made absolute. Code blocks are kept as they are.
  */
 function mdxToMarkdown(source: string, openapi: string): string {
   const output: string[] = [];
@@ -201,6 +205,8 @@ function mdxToMarkdown(source: string, openapi: string): string {
       continue;
     } else if (trimmed === '<QuasarApiReference />') {
       output.push(`OpenAPI document (${OPENAPI_URL}):`, '', '```yaml', openapi.trim(), '```');
+    } else if (trimmed === '<PaymentsNotLive />') {
+      output.push(PAYMENTS_NOT_LIVE);
     } else {
       output.push(
         (tabs ? trimmed : line).replace(/^(#{1,6} .*?) \[#[\w-]+\]$/, '$1').replace(/\]\(\//g, `](${SITE_URL}/`),
