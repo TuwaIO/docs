@@ -13,7 +13,7 @@ import { Kicker } from './home/SectionHead';
 /**
  * The size and tracking of the title by language, the size as a share of the width of its column (container query
  * units), measured on Geist Mono so the title fills the column on one line: "TUWA Docs", "TUWA 文档" (its two CJK
- * glyphs are wider than two Latin ones) and "TUWA Довідник", longer and smaller. Cyrillic keeps the normal tracking:
+ * glyphs are wider than two Latin ones) and "Довідник TUWA", longer and smaller. Cyrillic keeps the normal tracking:
  * drawn tighter, its glyphs touch.
  */
 const titleSize: Record<TuwaLocale, string> = {

@@ -45,9 +45,9 @@ export const uk: DocsHubLabels = {
   home: {
     hero: {
       badge: 'Документація Payments і Web3',
-      titlePrefix: 'TUWA',
       // "Документація" took twice the width of the column and half the size of the title
-      titleHighlight: 'Довідник',
+      titlePrefix: 'Довідник',
+      titleHighlight: 'TUWA',
       description:
         'TypeScript-пакети з відкритим кодом і бекенд Quasar для криптоплатежів прямо на ваш гаманець, підключення гаманців, входу за стандартом CAIP-122 і відстеження транзакцій у мережах EVM та Solana.',
       license: 'Усі пакети TUWA і Quasar Community Edition мають ліцензію Apache-2.0, і так залишиться.',
@@ -100,7 +100,7 @@ export const uk: DocsHubLabels = {
     },
     timeline: {
       titlePrefix: 'Архітектура',
-      titleHighlight: 'Екосистеми',
+      titleHighlight: 'екосистеми',
       subtitle:
         'Кожен етап спирається на попередній. Встановіть увесь стек через @tuwaio/sdk або оберіть окремий пакет.',
       stages: {
@@ -267,7 +267,7 @@ export const uk: DocsHubLabels = {
     },
     badge: 'Інтерактивне порівняння',
     titlePrefix: 'TUWA та',
-    titleHighlight: 'Альтернативи',
+    titleHighlight: 'альтернативи',
     description:
       'TUWA охоплює підключення гаманців, автентифікацію, відстеження транзакцій і серверний бекенд. Жоден окремий інструмент не закриває всі ці рівні водночас, тому ця сторінка порівнює TUWA з рішеннями, які інакше довелося б комбінувати — включно з осями, де керовані платформи сильніші за своєю архітектурою.',
     verifiedPrefix:

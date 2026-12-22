@@ -196,8 +196,13 @@ describe('the interface texts of the documentation sites', () => {
         ? [[key, value]]
         : Object.entries(value ?? {}).flatMap(([name, inner]) => textsOf(inner, name));
     const texts = [...textsOf(uk), ...textsOf(docsLabels.uk)];
+    // A title in two parts is read as one; the configurator shows the second part alone
+    const inTwoParts = [uk.home.hero, uk.home.timeline, uk.comparisons, uk.playground].map(
+      ({ titlePrefix, titleHighlight }) => `${titlePrefix} ${titleHighlight}`,
+    );
     const titles = [
       ...pageTitles,
+      ...inTwoParts,
       ...texts.filter(([key]) => /title|label|aria|^[a-z]+(?:-[a-z]+)+$/i.test(key)).map(([, title]) => title),
     ].filter((title) => !countries.includes(title) && !title.endsWith('.'));
     expect(titles.length).toBeGreaterThan(200);
