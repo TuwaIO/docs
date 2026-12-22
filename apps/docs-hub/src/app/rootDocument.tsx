@@ -6,16 +6,20 @@ import type { Metadata } from 'next';
 import { Head } from 'nextra/components';
 import type { ReactNode } from 'react';
 
-import { SITE_URL, X_HANDLE } from '../lib/site';
+import { SITE_NAME, SITE_URL, X_HANDLE } from '../lib/site';
 import { STORED_PREFERENCES } from '../lib/storedPreferences';
 import { Providers } from './providers';
+
+/** The main page in the tab, in search results and in the previews of links to it. */
+const TITLE = `${SITE_NAME}: Quasar Payments and packages for EVM and Solana`;
+const DESCRIPTION =
+  'Documentation of Quasar Payments and of the TUWA packages: SIWX, Orbit, Satellite, Pulsar, Nova, Quasar (managed cloud or self-hosted Community Edition) and the TUWA SDK.';
 
 /** The metadata of the whole site. */
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'TUWA Docs Hub — Modular Headless Web3 Infrastructure',
-  description:
-    'Central documentation gateway for the TUWA Web3 ecosystem. Explore SIWX, Orbit, Satellite, Pulsar, Nova, Quasar (managed cloud or self-hosted Community Edition), and the TUWA SDK.',
+  title: TITLE,
+  description: DESCRIPTION,
   manifest: '/manifest.json',
   icons: {
     icon: 'https://tuwa.io/brand/icon0.svg',
@@ -23,7 +27,7 @@ export const rootMetadata: Metadata = {
     apple: 'https://tuwa.io/brand/web-app-manifest-512x512.png',
   },
   appleWebApp: {
-    title: 'TUWA Docs Hub',
+    title: SITE_NAME,
   },
   keywords: [
     'tuwa',
@@ -48,10 +52,10 @@ export const rootMetadata: Metadata = {
   ],
   authors: [{ name: 'TUWA', url: 'https://github.com/TuwaIO' }],
   openGraph: {
-    title: 'TUWA Docs Hub',
-    description: 'Central documentation gateway for the TUWA Web3 ecosystem.',
+    title: TITLE,
+    description: DESCRIPTION,
     url: 'https://docs.tuwa.io/',
-    siteName: 'TUWA Docs Hub',
+    siteName: SITE_NAME,
     images: [
       {
         url: 'https://tuwa.io/brand/preview-logo.png',
@@ -65,8 +69,8 @@ export const rootMetadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     site: X_HANDLE,
-    title: 'TUWA Docs Hub',
-    description: 'Central documentation gateway for the TUWA Web3 ecosystem.',
+    title: TITLE,
+    description: DESCRIPTION,
     images: ['https://tuwa.io/brand/preview-logo.png'],
   },
 };

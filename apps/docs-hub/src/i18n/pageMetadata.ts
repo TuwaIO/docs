@@ -7,9 +7,9 @@ import type { TuwaLocale } from '@tuwaio/docs-ui/locale';
 export const PAGE_METADATA: Partial<Record<TuwaLocale, Record<string, { title: string; description: string }>>> = {
   uk: {
     '/': {
-      title: 'TUWA Docs Hub: модульна headless-інфраструктура Web3',
+      title: 'TUWA Docs Hub: Quasar Payments і пакети для EVM та Solana',
       description:
-        'Центральна документація екосистеми TUWA для Web3: SIWX, Orbit, Satellite, Pulsar, Nova, Quasar (керована хмара або власний Community Edition) і TUWA SDK.',
+        'Документація Quasar Payments і пакетів TUWA: SIWX, Orbit, Satellite, Pulsar, Nova, Quasar (керована хмара або Community Edition на власних серверах) і TUWA SDK.',
     },
     '/comparisons': {
       title: 'TUWA порівняно з RainbowKit, Privy, Dynamic, thirdweb та іншими',
@@ -34,9 +34,9 @@ export const PAGE_METADATA: Partial<Record<TuwaLocale, Record<string, { title: s
   },
   'zh-CN': {
     '/': {
-      title: 'TUWA Docs Hub:模块化 Headless Web3 基础设施',
+      title: 'TUWA Docs Hub：Quasar Payments 与 EVM、Solana 软件包',
       description:
-        'TUWA Web3 生态系统的文档中心:SIWX、Orbit、Satellite、Pulsar、Nova、Quasar(托管云或自托管 Community Edition)以及 TUWA SDK。',
+        'Quasar Payments 与 TUWA 软件包的文档：SIWX、Orbit、Satellite、Pulsar、Nova、Quasar（托管云或自部署的 Community Edition）以及 TUWA SDK。',
     },
     '/comparisons': {
       title: 'TUWA 与 RainbowKit、Privy、Dynamic、thirdweb 等的对比',

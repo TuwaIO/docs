@@ -12,7 +12,7 @@ import type { ReactNode } from 'react';
 import { JsonLd } from '../components/JsonLd';
 import { NextraLocalizedShell, NextraPageWrapper } from '../components/NextraLocalizedShell';
 import { languageTexts } from './languageMetadata';
-import { ORGANIZATION, SITE_URL, WEBSITE_ID, withPageMetadata } from './site';
+import { ORGANIZATION, SITE_NAME, SITE_URL, WEBSITE_ID, withPageMetadata } from './site';
 
 const logo = <SiteLogo className="tuwadocs:transition-opacity tuwadocs:duration-300" />;
 
@@ -67,6 +67,14 @@ export function createSectionPage(
     return { page, inLanguage: Boolean(load) };
   }
 
+  /**
+   * Whether the title of a page is the name of the section, as on the first page of `/quasar`: the layout of the section
+   * adds that name to every title, and the tab would say it twice ("Quasar – Quasar").
+   */
+  async function isNamedAsSection(mdxPath: string[] | undefined) {
+    return !mdxPath?.length && (await importPage([section])).metadata.title === sectionTitle;
+  }
+
   async function generateStaticParams() {
     const getStaticParams = generateStaticParamsFor('mdxPath');
     const params = await getStaticParams();
@@ -80,10 +88,12 @@ export function createSectionPage(
       const locale = normalizeLocale(lang);
       const { page, inLanguage } = await pageAt(mdxPath, locale);
       const route = routeOf(mdxPath);
-      if (!locale) return withPageMetadata(page.metadata, route);
       // A translated page names itself; the others take their title and description from the dictionaries
-      const metadata = inLanguage ? page.metadata : languageTexts(route, locale, page.metadata);
-      return withPageMetadata(metadata, localizedPath(route, locale));
+      const texts = !locale || inLanguage ? page.metadata : languageTexts(route, locale, page.metadata);
+      const metadata = withPageMetadata(texts, locale ? localizedPath(route, locale) : route);
+      return (await isNamedAsSection(mdxPath))
+        ? { ...metadata, title: { absolute: `${texts.title} – ${SITE_NAME}` } }
+        : metadata;
     } catch {
       return {};
     }
