@@ -5,6 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
+import { docsLabels } from '../../../../packages/docs-ui/src/docsLabels';
 import {
   footerPolicies,
   getPolicyFileUrl,
@@ -12,7 +13,7 @@ import {
   publishedPolicies,
 } from '../../../../packages/docs-ui/src/policies';
 import { PoliciesContent } from '../components/PoliciesContent';
-import { en, I18nProvider } from '../i18n';
+import { en, I18nProvider, uk, zhCN } from '../i18n';
 
 // The policies page in paper and ink, on the frame of the main page: the published policies as a ledger, a row each,
 // with small buttons to the page and the PDF of each, and the contacts on a shared line
@@ -99,6 +100,33 @@ describe('the policies page', () => {
     expect(render('uk').match(/<li class="grid /g)).toHaveLength(publishedPolicies.length);
     expect(render('uk').match(/<h1/g)).toHaveLength(1);
     expect(render('zh-CN').match(/<li class="grid /g)).toHaveLength(publishedPolicies.length);
+  });
+
+  // The page had names of its own: the footer under it called the same documents otherwise
+  it.each(['en', 'uk', 'zh-CN'] as const)('calls every policy as the footer under it does, in %s', (locale) => {
+    const names = [...render(locale).matchAll(/<h2 class="m-0 [^"]*">([^<]+)<\/h2>/g)].map((match) => match[1]);
+    expect(names).toEqual(publishedPolicies.map((policy) => docsLabels[locale].footer.policyTitles[policy.slug]));
+  });
+
+  it('uses no other name of a policy in its lead, on the 404 and in the rest of the texts', () => {
+    expect(uk.policies.description).toMatch(
+      /^Умови надання послуг, Політика конфіденційності, Додаток про обробку даних і Політика безпеки для /,
+    );
+    expect(zhCN.policies.description).toMatch(
+      /^适用于 tuwa\.io 与 Quasar Cloud 的服务条款、隐私政策、数据处理协议及安全政策。/,
+    );
+    const texts = JSON.stringify([uk, zhCN]);
+    for (const name of [
+      /умов\S* використання/i,
+      /повідомлення про конфіденційність/i,
+      /угод\S* про обробку даних/i,
+      /доповнення щодо обробки/i,
+      /політик\S* файлів cookie/i,
+      /隐私声明/,
+      /数据处理附录/,
+    ]) {
+      expect(texts).not.toMatch(name);
+    }
   });
 
   // Refund Policy is in force alongside Terms, Privacy, Cookie, Security and DPA; GDPR transfer annexes stay linked

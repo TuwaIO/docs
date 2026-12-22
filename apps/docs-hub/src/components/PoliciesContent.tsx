@@ -75,7 +75,7 @@ export function PoliciesContent({ dates }: { dates: (string | undefined)[] }) {
                 </span>
                 <div className="min-w-0">
                   <h2 className="m-0 font-mono text-lg leading-[1.25] font-bold text-[var(--tuwa-text-primary)]">
-                    {item?.title ?? policy.title}
+                    {t.footer.policyTitles[policy.slug] ?? policy.title}
                   </h2>
                   <p className="m-0 mt-1.5 max-w-[640px] text-sm leading-normal text-[var(--tuwa-text-secondary)]">
                     {item?.description ?? policy.description}

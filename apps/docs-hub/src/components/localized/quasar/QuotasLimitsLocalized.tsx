@@ -341,8 +341,8 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
     <>
       <H1>配额与速率限制 (Quotas & Limits)</H1>
       <P>
-        Quasar Cloud 按组织计量资源消耗，计费单位为 <strong>配额点数 (Quota Units)</strong>。Quasar Community
-        Edition（开源社区版）拥有相同的计费接口，但其初始限制预设极高（100,000,000 点余额与每秒 100,000
+        Quasar Cloud 按组织计量资源消耗，计费单位为 <strong>配额点数 (Quota Units)</strong>。开源的 Quasar Community
+        Edition 拥有相同的计费接口，但其初始限制预设极高（100,000,000 点余额与每秒 100,000
         次请求上限），完全不会对独立自建节点构成约束。
       </P>
       <Hr />

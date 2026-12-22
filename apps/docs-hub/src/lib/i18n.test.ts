@@ -118,8 +118,8 @@ describe('docs-hub i18n', () => {
     for (const policy of publishedPolicies) {
       expect(uk.footer.policyTitles[policy.slug]).toBeTruthy();
       expect(zhCN.footer.policyTitles[policy.slug]).toBeTruthy();
-      expect(uk.policies.items[policy.slug]?.title).toBeTruthy();
-      expect(zhCN.policies.items[policy.slug]?.title).toBeTruthy();
+      expect(uk.policies.items[policy.slug]?.description).toBeTruthy();
+      expect(zhCN.policies.items[policy.slug]?.description).toBeTruthy();
     }
   });
 });

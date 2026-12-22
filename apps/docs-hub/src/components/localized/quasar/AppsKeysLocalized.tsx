@@ -186,7 +186,7 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
       <H1>应用与密钥管理 (Apps & Keys)</H1>
       <P>
         与 Quasar 的每一次系统集成均以 <strong>应用 (App)</strong> 为边界起点：应用独立拥有所有已同步的链上交易、Webhook
-        终端配置和 API 凭据。在 Quasar Cloud 中，每个组织最多可创建 10 个应用；开源社区版 (Community Edition)
+        终端配置和 API 凭据。在 Quasar Cloud 中，每个组织最多可创建 10 个应用；开源的 Community Edition
         则提供统一的单租户工作区。
       </P>
       <Hr />
@@ -315,7 +315,7 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
         <strong>在 Quasar Cloud 中，必须先配置 RPC 提供商再同步交易：</strong>
         为您启用的链配置专用 RPC 节点或填入 Alchemy/QuickNode Key。云端引擎完全通过应用自身配置的节点拉取确认；ERC-4337
         需要 Pimlico Bundler 凭证。如未配置链端提供商，API 将以 <Code>422 Unprocessable Entity</Code>{' '}
-        拒绝同步且不存库。自建社区版支持运营商全局兜底 RPC 及 Safe 多签同步。
+        拒绝同步且不存库。自建的 Community Edition 支持运营商全局兜底 RPC 及 Safe 多签同步。
       </Callout>
       <Hr />
       <H2 id="isolation-between-apps">🏢 应用间多租户严格隔离</H2>

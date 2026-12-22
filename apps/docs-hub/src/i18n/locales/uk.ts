@@ -1098,7 +1098,7 @@ export const uk: DocsHubLabels = {
     badge: 'Правова інформація та безпека',
     title: 'Політики',
     description:
-      'Умови використання, повідомлення про конфіденційність, угода про обробку даних і політика безпеки для tuwa.io та Quasar Cloud. Кожен документ опубліковано на tuwa.io у форматах HTML, PDF та Markdown.',
+      'Умови надання послуг, Політика конфіденційності, Додаток про обробку даних і Політика безпеки для tuwa.io та Quasar Cloud. Кожен документ опубліковано на tuwa.io у форматах HTML, PDF та Markdown.',
     listAria: 'Документи політик',
     read: 'Читати',
     pdf: 'PDF',
@@ -1108,29 +1108,23 @@ export const uk: DocsHubLabels = {
     legalPrivacyTitle: 'Юридичні питання та приватність:',
     items: {
       terms: {
-        title: 'Умови використання',
         description:
           'Правила використання сайтів і документації TUWA, Quasar Cloud, Quasar Community Edition та open-source пакетів.',
       },
       privacy: {
-        title: 'Політика конфіденційності',
         description: 'Які дані збирає TUWA і навіщо, як вони захищаються та як отримати до них доступ або видалити їх.',
       },
       cookie: {
-        title: 'Політика файлів cookie',
         description: 'Файли cookie та записи Local Storage, які використовують сайти TUWA та панель керування Quasar.',
       },
       refund: {
-        title: 'Політика повернення коштів',
         description: 'Коли та як повертаються платежі за квоту Quasar Cloud.',
       },
       security: {
-        title: 'Політика безпеки',
         description:
           'Як повідомити про вразливість, що TUWA зобов’язується зробити у відповідь і хто за що відповідає.',
       },
       dpa: {
-        title: 'Доповнення щодо обробки даних',
         description:
           'Як ми обробляємо персональні дані користувачів вашого застосунку від вашого імені у Quasar Cloud.',
       },
@@ -1390,7 +1384,7 @@ export const uk: DocsHubLabels = {
       reportBrokenLink: 'Повідомити про неробоче посилання',
       hubSectionsHeading: 'Документаційний хаб',
       policiesTitle: 'Політики',
-      policiesDescription: 'Умови використання, приватність та інші політики TUWA.',
+      policiesDescription: 'Умови надання послуг, Політика конфіденційності та інші політики TUWA.',
     },
   },
   nextra: {

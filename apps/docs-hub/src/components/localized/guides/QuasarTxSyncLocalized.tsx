@@ -241,7 +241,7 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
           <A href="/quasar/webhooks">Webhooks 配置</A>：在终态确认时接收 HMAC 签名通知。
         </Li>
         <Li>
-          <A href="/quasar/self-hosting">自托管部署</A>：完全自主运行 Quasar 社区版。
+          <A href="/quasar/self-hosting">自部署</A>：完全自主运行 Quasar Community Edition。
         </Li>
       </Ul>
     </>

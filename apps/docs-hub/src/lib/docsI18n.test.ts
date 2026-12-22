@@ -166,6 +166,17 @@ describe('the interface texts of the documentation sites', () => {
     expect(JSON.stringify(docsLabels['zh-CN'])).not.toContain('基语');
   });
 
+  // A product keeps its name in every language: a reader looks for it on GitHub and in the dashboard under that name
+  it('call the self-hosted edition by its name in Chinese too, on every page', () => {
+    const root = resolve(__dirname, '..');
+    const sources = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter(
+      (file) => /\.(mdx|tsx?)$/.test(file) && !file.endsWith('.test.ts'),
+    );
+    expect(sources.length).toBeGreaterThan(200);
+    const translated = sources.filter((file) => readFileSync(join(root, file), 'utf8').includes('社区版'));
+    expect(translated).toEqual([]);
+  });
+
   it('are the texts of the docs hub, kept in one place', () => {
     for (const [locale, hub] of [
       ['en', en],

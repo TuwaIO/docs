@@ -138,7 +138,7 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
             <Td>
               <A href="https://github.com/TuwaIO/quasar-community#readme">README</A>
             </Td>
-            <Td>社区版所含组件、仓库代码结构、5 分钟本地快速上手以及工作区配额设置。</Td>
+            <Td>Community Edition 所含组件、仓库代码结构、5 分钟本地快速上手以及工作区配额设置。</Td>
           </Tr>
           <Tr>
             <Td>
@@ -184,7 +184,7 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
       </P>
       <P>
         如需将云端组织的 API 密钥、Webhook 密钥及完整历史交易平滑迁移至自建节点，请参考{' '}
-        <A href="/quasar/migrate-to-community">从 Quasar Cloud 迁移至社区版</A>。
+        <A href="/quasar/migrate-to-community">从 Quasar Cloud 迁移至 Community Edition</A>。
       </P>
       <Hr />
       <H2 id="who-is-responsible">⚖️ 责任归属</H2>

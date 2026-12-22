@@ -1073,28 +1073,22 @@ export const en: DocsHubLabels = {
     legalPrivacyTitle: 'Legal & privacy:',
     items: {
       terms: {
-        title: 'Terms of Service',
         description:
           'The rules for using the TUWA websites and documentation, Quasar Cloud, Quasar Community Edition and the open-source packages.',
       },
       privacy: {
-        title: 'Privacy Policy',
         description: 'What data TUWA collects and why, how it is protected, and how to access or delete it.',
       },
       cookie: {
-        title: 'Cookie Policy',
         description: 'The cookies and Local Storage that the TUWA sites and the Quasar dashboard use.',
       },
       refund: {
-        title: 'Refund Policy',
         description: 'When and how payments for Quasar Cloud quota are refunded.',
       },
       security: {
-        title: 'Security Policy',
         description: 'How to report a vulnerability, what TUWA promises in return, and who is responsible for what.',
       },
       dpa: {
-        title: 'Data Processing Addendum',
         description: 'How we process the personal data of your app users on your behalf when you use Quasar Cloud.',
       },
     },

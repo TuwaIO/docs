@@ -653,7 +653,8 @@ export interface DocsHubLabels {
     securityContactText: string;
     securityContactSuffix: string;
     legalPrivacyTitle: string;
-    items: Record<PolicySlug, { title: string; description: string }>;
+    /** What each policy covers; its name is that of the footer (`footer.policyTitles`), so that a document has one name */
+    items: Record<PolicySlug, { description: string }>;
   };
   notFound: {
     heading: string;

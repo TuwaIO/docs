@@ -174,7 +174,7 @@ export function MigrateCommunityLocalized({ locale }: { locale: Locale }) {
   // zh-CN
   return (
     <>
-      <H1>从 Quasar Cloud 迁移至社区版 (Migrate to Community)</H1>
+      <H1>从 Quasar Cloud 迁移至 Community Edition</H1>
       <P>
         您可以将云端组织完整打包为一个加密归档，并一键导入至您的{' '}
         <A href="/quasar/self-hosting">自建 Quasar Community Edition 节点</A>。所有应用完整保留原有的 API 凭据，所有
@@ -237,10 +237,10 @@ export function MigrateCommunityLocalized({ locale }: { locale: Locale }) {
         <Code>.qex</Code> 文件与解密密钥严格物理隔离存放。
       </Callout>
       <Hr />
-      <H2 id="import-it-into-your-node">📥 导入自建社区版节点</H2>
+      <H2 id="import-it-into-your-node">📥 导入自建的 Community Edition 节点</H2>
       <P>
-        请确保您的自建社区版运行版本不低于 <strong>0.2</strong>。登录私有节点的 <Code>/admin</Code> 控制面板，在首页点击{' '}
-        <strong>Import data from Quasar Cloud</strong>：
+        请确保您的自建 Community Edition 版本不低于 <strong>0.2</strong>。登录私有节点的 <Code>/admin</Code>{' '}
+        控制面板，在首页点击 <strong>Import data from Quasar Cloud</strong>：
       </P>
       <Ol>
         <Li>

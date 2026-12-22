@@ -413,7 +413,7 @@ export const zhCN: DocsHubLabels = {
         summary: '用于签名登录、钱包连接和交易追踪的无头开源工具包，以及 Quasar 后端。',
         license: 'Apache-2.0',
         pricingText:
-          '客户端包免费。Quasar Cloud：每个新组织可获得 1,000 个免费配额单位，账单页面开放购买后，更多单位需付费。社区版：免费。',
+          '客户端包免费。Quasar Cloud：每个新组织可获得 1,000 个免费配额单位，账单页面开放购买后，更多单位需付费。Community Edition：免费。',
         chooseWhen: '',
         tuwaDifference: '',
         facts: {
@@ -421,13 +421,13 @@ export const zhCN: DocsHubLabels = {
             '通过 wagmi 支持 EIP-6963 钱包，在 Solana 上支持 Wallet Standard 钱包，同时支持 WalletConnect 与 Safe{Wallet}。',
           'no-vendor-keys': 'TUWA 不创建托管钱包，也不保存任何钱包的密钥或助记词。',
           'no-vendor-accounts':
-            '会话保存在您自己的服务器上 (siwx-server)。Quasar Cloud 仅存储应用同步的交易；社区版将所有数据保存在您自己的服务器中。',
+            '会话保存在您自己的服务器上 (siwx-server)。Quasar Cloud 仅存储应用同步的交易；Community Edition 将所有数据保存在您自己的服务器中。',
           'oss-client': 'Apache-2.0。',
-          'oss-backend': 'Quasar 社区版采用 Apache-2.0 协议，可通过 Docker Compose 一键运行。',
+          'oss-backend': 'Quasar Community Edition 采用 Apache-2.0 协议，可通过 Docker Compose 一键运行。',
           'no-vendor-key': '仅在启用 WalletConnect 时需要免费的 Reown Project ID。自部署 Quasar 无需任何 TUWA 密钥。',
-          'free-to-ship': '客户端包和社区版免费；Quasar Cloud 为每个新组织提供 1,000 个免费配额单位。',
+          'free-to-ship': '客户端包和 Community Edition 免费；Quasar Cloud 为每个新组织提供 1,000 个免费配额单位。',
           'no-mau-billing': 'Quasar Cloud 按追踪的交易笔数和 Webhook 投递次数计算配额，绝不按用户数计费。',
-          'free-self-host': '社区版：免费，Apache-2.0 协议。',
+          'free-self-host': 'Community Edition：免费，Apache-2.0 协议。',
           'tracks-to-final':
             'Pulsar 将 EVM 交易（标准、ERC-4337 与 Safe）和 Solana 交易一路追踪至 Success、Failed 或 Replaced。',
           'survives-reload': '交易池持久化在 localStorage 中，页面刷新后追踪器自动恢复。',
@@ -586,7 +586,7 @@ export const zhCN: DocsHubLabels = {
         pricingText: '套餐 $99/月起；用户钱包在首 1,000 MAU 后按 $0.015/MAU 计费；主网代付 Gas 收取 2.5% 附加费。',
         chooseWhen: '您希望由单一厂商包揽应用内钱包、服务端钱包、Gas 代付、RPC 与合约部署，且订阅费用符合预算。',
         tuwaDifference:
-          'Pulsar 可在浏览器中追踪来自任意钱包的交易，而 Quasar 则以托管云或 Apache-2.0 开源社区版的形式提供跨设备历史与 Webhook。',
+          'Pulsar 可在浏览器中追踪来自任意钱包的交易，而 Quasar 则以托管云或开源的 Community Edition (Apache-2.0) 形式提供跨设备历史与 Webhook。',
         facts: {
           'own-wallets': '支持外部钱包与应用内钱包并存。',
           'no-vendor-keys': '应用内钱包在 thirdweb 运维的 AWS Nitro Enclaves 内部生成并使用。',
@@ -690,7 +690,7 @@ export const zhCN: DocsHubLabels = {
       quasarLabel: 'Quasar 交易同步与 Webhook',
       quasarTooltipLabel: '关于 Quasar 同步与 Webhook',
       quasarTooltip:
-        '将每一笔 Pulsar 交易同步至 Quasar（托管云或自部署社区版），使交易追踪在服务端持续运行、跨设备同步历史记录，并向您的后端推送 HMAC-SHA256 签名 Webhook。',
+        '将每一笔 Pulsar 交易同步至 Quasar（托管云或自部署的 Community Edition），使交易追踪在服务端持续运行、跨设备同步历史记录，并向您的后端推送 HMAC-SHA256 签名 Webhook。',
       quasarHint: '自动启用 SIWX：Quasar 仅同步已登录验证钱包的交易',
     },
     steps: {
@@ -1030,7 +1030,7 @@ export const zhCN: DocsHubLabels = {
     badge: '法律与安全合规',
     title: '法律与安全政策',
     description:
-      '适用于 tuwa.io 与 Quasar Cloud 的服务条款、隐私声明、数据处理协议及安全政策。每份文档均在 tuwa.io 上同步提供 HTML、PDF 与 Markdown 版本。',
+      '适用于 tuwa.io 与 Quasar Cloud 的服务条款、隐私政策、数据处理协议及安全政策。每份文档均在 tuwa.io 上同步提供 HTML、PDF 与 Markdown 版本。',
     listAria: '政策文档列表',
     read: '在线阅读',
     pdf: '下载 PDF',
@@ -1040,27 +1040,21 @@ export const zhCN: DocsHubLabels = {
     legalPrivacyTitle: '法务与隐私联系：',
     items: {
       terms: {
-        title: '服务条款',
-        description: '使用 TUWA 网站与文档、Quasar Cloud、Quasar 社区版以及各开源软件包的适用规则。',
+        description: '使用 TUWA 网站与文档、Quasar Cloud、Quasar Community Edition 以及各开源软件包的适用规则。',
       },
       privacy: {
-        title: '隐私政策',
         description: 'TUWA 收集哪些数据及其原因、如何保护这些数据，以及如何访问或删除您的数据。',
       },
       cookie: {
-        title: 'Cookie 政策',
         description: 'TUWA 各站点与 Quasar 控制台所使用的 Cookie 与浏览器本地存储 (Local Storage) 说明。',
       },
       refund: {
-        title: '退款政策',
         description: 'Quasar Cloud 配额付款的退款适用条件与处理流程。',
       },
       security: {
-        title: '安全政策',
         description: '如何报告安全漏洞、TUWA 的安全响应承诺以及双方安全责任边界。',
       },
       dpa: {
-        title: '数据处理附录 (DPA)',
         description: '当您使用 Quasar Cloud 时，我们如何受您委托处理您的应用用户的个人数据。',
       },
     },
@@ -1337,8 +1331,8 @@ export const zhCN: DocsHubLabels = {
       'rpc-and-chains': 'RPC 与支持的网络',
       'quotas-and-limits': '配额与速率限制',
       api: 'API 参考手册',
-      'self-hosting': '私有化自部署 (社区版)',
-      'migrate-to-community': '从托管云迁移至社区版',
+      'self-hosting': '私有化自部署 (Community Edition)',
+      'migrate-to-community': '从托管云迁移至 Community Edition',
       policies: 'TUWA 政策与条款',
     },
     guidesOverview: {
@@ -1450,7 +1444,7 @@ export const zhCN: DocsHubLabels = {
       apiReferencesMainScreenLink: '主屏幕 (Main Screen)',
       apiReferencesP2After: ' 上。访问主门户即可浏览完整的交互式分层路线图并直达指定包的文档。',
       apiReferencesP3Before:
-        '关于 Quasar 的应用与密钥、配额、Webhook、社区版私有化部署以及 HTTP API 参考，请查阅本中心的 ',
+        '关于 Quasar 的应用与密钥、配额、Webhook、Community Edition 私有化部署以及 HTTP API 参考，请查阅本中心的 ',
       apiReferencesQuasarLink: 'Quasar 专区',
       apiReferencesP3After: '。',
       principlesHeading: '核心架构原则',
@@ -1458,7 +1452,7 @@ export const zhCN: DocsHubLabels = {
       principles: [
         {
           lead: '自托管与主权架构 (Self-Custodial & Sovereign)：',
-          body: ' 前端始终保持非托管属性，绝不强制捆绑闭源专有的钱包即服务 (WaaS) 平台。客户端应用保有高可用的本地优先状态，并可按需接入 Quasar 实现跨设备索引、Webhook 投递与服务端编排——无论是使用托管云还是开源自部署的社区版 (Apache-2.0)，都绝不触碰用户私钥。',
+          body: ' 前端始终保持非托管属性，绝不强制捆绑闭源专有的钱包即服务 (WaaS) 平台。客户端应用保有高可用的本地优先状态，并可按需接入 Quasar 实现跨设备索引、Webhook 投递与服务端编排——无论是使用托管云还是开源自部署的 Community Edition (Apache-2.0)，都绝不触碰用户私钥。',
         },
         {
           lead: '无头关注点分离 (Headless Separation of Concerns)：',
@@ -1489,7 +1483,8 @@ export const zhCN: DocsHubLabels = {
       'guides/siwx-supabase': '将 SIWX 钱包签名登录与 Supabase 行级安全策略 (RLS) 及 supabase-js 结合使用。',
       'guides/starter-templates':
         '来自 Cosmos Playground 的即用型 Next.js 与 Vite 启动模板，以及用于快速创建项目的 CLI。',
-      'quasar/apps-and-keys': 'Quasar Cloud 与社区版中的组织、应用、服务端私钥 (sk_live_...) 及密钥轮换规范。',
+      'quasar/apps-and-keys':
+        'Quasar Cloud 与 Community Edition 中的组织、应用、服务端私钥 (sk_live_...) 及密钥轮换规范。',
       'quasar/webhooks': 'HMAC-SHA256 签名 Webhook、x-quasar-signature 验签、自动重试策略与本地 CLI 转发调试。',
       'quasar/fincen-special-measures':
         '哪些地址据 TUWA 判断属于 FinCEN 特别措施所针对的机构、Quasar Payments 如何处理它们，以及如何报告误列的地址。',
@@ -1497,16 +1492,16 @@ export const zhCN: DocsHubLabels = {
       'quasar/quotas-and-limits':
         'Quasar 中哪些操作消耗配额单位、新组织的免费单位、配额用完后的情况，以及 API 的其他限制。',
       'quasar/api': 'Quasar Engine API 的完整 HTTP 端点参考手册（交易同步、历史记录与健康检查）。',
-      'quasar/self-hosting': '使用 Docker Compose 在您自己的服务器上部署 Quasar 社区版 (Apache-2.0)。',
+      'quasar/self-hosting': '使用 Docker Compose 在您自己的服务器上部署 Quasar Community Edition (Apache-2.0)。',
       'quasar/migrate-to-community':
-        '将组织数据从 Quasar Cloud 导出为加密的 .qex 归档文件并导入自部署的 Quasar 社区版节点。',
+        '将组织数据从 Quasar Cloud 导出为加密的 .qex 归档文件并导入自部署的 Quasar Community Edition 节点。',
     },
     headings: {
       'where-to-start': '🧭 从哪里开始',
       'shared-rules-across-every-guide': '📐 所有指南通用的架构规范',
       'how-quasar-fits-in': '🔄 Quasar 在架构中的位置',
       'finality-expiry-and-reconciliation': '⛓️ 最终确定性、过期判定与状态对账',
-      'quasar-cloud-and-quasar-community': '☁️ Quasar Cloud 与 Quasar 社区版对比',
+      'quasar-cloud-and-quasar-community': '☁️ Quasar Cloud 与 Quasar Community Edition 对比',
       'which-path-fits-your-stack': '哪种部署方案最适合您的技术栈',
       'next-steps': '📚 下一步阅读',
 
@@ -1549,7 +1544,7 @@ export const zhCN: DocsHubLabels = {
       'point-the-sdk-at-your-node': '🔌 将 SDK 指向自建节点',
       'who-is-responsible': '⚖️ 责任归属',
       'export-the-organization': '📦 导出组织数据',
-      'import-it-into-your-node': '📥 导入自建社区版节点',
+      'import-it-into-your-node': '📥 导入自建的 Community Edition 节点',
       'switch-over': '🔁 生产流量平滑割接',
       'when-the-import-stops': '🧯 导入异常故障排查',
 
@@ -1768,7 +1763,7 @@ export const zhCN: DocsHubLabels = {
         serverKeyPart2: ' 详细介绍了这两种流程。',
         trackingTwiceLead: '双阶段追踪机制。',
         trackingTwiceBody:
-          ' 快速阶段会在交易同步后立即高频跟踪，随后延迟队列与每小时巡检进程会再次核查挂起交易，以应对区块重组与滞后的 RPC 节点。Quasar 支持所有 Pulsar 追踪器类型：EVM 标准交易、EIP-5792 批量调用、Safe 多签交易、ERC-4337 用户操作与 Solana 签名。目前 Quasar Cloud 暂不追踪 Safe 多签交易，自部署社区版节点则完全支持。',
+          ' 快速阶段会在交易同步后立即高频跟踪，随后延迟队列与每小时巡检进程会再次核查挂起交易，以应对区块重组与滞后的 RPC 节点。Quasar 支持所有 Pulsar 追踪器类型：EVM 标准交易、EIP-5792 批量调用、Safe 多签交易、ERC-4337 用户操作与 Solana 签名。目前 Quasar Cloud 暂不追踪 Safe 多签交易，自部署的 Community Edition 节点则完全支持。',
         webhooksLead: 'Webhook 回调',
         webhooksPart1: ' 会在交易到达终态（Success、Failed 或 Replaced）时通知您的后端。',
         webhooksSee: '详见 ',
@@ -1819,12 +1814,12 @@ export const zhCN: DocsHubLabels = {
         recoveryBody:
           ' 每小时的巡检会将因 RPC 故障而停滞的挂起交易重新加入队列。状态为 Failed、状态为 Replaced 但没有已知替换交易，或挂起 45 分钟及以上的交易，可在控制台或通过 POST /v1/engine/pulsar/sync/retry/:txKey 重新追踪，每笔交易每分钟最多一次。',
       },
-      editionsHeading: '☁️ Quasar Cloud 与 Quasar 社区版对比',
+      editionsHeading: '☁️ Quasar Cloud 与 Quasar Community Edition 对比',
       editionsIntro:
         'Quasar 提供两个版本，共享完全相同的追踪引擎与 API，因此 @tuwaio/quasar-sdk 可无缝对接两者——只需更改 baseUrl。',
       editionsHeaders: {
         cloud: 'Quasar Cloud（托管云）',
-        community: 'Quasar 社区版（自部署）',
+        community: 'Quasar Community Edition（自部署）',
       },
       editionsRows: [
         {
@@ -1862,21 +1857,21 @@ export const zhCN: DocsHubLabels = {
       editionsTermsLink: '服务条款第 1 条',
       editionsBusinessPart2: '，英文）。Community Edition 向所有人开放。',
       editionsNotePart1:
-        'Quasar Cloud 的每个新组织可获得 1,000 个免费配额单位；控制台的账单页面开放购买后，可以购买更多。功能、限制和免费单位可能会变更。社区版不包含 SIWX 登录、Passkey、事务性邮件、计费系统与客户门户。如需将组织及其密钥、历史数据从 Quasar Cloud 迁移至您自己的节点，请参阅 ',
-      editionsMigrateLink: '从 Quasar Cloud 迁移至社区版',
+        'Quasar Cloud 的每个新组织可获得 1,000 个免费配额单位；控制台的账单页面开放购买后，可以购买更多。功能、限制和免费单位可能会变更。Community Edition 不包含 SIWX 登录、Passkey、事务性邮件、计费系统与客户门户。如需将组织及其密钥、历史数据从 Quasar Cloud 迁移至您自己的节点，请参阅 ',
+      editionsMigrateLink: '从 Quasar Cloud 迁移至 Community Edition',
       editionsNotePart2: '；如需从零搭建节点，请参阅 ',
       editionsSelfHostLink: '私有化自部署指南',
       whichPathHeading: '哪种部署方案最适合您的技术栈',
       whichPaths: {
         serverlessLead: 'Serverless 或边缘计算后端（Vercel、Cloudflare Workers）：',
         serverlessBody:
-          ' 推荐使用 Quasar Cloud。在无服务器函数内部等待 13–15 秒的 Solana finalized 确认或 EVM 区块确认会白白消耗计费时长并面临超时风险，而为小型 Serverless 团队单独维护整套 Quasar 社区版 Docker 栈（NestJS、BullMQ、Redis、Payload）又过于繁重。使用 Quasar Cloud 时，您的路由处理器只需发起一次 quasar.pulsar.syncCreate 调用即可立即返回，待交易达成 finalized 或过期时直接接收签名 Webhook。',
+          ' 推荐使用 Quasar Cloud。在无服务器函数内部等待 13–15 秒的 Solana finalized 确认或 EVM 区块确认会白白消耗计费时长并面临超时风险，而为小型 Serverless 团队单独维护整套 Quasar Community Edition 的 Docker 栈（NestJS、BullMQ、Redis、Payload）又过于繁重。使用 Quasar Cloud 时，您的路由处理器只需发起一次 quasar.pulsar.syncCreate 调用即可立即返回，待交易达成 finalized 或过期时直接接收签名 Webhook。',
         customWorkerLead: '自有数据库 + 自定义后台 Worker 或定时任务（不使用 Quasar）：',
         customWorkerBody:
           ' 如果您只需要在自己的定时任务或后台进程中运行链上拉取与最终性/过期轮询循环，可以直接从 @tuwaio/pulsar-solana（solanaFetcher + initializePollingTracker）或 @tuwaio/pulsar-evm 导入独立的无头追踪器——这两个包均不依赖 React、浏览器或 localStorage。',
         selfHostedLead: '自有服务器基础设施：',
         selfHostedBody:
-          ' 当您希望在自己的 VPS 或物理服务器上拥有完整的交易索引引擎、跨设备历史 API、Webhook 投递队列以及管理后台时，请通过 Docker Compose 运行 Quasar 社区版。',
+          ' 当您希望在自己的 VPS 或物理服务器上拥有完整的交易索引引擎、跨设备历史 API、Webhook 投递队列以及管理后台时，请通过 Docker Compose 运行 Quasar Community Edition。',
       },
       nextStepsHeading: '📚 下一步阅读',
       nextSteps: {
