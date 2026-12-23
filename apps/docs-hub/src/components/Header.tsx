@@ -14,7 +14,11 @@ import Link from '@/components/LocaleNextLink';
 import { useI18n } from '@/i18n';
 import { hasLanguageUrl } from '@/lib/languageUrls';
 
-const isCurrent = (pathname: string | null, href: string) => pathname === href || !!pathname?.startsWith(`${href}/`);
+/**
+ * Whether a link of the header leads to the section the reader is in: the first part of the address is the section, as a
+ * link may lead to one of its pages (Comparisons, to that of payments).
+ */
+const isCurrent = (pathname: string | null, href: string) => pathname?.split('/')[1] === href.split('/')[1];
 
 /** A cell of the header: a line of 1px on its left, its control in the middle */
 const cellClassName = 'shrink-0 items-center border-l border-[var(--tuwa-border-primary)] px-2';
@@ -54,7 +58,7 @@ export function Header({ logo }: { logo: ReactNode }) {
     { href: '/guides', label: t.nav.guides },
     { href: '/quasar', label: t.nav.quasar },
     { href: '/countries', label: t.nav.countries },
-    { href: '/comparisons', label: t.nav.comparisons },
+    { href: '/comparisons/payments', label: t.nav.comparisons },
     { href: '/configurator', label: t.nav.configurator },
     { href: '/playground', label: t.nav.playground },
   ];

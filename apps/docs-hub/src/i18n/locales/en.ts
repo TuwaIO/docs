@@ -41,6 +41,7 @@ export const en: DocsHubLabels = {
     yes: 'Yes',
     partial: 'Partial',
     no: 'No',
+    undocumented: 'Not documented',
   },
   home: {
     hero: {
@@ -264,64 +265,37 @@ export const en: DocsHubLabels = {
       method: 'Method',
       next: 'Start',
     },
-    badge: 'Interactive Comparison',
     titlePrefix: 'TUWA and the',
     titleHighlight: 'Alternatives',
     description:
       'TUWA spans wallet connection, sign-in, transaction tracking and a backend. No single tool covers the same slice, so this page compares TUWA with the tools you would otherwise combine — including the axes where hosted platforms are stronger by design.',
-    verifiedPrefix: 'Every score is calculated from the criteria below, each linked to its source. Last verified:',
-    methodologyLink: 'Read the methodology ↓',
+    switch: { aria: 'Comparisons', payments: 'Payments', packages: 'Packages' },
     radar: {
       sectionTitle: 'Radar Comparison',
-      sectionDescription:
-        'Pick up to three products to compare with TUWA across six axes. Each axis score is the share of its three criteria that the product meets in the table below (a partial mark counts half).',
-      compareLabel: 'Compare with TUWA (up to {max})',
       chartLabel: 'Radar comparison of TUWA and the selected products across the six axes',
-      axisColumn: 'Axis',
-      favorsHostedNote:
-        '* Hosted wallet and RPC platforms score higher on Onboarding and Chain Coverage by design: TUWA connects the wallets users already have and focuses on EVM and Solana.',
     },
     matrix: {
       sectionTitle: 'Criteria & Sources',
-      sectionDescription:
-        'Every cell is a yes, partial or no with a note and a numbered link to the documentation, pricing page or license that supports it.',
-      allAxes: 'All axes ({count})',
+      lead: 'Point at a mark to see its note, or open the axis in the radar above; the number leads to the source.',
+      caption: 'TUWA beside {products}: {criteria}, with the source of every mark',
       criterionColumn: 'Criterion',
       licenseRow: 'License',
       pricingRow: 'Pricing',
-      sourceLabel: 'source',
     },
     chooseInstead: {
       sectionTitle: 'When to Choose Another Tool',
-      sectionDescription:
-        'Each competitor solves a real problem. Here is when it is a better fit than TUWA, and how TUWA differs.',
-      vsTuwa: 'vs TUWA:',
       pickWhen: 'Pick {name} when',
       howTuwaDiffers: 'How TUWA differs',
     },
-    methodology: {
-      sectionTitle: 'Methodology & Corrections',
-      howScoresWorkTitle: 'How Scores Work',
-      howScoresWorkP1:
-        'Each of the six radar axes has three criteria. A product gets 1 point for Yes, 0.5 for Partial and 0 for No; the axis score is the sum divided by 3, in percent.',
-      howScoresWorkP2:
-        'Partial means the feature covers only part of the product: for example, transaction events only for the vendor’s own embedded wallets, or a client library without a backend of its own that still routes through a hosted relay.',
-      whyOnboardingTitle: 'Why TUWA Scores 0% on Onboarding',
-      whyOnboardingP1:
-        'Two of the six axes — Onboarding and Chain Coverage — favor hosted wallet and RPC platforms. That is intentional: a comparison where TUWA won every axis would not help you choose.',
-      whyOnboardingP2:
-        'TUWA is built for self-custodial apps where users bring their own EVM or Solana wallets. If your users do not have wallets yet, Privy, Dynamic, Reown AppKit or thirdweb are built for that job.',
-      reportErrorTitle: 'Report an Error',
-      reportErrorP1:
-        'Competitors ship new features and change pricing often. Every fact in the table links to the page it was checked against; if a cell is outdated or inaccurate, open an issue and we will update it.',
-      openIssue: 'Open an issue with the source link',
-      transparencyTitle: 'Transparency note.',
-      transparencyText:
-        'This page is written and maintained by the TUWA team. Product names are trademarks of their respective owners.',
-    },
-    cta: {
-      configureStack: 'Configure Your Stack',
-      readOverview: 'Read the Overview',
+    methodology: { sectionTitle: 'Methodology & Corrections' },
+    disclaimer: {
+      title: 'About this page',
+      part1:
+        'TUWA wrote this page, chose its criteria and is one of the products in it. None of the other companies took part in it or approved it, and TUWA is not affiliated with them. Product names and trademarks belong to their owners and are used here only to name the products. Every fact was checked on {date} on public pages of the product itself; products and prices change. If something is wrong or out of date, ',
+      issueLink: 'open an issue',
+      part2: ' or write to ',
+      email: 'admin@tuwa.io',
+      part3: ', and we will correct it.',
     },
     segments: {
       connectors: { label: 'Wallet Connection UI' },
@@ -443,7 +417,7 @@ export const en: DocsHubLabels = {
           'gas-or-onramp': 'Pulsar tracks ERC-4337 transactions, but TUWA sponsors no gas and has no on-ramp.',
           evm: 'Built on wagmi and viem.',
           solana: 'Built on @solana/kit and Wallet Standard.',
-          'other-chains': 'Starknet, Tron, Bitcoin and TON are on the roadmap (Phase 8).',
+          'other-chains': 'Starknet, Tron, Bitcoin and TON are on the roadmap (Phase 9).',
         },
       },
       rainbowkit: {
@@ -452,7 +426,7 @@ export const en: DocsHubLabels = {
         pricingText: 'Free (MIT). WalletConnect needs a free Reown project ID.',
         chooseWhen: 'Your app is EVM-only and you want a polished, well-known connect modal with the least setup.',
         tuwaDifference:
-          'Satellite Connect keeps the connection in a headless store for EVM and Solana, and Pulsar follows every transaction to Success, Failed or Replaced, not only until the first confirmation.',
+          'Satellite Connect keeps the connection in a headless store for EVM and Solana, and Pulsar follows every transaction to Success, Failed or Replaced.',
         facts: {
           'own-wallets': 'Wallets connect through wagmi connectors and WalletConnect.',
           'no-vendor-keys': 'No embedded wallets.',
@@ -533,13 +507,14 @@ export const en: DocsHubLabels = {
           'gas-or-onramp': 'On-ramp, and swaps on EVM.',
           evm: 'EVM chains.',
           solana: 'Solana.',
-          'other-chains': 'Bitcoin.',
+          'other-chains': 'Bitcoin, TON and TRON.',
         },
       },
       privy: {
         summary: 'Embedded wallets and user authentication as a managed service.',
         license: 'Apache-2.0 SDK, managed service',
-        pricingText: 'Free up to 499 MAU; Scale $299/month (500–2,499 MAU); above 10,000 MAU $2,000 + $0.05 per MAU.',
+        pricingText:
+          'Free up to 499 MAU; Core $299/month (500–2,499 MAU); Scale $499/month (2,500–9,999); above 10,000 MAU $2,000 + $0.05 per MAU.',
         chooseWhen:
           'Most of your users have no wallet, and you want email and social login, embedded wallets, gas sponsorship and many chains, managed for you.',
         tuwaDifference:
@@ -554,8 +529,7 @@ export const en: DocsHubLabels = {
           'free-to-ship': 'Free up to 499 MAU.',
           'no-mau-billing': '$299/month from 500 MAU; $0.05 per MAU above 10,000.',
           'free-self-host': 'Managed service only.',
-          'tracks-to-final':
-            'transaction.broadcasted and transaction.confirmed events for transactions of Privy wallets.',
+          'tracks-to-final': 'Transactions of Privy wallets: broadcasted, confirmed, reverted, failed and replaced.',
           'survives-reload': 'Not documented.',
           'status-webhooks': 'For Privy wallets; the pricing page lists webhooks with the Enterprise plan.',
           'email-social': 'Email, SMS, passkey, social and any OAuth login.',
@@ -567,11 +541,11 @@ export const en: DocsHubLabels = {
         },
       },
       dynamic: {
-        summary: 'Authentication and MPC embedded wallets as a managed service.',
+        summary: 'Authentication and MPC embedded wallets by Fireblocks, as a managed service.',
         license: 'MIT SDK, managed service',
-        pricingText: 'Free up to 1,000 MAU, then $0.05 per MAU; $249/month up to 5,000 MAU.',
+        pricingText: 'Free sandbox. Live from $249/month up to 5,000 MAU, then $0.05 per MAU.',
         chooseWhen:
-          'You need embedded wallets on the widest list of chains, with enterprise policies and delegated access, managed for you.',
+          'You need embedded wallets on many chains, with enterprise policies and delegated access, managed for you.',
         tuwaDifference:
           'TUWA never holds a key share: users sign with their own wallets, sessions stay on your server, and nothing is billed per user.',
         facts: {
@@ -581,18 +555,52 @@ export const en: DocsHubLabels = {
           'oss-client': '@dynamic-labs/sdk-react-core is published under MIT, without a public repository.',
           'oss-backend': 'Managed service only.',
           'no-vendor-key': 'environmentId from the dashboard is required.',
-          'free-to-ship': 'Free up to 1,000 MAU.',
-          'no-mau-billing': '$0.05 per MAU above 1,000.',
+          'free-to-ship': 'A free sandbox; live mode needs a paid plan, from $249/month.',
+          'no-mau-billing': '$249/month up to 5,000 MAU, then $0.05 per MAU.',
           'free-self-host': 'Managed service only.',
-          'tracks-to-final': 'wallet.activity reports confirmed activity of embedded wallets.',
+          'tracks-to-final': 'Gas-sponsored EVM transactions, from broadcast to completed, reverted or failed.',
           'survives-reload': 'Not documented.',
-          'status-webhooks': 'wallet.activity webhooks, for embedded wallets.',
+          'status-webhooks':
+            'wallet.transaction events for gas-sponsored EVM transactions, wallet.activity for embedded wallets.',
           'email-social': 'Email, SMS, social and passkey sign-up.',
           'embedded-wallets': 'MPC embedded wallets.',
-          'gas-or-onramp': 'Gas sponsorship for embedded wallets.',
+          'gas-or-onramp': 'Gas sponsorship on EVM and Solana; on mainnet with the Enterprise plan.',
           evm: 'All EVM networks.',
           solana: 'Solana.',
           'other-chains': 'Bitcoin, Sui, TON, Stellar, Tron and more.',
+        },
+      },
+      openfort: {
+        summary:
+          'Embedded and server wallets with gas sponsorship and funding, as a managed service on an open-source signer.',
+        license: 'BSD-2-Clause and Apache-2.0 SDKs, MIT signer, managed service',
+        pricingText:
+          'Free: 2,000 operations a month, then an upgrade is required. Growth $99/month (25,000), then $0.008 per operation.',
+        chooseWhen:
+          'Many of your users have no wallet, and you want embedded wallets with gas sponsorship and funding, a bill per operation and a signer you can host yourself.',
+        tuwaDifference:
+          'TUWA connects the wallets users already have and creates none. Sessions stay on your server, and the whole backend, Quasar Community Edition, runs on your own servers.',
+        facts: {
+          'own-wallets': 'External Ethereum wallets sign in with SIWE.',
+          'no-vendor-keys':
+            'User wallets: a key in three shares, one of them encrypted on Openfort servers, or on yours with OpenSigner. Company wallets are custodial and sign in a TEE.',
+          'no-vendor-accounts': 'Every user is an Openfort user, also with your own login.',
+          'oss-client': '@openfort/react: BSD-2-Clause. @openfort/openfort-js: Apache-2.0.',
+          'oss-backend': 'OpenSigner, the key management, is MIT and self-hostable. The platform is not.',
+          'no-vendor-key': 'A publishable key from the Openfort dashboard.',
+          'free-to-ship': 'Free: 2,000 operations a month. Above that, billable requests stop until you upgrade.',
+          'no-mau-billing':
+            'Billed per operation: creating a wallet, signing, broadcasting, a webhook. Sign-ins are free.',
+          'free-self-host': 'The key management (OpenSigner), not the platform.',
+          'tracks-to-final': 'Transactions sent through Openfort: submitted, then succeeded or failed.',
+          'survives-reload': 'Not documented.',
+          'status-webhooks': 'Signed webhooks for transactions sent through Openfort. One endpoint on the Free plan.',
+          'email-social': 'Email, SMS, social login and guest accounts.',
+          'embedded-wallets': 'Embedded wallets for web, mobile and games.',
+          'gas-or-onramp': 'Gas sponsorship, and funding by card, Apple Pay, Google Pay or bank transfer.',
+          evm: 'EVM networks.',
+          solana: 'Solana, mainnet and devnet.',
+          'other-chains': 'EVM and Solana.',
         },
       },
       thirdweb: {
@@ -616,7 +624,8 @@ export const en: DocsHubLabels = {
           'free-self-host': 'Engine v2 is archived.',
           'tracks-to-final': "Transactions sent through thirdweb's Transactions API, with timelines.",
           'survives-reload': 'Not documented.',
-          'status-webhooks': '1,000 deliveries included, then $0.10 per 1,000.',
+          'status-webhooks':
+            'In Engine V2, the previous version, your server is told when a transaction is sent, mined or fails.',
           'email-social': 'Email, phone and social sign-in.',
           'embedded-wallets': 'In-app wallets.',
           'gas-or-onramp': 'Gas sponsorship.',
@@ -628,13 +637,13 @@ export const en: DocsHubLabels = {
       alchemy: {
         summary: 'RPC and data platform with Wallet APIs for smart wallets and gas sponsorship.',
         license: 'MIT SDK, cloud backend',
-        pricingText: 'Free: 30M compute units a month; pay as you go from $0.525 per 1M compute units.',
+        pricingText: 'Free: 30M compute units a month; pay as you go $0.50 per 1M, $0.45 above 300M.',
         chooseWhen:
           'You already run on Alchemy RPC and need gas sponsorship and smart wallets (EIP-7702) on EVM and Solana.',
         tuwaDifference:
           'Pulsar follows any transaction, not only the calls sent through one API, keeps pending ones across reloads, and Quasar can run on your own servers.',
         facts: {
-          'own-wallets': 'Wallet APIs work with any embedded wallet or key management solution.',
+          'own-wallets': 'Works with Privy, Turnkey or any viem-compatible wallet as the signer.',
           'no-vendor-keys': "Alchemy's own signer (Account Kit) is deprecated; keys come from your signer provider.",
           'no-vendor-accounts': 'Login moved to signer providers; Wallet APIs work with addresses.',
           'oss-client': 'aa-sdk: MIT.',
@@ -649,7 +658,8 @@ export const en: DocsHubLabels = {
             'Address Activity and Custom webhooks report on-chain activity, not the status of a sent transaction.',
           'email-social': 'Account Kit login is deprecated; Alchemy recommends Privy.',
           'embedded-wallets': 'Account Kit embedded wallets are deprecated; Alchemy recommends Privy.',
-          'gas-or-onramp': 'Gas sponsorship on EVM, fee and rent sponsorship on Solana.',
+          'gas-or-onramp':
+            'Gas sponsorship on EVM, fee and rent sponsorship on Solana. On the Free plan for testnets only.',
           evm: 'EVM networks.',
           solana: 'Solana.',
           'other-chains': 'Bitcoin, Sui, Aptos and more through Chain APIs.',
@@ -681,7 +691,7 @@ export const en: DocsHubLabels = {
           'gas-or-onramp': 'Not its job.',
           evm: 'Ethereum and many EVM networks.',
           solana: 'Solana.',
-          'other-chains': 'Bitcoin, NEAR, Starknet, Stellar, TRON and more.',
+          'other-chains': 'Bitcoin, Stellar, TRON and more.',
         },
       },
     },
@@ -1003,6 +1013,8 @@ export const en: DocsHubLabels = {
     kicker: 'Quasar Payments · EVM & Solana',
     title: 'Payments',
     lead: 'You issue an invoice, the buyer pays it from their own wallet, and Quasar checks the payment on-chain. The money goes straight from the buyer’s wallet to yours.',
+    limits:
+      'Quasar takes no cards, converts nothing and pays nothing out to a bank. A payment is a transfer of the coin or token itself, with no contract of TUWA on the way.',
     reference: 'Checkout & SDK reference',
     api: 'API reference',
     bars: {
@@ -1013,7 +1025,7 @@ export const en: DocsHubLabels = {
     meta: {
       steps: '4 steps',
       parts: '4 parts',
-      pages: '4 pages',
+      pages: '5 pages',
     },
     steps: {
       invoice: {
@@ -1058,6 +1070,7 @@ export const en: DocsHubLabels = {
     },
     quota: 'Quota for Payments',
     countries: 'Countries',
+    comparison: 'Comparison with other products',
   },
   policies: {
     badge: 'Legal & Security',
@@ -1113,9 +1126,9 @@ export const en: DocsHubLabels = {
         title: 'Countries',
         description: 'Public notes for businesses that accept crypto payments, by country, with official sources.',
       },
-      '/comparisons': {
+      '/comparisons/payments': {
         title: 'Comparisons',
-        description: 'How TUWA compares to RainbowKit, AppKit, Privy, Dynamic, thirdweb, Alchemy, and The Graph.',
+        description: 'Quasar Payments and the TUWA packages beside other products, with a source for every fact.',
       },
       '/configurator': {
         title: 'Configurator',
@@ -1170,12 +1183,10 @@ export const en: DocsHubLabels = {
     },
     comparisonsExtra: {
       verifiedBadge: 'Verified {date}',
-      productsCount: '{count} products',
-      criteriaCount: '{count} criteria',
+      productsCount: { one: '{n} product', few: '{n} products', many: '{n} products', other: '{n} products' },
+      criteriaCount: { one: '{n} criterion', few: '{n} criteria', many: '{n} criteria', other: '{n} criteria' },
       radarIntro:
         'Pick a product to lay it over TUWA. Click an axis to see the criteria behind its score. TUWA is a set of packages, not a wallet provider, so each product faces the TUWA projects that do the same job:',
-      criteriaIntro:
-        'The {count} criteria behind the radar for all products at once. Hover a mark for the note; the number links to its source.',
       chooseInsteadIntro:
         'No toolkit fits every app. Here is where each product is the better pick, and what TUWA does differently in the same job.',
       methodologyIntro: 'How the scores are computed, what the marks mean and where every fact comes from.',
@@ -1207,7 +1218,7 @@ export const en: DocsHubLabels = {
         'Embedded-wallet services reach more chain families today. TUWA covers EVM and Solana; Starknet, Tron, Bitcoin and TON are next on the roadmap.',
       tuwaCounterpartLabel: 'TUWA counterpart',
       scoringHeading: 'Scoring',
-      scoringBodyPart1: 'Each axis has {count} yes-or-no criteria, listed in the table above. A product scores ',
+      scoringBodyPart1: 'Each axis has {count} criteria, listed in the table above. A product scores ',
       scoringBodyPart2:
         ' on the axis. Nothing is weighted or adjusted by hand: the page computes every score from the facts.',
       markMetLead: 'Met:',
@@ -1216,17 +1227,16 @@ export const en: DocsHubLabels = {
       markPartialBody:
         ' only for some of its wallets, transactions or plans, or only with an optional feature turned off.',
       markNoLead: 'Not met:',
-      markNoBody:
-        " missing, outside the product's job, or not documented (we found no mention in the vendor's documentation on the check date).",
+      markNoBody: " missing, or outside the product's job.",
+      markUndocumentedLead: 'Not documented:',
+      markUndocumentedBody:
+        ' we found no mention of it on the company\'s public pages on the check date. It counts as 0, as "Not met" does.',
       whatWeCompareHeading: 'What we compare',
       whatWeCompareBody:
         'A product is scored as its vendor offers it by default, optional features included. TUWA is a set of packages, so each competitor faces the TUWA projects that do the same job; the radar shows the whole stack. Two axes, Onboarding and Chain Coverage, favor hosted platforms by design, and we keep them so the picture stays honest.',
-      transparencyPart1:
-        'TUWA wrote this page. Every fact was verified on {date} against primary sources: vendor documentation, licenses on GitHub and npm, and pricing pages. We recheck it every quarter. The data lives in ',
-      transparencyFileLink: 'one typed file',
-      transparencyPart2: '; if something is outdated or wrong, ',
-      transparencyIssueLink: 'open an issue',
-      transparencyPart3: ' and we will fix it.',
+      dataPart1: 'All the facts of this page are in ',
+      dataLink: 'one file',
+      dataPart2: '.',
       sourcesHeading: 'Sources',
     },
     configuratorExtra: {

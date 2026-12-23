@@ -38,7 +38,15 @@ const LANGUAGES = [
   ['zh-CN', zhCN, '/zh-CN'],
 ] as const;
 
-const SECTIONS = ['/payments', '/guides', '/quasar', '/countries', '/comparisons', '/configurator', '/playground'];
+const SECTIONS = [
+  '/payments',
+  '/guides',
+  '/quasar',
+  '/countries',
+  '/comparisons/payments',
+  '/configurator',
+  '/playground',
+];
 
 /**
  * The page map Nextra makes of the content of the hub: its `_meta`, the hidden index, the sections written in MDX and the
@@ -79,6 +87,21 @@ describe.each(LANGUAGES)('the headers of the hub in %s', (locale, labels, prefix
     expect(own.map(({ href }) => href)).toEqual(SECTIONS.map((href) => `${prefix}${href}`));
     expect(own[0]!.title).toBe('Payments');
     expect(nextra.topLevelNavbarItems.map(linkOf)).toEqual(own);
+  });
+
+  // The link of a section may lead to one of its pages: the reader is in Comparisons on both of its comparisons
+  it.each([
+    ['/comparisons', '/comparisons/payments'],
+    ['/comparisons/payments', '/comparisons/payments'],
+    ['/payments', '/payments'],
+    ['/', undefined],
+  ])('light the section of the page %s', (pathname, section) => {
+    const page = render(createElement(Header, { logo: null }), locale, `${prefix}${pathname}`);
+    for (const name of [labels.nav.mainNavAria, labels.nav.mobileNavAria]) {
+      const nav = page.slice(page.indexOf(`<nav aria-label="${name}"`)).split('</nav>')[0]!;
+      const lit = [...nav.matchAll(/<a [^>]*>/g)].map(([link]) => link).filter((link) => link.includes('aria-current'));
+      expect(lit.map((link) => link.match(/href="([^"]+)"/)![1])).toEqual(section ? [`${prefix}${section}`] : []);
+    }
   });
 
   // The main page is behind the logo, as on every other page of the hub

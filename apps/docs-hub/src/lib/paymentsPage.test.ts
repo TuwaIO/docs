@@ -22,6 +22,7 @@ const englishRoute = await import('../app/(default)/(home)/payments/page');
 const languageRoute = await import('../app/[lang]/(home)/payments/page');
 const { default: sitemap } = await import('../app/sitemap');
 const { default: topMeta } = await import('../content/_meta');
+const { PAYMENTS } = await import('./comparisons/payments');
 const { getPackageDetails } = await import('./packages');
 const { hasLanguageUrl } = await import('./languageUrls');
 const { getLlmsIndex } = await import('./llms');
@@ -106,6 +107,14 @@ describe('the Payments page', () => {
     expect(header.slice(header.indexOf('<aside>'))).toContain(NOT_LIVE[locale]);
   });
 
+  // The comparison names this page as the source of what TUWA does not do
+  it.each(LANGUAGES)('says under its lead what Quasar does not do: %s', (locale, labels) => {
+    const { lead, limits } = labels.payments;
+    expect(words(render(locale))).toContain(`${lead} ${limits}`);
+    const sources = Object.values(PAYMENTS.tuwa.facts).map(({ mark, sourceUrl }) => [mark, sourceUrl]);
+    expect(sources).toContainEqual(['no', 'https://docs.tuwa.io/payments']);
+  });
+
   it.each(LANGUAGES)('leads from its title to the reference and to the API: %s', (locale, labels, prefix) => {
     const header = render(locale).split('</header>')[0]!;
     expect(hrefsOf(header)).toEqual([REFERENCE, `${prefix}/quasar/api`]);
@@ -156,9 +165,9 @@ describe('the Payments page', () => {
   });
 
   it.each(LANGUAGES)(
-    'ends with four pages to read, each row one link that names its address: %s',
+    'ends with five pages to read, each row one link that names its address: %s',
     (locale, labels, prefix) => {
-      const { reference, api, quota, countries, meta } = labels.payments;
+      const { reference, api, quota, countries, comparison, meta } = labels.payments;
       const part = partOf(render(locale), 'next');
       const rows = part
         .split('<li')
@@ -169,12 +178,14 @@ describe('the Payments page', () => {
         `${api} docs.tuwa.io/quasar/api`,
         `${quota} docs.tuwa.io/quasar/quotas-and-limits`,
         `${countries} docs.tuwa.io/countries`,
+        `${comparison} docs.tuwa.io/comparisons/payments`,
       ]);
       expect(rows.flatMap(hrefsOf)).toEqual([
         REFERENCE,
         `${prefix}/quasar/api`,
         `${prefix}/quasar/quotas-and-limits#payments`,
         `${prefix}/countries`,
+        `${prefix}/comparisons/payments`,
       ]);
       for (const row of rows) {
         expect(row).toMatch(/^<li[^>]*><a [^>]*>.*<\/a>$/);
@@ -198,7 +209,7 @@ describe('the Payments page', () => {
 
   it('opens another site in a new tab and a page of the hub in this one', () => {
     const anchors = [...render('uk').matchAll(/<a [^>]*>/g)].map(([anchor]) => anchor);
-    expect(anchors).toHaveLength(10);
+    expect(anchors).toHaveLength(11);
     for (const anchor of anchors) {
       const leaves = anchor.includes(' href="https://');
       expect(anchor.includes('target="_blank" rel="noopener noreferrer"'), anchor).toBe(leaves);

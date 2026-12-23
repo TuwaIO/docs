@@ -16,6 +16,11 @@ export const PAGE_METADATA: Partial<Record<TuwaLocale, Record<string, { title: s
       description:
         'Як проходить платіж у Quasar Payments і з чого почати: посилання на оплату, компонент Nova Payments, SDK і вебхуки. Лише документація, у продакшні ще не працює.',
     },
+    '/comparisons/payments': {
+      title: 'Quasar Payments поруч із BTCPay Server, BitPay і Stripe',
+      description:
+        'Quasar Payments (у продакшні ще не працює) поруч із BTCPay Server, BitPay, CoinGate, Stripe та ще шістьма: ціна, документи й мережі, з джерелами.',
+    },
     '/comparisons': {
       title: 'TUWA порівняно з RainbowKit, Privy, Dynamic, thirdweb та іншими',
       description:
@@ -47,6 +52,11 @@ export const PAGE_METADATA: Partial<Record<TuwaLocale, Record<string, { title: s
       title: 'Quasar Payments 文档：发票、结账、SDK 与 Webhook',
       description:
         'Quasar Payments 的付款流程以及从哪里开始：付款链接、Nova Payments 组件、服务器 SDK 与 Webhook。仅为文档，尚未在生产环境上线。',
+    },
+    '/comparisons/payments': {
+      title: 'Quasar Payments 与 BTCPay Server、BitPay、Stripe 的对比',
+      description:
+        '将尚未在生产环境上线的 Quasar Payments 与 BTCPay Server、BitPay、CoinGate、Stripe 等十款产品对比：价格、单据与网络，并附来源。',
     },
     '/comparisons': {
       title: 'TUWA 与 RainbowKit、Privy、Dynamic、thirdweb 等的对比',

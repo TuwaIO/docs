@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import * as locales from '../../../../packages/docs-ui/src/locale';
 import { en, formatLabel, LOCALE_STORAGE_KEY, normalizeLocale, resolveClientLocale, uk, zhCN } from '../i18n';
-import { AXES, COMPETITORS, CRITERIA, SEGMENTS, TUWA } from './comparisons';
+import { productsOf } from './comparisons';
+import { PACKAGES } from './comparisons/packages';
 import { layers } from './ecosystem';
 
 function collectKeys(obj: unknown, prefix = ''): string[] {
@@ -119,25 +120,21 @@ describe('docs-hub i18n', () => {
       }
     }
 
-    for (const axis of AXES) {
-      expect(uk.comparisons.axes[axis.id]?.label).toBeTruthy();
-      expect(zhCN.comparisons.axes[axis.id]?.label).toBeTruthy();
+    const idsOf = (items: { id: string }[]) => items.map(({ id }) => id).sort();
+    for (const dictionary of [en, uk, zhCN]) {
+      expect(Object.keys(dictionary.comparisons.axes).sort()).toEqual(idsOf(PACKAGES.axes));
+      expect(Object.keys(dictionary.comparisons.segments).sort()).toEqual(idsOf(PACKAGES.segments));
     }
 
-    for (const segment of SEGMENTS) {
-      expect(uk.comparisons.segments[segment.id]?.label).toBeTruthy();
-      expect(zhCN.comparisons.segments[segment.id]?.label).toBeTruthy();
-    }
-
-    for (const criterion of CRITERIA) {
+    for (const criterion of PACKAGES.criteria) {
       expect(uk.comparisons.criteria[criterion.id]?.label).toBeTruthy();
       expect(zhCN.comparisons.criteria[criterion.id]?.label).toBeTruthy();
     }
 
-    for (const product of [TUWA, ...COMPETITORS]) {
+    for (const product of productsOf(PACKAGES)) {
       expect(uk.comparisons.products[product.id]?.summary).toBeTruthy();
       expect(zhCN.comparisons.products[product.id]?.summary).toBeTruthy();
-      for (const criterion of CRITERIA) {
+      for (const criterion of PACKAGES.criteria) {
         expect(uk.comparisons.products[product.id]?.facts[criterion.id]).toBeTruthy();
         expect(zhCN.comparisons.products[product.id]?.facts[criterion.id]).toBeTruthy();
       }

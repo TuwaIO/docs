@@ -28,6 +28,11 @@ vi.mock('./hubPages', async () => {
 const { getLlmsFull } = await import('./llms');
 const { getHubPages, readPageSource } = await import('./hubPages');
 const { PaymentsNotLive } = await import('../components/PaymentsNotLive');
+const { formatCheckDate, formatCost, fullNameOf, productScores, productsOf, sumsOf, verifiedAsOf } =
+  await import('./comparisons');
+const { PACKAGES } = await import('./comparisons/packages');
+const { PAYMENTS } = await import('./comparisons/payments');
+const { en } = await import('../i18n');
 
 /** The pages of the hub in the full text, by their address, without the code in them. */
 const pages = new Map(
@@ -62,5 +67,72 @@ describe('the full text of the hub for AI agents', () => {
     const saying = sources.filter(({ source }) => source.includes('<PaymentsNotLive />')).map(({ route }) => route);
     expect(saying).toContain('/quasar/webhooks');
     expect(told.map(([page]) => page).sort()).toEqual(saying.sort());
+  });
+});
+
+// The same facts as on the page, from the same data: an agent answers a question on a product with its words
+describe.each([
+  ['/comparisons', PACKAGES],
+  ['/comparisons/payments', PAYMENTS],
+] as const)('the comparison at %s in that text', (route, comparison) => {
+  const text = pages.get(route)!;
+  const lines = text.split('\n');
+
+  it('has the score of every product on every axis', () => {
+    const rows = lines.filter((line) => line.startsWith('| ')).map((line) => line.slice(2, -2).split(' | '));
+    expect(rows).toContainEqual(['Axis', ...productsOf(comparison).map(fullNameOf)]);
+    comparison.axes.forEach(({ label }, index) =>
+      expect(rows).toContainEqual([
+        label,
+        ...productsOf(comparison).map((product) => String(productScores(comparison, product)[index])),
+      ]),
+    );
+  });
+
+  it('has every fact with its mark, its note and its source, and says once that nothing is documented', () => {
+    const names = { yes: 'Yes. ', partial: 'Partial. ', no: 'No. ', undocumented: '' };
+    for (const product of productsOf(comparison)) {
+      const start = lines.indexOf(`### ${fullNameOf(product)}`);
+      expect(start, product.id).toBeGreaterThan(-1);
+      const own = lines.slice(start, start + comparison.criteria.length + 12);
+      for (const { id, label } of comparison.criteria) {
+        const { mark, note, sourceUrl } = product.facts[id]!;
+        expect(own, `${product.id}: ${id}`).toContain(`- ${label}: ${names[mark]}${note} (${sourceUrl})`);
+      }
+    }
+    expect(text).toContain(': Not documented');
+    expect(text).toContain('"Not documented" counts as 0.');
+  });
+
+  it('says who wrote it, when the facts were checked and where to correct them', () => {
+    const { title, part1, issueLink, part2, email, part3 } = en.comparisons.disclaimer;
+    const told = `${part1.replace('{date}', formatCheckDate(verifiedAsOf(comparison)))}[${issueLink}](https://github.com/TuwaIO/docs/issues/new)${part2}${email}${part3}`;
+    expect(text.trimEnd().endsWith(`## ${title}\n\n${told}`)).toBe(true);
+    expect(told).toContain('December 23, 2026');
+  });
+});
+
+describe('the comparison of Quasar Payments in that text', () => {
+  const text = pages.get('/comparisons/payments')!;
+
+  it('says before anything else that Payments is not live', () => {
+    const [title, notice] = text.trim().split('\n\n');
+    expect(title).toMatch(/^# /);
+    expect(notice).toMatch(/^> .*not live in production/);
+  });
+
+  it('has the costs, with how each of them was counted', () => {
+    for (const row of PAYMENTS.costs!) {
+      const sums = sumsOf(row)?.map(formatCost).join(' | ') ?? 'Not published | Not published | Not published';
+      const where = row.group === 'own-server' ? 'On your own server' : 'Hosted';
+      expect(text, row.id).toContain(`| ${row.name} | ${where} | ${sums} | ${row.how} (${row.sourceUrl}) |`);
+    }
+  });
+
+  it('defines what counts as met and as partial for every criterion', () => {
+    for (const { label, description, marks } of PAYMENTS.criteria)
+      expect(text).toContain(
+        `\n- ${label}: ${description} Met: ${marks!.yes} Partial: ${marks!.partial} Not met: ${marks!.no}\n`,
+      );
   });
 });

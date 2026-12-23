@@ -76,6 +76,7 @@ const NEXT = [
   { id: 'api', href: '/quasar/api', address: 'docs.tuwa.io/quasar/api' },
   { id: 'quota', href: '/quasar/quotas-and-limits#payments', address: 'docs.tuwa.io/quasar/quotas-and-limits' },
   { id: 'countries', href: '/countries', address: 'docs.tuwa.io/countries' },
+  { id: 'comparison', href: '/comparisons/payments', address: 'docs.tuwa.io/comparisons/payments' },
 ] as const;
 
 const lineClassName = 'border-[var(--tuwa-border-primary)]';
@@ -153,6 +154,9 @@ export function PaymentsContent() {
             {texts.title}
           </h1>
           <p className="mt-7 max-w-[680px] text-lg leading-[1.55] text-[var(--tuwa-text-primary)]">{texts.lead}</p>
+          <p className="mt-4 max-w-[680px] text-[15px] leading-[1.6] text-[var(--tuwa-text-secondary)]">
+            {texts.limits}
+          </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <PageLink href={REFERENCE_URL} className={`${largeButtonClassName} ${primaryButtonClassName}`}>
               {texts.reference}

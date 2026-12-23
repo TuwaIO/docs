@@ -46,7 +46,7 @@ export function Footer({ framed = false }: { framed?: boolean }) {
         { href: 'https://tuwa.io/quasar', label: t.footer.links.quasar, external: true },
         { href: 'https://tuwa.io/pricing', label: t.footer.links.pricing, external: true },
         { href: '/guides', label: t.nav.guides, external: false },
-        { href: '/comparisons', label: t.footer.links.comparisons, external: false },
+        { href: '/comparisons/payments', label: t.footer.links.comparisons, external: false },
         { href: 'https://github.com/TuwaIO/quasar-community', label: t.footer.links.quasarCommunity, external: true },
       ],
     },

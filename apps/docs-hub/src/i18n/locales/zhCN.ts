@@ -41,6 +41,7 @@ export const zhCN: DocsHubLabels = {
     yes: '支持',
     partial: '部分支持',
     no: '不支持',
+    undocumented: '未见说明',
   },
   home: {
     hero: {
@@ -262,63 +263,34 @@ export const zhCN: DocsHubLabels = {
       method: '评估方法',
       next: '开始',
     },
-    badge: '交互式对比',
     titlePrefix: 'TUWA 与',
     titleHighlight: '同类方案对比',
     description:
       'TUWA 横跨钱包连接、身份登录、交易追踪与服务端后端。市面上没有单一工具覆盖完全相同的切面，因此本页将 TUWA 与您原本需要拼凑组合的多种工具进行对比——同时也诚实展示了托管平台在设计上更具优势的维度。',
-    verifiedPrefix: '每项得分均根据下方表格中的细项自动计算，每条事实均附有来源链接。最近核验日期：',
-    methodologyLink: '阅读评分方法论 ↓',
-    radar: {
-      sectionTitle: '六维雷达图对比',
-      sectionDescription:
-        '选择最多三款产品与 TUWA 在六个维度上进行对比。每个维度的得分等于该产品在下方表格中满足的细项比例（“部分支持”计 0.5 分）。',
-      compareLabel: '与 TUWA 对比（最多选择 {max} 项）',
-      chartLabel: 'TUWA 与所选产品在六个维度上的雷达对比图',
-      axisColumn: '评估维度',
-      favorsHostedNote:
-        '* 托管钱包与 RPC 平台在“新用户转化 (Onboarding)”和“多链覆盖”维度上得分更高是架构使然：TUWA 专注于连接用户已有的自托管钱包，并聚焦于 EVM 与 Solana。',
-    },
+    switch: { aria: '对比分析', payments: '支付', packages: '软件包' },
+    radar: { sectionTitle: '六维雷达图对比', chartLabel: 'TUWA 与所选产品在六个维度上的雷达对比图' },
     matrix: {
       sectionTitle: '评估细项与来源',
-      sectionDescription:
-        '每个单元格均标注“支持”、“部分支持”或“不支持”，并附带简要说明及指向官方文档、定价页或开源协议的编号链接。',
-      allAxes: '全部维度 ({count})',
+      lead: '将指针移到标记上可查看说明，也可在上方雷达图中打开对应维度；编号指向来源。',
+      caption: 'TUWA 与另外 {products}：{criteria}，每个标记均附来源',
       criterionColumn: '评估标准',
-      licenseRow: '开源协议',
+      licenseRow: '许可证',
       pricingRow: '定价模式',
-      sourceLabel: '来源',
     },
     chooseInstead: {
       sectionTitle: '何时应该选择其他工具',
-      sectionDescription:
-        '每款竞品都解决了真实痛点。以下是它们比 TUWA 更合适的场景，以及 TUWA 在同一任务上的核心差异。',
-      vsTuwa: '对比 TUWA：',
       pickWhen: '何时选择 {name}',
       howTuwaDiffers: 'TUWA 的核心差异',
     },
-    methodology: {
-      sectionTitle: '评分方法与勘误',
-      howScoresWorkTitle: '得分如何计算',
-      howScoresWorkP1:
-        '六个雷达维度各包含三项标准。满足计 1 分，部分满足计 0.5 分，不满足计 0 分；维度得分为三项之和除以 3 后的百分比。',
-      howScoresWorkP2:
-        '“部分支持”表示该特性仅覆盖产品的部分范围：例如仅对该厂商自有的嵌入式钱包推送交易事件，或者客户端库虽无自有后端但仍须经过托管中继服务。',
-      whyOnboardingTitle: '为什么 TUWA 在新用户转化维度得分为 0%',
-      whyOnboardingP1:
-        '六个维度中的两个——“新用户转化”和“多链覆盖”——天然偏向托管钱包与 RPC 平台。这是有意为之：一份让 TUWA 在所有维度都拿满分的对比表无法帮您做出真实的技术选型。',
-      whyOnboardingP2:
-        'TUWA 专为自托管 (Self-Custodial) 应用打造，用户使用自己的 EVM 或 Solana 钱包。如果您的目标用户还没有加密钱包，Privy、Dynamic、Reown AppKit 或 thirdweb 才是为此设计的工具。',
-      reportErrorTitle: '报告勘误',
-      reportErrorP1:
-        '各家竞品的功能更新与价格调整非常频繁。表中的每项事实都链接到了核验时的原始页面；如果某个单元格已过期或存在偏差，请提交 Issue，我们会及时更新。',
-      openIssue: '附带来源链接提交 Issue',
-      transparencyTitle: '透明度声明。',
-      transparencyText: '本页面由 TUWA 团队编写与维护。文中提及的产品名称均为其各自所有者的商标。',
-    },
-    cta: {
-      configureStack: '配置您的技术栈',
-      readOverview: '阅读指南概览',
+    methodology: { sectionTitle: '评分方法与勘误' },
+    disclaimer: {
+      title: '关于本页',
+      part1:
+        '本页面由 TUWA 撰写，标准由 TUWA 选定，TUWA 的产品也在比较之列。其他公司均未参与或认可本比较，TUWA 与它们没有关联。产品名称和商标归各自所有者所有，此处仅用于指称相应产品。每一项事实均于 {date} 在产品自己的公开页面上核对；产品和价格会变化。如有错误或过时之处，请',
+      issueLink: '提交 Issue',
+      part2: ' 或写信至 ',
+      email: 'admin@tuwa.io',
+      part3: '，我们会更正。',
     },
     segments: {
       connectors: { label: '钱包连接 UI' },
@@ -437,7 +409,7 @@ export const zhCN: DocsHubLabels = {
           'gas-or-onramp': 'Pulsar 可追踪 ERC-4337 交易，但 TUWA 本身不提供 Gas 代付或法币入金服务。',
           evm: '基于 wagmi 与 viem 构建。',
           solana: '基于 @solana/kit 与 Wallet Standard 构建。',
-          'other-chains': 'Starknet、Tron、Bitcoin 与 TON 已列入路线图（第 8 阶段）。',
+          'other-chains': 'Starknet、Tron、Bitcoin 与 TON 已列入路线图（第 9 阶段）。',
         },
       },
       rainbowkit: {
@@ -446,7 +418,7 @@ export const zhCN: DocsHubLabels = {
         pricingText: '免费 (MIT)。使用 WalletConnect 需申请免费的 Reown Project ID。',
         chooseWhen: '您的应用仅支持 EVM，且希望以最少配置快速接入成熟美观的连接弹窗。',
         tuwaDifference:
-          'Satellite Connect 在无头状态库中同时管理 EVM 和 Solana 连接，而 Pulsar 会追踪每笔交易直至成功、失败或被替换，而非仅停留在首次确认。',
+          'Satellite Connect 在无头状态库中同时管理 EVM 和 Solana 的连接，Pulsar 则追踪每笔交易直至 Success、Failed 或 Replaced。',
         facts: {
           'own-wallets': '通过 wagmi 连接器与 WalletConnect 连接钱包。',
           'no-vendor-keys': '无嵌入式钱包。',
@@ -485,12 +457,12 @@ export const zhCN: DocsHubLabels = {
           'free-to-ship': '免费，Family Accounts 集成同样免费。',
           'no-mau-billing': '无按量计费。',
           'free-self-host': '纯前端库，无服务端可部署。',
-          'tracks-to-final': '文档未涉及。',
-          'survives-reload': '文档未涉及。',
+          'tracks-to-final': '未见说明。',
+          'survives-reload': '未见说明。',
           'status-webhooks': '仅限客户端。',
           'email-social': '通过 Family Accounts 支持邮箱或手机号登录。',
           'embedded-wallets': 'Family Accounts，由通行密钥 (Passkey) 或密码保护。',
-          'gas-or-onramp': '文档未涉及。',
+          'gas-or-onramp': '未见说明。',
           evm: '基于 wagmi 构建。',
           solana: '仅支持 EVM。',
           'other-chains': '仅支持 EVM。',
@@ -520,13 +492,14 @@ export const zhCN: DocsHubLabels = {
           'gas-or-onramp': '支持法币入金及 EVM 链上兑换。',
           evm: '支持 EVM 链。',
           solana: '支持 Solana。',
-          'other-chains': '支持 Bitcoin。',
+          'other-chains': 'Bitcoin、TON 和 TRON。',
         },
       },
       privy: {
         summary: '以全托管云服务形式提供的嵌入式钱包与用户身份认证平台。',
         license: 'Apache-2.0 SDK，托管云服务',
-        pricingText: '499 MAU 内免费；Scale 套餐 $299/月（500–2,499 MAU）；超过 10,000 MAU 为 $2,000 + $0.05/MAU。',
+        pricingText:
+          '499 MAU 以内免费；Core $299/月（500–2,499 MAU）；Scale $499/月（2,500–9,999）；超过 10,000 MAU 为 $2,000 + $0.05/MAU。',
         chooseWhen:
           '您的绝大多数用户没有加密钱包，且希望将邮箱/社交登录、嵌入式钱包、Gas 代付和多链支持全部交由托管服务打理。',
         tuwaDifference:
@@ -541,9 +514,8 @@ export const zhCN: DocsHubLabels = {
           'free-to-ship': '499 MAU 以内免费。',
           'no-mau-billing': '500 MAU 起 $299/月；10,000 MAU 以上每增一位收 $0.05。',
           'free-self-host': '仅提供托管云服务。',
-          'tracks-to-final':
-            '仅针对 Privy 嵌入式钱包发出的交易提供 transaction.broadcasted 与 transaction.confirmed 事件。',
-          'survives-reload': '文档未涉及。',
+          'tracks-to-final': 'Privy 钱包的交易：已广播、已确认、已回滚、失败和被替换。',
+          'survives-reload': '未见说明。',
           'status-webhooks': '仅限 Privy 钱包；定价页将 Webhook 列入 Enterprise 企业版功能。',
           'email-social': '支持邮箱、短信、Passkey、社交账号及任意 OAuth 登录。',
           'embedded-wallets': '为每位用户生成嵌入式钱包。',
@@ -554,10 +526,10 @@ export const zhCN: DocsHubLabels = {
         },
       },
       dynamic: {
-        summary: '以托管云服务形式提供的身份认证与 MPC 嵌入式钱包。',
+        summary: 'Fireblocks 提供的身份认证与 MPC 嵌入式钱包托管云服务。',
         license: 'MIT SDK，托管云服务',
-        pricingText: '1,000 MAU 内免费，之后 $0.05/MAU；5,000 MAU 套餐为 $249/月。',
-        chooseWhen: '您需要在尽可能多的链上提供嵌入式钱包，并由托管平台负责企业级策略与委托访问控制。',
+        pricingText: '沙盒免费。正式环境 $249/月起，含 5,000 MAU，之后 $0.05/MAU。',
+        chooseWhen: '您需要在多条链上提供嵌入式钱包，并由服务商负责企业级策略和委托访问。',
         tuwaDifference: 'TUWA 绝不持有任何密钥分片：用户用自己的钱包签名，会话保存在您的服务器，且不按用户数收费。',
         facts: {
           'own-wallets': '用户可通过连接外部钱包登录。',
@@ -566,18 +538,48 @@ export const zhCN: DocsHubLabels = {
           'oss-client': '@dynamic-labs/sdk-react-core 以 MIT 协议发布在 npm，但无公开源码仓库。',
           'oss-backend': '仅提供托管云服务。',
           'no-vendor-key': '必须配置控制台生成的 environmentId。',
-          'free-to-ship': '1,000 MAU 以内免费。',
-          'no-mau-billing': '超过 1,000 MAU 后按 $0.05/MAU 计费。',
+          'free-to-ship': '仅沙盒免费；正式环境需要付费套餐，$249/月起。',
+          'no-mau-billing': '5,000 MAU 以内 $249/月，之后 $0.05/MAU。',
           'free-self-host': '仅提供托管云服务。',
-          'tracks-to-final': 'wallet.activity 可报告嵌入式钱包的已确认链上活动。',
-          'survives-reload': '文档未涉及。',
-          'status-webhooks': '提供针对嵌入式钱包的 wallet.activity Webhook。',
+          'tracks-to-final': 'Gas 代付的 EVM 交易：从广播到完成、回滚或失败。',
+          'survives-reload': '未见说明。',
+          'status-webhooks': 'Gas 代付的 EVM 交易提供 wallet.transaction 事件，嵌入式钱包提供 wallet.activity 事件。',
           'email-social': '支持邮箱、短信、社交账号及 Passkey 注册。',
           'embedded-wallets': 'MPC 嵌入式钱包。',
-          'gas-or-onramp': '支持为嵌入式钱包代付 Gas。',
+          'gas-or-onramp': '在 EVM 和 Solana 上支持 Gas 代付；主网需 Enterprise 套餐。',
           evm: '支持所有 EVM 网络。',
           solana: '支持 Solana。',
           'other-chains': '支持 Bitcoin、Sui、TON、Stellar、Tron 等。',
+        },
+      },
+      openfort: {
+        summary: '嵌入式钱包与服务端钱包，支持 Gas 代付和充值，是基于开源签名器的托管云服务。',
+        license: 'SDK 采用 BSD-2-Clause 与 Apache-2.0，签名器采用 MIT，托管云服务',
+        pricingText: '免费：每月 2,000 次操作，超出后需升级。Growth $99/月（25,000 次），之后每次操作 $0.008。',
+        chooseWhen:
+          '您的许多用户还没有钱包，您需要支持 Gas 代付和充值的嵌入式钱包、按操作计费，以及可以自行部署的签名器。',
+        tuwaDifference:
+          'TUWA 连接用户已有的钱包，不创建新钱包。会话保留在您的服务器上，整个后端（Quasar Community Edition）也在您自己的服务器上运行。',
+        facts: {
+          'own-wallets': '外部 Ethereum 钱包通过 SIWE 登录。',
+          'no-vendor-keys':
+            '用户钱包：密钥分为三个分片，其中一个加密存放在 Openfort 服务器上，使用 OpenSigner 时则存放在您的服务器上。企业钱包由其托管，并在 TEE 中签名。',
+          'no-vendor-accounts': '每位用户都是 Openfort 用户，即使使用您自己的登录方式。',
+          'oss-client': '@openfort/react：BSD-2-Clause。@openfort/openfort-js：Apache-2.0。',
+          'oss-backend': '负责密钥管理的 OpenSigner 采用 MIT，可自行部署。平台本身不可以。',
+          'no-vendor-key': '需要来自 Openfort 控制台的可公开密钥。',
+          'free-to-ship': '免费：每月 2,000 次操作。超出后，计费请求会停止，直至您升级。',
+          'no-mau-billing': '按操作计费：创建钱包、签名、广播、Webhook。登录免费。',
+          'free-self-host': '仅密钥管理（OpenSigner），不含平台。',
+          'tracks-to-final': '通过 Openfort 发送的交易：先是已提交，然后成功或失败。',
+          'survives-reload': '未见说明。',
+          'status-webhooks': '为通过 Openfort 发送的交易提供带签名的 Webhook。免费套餐仅限一个端点。',
+          'email-social': '支持邮箱、短信、社交登录和访客账户。',
+          'embedded-wallets': '适用于网页、移动端和游戏的嵌入式钱包。',
+          'gas-or-onramp': 'Gas 代付，以及通过银行卡、Apple Pay、Google Pay 或银行转账充值。',
+          evm: 'EVM 网络。',
+          solana: 'Solana 主网与开发网。',
+          'other-chains': 'EVM 与 Solana。',
         },
       },
       thirdweb: {
@@ -598,25 +600,25 @@ export const zhCN: DocsHubLabels = {
           'no-mau-billing': '前 1,000 名之后，每个用户钱包 MAU 收费 $0.015。',
           'free-self-host': 'Engine v2 已归档。',
           'tracks-to-final': '仅限通过 thirdweb Transactions API 发送的交易，带时间线。',
-          'survives-reload': '文档未涉及。',
-          'status-webhooks': '套餐含 1,000 次投递，超出后每 1,000 次收费 $0.10。',
+          'survives-reload': '未见说明。',
+          'status-webhooks': '在上一代版本 Engine V2 中，交易发送、上链或失败时会通知您的服务器。',
           'email-social': '支持邮箱、手机号与社交登录。',
           'embedded-wallets': '应用内钱包 (In-app wallets)。',
           'gas-or-onramp': '支持 Gas 代付。',
           evm: '支持 2,500+ 条 EVM 链。',
           solana: '提供 Solana 服务端钱包与 API。',
-          'other-chains': '文档未涉及。',
+          'other-chains': '未见说明。',
         },
       },
       alchemy: {
         summary: '提供智能钱包 Wallet API 与 Gas 代付能力的 RPC 及链上数据平台。',
         license: 'MIT SDK，云端后端',
-        pricingText: '免费额度：每月 3,000 万计算单元 (CU)；按量付费从每百万 CU $0.525 起。',
+        pricingText: '免费：每月 3,000 万计算单元 (CU)；按量付费每百万 CU $0.50，超过 3 亿 CU 后为 $0.45。',
         chooseWhen: '您已经在用 Alchemy RPC，且需要在 EVM 和 Solana 上使用 Gas 代付和智能钱包 (EIP-7702)。',
         tuwaDifference:
           'Pulsar 可追踪任意钱包发出的交易（而非仅限通过单一 API 发送的调用），在刷新页面后保留挂起交易，且 Quasar 可部署在您自己的服务器上。',
         facts: {
-          'own-wallets': 'Wallet API 可搭配任意嵌入式钱包或密钥管理方案使用。',
+          'own-wallets': '可使用 Privy、Turnkey 或任何兼容 viem 的钱包作为签名方。',
           'no-vendor-keys': 'Alchemy 自有的签名器 (Account Kit) 已弃用；密钥由您选择的签名服务商管理。',
           'no-vendor-accounts': '登录已交由外部签名提供商处理；Wallet API 直接面向地址工作。',
           'oss-client': 'aa-sdk：MIT 协议。',
@@ -626,11 +628,11 @@ export const zhCN: DocsHubLabels = {
           'no-mau-billing': '按计算单元 (CU) 计费，而非按用户数计费。',
           'free-self-host': '仅限云端服务。',
           'tracks-to-final': '通过 wallet_getCallsStatus 追踪经由 Wallet API 发送的调用。',
-          'survives-reload': '文档未涉及。',
+          'survives-reload': '未见说明。',
           'status-webhooks': 'Address Activity 与 Custom Webhook 报告链上地址活动，而非单笔已发送交易的生命周期状态。',
           'email-social': 'Account Kit 登录已弃用；Alchemy 官方推荐使用 Privy。',
           'embedded-wallets': 'Account Kit 嵌入式钱包已弃用；Alchemy 官方推荐使用 Privy。',
-          'gas-or-onramp': '在 EVM 上支持 Gas 代付，在 Solana 上支持手续费与账户租金代付。',
+          'gas-or-onramp': '在 EVM 上代付 Gas，在 Solana 上代付手续费和账户租金。免费套餐仅限测试网。',
           evm: '支持 EVM 网络。',
           solana: '支持 Solana。',
           'other-chains': '通过 Chain API 支持 Bitcoin、Sui、Aptos 等。',
@@ -662,7 +664,7 @@ export const zhCN: DocsHubLabels = {
           'gas-or-onramp': '非其职责范围。',
           evm: '支持 Ethereum 及众多 EVM 网络。',
           solana: '支持 Solana。',
-          'other-chains': '支持 Bitcoin、NEAR、Starknet、Stellar、TRON 等。',
+          'other-chains': 'Bitcoin、Stellar、TRON 等。',
         },
       },
     },
@@ -979,6 +981,7 @@ export const zhCN: DocsHubLabels = {
     kicker: 'Quasar Payments · EVM 与 Solana',
     title: 'Payments',
     lead: '您开具发票，买方用自己的钱包付款，Quasar 在链上核验这笔付款。资金从买方的钱包直达您的钱包。',
+    limits: 'Quasar 不收取银行卡付款，不做兑换，也不向银行打款。付款就是原生币或代币本身的转账，途中没有 TUWA 的合约。',
     reference: '结账与 SDK 参考',
     api: 'API 参考',
     bars: {
@@ -989,7 +992,7 @@ export const zhCN: DocsHubLabels = {
     meta: {
       steps: '4 个步骤',
       parts: '4 个部分',
-      pages: '4 个页面',
+      pages: '5 个页面',
     },
     steps: {
       invoice: { name: '发票', text: '您的服务器通过 API 开具发票，并获得付款链接和结账令牌。' },
@@ -1025,6 +1028,7 @@ export const zhCN: DocsHubLabels = {
     },
     quota: 'Payments 的配额',
     countries: '国家和地区',
+    comparison: '与其他产品对比',
   },
   policies: {
     badge: '法律与安全合规',
@@ -1079,9 +1083,9 @@ export const zhCN: DocsHubLabels = {
         title: '国家和地区',
         description: '按国家和地区整理的公开说明，面向以加密资产收款的企业，附官方来源。',
       },
-      '/comparisons': {
+      '/comparisons/payments': {
         title: '对比分析',
-        description: 'TUWA 与 RainbowKit、AppKit、Privy、Dynamic、thirdweb、Alchemy 及 The Graph 的深度对比。',
+        description: 'Quasar Payments 和 TUWA 软件包与其他产品的对比，每项事实均附来源。',
       },
       '/configurator': {
         title: '配置器',
@@ -1136,12 +1140,10 @@ export const zhCN: DocsHubLabels = {
     },
     comparisonsExtra: {
       verifiedBadge: '核验于 {date}',
-      productsCount: '{count} 款产品',
-      criteriaCount: '{count} 项评估标准',
+      productsCount: { one: '{n} 款产品', few: '{n} 款产品', many: '{n} 款产品', other: '{n} 款产品' },
+      criteriaCount: { one: '{n} 项评估标准', few: '{n} 项评估标准', many: '{n} 项评估标准', other: '{n} 项评估标准' },
       radarIntro:
         '选择一款产品将其叠加在 TUWA 之上进行对比。点击任意维度查看评分背后的具体标准。TUWA 是一组模块化包而非托管钱包服务商，因此每款产品均与执行相同职责的 TUWA 模块进行对照：',
-      criteriaIntro:
-        '支撑雷达图评分的全部 {count} 项评估标准及所有产品的横向对比。将鼠标悬停在标记上可查看说明；编号链接直达事实来源。',
       chooseInsteadIntro:
         '没有任何工具包适合所有应用。以下列出了每款竞品更优的适用场景，以及 TUWA 在同类任务中的架构差异。',
       methodologyIntro: '评分计算公式、各标记的含义以及每项事实数据的来源说明。',
@@ -1173,23 +1175,22 @@ export const zhCN: DocsHubLabels = {
         '嵌入式钱包服务目前覆盖更多长尾链生态。TUWA 深度支持 EVM 与 Solana；Starknet、Tron、Bitcoin 与 TON 已列入下一阶段路线图。',
       tuwaCounterpartLabel: 'TUWA 对应模块',
       scoringHeading: '评分机制',
-      scoringBodyPart1: '每个维度包含上方表格列出的 {count} 项客观标准。产品在该维度的得分为 ',
-      scoringBodyPart2: '。没有任何人工权重或主观调分：页面上的所有分数均由事实数据直接计算得出。',
+      scoringBodyPart1: '每个维度包含上方表格中列出的 {count} 项标准。产品在该维度的得分为 ',
+      scoringBodyPart2: '。没有加权，也没有人工调整：页面上的每个分数都由事实计算得出。',
       markMetLead: '完全支持 (Met)：',
       markMetBody: ' 厂商在官方文档中明确记载该功能适用于整个产品。',
       markPartialLead: '部分支持 (Partial)：',
       markPartialBody: ' 仅适用于部分钱包、部分交易类型或付费套餐，或需关闭某项默认功能才能成立。',
       markNoLead: '不支持 (Not met)：',
-      markNoBody: ' 功能缺失、不属于该产品的职责范围，或未见文档记载（截至核验日期未在厂商文档中找到相关说明）。',
+      markNoBody: ' 没有此功能，或不属于该产品的职责范围。',
+      markUndocumentedLead: '未见说明：',
+      markUndocumentedBody: '截至核验日期，我们未在该公司的公开页面上找到相关内容。与“不支持”一样计为 0。',
       whatWeCompareHeading: '对比基准说明',
       whatWeCompareBody:
         '每款产品均按厂商默认提供的方式（含可选功能）进行评分。TUWA 是一组模块化软件包，因此每款竞品均与承担相同职责的 TUWA 模块对照，雷达图则展示完整 TUWA 栈的表现。新用户引导与多链覆盖度这两个维度按设计天然偏向托管平台，我们保留它们以呈现最真实的对比全貌。',
-      transparencyPart1:
-        '本页面由 TUWA 团队编写并维护。每一项事实均于 {date} 对照一手来源（厂商官方文档、GitHub 与 npm 许可证、官方定价页）完成核验，并每季度复核一次。所有数据保存在 ',
-      transparencyFileLink: '单一类型化数据文件',
-      transparencyPart2: ' 中；如果您发现任何过时或有误之处，欢迎 ',
-      transparencyIssueLink: '提交 Issue',
-      transparencyPart3: '，我们将第一时间修正。',
+      dataPart1: '本页的全部事实都在',
+      dataLink: '同一个文件',
+      dataPart2: '中。',
       sourcesHeading: '参考来源',
     },
     configuratorExtra: {

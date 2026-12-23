@@ -3,6 +3,9 @@ import path from 'node:path';
 
 import { describe, expect, it, vi } from 'vitest';
 
+import { productScores } from './comparisons';
+import drawn from './comparisons/og-comparison.json';
+import { PAYMENTS } from './comparisons/payments';
 import { OG_IMAGE, PAGE_IMAGES, withPageMetadata } from './site';
 
 vi.mock('next/navigation', () => ({
@@ -19,10 +22,14 @@ const imagesAt = (route: string) => {
 // The files are of tuwa.io, drawn there at 1200×630. The square picture of the logo was declared at that size: a
 // messenger laid the link out for a wide picture and got a square one
 describe('the picture of a link to a page of the hub', () => {
-  it.each(['/payments', '/quasar'])('shows the product, in every language: %s', (route) => {
+  it.each([
+    ['/payments', 'og-payments'],
+    ['/quasar', 'og-quasar'],
+    ['/comparisons/payments', 'og-comparison'],
+  ])('shows the product, in every language: %s', (route, file) => {
     const picture = PAGE_IMAGES[route];
     expect(picture).toMatchObject({ width: 1200, height: 630 });
-    expect(picture?.url).toBe(`https://tuwa.io/brand/og-${route.slice(1)}.png`);
+    expect(picture?.url).toBe(`https://tuwa.io/brand/${file}.png`);
     for (const language of ['', '/uk', '/zh-CN'])
       expect(imagesAt(`${language}${route}`)).toEqual({ openGraph: [picture], twitter: [picture!.url] });
   });
@@ -33,6 +40,19 @@ describe('the picture of a link to a page of the hub', () => {
       expect(imagesAt(route)).toEqual({ openGraph: [OG_IMAGE], twitter: ['https://tuwa.io/brand/social.png'] });
     },
   );
+
+  // A messenger keeps a picture for long after the page has changed. When this fails, tuwa.io draws the picture again
+  // from the new facts (`scripts/previews`), and its data comes here with it
+  it('shows the comparison by the facts of its page', () => {
+    expect(drawn.axes).toEqual(PAYMENTS.axes.map(({ id, label }) => ({ id, label })));
+    const btcpay = PAYMENTS.competitors.find(({ name }) => name === drawn.products[1]!.name)!;
+    expect(drawn.products).toEqual(
+      [PAYMENTS.tuwa, btcpay].map((product) => ({ name: product.name, scores: productScores(PAYMENTS, product) })),
+    );
+    const { alt } = PAGE_IMAGES['/comparisons/payments']!;
+    expect(alt).toContain('TUWA and BTCPay Server');
+    expect(PAYMENTS.axes).toHaveLength(8);
+  });
 
   it('is named in one place', () => {
     const files = (readdirSync(src, { recursive: true }) as string[]).filter(

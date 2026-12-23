@@ -52,8 +52,8 @@ export function languageMetadata(metadata: Metadata, route: string) {
 }
 
 /**
- * Structured data of a page in the language of its URL: the language, the URLs of the page, and the name and the description of
- * the node of the page.
+ * Structured data of a page in the language of its URL: the language, the URLs of the page and of the pages above it in its
+ * address, and the name, the headline and the description of the node of the page.
  *
  * @param data - The structured data of the English page.
  * @param route - The route without a language.
@@ -63,17 +63,23 @@ export function languageMetadata(metadata: Metadata, route: string) {
 export function localizedJsonLd<T>(data: T, route: string, lang?: string): T {
   const locale = normalizeLocale(lang);
   if (!locale || locale === 'en') return data;
-  const page = route === '/' ? SITE_URL : `${SITE_URL}${route}`;
-  const url = `${SITE_URL}${localizedPath(route, locale)}`;
+  const urlOf = (path: string) => `${SITE_URL}${localizedPath(path, locale)}`;
   const texts = PAGE_METADATA[locale]?.[route];
-  return JSON.parse(
-    JSON.stringify(data)
-      .replaceAll('"inLanguage":"en"', `"inLanguage":"${locale}"`)
-      .replaceAll(`"${page}"`, `"${url}"`),
-    (_key, value: unknown) => {
-      if (!texts || typeof value !== 'object' || value === null || (value as { url?: unknown }).url !== url)
-        return value;
-      return { ...value, name: texts.title, description: texts.description };
-    },
-  ) as T;
+  // The page and the ones above it, which its breadcrumbs name: `/comparisons` over `/comparisons/payments`
+  const routes =
+    route === '/' ? ['/'] : [...route.matchAll(/(?<=.)(?=\/)|$/g)].map(({ index }) => route.slice(0, index));
+  const translated = routes.reduce(
+    (json, path) => json.replaceAll(`"${path === '/' ? SITE_URL : `${SITE_URL}${path}`}"`, `"${urlOf(path)}"`),
+    JSON.stringify(data).replaceAll('"inLanguage":"en"', `"inLanguage":"${locale}"`),
+  );
+  return JSON.parse(translated, (_key, value: unknown) => {
+    if (!texts || typeof value !== 'object' || value === null || (value as { url?: unknown }).url !== urlOf(route))
+      return value;
+    return {
+      ...value,
+      ...('headline' in value && { headline: texts.title }),
+      name: texts.title,
+      description: texts.description,
+    };
+  }) as T;
 }
