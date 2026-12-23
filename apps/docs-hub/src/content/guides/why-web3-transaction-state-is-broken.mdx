@@ -278,6 +278,8 @@ import { getSiwxServerSession, isSessionMatchingTarget } from '@tuwaio/sdk/siwx/
 import { cookies } from 'next/headers';
 
 import { QUASAR_BASE_URL } from '@/constants';
+// The store your SIWX route saves its sessions in, as in the Full-Stack React guide
+import { sessionStore } from '@/lib/authStores';
 
 const quasar = new Quasar({
   baseUrl: QUASAR_BASE_URL,
@@ -285,11 +287,7 @@ const quasar = new Quasar({
 });
 
 export async function syncTransaction(tx: Transaction) {
-  const session = await getSiwxServerSession({
-    cookieSource: await cookies(),
-    cookieName: 'siwx-session',
-    signingSecret: process.env.SIWX_SIGNING_SECRET!,
-  });
+  const session = await getSiwxServerSession({ cookieSource: await cookies(), sessionStore });
 
   if (!session) {
     return { success: false, reason: 'unauthenticated' };
@@ -402,7 +400,10 @@ export function SwapActionButton({
       },
       onReplaced: (newTx, oldTx) => {
         // Pulsar flags oldTx as Replaced and, after a speed-up, already follows the new record: this is only a notice
-        console.warn(`[Pulsar] Transaction ${oldTx.txKey} was replaced by: ${newTx.replacedTxHash}`);
+        // Only EVM transactions are replaced, so only their records have the hash
+        if (newTx.adapter === OrbitAdapter.EVM) {
+          console.warn(`[Pulsar] Transaction ${oldTx.txKey} was replaced by: ${newTx.replacedTxHash}`);
+        }
       },
       onError: (err, tx) => {
         console.error('[Pulsar] Execution error:', err);
@@ -453,9 +454,11 @@ Components simply select active or pending transactions from the pool. If the co
 // src/components/PendingTransactionsBadge.tsx
 import { usePulsarStore } from '@/stores/pulsarStore';
 import { selectPendingTransactions } from '@tuwaio/sdk/pulsar';
+import { useShallow } from 'zustand/react/shallow';
 
 export function PendingTransactionsBadge() {
-  const pendingTransactions = usePulsarStore((state) => selectPendingTransactions(state.transactionsPool));
+  // The selector builds a new array on every call: useShallow keeps the last one while its transactions are the same
+  const pendingTransactions = usePulsarStore(useShallow((state) => selectPendingTransactions(state.transactionsPool)));
 
   if (pendingTransactions.length === 0) return null;
 

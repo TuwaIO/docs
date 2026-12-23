@@ -567,6 +567,9 @@ import { cookies } from 'next/headers';
 import { createPublicClient, http } from 'viem';
 import { sepolia } from 'viem/chains';
 
+// The store your SIWX route saves its sessions in, as in the Full-Stack React guide
+import { sessionStore } from '@/lib/authStores';
+
 const quasar = new Quasar({
   // Quasar Cloud by default; set to your Community Edition node, e.g. https://api.your-domain.com
   baseUrl: process.env.NEXT_PUBLIC_QUASAR_BASE_URL || 'https://api.tuwa.io',
@@ -579,10 +582,7 @@ const quasar = new Quasar({
  * Accurately validates the cryptographic relationship between EOA Signer and Smart Account Sender.
  */
 export async function syncTransaction(tx: Transaction) {
-  const session = await getSiwxServerSession({
-    cookieSource: await cookies(),
-    cookieName: 'siwx-session',
-  });
+  const session = await getSiwxServerSession({ cookieSource: await cookies(), sessionStore });
 
   if (!session?.address) {
     return { success: false, reason: 'unauthenticated' };
