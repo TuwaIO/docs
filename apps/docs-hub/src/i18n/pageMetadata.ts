@@ -24,7 +24,7 @@ export const PAGE_METADATA: Partial<Record<TuwaLocale, Record<string, { title: s
     '/configurator': {
       title: 'Конфігуратор стеку: підключіть TUWA до свого застосунку',
       description:
-        'Оберіть Next.js, Vite або Vanilla TS, EVM або Solana, Nova UI або headless, SIWX і Quasar: отримайте команду встановлення, файли налаштування та стартовий шаблон.',
+        'Виберіть Next.js, Vite або Vanilla TS, EVM або Solana, Nova UI або headless, SIWX і Quasar: отримайте команду встановлення, файли налаштування та стартовий шаблон.',
     },
     '/playground': {
       title: 'Інтерактивна пісочниця Web3',
