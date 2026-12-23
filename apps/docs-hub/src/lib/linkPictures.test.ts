@@ -30,8 +30,13 @@ describe('the picture of a link to a page of the hub', () => {
     const picture = PAGE_IMAGES[route];
     expect(picture).toMatchObject({ width: 1200, height: 630 });
     expect(picture?.url).toBe(`https://tuwa.io/brand/${file}.png`);
-    for (const language of ['', '/uk', '/zh-CN'])
-      expect(imagesAt(`${language}${route}`)).toEqual({ openGraph: [picture], twitter: [picture!.url] });
+    const { alts, ...image } = picture!;
+    for (const [language, alt] of [
+      ['', image.alt],
+      ['/uk', alts?.uk ?? image.alt],
+      ['/zh-CN', alts?.['zh-CN'] ?? image.alt],
+    ])
+      expect(imagesAt(`${language}${route}`)).toEqual({ openGraph: [{ ...image, alt }], twitter: [image.url] });
   });
 
   it.each(['/', '/guides', '/quasar/webhooks', '/uk/quasar/webhooks', '/comparisons'])(
@@ -49,9 +54,17 @@ describe('the picture of a link to a page of the hub', () => {
     expect(drawn.products).toEqual(
       [PAYMENTS.tuwa, btcpay].map((product) => ({ name: product.name, scores: productScores(PAYMENTS, product) })),
     );
-    const { alt } = PAGE_IMAGES['/comparisons/payments']!;
-    expect(alt).toContain('TUWA and BTCPay Server');
+    // Its words, for those who do not see it, name the same two products and count the axes
+    const { alt, alts } = PAGE_IMAGES['/comparisons/payments']!;
     expect(PAYMENTS.axes).toHaveLength(8);
+    for (const [words, count] of [
+      [alt, 'eight axes'],
+      [alts!.uk, 'вісьмома осями'],
+      [alts!['zh-CN'], '八个维度'],
+    ]) {
+      expect(words).toMatch(/TUWA.* BTCPay Server/);
+      expect(words).toContain(count);
+    }
   });
 
   it('is named in one place', () => {

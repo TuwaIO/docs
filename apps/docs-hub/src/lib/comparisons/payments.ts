@@ -59,7 +59,7 @@ const CRITERIA: Criterion[] = [
     description:
       'The payment is a transfer of the token itself: no smart contract of the provider moves, splits or collects it.',
     marks: {
-      yes: 'A plain transfer everywhere, a method of the token itself (EIP-3009) included. A processor that simply gives an address to pay to gets this mark too.',
+      yes: 'A plain transfer everywhere, a method of the token itself (EIP-3009) included. A service that simply gives an address to pay to gets this mark too.',
       partial: 'On some networks or for some methods only.',
       no: 'A contract or program of the provider stands in the path, also one that only collects the money afterwards.',
     },
@@ -70,7 +70,7 @@ const CRITERIA: Criterion[] = [
     label: 'No approval to start',
     description: 'You can take the first payment without an approval by the provider.',
     marks: {
-      yes: 'None, whatever the amount.',
+      yes: 'No approval is needed, whatever the amount.',
       partial: 'Only above a limit, for some plans, products or countries.',
       no: 'A check comes before you take a payment or before you can withdraw it.',
     },
@@ -192,7 +192,7 @@ const CRITERIA: Criterion[] = [
     marks: {
       yes: 'On every network the product offers for tokens.',
       partial:
-        'On some networks or tokens, or with a setup of your own. Only tokens count: Bitcoin or SOL paid on its own network needs no second coin with anybody.',
+        'On some networks or tokens, or with a setup of your own. Only tokens count: Bitcoin or SOL paid on its own network needs no second coin in any product.',
       no: 'The buyer pays the gas.',
     },
   },
@@ -229,7 +229,7 @@ const CRITERIA: Criterion[] = [
     id: 'evm-stablecoins',
     axis: 'networks',
     label: 'Stablecoins on EVM networks',
-    description: 'USDC or USDT on Ethereum, Base, Polygon and alike, in production.',
+    description: 'USDC or USDT on Ethereum, Base, Polygon and similar networks, in production.',
     marks: {
       yes: 'On two or more EVM networks.',
       partial: "On one, in a beta, or by a third party's plugin.",

@@ -3,7 +3,7 @@
 import { useId } from 'react';
 
 import { formatLabel, useI18n } from '@/i18n';
-import { axisScore, type Product, productsOf, shortNameOf } from '@/lib/comparisons';
+import { axisScore, MARKS, type Product, productsOf, shortNameOf } from '@/lib/comparisons';
 import { formatPlural } from '@/lib/plural';
 
 import { useComparison } from './ComparisonContext';
@@ -22,6 +22,8 @@ const pinnedClassName = 'md:max-lg:sticky md:max-lg:left-0 md:max-lg:z-10';
  * Every criterion against every product, in paper and ink: a table on shared lines of 1px in a frame. The rows of the axes
  * show the scores on sunken paper, the rows of the criteria the marks with the note as a tooltip and a footnote to the
  * source; the column of TUWA has a breath of ink and its head the accent, and a stronger line stands before each segment.
+ * What the marks mean stands right over the table: a dash in a square and a dash alone look alike, and the second one says
+ * nothing about the product.
  *
  * From 1024px every column fits and the head sticks under the bar of the section. Between 768 and 1023px the table scrolls
  * inside its frame, with the column of the criteria pinned. Below 768px it shows TUWA beside one product, picked in the
@@ -31,7 +33,7 @@ const pinnedClassName = 'md:max-lg:sticky md:max-lg:left-0 md:max-lg:z-10';
  */
 export function CriteriaMatrix() {
   const { locale, t } = useI18n();
-  const { comparison, selected, select, axisText, criterionText, segmentLabel, noteOf } = useComparison();
+  const { comparison, texts, selected, select, axisText, criterionText, segmentLabel, noteOf } = useComparison();
   const pickerId = useId();
   const { matrix } = t.comparisons;
   const extra = t.ui.comparisonsExtra;
@@ -69,6 +71,16 @@ export function CriteriaMatrix() {
           ))}
         </select>
       </div>
+      <ul
+        className={`m-0 flex list-none flex-wrap gap-x-5 gap-y-2 border-b px-3 py-3 text-[13px] leading-[1.35] text-[var(--tuwa-text-primary)] md:px-4 ${lineClassName}`}
+      >
+        {MARKS.map((mark) => (
+          <li key={mark} className="flex items-center gap-2">
+            <MarkIcon mark={mark} />
+            {texts.method.marks[mark].lead.replace(/[:：]$/, '')}
+          </li>
+        ))}
+      </ul>
       {/* `relative`: the marks carry their meaning as text set out of sight (`sr-only`, placed absolutely). Without a
           positioned box here that text is placed from the page, outside this scroller, and the page scrolls sideways
           as far as the last column */}

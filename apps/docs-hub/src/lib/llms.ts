@@ -88,7 +88,7 @@ function costsMarkdown(comparison: Comparison): string[] {
     `## ${texts.title}`,
     `${texts.lead} ${note}`,
     [
-      `| ${texts.product} | Runs | ${texts.sums.join(' | ')} | How it was counted |`,
+      `| ${texts.product} | Where it runs | ${texts.sums.join(' | ')} | How it was counted |`,
       '| --- | --- | --- | --- | --- | --- |',
       ...rows,
     ].join('\n'),

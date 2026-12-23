@@ -2,6 +2,9 @@ import type { Comparison, CostRow, Mark, Product } from './types';
 
 export type { Axis, Comparison, CostRow, Criterion, Fact, Mark, Product, Segment } from './types';
 
+/** The marks in the order the page explains them. */
+export const MARKS: readonly Mark[] = ['yes', 'partial', 'no', 'undocumented'];
+
 const MARK_VALUE: Record<Mark, number> = { yes: 1, partial: 0.5, no: 0, undocumented: 0 };
 
 /** TUWA and the other products of a comparison, TUWA first. */

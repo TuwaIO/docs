@@ -122,6 +122,7 @@ describe('the comparison of Quasar Payments in that text', () => {
   });
 
   it('has the costs, with how each of them was counted', () => {
+    expect(text).toContain('\n| Product | Where it runs | $20 | $100 | $1,000 | How it was counted |\n');
     for (const row of PAYMENTS.costs!) {
       const sums = sumsOf(row)?.map(formatCost).join(' | ') ?? 'Not published | Not published | Not published';
       const where = row.group === 'own-server' ? 'On your own server' : 'Hosted';

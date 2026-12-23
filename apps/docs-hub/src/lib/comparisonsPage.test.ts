@@ -12,6 +12,7 @@ import {
   formatCheckDate,
   formatCost,
   fullNameOf,
+  MARKS,
   productsOf,
   sourcesByProduct,
   sumsOf,
@@ -270,6 +271,25 @@ describe.each(PAGES)('the page %s', (route, { comparison, render, texts, section
     );
   });
 
+  // A dash in a square says "it does not do it", a dash alone "we found no mention of it". Without the words beside the
+  // table, a reader takes both for a no: the page explains them at its end, and a phone has no hints on pointing
+  it('says what its marks mean right over the table of criteria, in every language', () => {
+    for (const [locale] of LANGUAGES) {
+      const section = render(locale).split('<section id="criteria"')[1]!.split('<table')[0]!;
+      const legend = section.slice(section.lastIndexOf('<ul'));
+      // Nothing but the scroller of the table stands between the two
+      expect(legend.split('</ul>')[1]).toMatch(/^<div class="relative overflow-x-auto[^"]*">$/);
+      const items = legend.split('<li').slice(1);
+      expect(
+        items.map((item) => words(`<li${item.split('</svg>')[1]!.replace(/<span[^>]*>[^<]*<\/span>/, '')}`)),
+      ).toEqual(Object.values(texts[locale].method.marks).map(({ lead }) => lead.replace(/[:：]$/, '')));
+      // Each word stands beside its own mark, the one of the table
+      expect(items.map((item) => item.match(/<svg[\s\S]*<\/svg>/)![0])).toEqual(
+        MARKS.map((mark) => inLanguage(locale, createElement(MarkIcon, { mark })).match(/<svg[\s\S]*<\/svg>/)![0]),
+      );
+    }
+  });
+
   // On phones the column of the criteria is 138px wide between its margins, 13px letters of about 7.2px each
   it('has no word in the names of the criteria that is wider than their column on phones', () => {
     for (const [locale] of LANGUAGES)
@@ -289,6 +309,19 @@ describe.each(PAGES)('the page %s', (route, { comparison, render, texts, section
     expect([...footnotes].sort()).toEqual([...listed].sort());
     // Closed, or the list would be many screens long on a phone
     expect(markup).not.toMatch(/<details[^>]* open/);
+  });
+
+  // "tuwa.io" alone did not tell that the number leads to the roadmap of its main page
+  it('names every source by its whole address, with the anchor it leads to', () => {
+    const named = [...markup.matchAll(/<li id="source-\d+"[^>]*>([\s\S]*?)<\/li>/g)].map(([, item]) =>
+      item!.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'),
+    );
+    const listed = sourcesByProduct(comparison).flatMap((group) => group.sources);
+    expect(named).toEqual(
+      listed.map(
+        ({ url, index }) => `[${index}]${url.replace(/^https:\/\/(www\.)?/, '').replace(/^([^/]+)\/$/, '$1')}`,
+      ),
+    );
   });
 
   it('says what each of the four marks means, and who wrote the page', () => {

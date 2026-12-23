@@ -263,8 +263,8 @@ export const zhCN: DocsHubLabels = {
       method: '评估方法',
       next: '开始',
     },
-    titlePrefix: 'TUWA 与',
-    titleHighlight: '同类方案对比',
+    titlePrefix: 'TUWA',
+    titleHighlight: '与同类方案对比',
     description:
       'TUWA 横跨钱包连接、身份登录、交易追踪与服务端后端。市面上没有单一工具覆盖完全相同的切面，因此本页将 TUWA 与您原本需要拼凑组合的多种工具进行对比——同时也诚实展示了托管平台在设计上更具优势的维度。',
     switch: { aria: '对比分析', payments: '支付', packages: '软件包' },

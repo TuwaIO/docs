@@ -4,14 +4,13 @@ import { ChevronDownIcon } from '@tuwaio/sdk/nova-icons/24/outline';
 import { useEffect } from 'react';
 
 import { formatLabel, useI18n } from '@/i18n';
-import { formatCheckDate, fullNameOf, type Mark, sourcesByProduct, verifiedAsOf } from '@/lib/comparisons';
+import { formatCheckDate, fullNameOf, MARKS, sourcesByProduct, verifiedAsOf } from '@/lib/comparisons';
 
 import { useComparison } from './ComparisonContext';
 import { capsClassName, frameClassName, noteClassName } from './comparisonStyles';
 import { MarkIcon } from './MarkIcon';
 
 const ISSUE_URL = 'https://github.com/TuwaIO/docs/issues/new?title=Comparisons%3A%20correction';
-const MARKS: Mark[] = ['yes', 'partial', 'no', 'undocumented'];
 
 const lineClassName = 'border-[var(--tuwa-border-primary)]';
 const linkClassName = 'text-[var(--tuwa-text-accent)] underline decoration-1 underline-offset-[3px]';
@@ -146,9 +145,10 @@ export function Methodology() {
   );
 }
 
-/** A source by its address: the host in ink, the path after it, which breaks between its segments. */
+/** A source by its address: the host in ink, then the path with its anchor, which breaks between its segments. */
 function SourceLink({ url }: { url: string }) {
-  const { hostname, pathname } = new URL(url);
+  const { hostname, pathname, search, hash } = new URL(url);
+  const rest = `${pathname}${search}${hash}`;
   return (
     <a
       href={url}
@@ -157,9 +157,9 @@ function SourceLink({ url }: { url: string }) {
       className="min-w-0 text-[var(--tuwa-text-secondary)] transition-colors [overflow-wrap:anywhere] hover:text-[var(--tuwa-text-accent)]"
     >
       <span className="text-[var(--tuwa-text-primary)]">{hostname.replace(/^www\./, '')}</span>
-      {pathname === '/'
+      {rest === '/'
         ? ''
-        : pathname
+        : rest
             .split('/')
             .slice(1)
             .map((segment, index) => (
