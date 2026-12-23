@@ -14,6 +14,7 @@ import { headingTranslation } from '@/lib/headingTranslation';
 import { hasLanguageUrl } from '@/lib/languageUrls';
 import { useMDXComponents } from '@/mdx-components';
 
+import { CopyPageButton } from './CopyPageButton';
 import { CodeSnippet, MdxCodeBlocksProvider } from './localized/CodeSnippet';
 import { Erc4337Localized } from './localized/guides/Erc4337Localized';
 import { FullStackReactLocalized } from './localized/guides/FullStackReactLocalized';
@@ -436,7 +437,8 @@ function DefaultNextraWrapper({ children }: { children: ReactNode }) {
 
 /**
  * Client wrapper that intercepts the Nextra `Wrapper` component to localize the Table of Contents (`toc`)
- * according to the active language while keeping smooth-scrolling anchor navigation functional.
+ * according to the active language while keeping smooth-scrolling anchor navigation functional. The wrapper gets no
+ * `sourceCode`: with it the theme draws its own copy button, in English on every page, where {@link CopyPageButton} is.
  */
 export function NextraPageWrapper({
   toc,
@@ -465,7 +467,8 @@ export function NextraPageWrapper({
   }, [toc, routeKey, locale, t, translated]);
 
   return (
-    <Wrapper toc={localizedToc} metadata={metadata} sourceCode={sourceCode}>
+    <Wrapper toc={localizedToc} metadata={metadata} sourceCode="">
+      {sourceCode && <CopyPageButton sourceCode={sourceCode} inEnglish={locale !== 'en' && !translated} />}
       <MdxCodeBlocksProvider sourceCode={sourceCode}>
         {translated ? children : <NextraLocalizedPage routeKey={routeKey}>{children}</NextraLocalizedPage>}
       </MdxCodeBlocksProvider>

@@ -52,6 +52,21 @@ export interface NextraSectionLabels {
   themeLight: string;
   themeDark: string;
   themeSystem: string;
+  /** The button at the top of an article, `CopyPageButton`. */
+  copyPage: {
+    copy: string;
+    copied: string;
+    /** The name of the arrow that opens the menu. */
+    menu: string;
+    copyNote: string;
+    /** In place of `copyNote` where the Markdown of a translated page is English; absent in English. */
+    copyNoteEnglish?: string;
+    /** `{name}`: the assistant. */
+    openIn: string;
+    askNote: string;
+    /** What the assistant is asked; `{url}`: the address of the page. */
+    question: string;
+  };
   sidebar: Record<string, string>;
   pageDescriptions: Record<string, string>;
   headings: Record<string, string>;

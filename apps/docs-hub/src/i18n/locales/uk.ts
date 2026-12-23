@@ -1384,6 +1384,16 @@ export const uk: DocsHubLabels = {
   },
   nextra: {
     ...docsLabels.uk.nextra,
+    copyPage: {
+      copy: 'Скопіювати сторінку',
+      copied: 'Скопійовано',
+      menu: 'Інші дії',
+      copyNote: 'Текст сторінки в Markdown для ШІ',
+      copyNoteEnglish: 'Англійський текст сторінки в Markdown для ШІ',
+      openIn: 'Відкрити в {name}',
+      askNote: 'Поставити запитання про цю сторінку',
+      question: 'Прочитай {url}: у мене будуть запитання про цю сторінку.',
+    },
     sidebar: {
       payments: docsLabels.uk.siteNav.payments,
       guides: 'Посібники',

@@ -1300,6 +1300,16 @@ export const zhCN: DocsHubLabels = {
   },
   nextra: {
     ...docsLabels['zh-CN'].nextra,
+    copyPage: {
+      copy: '复制页面',
+      copied: '已复制',
+      menu: '更多操作',
+      copyNote: '复制页面的 Markdown 文本，供 AI 使用',
+      copyNoteEnglish: '复制页面英文原文的 Markdown 文本，供 AI 使用',
+      openIn: '在 {name} 中打开',
+      askNote: '就本页内容提问',
+      question: '请阅读 {url}，我想就本页内容提问。',
+    },
     sidebar: {
       payments: docsLabels['zh-CN'].siteNav.payments,
       guides: '指南',

@@ -1344,6 +1344,15 @@ export const en: DocsHubLabels = {
   },
   nextra: {
     ...docsLabels.en.nextra,
+    copyPage: {
+      copy: 'Copy page',
+      copied: 'Copied',
+      menu: 'More options',
+      copyNote: 'Copy page as Markdown for LLMs',
+      openIn: 'Open in {name}',
+      askNote: 'Ask questions about this page',
+      question: 'Read from {url} so I can ask questions about it.',
+    },
     sidebar: {
       payments: docsLabels.en.siteNav.payments,
       guides: 'Guides',
