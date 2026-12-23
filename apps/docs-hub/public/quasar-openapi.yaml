@@ -3466,7 +3466,8 @@ components:
         - createdAt
         - updatedAt
       description: "A transfer that reached the address of an invoice without being tied to it by proof: it paid nothing and
-        the invoice stays as it was. The money is in your wallet: refund it as a whole to the wallet that sent it."
+        the invoice stays as it was. The money is in your wallet: refund it as a whole to the wallet that sent it, or to
+        the address the buyer gives you when a contract or several wallets sent it."
     PaymentQuote:
       type: object
       properties:
@@ -6182,8 +6183,8 @@ paths:
                 to:
                   type: string
                   description: "Where it goes instead of the wallet that paid: needed when that sender is a contract
-                    (`refund_destination_required` with `error.reason` `sender_is_contract`). An address of the network
-                    of the payment."
+                    (`refund_destination_required` with `error.reason` `sender_is_contract` or `several_senders`). An
+                    address of the network of the payment."
                 sendAtMost:
                   type: string
                   description: "For a refund in the network's coin, the most its sender can send, in base units: an invoice address pays
@@ -6257,16 +6258,18 @@ paths:
             its transaction; `idempotency_key_reused`: the key was used for another invoice, mode or amount;
             `refund_not_waiting`: the key was used for a refund already sent, finished, failed or taken back
             (`error.refund`): a new refund needs a new key; `refund_destination_required`: `error.reason` says why.
-            `sender_is_contract`: the payment came from a contract (`error.sender`), give `to`. `special_measure` or
-            `merchant_list`: AML in `block` mode, and a FinCEN special measure or the app's own list names the address
-            the refund would go to (`error.destination`, with `error.reasons`, `error.measures` and `error.listedAt`);
-            give another address in `to`, or confirm the refund to this one with `confirmReasons`; `nothing_overpaid`:
-            `excess` of an invoice that was not overpaid; `excess_refunded`: the overpaid excess went back already;
-            `excess_refund_under_way`: a refund of the excess waits for its transaction (`error.refundId`), also for
-            `exact_received` meanwhile; `refund_may_have_landed`: an earlier refund's transaction may have reached the
-            buyer, check it (`error.refundId`); `method_not_priced`, `price_no_rpc`: the refund cannot be priced, as for
-            `POST /quotes`; `nothing_left_after_fee`: what the sender can send after the network fee is worth less than
-            a cent."
+            `sender_is_contract`: the payment came from a contract (`error.sender`), give `to`. `several_senders`: the
+            payment came from several addresses (`error.senders`, `error.accounts` in all), and Quasar cannot tell which
+            of them is the buyer's; ask the buyer, and give one of them or another address in `to`. `error.mustBeWhole`
+            says that this refund cannot be sent in parts. `special_measure` or `merchant_list`: AML in `block` mode,
+            and a FinCEN special measure or the app's own list names the address the refund would go to
+            (`error.destination`, with `error.reasons`, `error.measures` and `error.listedAt`); give another address in
+            `to`, or confirm the refund to this one with `confirmReasons`; `nothing_overpaid`: `excess` of an invoice
+            that was not overpaid; `excess_refunded`: the overpaid excess went back already; `excess_refund_under_way`:
+            a refund of the excess waits for its transaction (`error.refundId`), also for `exact_received` meanwhile;
+            `refund_may_have_landed`: an earlier refund's transaction may have reached the buyer, check it
+            (`error.refundId`); `method_not_priced`, `price_no_rpc`: the refund cannot be priced, as for `POST /quotes`;
+            `nothing_left_after_fee`: what the sender can send after the network fee is worth less than a cent."
           content:
             application/json:
               schema:
@@ -6553,8 +6556,8 @@ paths:
                 to:
                   type: string
                   description: "Where it goes instead of the wallet that paid: needed when that sender is a contract
-                    (`refund_destination_required` with `error.reason` `sender_is_contract`). An address of the network
-                    of the payment."
+                    (`refund_destination_required` with `error.reason` `sender_is_contract` or `several_senders`). An
+                    address of the network of the payment."
                 sendAtMost:
                   type: string
                   description: "For a refund in the network's coin, the most its sender can send, in base units: an invoice address pays
@@ -6624,13 +6627,15 @@ paths:
             and with AML off while an earlier screening of the app found it on one (`error.sender`, `error.reasons`);
             `screening_unavailable`: a wallet could not be screened as the app's AML mode needs, try again later;
             `refund_destination_required`: `error.reason` says why. `sender_is_contract`: the payment came from a
-            contract (`error.sender`), give `to`. `special_measure` or `merchant_list`: AML in `block` mode, and a
-            FinCEN special measure or the app's own list names the address the refund would go to (`error.destination`,
-            with `error.reasons`, `error.measures` and `error.listedAt`); give another address in `to`, or confirm the
-            refund to this one with `confirmReasons`; `nothing_overpaid`, `excess_refunded`, `excess_refund_under_way`
-            (`error.refundId`); `refund_may_have_landed` (`error.refundId`); `method_not_priced`, `price_no_rpc`;
-            `nothing_left_after_fee`: what the sender can send after the network fee is worth less than a cent; as the
-            refund would be."
+            contract (`error.sender`), give `to`. `several_senders`: the payment came from several addresses
+            (`error.senders`, `error.accounts` in all), and Quasar cannot tell which of them is the buyer's; ask the
+            buyer, and give one of them or another address in `to`. `error.mustBeWhole` says that this refund cannot be
+            sent in parts. `special_measure` or `merchant_list`: AML in `block` mode, and a FinCEN special measure or
+            the app's own list names the address the refund would go to (`error.destination`, with `error.reasons`,
+            `error.measures` and `error.listedAt`); give another address in `to`, or confirm the refund to this one with
+            `confirmReasons`; `nothing_overpaid`, `excess_refunded`, `excess_refund_under_way` (`error.refundId`);
+            `refund_may_have_landed` (`error.refundId`); `method_not_priced`, `price_no_rpc`; `nothing_left_after_fee`:
+            what the sender can send after the network fee is worth less than a cent; as the refund would be."
           content:
             application/json:
               schema:
@@ -6794,8 +6799,8 @@ paths:
       tags:
         - Refunds
       summary: Refund an unmatched transfer
-      description: The whole transfer back to the wallet that sent it; send it from your wallet, then submit the transaction.
-        Used by `quasar.payments.refundUnmatchedTransfer`.
+      description: The whole transfer back to the wallet that sent it, or to the address in `to`; send it from your wallet,
+        then submit the transaction. Used by `quasar.payments.refundUnmatchedTransfer`.
       security: *a1
       parameters:
         - schema:
@@ -6813,8 +6818,9 @@ paths:
               properties:
                 to:
                   type: string
-                  description: "Where it goes instead of its sender: needed when a contract sent it (`refund_destination_required` with
-                    `error.reason` `sender_is_contract`). An address of the network of the payment."
+                  description: "Where it goes instead of its sender: needed when a contract or several wallets sent it
+                    (`refund_destination_required` with `error.reason` `sender_is_contract` or `several_senders`). An
+                    address of the network of the payment."
                 sendAtMost:
                   type: string
                   description: "For a refund in the network's coin, the most its sender can send, in base units: an invoice address pays
@@ -6883,10 +6889,13 @@ paths:
             no reason named), `screening_unavailable` (a wallet could not be screened as the app's AML mode needs; try
             again later), `refund_may_have_landed` (an earlier refund of it may have reached its sender, check it:
             `error.refundId`), `nothing_left_after_fee`; `refund_destination_required`: `error.reason` says why.
-            `sender_is_contract`: the transfer came from a contract (`error.sender`), give `to`. `special_measure` or
-            `merchant_list`: AML in `block` mode, and a FinCEN special measure or the app's own list names the address
-            the refund would go to (`error.destination`, with `error.reasons`, `error.measures` and `error.listedAt`);
-            give another address in `to`, or confirm the refund to this one with `confirmReasons`."
+            `sender_is_contract`: the transfer came from a contract (`error.sender`), give `to`. `several_senders`: the
+            transfer came from several addresses (`error.senders`, `error.accounts` in all), and Quasar cannot tell
+            which of them is the buyer's; ask the buyer, and give one of them or another address in `to`.
+            `error.mustBeWhole` says that this refund cannot be sent in parts. `special_measure` or `merchant_list`: AML
+            in `block` mode, and a FinCEN special measure or the app's own list names the address the refund would go to
+            (`error.destination`, with `error.reasons`, `error.measures` and `error.listedAt`); give another address in
+            `to`, or confirm the refund to this one with `confirmReasons`."
           content:
             application/json:
               schema:
