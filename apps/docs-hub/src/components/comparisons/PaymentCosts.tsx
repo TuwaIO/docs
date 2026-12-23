@@ -44,7 +44,7 @@ export function PaymentCosts() {
         <tr className={own ? tuwaClassName : undefined}>
           <th
             scope="row"
-            className={`px-3 pt-3.5 text-left align-top text-[15px] leading-[1.35] font-medium max-[374px]:pr-0 max-[374px]:text-sm md:px-4 ${own ? 'text-[var(--tuwa-text-accent)]' : 'text-[var(--tuwa-text-primary)]'}`}
+            className={`px-3 pt-3.5 text-left align-top text-[15px] leading-[1.35] font-medium max-[374px]:pr-0 max-[374px]:text-[13px] md:px-4 ${own ? 'text-[var(--tuwa-text-accent)]' : 'text-[var(--tuwa-text-primary)]'}`}
           >
             {row.name}
           </th>

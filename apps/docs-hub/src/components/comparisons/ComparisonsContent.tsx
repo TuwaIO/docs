@@ -204,7 +204,7 @@ function ComparisonPage({ next, notice, extraSection }: Omit<ComparisonsContentP
               <DottedParts parts={[verified, products, criteria]} />
             </Kicker>
             <h1
-              className={`mt-5 max-w-[960px] font-mono text-[clamp(36px,6.2vw,76px)] leading-[0.98] font-medium text-[var(--tuwa-text-primary)] ${locale === 'uk' ? 'tracking-normal' : 'tracking-[-0.04em]'}`}
+              className={`mt-5 max-w-[960px] font-mono text-[clamp(36px,6.2vw,76px)] leading-[0.98] font-medium text-[var(--tuwa-text-primary)] [&:lang(zh)]:break-keep ${locale === 'uk' ? 'tracking-normal' : 'tracking-[-0.04em]'}`}
             >
               {texts.title}
             </h1>

@@ -328,7 +328,6 @@ export function ComparisonRadar() {
   const { axes, segments, tuwa, competitors } = comparison;
   const [activeAxis, setActiveAxis] = useState(axes[0]!.id);
 
-  const segment = segments.find((item) => item.id === selected.segment);
   const tuwaScores = productScores(comparison, tuwa);
   const selectedScores = productScores(comparison, selected);
   const animated = useTweenedScores(selectedScores);
@@ -355,7 +354,14 @@ export function ComparisonRadar() {
             </span>
             <span className="inline-flex items-center gap-2.5">
               <span className="h-2.5 w-2.5 border border-dashed border-[var(--tuwa-text-primary)]" />
-              {name}
+              {/* As wide as the longest name: on the narrowest phones it takes a line of its own, and does for all */}
+              <span className="grid">
+                {competitors.map((product) => (
+                  <span key={product.id} className={`[grid-area:1/1] ${product.id === selected.id ? '' : 'invisible'}`}>
+                    {fullNameOf(product)}
+                  </span>
+                ))}
+              </span>
             </span>
           </div>
           <div className="lg:my-auto">
@@ -411,7 +417,18 @@ export function ComparisonRadar() {
             </div>
           </div>
 
-          <ProductProfile product={selected} counterpart={segment?.counterpart} />
+          {/* Every profile in one cell, the chosen one in sight: the cell is as high as the longest of them, and the radar
+              and the tabs stay where they are when another product is chosen */}
+          <div className="grid">
+            {competitors.map((product) => (
+              <ProductProfile
+                key={product.id}
+                product={product}
+                counterpart={segments.find((item) => item.id === product.segment)?.counterpart}
+                shown={product.id === selected.id}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
@@ -528,14 +545,16 @@ const fitsChip = (text: string) =>
  *
  * @param props.product - The product.
  * @param props.counterpart - The TUWA projects that do the same job, if the product has a segment.
+ * @param props.shown - Whether it is in sight; the others keep their place, out of reach of the keyboard and of a screen
+ *   reader.
  * @returns The profile.
  */
-function ProductProfile({ product, counterpart }: { product: Product; counterpart?: string }) {
+function ProductProfile({ product, counterpart, shown }: { product: Product; counterpart?: string; shown: boolean }) {
   const { t } = useI18n();
   const texts = useComparison().productText(product);
   const label = `m-0 text-[var(--tuwa-text-secondary)] ${capsClassName}`;
   return (
-    <div className={`flex flex-col gap-4 border-t pt-5 ${lineClassName}`}>
+    <div className={`flex flex-col gap-4 border-t pt-5 [grid-area:1/1] ${shown ? '' : 'invisible'} ${lineClassName}`}>
       <div className="flex flex-col items-start gap-2.5">
         <a
           href={product.url}

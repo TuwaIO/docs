@@ -1,5 +1,6 @@
 'use client';
 
+import { ChevronDownIcon } from '@tuwaio/sdk/nova-icons/24/outline';
 import { useId } from 'react';
 
 import { formatLabel, useI18n } from '@/i18n';
@@ -51,25 +52,32 @@ export function CriteriaMatrix() {
         <label htmlFor={pickerId} className={`block text-[var(--tuwa-text-secondary)] ${capsClassName}`}>
           {extra.compareTuwaWith}
         </label>
-        {/* Letters of 16px: iOS zooms into a field with smaller ones */}
-        <select
-          id={pickerId}
-          value={selected.id}
-          onChange={(event) => select(event.target.value)}
-          className="mt-2.5 h-11 w-full cursor-pointer border border-[var(--tuwa-border-strong)] bg-[var(--tuwa-docs-raised)] px-3 text-base text-[var(--tuwa-text-primary)]"
-        >
-          {comparison.segments.map((segment) => (
-            <optgroup key={segment.id} label={segmentLabel(segment)}>
-              {comparison.competitors
-                .filter((product) => product.segment === segment.id)
-                .map((product) => (
-                  <option key={product.id} value={product.id}>
-                    {product.name}
-                  </option>
-                ))}
-            </optgroup>
-          ))}
-        </select>
+        {/* Letters of 16px: iOS zooms into a field with smaller ones. A chevron in place of the native arrow: WebKit rounds
+            the corners of a native list, whatever its styles say */}
+        <span className="relative mt-2.5 block">
+          <select
+            id={pickerId}
+            value={selected.id}
+            onChange={(event) => select(event.target.value)}
+            className="h-11 w-full cursor-pointer appearance-none border border-[var(--tuwa-border-strong)] bg-[var(--tuwa-docs-raised)] pr-10 pl-3 text-base text-[var(--tuwa-text-primary)]"
+          >
+            {comparison.segments.map((segment) => (
+              <optgroup key={segment.id} label={segmentLabel(segment)}>
+                {comparison.competitors
+                  .filter((product) => product.segment === segment.id)
+                  .map((product) => (
+                    <option key={product.id} value={product.id}>
+                      {product.name}
+                    </option>
+                  ))}
+              </optgroup>
+            ))}
+          </select>
+          <ChevronDownIcon
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[var(--tuwa-text-secondary)]"
+          />
+        </span>
       </div>
       <ul
         className={`m-0 flex list-none flex-wrap gap-x-5 gap-y-2 border-b px-3 py-3 text-[13px] leading-[1.35] text-[var(--tuwa-text-primary)] md:px-4 ${lineClassName}`}
@@ -121,7 +129,9 @@ export function CriteriaMatrix() {
               <tr>
                 <th
                   scope="rowgroup"
-                  className={`border-b bg-[var(--tuwa-docs-sunken)] px-3 py-2.5 text-left text-[var(--tuwa-text-primary)] md:px-4 ${pinnedClassName} ${lineClassName} ${capsClassName}`}
+                  // Tighter letters on the narrowest phones, as in the tabs of the radar: the longest word of an axis
+                  // (Ukrainian, 17 letters) ran into the column of TUWA
+                  className={`border-b bg-[var(--tuwa-docs-sunken)] px-3 py-2.5 text-left text-[var(--tuwa-text-primary)] max-[374px]:tracking-[0.04em] md:px-4 ${pinnedClassName} ${lineClassName} ${capsClassName}`}
                 >
                   {axisText(axis).label}
                 </th>

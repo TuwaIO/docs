@@ -185,12 +185,16 @@ describe('what a payment costs', () => {
     }
   });
 
-  it('has its sources in the list at the end of the page, also one that no fact names', () => {
-    const price = 'https://example.com/pricing';
-    const costs = rows.map((row) => (row.id === 'stripe' ? { ...row, sourceUrl: price } : row));
-    const groups = sourcesByProduct({ ...PAYMENTS, costs });
+  // Most of the prices stand on a page that a fact names too, and would be found by it
+  it('has its sources in the list at the end of the page, and those of the prices of the products', () => {
+    const [sum, price] = ['https://example.com/fees', 'https://example.com/pricing'];
+    const costs = rows.map((row) => (row.id === 'stripe' ? { ...row, sourceUrl: sum } : row));
+    const competitors = PAYMENTS.competitors.map((product) =>
+      product.id === 'stripe' ? { ...product, pricing: { ...product.pricing, sourceUrl: price } } : product,
+    );
+    const groups = sourcesByProduct({ ...PAYMENTS, costs, competitors });
     const { sources } = groups.find(({ product }) => product.id === 'stripe')!;
-    expect(sources.map(({ url }) => url)).toContain(price);
+    expect(sources.map(({ url }) => url)).toEqual(expect.arrayContaining([sum, price]));
   });
 
   it('names a product as the rest of the page does', () => {

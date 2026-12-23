@@ -15,11 +15,17 @@ const ISSUE_URL = 'https://github.com/TuwaIO/docs/issues/new?title=Comparisons%3
 const lineClassName = 'border-[var(--tuwa-border-primary)]';
 const linkClassName = 'text-[var(--tuwa-text-accent)] underline decoration-1 underline-offset-[3px]';
 
-/** Opens the group of sources that holds the target of an address (`#source-12`), before the browser goes to it. */
-function openSourceGroup(hash: string) {
-  if (!/^#source-\d+$/.test(hash)) return;
-  const group = document.getElementById(hash.slice(1))?.closest('details');
-  if (group) group.open = true;
+/**
+ * Opens the group that holds the source an address names (`#source-12`), before the browser goes to it, and marks that
+ * source: a group has up to eighteen of them, and `:target` stays empty after a click in some browsers.
+ */
+function showSource(hash: string) {
+  const source = /^#source-\d+$/.test(hash) ? document.getElementById(hash.slice(1)) : null;
+  const group = source?.closest('details');
+  if (!source || !group) return;
+  group.open = true;
+  document.querySelector('[data-cited]')?.removeAttribute('data-cited');
+  source.setAttribute('data-cited', '');
 }
 
 /**
@@ -27,8 +33,8 @@ function openSourceGroup(hash: string) {
  * ink: two cells in one frame, on a shared line of 1px from 1024px; the note on the page in a frame with a strip of the
  * accent, with no tint. The sources are folded by product, as there may be a hundred and a half of them.
  *
- * Side effects: listens for clicks on the footnotes of the page, and opens the group a footnote or the address of the
- * page points into.
+ * Side effects: listens for clicks on the footnotes of the page, and opens and marks the source a footnote or the address
+ * of the page points to.
  *
  * @returns The two cells.
  */
@@ -42,10 +48,10 @@ export function Methodology() {
   const heading = `m-0 text-[var(--tuwa-text-primary)] ${capsClassName}`;
 
   useEffect(() => {
-    openSourceGroup(window.location.hash);
+    showSource(window.location.hash);
     const onClick = (event: MouseEvent) => {
       const link = event.target instanceof Element ? event.target.closest('a[href^="#source-"]') : null;
-      if (link) openSourceGroup(link.getAttribute('href')!);
+      if (link) showSource(link.getAttribute('href')!);
     };
     // On the way down: whoever scrolls to the source finds it in an open group
     document.addEventListener('click', onClick, true);
@@ -125,12 +131,8 @@ export function Methodology() {
                 </summary>
                 <ol className="m-0 flex list-none flex-col gap-2 pt-1 pr-0 pb-4 pl-0 text-[13px] leading-[1.4]">
                   {sources.map(({ url, index }) => (
-                    <li
-                      key={url}
-                      id={`source-${index}`}
-                      className="flex scroll-mt-[120px] gap-2.5 target:text-[var(--tuwa-text-accent)]"
-                    >
-                      <span className="w-8 shrink-0 text-right font-mono text-xs text-[var(--tuwa-text-secondary)]">
+                    <li key={url} id={`source-${index}`} className="group/source flex scroll-mt-[120px] gap-2.5">
+                      <span className="w-8 shrink-0 text-right font-mono text-xs text-[var(--tuwa-text-secondary)] group-data-[cited]/source:font-bold group-data-[cited]/source:text-[var(--tuwa-text-accent)]">
                         [{index}]
                       </span>
                       <SourceLink url={url} />
@@ -156,7 +158,9 @@ function SourceLink({ url }: { url: string }) {
       rel="noopener noreferrer"
       className="min-w-0 text-[var(--tuwa-text-secondary)] transition-colors [overflow-wrap:anywhere] hover:text-[var(--tuwa-text-accent)]"
     >
-      <span className="text-[var(--tuwa-text-primary)]">{hostname.replace(/^www\./, '')}</span>
+      <span className="text-[var(--tuwa-text-primary)] group-data-[cited]/source:text-[var(--tuwa-text-accent)]">
+        {hostname.replace(/^www\./, '')}
+      </span>
       {rest === '/'
         ? ''
         : rest

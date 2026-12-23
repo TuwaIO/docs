@@ -61,6 +61,12 @@ const words = (html: string) =>
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
+/**
+ * The width of a word in mono caps of 11px: a letter of Geist Mono is 0.6em wide, a Chinese character 1em, and each is
+ * followed by its tracking.
+ */
+const monoWidth = (word: string, tracking: number) =>
+  [...word].reduce((sum, letter) => sum + ((letter.codePointAt(0) ?? 0) > 0x2e80 ? 1 : 0.6) + tracking, 0) * 11;
 /** The part of a page from the start of one tag to the end of another. */
 const partOf = (html: string, start: string, end: string) => {
   const from = html.indexOf(start);
@@ -155,8 +161,12 @@ describe.each(PAGES)('the page %s', (route, { comparison, render, texts, section
     for (const [locale] of LANGUAGES) {
       const titles = [...render(locale).matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)].map(([, title]) => title);
       expect(titles).toEqual([texts[locale].title]);
-      // A letter is 21.6px wide there, the column 288px
-      for (const word of titles[0]!.split(/[\s-]+/)) expect(word.length, word).toBeLessThanOrEqual(13);
+      // A letter is 21.6px wide there, a Chinese character 36px, the column 288px
+      const longest = locale === 'zh-CN' ? 8 : 13;
+      for (const word of titles[0]!.split(/[\s-]+/)) expect(word.length, word).toBeLessThanOrEqual(longest);
+      // A Chinese line may break after any character: the title keeps its words whole, and breaks at its spaces
+      expect(render(locale)).toMatch(/<h1 class="[^"]*\[&amp;:lang\(zh\)\]:break-keep/);
+      expect(titles[0]).not.toMatch(/\p{Script=Han} \p{Script=Han}/u);
     }
   });
 
@@ -200,16 +210,13 @@ describe.each(PAGES)('the page %s', (route, { comparison, render, texts, section
     expect(radar).toContain('px-4 py-3.5 text-left transition-colors max-[374px]:px-2.5');
     expect(radar).toContain('className={`block max-[374px]:tracking-[0.04em] ${capsClassName}');
     const tab = (screen: number) => (screen - 2 * 16 - 2 - 1) / 2;
-    // A letter of Geist Mono is 0.6em wide, a Chinese character 1em, and each is followed by its tracking
-    const width = (word: string, tracking: number) =>
-      [...word].reduce((sum, letter) => sum + ((letter.codePointAt(0) ?? 0) > 0x2e80 ? 1 : 0.6) + tracking, 0) * 11;
     for (const [locale] of LANGUAGES)
       for (const axis of axes)
         for (const word of (texts[locale].axes?.[axis.id]?.label ?? axis.label).split(/\s+/)) {
-          expect(width(word, 0.04), word).toBeLessThanOrEqual(tab(320) - 2 * 10);
-          expect(width(word, 0.12), word).toBeLessThanOrEqual(tab(375) - 2 * 16);
+          expect(monoWidth(word, 0.04), word).toBeLessThanOrEqual(tab(320) - 2 * 10);
+          expect(monoWidth(word, 0.12), word).toBeLessThanOrEqual(tab(375) - 2 * 16);
         }
-    expect(width('Некастодіальність', 0.12)).toBeGreaterThan(tab(320) - 2 * 16);
+    expect(monoWidth('Некастодіальність', 0.12)).toBeGreaterThan(tab(320) - 2 * 16);
   });
 
   it('has a tab for every axis and a button for every product, the chosen one a block of ink', () => {
@@ -222,8 +229,9 @@ describe.each(PAGES)('the page %s', (route, { comparison, render, texts, section
   });
 
   // The chips of the radar and the list over the table on phones are two ways to the same choice
-  it('lays one product over TUWA everywhere: the radar, its profile and the table on phones', () => {
-    for (const product of competitors) {
+  it.each(competitors.map((product) => [product.name, product] as const))(
+    'lays one product over TUWA everywhere, in the radar, its profile and the table on phones: %s',
+    (_product, product) => {
       const html = inLanguage(
         'en',
         createElement(ComparisonsContent, {
@@ -242,7 +250,17 @@ describe.each(PAGES)('the page %s', (route, { comparison, render, texts, section
         'TUWA',
         product.shortName ?? product.name,
       ]);
-    }
+      // The other profiles and names keep their place, out of sight: the radar and the tabs under it never move
+      const inOneCell = [...html.matchAll(/<(div|span) class="([^"]*\[grid-area:1\/1\][^"]*)">/g)];
+      expect(inOneCell).toHaveLength(2 * competitors.length);
+      const inSight = inOneCell.filter(([, , classes]) => !classes!.split(' ').includes('invisible'));
+      expect(inSight.map(({ index }) => words(html.slice(index, index + 900)).startsWith(fullNameOf(product)))).toEqual(
+        [true, true],
+      );
+    },
+  );
+
+  it('changes the product from the chips and from the list', () => {
     expect(read('ComparisonRadar.tsx')).toContain('onClick={() => select(product.id)}');
     expect(read('CriteriaMatrix.tsx')).toContain('onChange={(event) => select(event.target.value)}');
   });
@@ -290,12 +308,55 @@ describe.each(PAGES)('the page %s', (route, { comparison, render, texts, section
     }
   });
 
-  // On phones the column of the criteria is 138px wide between its margins, 13px letters of about 7.2px each
-  it('has no word in the names of the criteria that is wider than their column on phones', () => {
-    for (const [locale] of LANGUAGES)
+  // At 320px the column of the criteria is 138px wide, with a margin of 12px before its words; the names of the criteria
+  // are in 13px letters of about 7.2px each, those of the axes in mono caps of 11px, with a tracking of 0.04em there
+  it('has no word in the first column of the table that runs into the next one on the narrowest phones', () => {
+    for (const [locale] of LANGUAGES) {
       for (const criterion of criteria)
         for (const word of (texts[locale].criteriaTexts?.[criterion.id]?.label ?? criterion.label).split(/[\s-]+/))
           expect(word.length, word).toBeLessThanOrEqual(16);
+      for (const axis of axes)
+        for (const word of (texts[locale].axes?.[axis.id]?.label ?? axis.label).split(/\s+/))
+          expect(12 + monoWidth(word, 0.04), word).toBeLessThan(138);
+    }
+    const heads = [...criteriaTable.matchAll(/<th scope="rowgroup" class="([^"]*)"/g)].map(([, classes]) => classes);
+    expect(heads).toHaveLength(axes.length);
+    for (const classes of heads) expect(classes).toContain('max-[374px]:tracking-[0.04em]');
+  });
+
+  // The page takes its words from the texts of the language, and from the data, in English, where they have none
+  it.each(LANGUAGES)('speaks the language of the reader in every part of it: %s', (locale) => {
+    const html = render(locale);
+    const own = texts[locale];
+    const table = partOf(html.slice(html.indexOf('<section id="criteria"')), '<table', '</table>');
+    const noteOf = (product: (typeof products)[number], id: string) =>
+      own.products?.[product.id]?.facts[id] ?? product.facts[id]!.note;
+    const notes = [...table.matchAll(/<td title="([^"]*)"/g)].map(([, title]) => words(title!));
+    expect(notes).toEqual(
+      criteria.flatMap(({ id }) => products.map((product) => words(`${product.name}: ${noteOf(product, id)}`))),
+    );
+    const heads = [...table.matchAll(/<th scope="row(?:group)?"[^>]*>([^<]*)</g)].map(([, name]) => words(name!));
+    expect(heads).toEqual(
+      axes.flatMap((axis) => [
+        words(own.axes?.[axis.id]?.label ?? axis.label),
+        ...criteria
+          .filter((criterion) => criterion.axis === axis.id)
+          .map((criterion) => words(own.criteriaTexts?.[criterion.id]?.label ?? criterion.label)),
+      ]),
+    );
+
+    const text = words(html);
+    const axis = axes[0]!;
+    expect(text).toContain(words(own.axes?.[axis.id]?.question ?? axis.question));
+    for (const criterion of criteria.filter((item) => item.axis === axis.id))
+      expect(text).toContain(words(own.criteriaTexts?.[criterion.id]?.description ?? criterion.description));
+    for (const segment of segments)
+      expect(text).toContain(words(`${own.segments?.[segment.id] ?? segment.label} ${segment.counterpart}`));
+    for (const product of competitors) {
+      const profile = own.products?.[product.id] ?? { ...product, pricingText: product.pricing.text };
+      for (const key of ['summary', 'license', 'pricingText', 'chooseWhen', 'tuwaDifference'] as const)
+        expect(text, `${product.id}: ${key}`).toContain(words(profile[key]!));
+    }
   });
 
   it('has a source at the end of the page for every footnote, under the product that names it first', () => {
@@ -502,14 +563,35 @@ describe('the components of a comparison page', () => {
     }
   });
 
-  // The target of a footnote stands in a closed group, where the browser would find nothing to scroll to
-  it('open the group of a source before the browser goes to it', () => {
+  // The target of a footnote stands in a closed group, where the browser would find nothing to scroll to, among up to
+  // eighteen sources: the one the reader came for is marked
+  it('open the group of a source before the browser goes to it, and mark the source', () => {
     const method = read('Methodology.tsx');
     expect(method).toContain('event.target.closest(\'a[href^="#source-"]\')');
     expect(method).toContain("document.addEventListener('click', onClick, true)");
-    expect(method).toContain('openSourceGroup(window.location.hash);');
-    // Some browsers have opened it by then, and React would report the attribute as a difference
+    expect(method).toContain('showSource(window.location.hash);');
+    expect(method).toContain("source.setAttribute('data-cited', '');");
+    // Some browsers have opened the group by then, and React would report the attribute as a difference
     expect(method).toMatch(/<details key=\{product\.id\} suppressHydrationWarning/);
+    // The number and the host have colours of their own, which that of the row does not reach
+    const source = draw.payments().match(/<li id="source-1"[\s\S]*?<\/li>/)![0];
+    expect(source).toMatch(/^<li id="source-1" class="group\/source /);
+    expect(
+      source.match(/<span class="[^"]*group-data-\[cited\]\/source:text-\[var\(--tuwa-text-accent\)\]/g),
+    ).toHaveLength(2);
+  });
+
+  // WebKit rounds the corners of a list with its native look, whatever its styles say: here every corner is square
+  it('draw their lists without the native look, as every list of the hub', () => {
+    const components = path.resolve(__dirname, '../components');
+    const lists = (readdirSync(components, { recursive: true }) as string[])
+      .filter((file) => file.endsWith('.tsx'))
+      .flatMap((file) => {
+        const source = readFileSync(path.join(components, file), 'utf8');
+        return [...source.matchAll(/<select\b[\s\S]*?<\/select>/g)].map(([list]) => ({ file, list }));
+      });
+    expect(lists.map(({ file }) => file)).toContain(path.join('comparisons', 'CriteriaMatrix.tsx'));
+    for (const { file, list } of lists) expect(list, file).toMatch(/className=[^>]*\bappearance-none\b/);
   });
 
   // The number of a source belongs to the last word of a note: alone on a line, it reads as the start of the next one
@@ -550,6 +632,14 @@ describe('the comparison of Quasar Payments on its page', () => {
     // The day of the prices stands with them: a price is true of a day
     const note = formatLabel(costs.note, { date: formatCheckDate(verifiedAsOf(PAYMENTS), locale) });
     expect(words(section.split('</table>')[1]!)).toBe(note);
+  });
+
+  // At 320px the column of the names is 110px wide: at 14px "NOWPayments" and "BTCPay Server" touched the line after it
+  it('sets the names in the table of costs in 13px on the narrowest phones', () => {
+    const section = partOf(draw.payments(), '<section id="cost"', '</section>');
+    const names = [...section.matchAll(/<th scope="row" class="([^"]*)"/g)].map(([, classes]) => classes);
+    expect(names).toHaveLength(PAYMENTS.costs!.length);
+    for (const classes of names) expect(classes).toContain('max-[374px]:text-[13px]');
   });
 
   // A share is less on a small payment, a fixed price on a large one: the page gives the sums and leaves the choice
