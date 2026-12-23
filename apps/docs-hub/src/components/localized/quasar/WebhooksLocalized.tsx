@@ -134,8 +134,11 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
                 <Code>chainId</Code>
               </Td>
               <Td>
-                Мережа виконання у форматі CAIP-2: наприклад, <Code>&quot;1&quot;</Code> для Ethereum, або{' '}
-                <Code>&quot;solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp&quot;</Code> для Solana mainnet.
+                Мережа транзакції, рядком: для EVM це номер мережі (<Code>&quot;1&quot;</Code>), для Solana
+                ідентифікатор CAIP-2 з генезис-хешем (<Code>&quot;solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp&quot;</Code>{' '}
+                для mainnet, <Code>&quot;solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1&quot;</Code> для devnet). У доставках,
+                надісланих до жовтня 2026 року, стоїть назва кластера (<Code>solana:mainnet</Code>);{' '}
+                <Code>getSolanaCluster</Code> з <Code>@tuwaio/orbit-core</Code> читає обидві форми.
               </Td>
             </Tr>
             <Tr>
@@ -164,6 +167,42 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
             </Tr>
             <Tr>
               <Td>
+                <Code>sentAt</Code>
+              </Td>
+              <Td>
+                Час надсилання цієї доставки (ISO 8601), підписаний разом із тілом. Кожна повторна спроба отримує новий
+                час, тому запит зі старим часом відхиляйте: це може бути копія попередньої доставки.
+              </Td>
+            </Tr>
+            <Tr>
+              <Td>
+                <Code>appInvoiceId</Code>
+              </Td>
+              <Td>
+                У застосунку Quasar Payments: рахунок, до якого належить ця транзакція, або <Code>null</Code>.
+              </Td>
+            </Tr>
+            <Tr>
+              <Td>
+                <Code>amlStatus</Code>
+              </Td>
+              <Td>
+                У застосунку Quasar Payments: результат AML-перевірки відправника: <Code>passed</Code>,{' '}
+                <Code>flagged</Code>, <Code>failed</Code> (перевірку не вдалося виконати) або{' '}
+                <Code>not_applicable</Code> (нікого не перевіряли).
+              </Td>
+            </Tr>
+            <Tr>
+              <Td>
+                <Code>amlRiskScore</Code>
+              </Td>
+              <Td>
+                У застосунку Quasar Payments: <Code>&quot;100&quot;</Code>, коли <Code>amlStatus</Code> має значення{' '}
+                <Code>flagged</Code>, інакше <Code>&quot;0&quot;</Code> або <Code>null</Code>.
+              </Td>
+            </Tr>
+            <Tr>
+              <Td>
                 <Code>metadata</Code>
               </Td>
               <Td>
@@ -180,6 +219,9 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           порівнюйте у сталий час:
         </P>
         <CodeSnippet index={2} />
+        <P>
+          <Code>verifyWebhook</Code> з <Code>@tuwaio/quasar-sdk</Code> виконує обидві перевірки за вас: підпису й часу.
+        </P>
         <P>Коли транзакція завершується невдачею:</P>
         <Ul>
           <Li>
@@ -204,16 +246,19 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
         <H2 id="retries-and-delivery-logs">🔁 Повтори доставок та аудит</H2>
         <Ul>
           <Li>
-            Якщо доставка не вдалася (таймаут, помилка мережі чи статус, відмінний від <Code>2xx</Code>), система
-            автоматично повторює запит до 5 разів з експоненційним інтервалом (від 1 хвилини).
+            Якщо доставка не вдалася (таймаут, помилка мережі чи статус, відмінний від <Code>2xx</Code>), Quasar
+            автоматично повторює її: усього до 5 спроб, з експоненційним інтервалом (від 1 хвилини).
           </Li>
           <Li>
-            Усі спроби фіксуються в журналі <strong>Webhook Deliveries</strong> у панелі керування. Будь-які секретні
-            ключі автоматично маскуються в тілі відповідей.
+            Кожна доставка має один запис у журналі <strong>Webhook Deliveries</strong> у панелі керування: кількість
+            спроб, а також код статусу й відповідь останньої з них. Значення полів, назва яких схожа на секрет (
+            <Code>secret</Code>, <Code>token</Code>, <Code>password</Code>, <Code>key</Code>, <Code>privatekey</Code>,{' '}
+            <Code>secretkey</Code>, <Code>apikey</Code>, <Code>signingsecret</Code>, <Code>credential</Code>), у журналі
+            приховано.
           </Li>
           <Li>
             Ви можете вручну повторити невдалу доставку прямо зі списку записів у панелі, не частіше разу на хвилину.
-            Якщо ручний повтор не вдався, його повторні спроби виконуються з експоненційним інтервалом від 2 секунд.
+            Ручний повтор має одну спробу: якщо вона не вдалася, повторіть ще раз.
           </Li>
           <Li>
             За перенаправленням Quasar переходить лише в межах того самого origin (схема, хост і порт). Перенаправлення
@@ -372,10 +417,11 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
         <H2 id="local-development">💻 Локальна розробка без ngrok</H2>
         <P>
           Хмарний Quasar не має прямого доступу до вашого <Code>localhost</Code>. Для локального тестування додайте
-          ендпоінт із адресою <Code>http://localhost:3000/api/webhooks/quasar</Code>. Quasar Cloud автоматично
-          зберігатиме події для локального тунелю <strong>local relay</strong> утиліти CLI <Code>quasar-sdk</Code>, яка
-          отримує їх через захищений потік Server-Sent Events і пересилає на ваш локальний сервер з оригінальними
-          заголовками підпису:
+          ендпоінт із адресою <Code>http://localhost:3000/api/webhooks/quasar</Code>. Quasar передаватиме його доставки
+          через <strong>local relay</strong> утиліти CLI <Code>quasar-sdk</Code>, яка отримує їх через потік Server-Sent
+          Events і пересилає на ваш локальний сервер із тим самим тілом і заголовками підпису. Тримайте{' '}
+          <Code>quasar-sdk listen</Code> запущеним: доставка, яку ніхто не слухає, вважається невдалою й повторюється,
+          як будь-яка інша, а з журналу її можна надіслати ще раз.
         </P>
         <CodeSnippet index={4} />
       </>
@@ -486,8 +532,11 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
               <Code>chainId</Code>
             </Td>
             <Td>
-              CAIP-2 标准网络标识符，例如 EVM 的 <Code>&quot;1&quot;</Code> 或 Solana 主网的{' '}
-              <Code>&quot;solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp&quot;</Code>。
+              交易所在的网络，以字符串表示：EVM 为链 ID（<Code>&quot;1&quot;</Code>），Solana 为带创世哈希的 CAIP-2 链
+              ID（主网为 <Code>&quot;solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp&quot;</Code>，devnet 为{' '}
+              <Code>&quot;solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1&quot;</Code>）。2026 年 10
+              月之前发送的投递使用集群名称（<Code>solana:mainnet</Code>）；<Code>@tuwaio/orbit-core</Code> 的{' '}
+              <Code>getSolanaCluster</Code> 两种形式都能读取。
             </Td>
           </Tr>
           <Tr>
@@ -516,6 +565,41 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           </Tr>
           <Tr>
             <Td>
+              <Code>sentAt</Code>
+            </Td>
+            <Td>
+              本次投递的发送时间（ISO
+              8601），与请求体一起签名。每次重试都会更新该时间，因此请拒绝时间过旧的请求：它可能是先前投递的副本。
+            </Td>
+          </Tr>
+          <Tr>
+            <Td>
+              <Code>appInvoiceId</Code>
+            </Td>
+            <Td>
+              Quasar Payments 应用中：此交易所属的发票，或 <Code>null</Code>。
+            </Td>
+          </Tr>
+          <Tr>
+            <Td>
+              <Code>amlStatus</Code>
+            </Td>
+            <Td>
+              Quasar Payments 应用中：对发送方的 AML 筛查结果：<Code>passed</Code>、<Code>flagged</Code>、
+              <Code>failed</Code>（无法完成筛查）或 <Code>not_applicable</Code>（未进行筛查）。
+            </Td>
+          </Tr>
+          <Tr>
+            <Td>
+              <Code>amlRiskScore</Code>
+            </Td>
+            <Td>
+              Quasar Payments 应用中：<Code>amlStatus</Code> 为 <Code>flagged</Code> 时为 <Code>&quot;100&quot;</Code>
+              ，否则为 <Code>&quot;0&quot;</Code> 或 <Code>null</Code>。
+            </Td>
+          </Tr>
+          <Tr>
+            <Td>
               <Code>metadata</Code>
             </Td>
             <Td>Pulsar 客户端在发起交易时携带的完整业务 Payload。</Td>
@@ -529,6 +613,9 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
         之前，必须针对原始字节执行恒定时间 (Constant-Time) 比对，防止时序攻击：
       </P>
       <CodeSnippet index={2} />
+      <P>
+        <Code>@tuwaio/quasar-sdk</Code> 的 <Code>verifyWebhook</Code> 会为您完成这两项检查：签名和时间。
+      </P>
       <P>交易失败的情形：</P>
       <Ul>
         <Li>
@@ -549,11 +636,16 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
       <Hr />
       <H2 id="retries-and-delivery-logs">🔁 自动重试与投递审计日志</H2>
       <Ul>
-        <Li>因网络超时或返回非 2xx 状态码失败的投递，系统将进行最多 5 次指数退避重试（起始间隔 1 分钟）。</Li>
-        <Li>控制台 Webhook Deliveries 页面记录全量请求流水，敏感关键词（如 secret, key, token）将自动脱敏。</Li>
         <Li>
-          在调试或故障恢复后，可在控制台日志条目上点击一键重新投递，同一投递每分钟最多一次；若手动重发失败，其重试将采用起始间隔
-          2 秒的指数退避。
+          因网络错误、超时或返回非 2xx 状态码而失败的投递会自动重试，总共最多尝试 5 次，采用指数退避（起始间隔 1
+          分钟）。
+        </Li>
+        <Li>
+          控制台 Webhook Deliveries 页面为每次投递保留一条记录：尝试次数，以及最近一次尝试的状态码和响应；敏感关键词（如
+          secret, key, token）将自动脱敏。
+        </Li>
+        <Li>
+          在调试或故障恢复后，可在控制台日志条目上点击一键重新投递，同一投递每分钟最多一次。手动重发只尝试一次；若失败，请再次重发。
         </Li>
         <Li>
           Quasar 只跟随同源（协议、主机和端口均相同）的重定向。重定向到其他来源（例如从 <Code>example.com</Code> 到{' '}
@@ -698,7 +790,8 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
       <H2 id="local-development">💻 本地无公网 IP 调试 (Local Relay)</H2>
       <P>
         Quasar Cloud 无法直连本地 <Code>localhost</Code>。您可以在控制台配置唯一的本地节点（例如{' '}
-        <Code>http://localhost:3000/api/webhooks/quasar</Code>），并通过官方 CLI 的 SSE 中继服务实现无缝转发：
+        <Code>http://localhost:3000/api/webhooks/quasar</Code>），并通过官方 CLI 的 SSE 中继转发到本地。请保持{' '}
+        <Code>quasar-sdk listen</Code> 运行：没有监听端时，投递会失败，并像其他投递一样重试；您也可以从日志中重新发送。
       </P>
       <CodeSnippet index={4} />
     </>

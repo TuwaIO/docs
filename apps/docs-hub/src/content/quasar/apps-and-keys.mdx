@@ -43,11 +43,11 @@ Both environments track transactions the same way.
 
 ## 🛡️ App Settings That Restrict Requests [#app-settings-that-restrict-requests]
 
-| Setting              | Effect                                                                                                                                                                                                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Active**           | A disabled app answers every request with `403`.                                                                                                                                                                                                             |
-| **IP allowlist**     | When not empty, only requests from these IP addresses are accepted (`403` otherwise).                                                                                                                                                                        |
-| **Domain allowlist** | When not empty, every request must carry an `Origin` or `Referer` header with one of these domains (`403` otherwise). Requests from a server, such as those of `@tuwaio/quasar-sdk`, carry no such header: leave the list empty for apps used from a server. |
+| Setting              | Effect                                                                                                                                                                                                                                                                     |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Active**           | A disabled app answers every request with `403`.                                                                                                                                                                                                                           |
+| **IP allowlist**     | When not empty, only requests from these IP addresses are accepted (`403` otherwise).                                                                                                                                                                                      |
+| **Domain allowlist** | When not empty, a request from a website must come from one of these domains (`403` otherwise). A request with the secret key and neither an `Origin` nor a `Referer` header, as from your server, passes without this check. The public key always needs an allowed site. |
 
 The app settings also hold your own RPC endpoints and provider keys (Alchemy, QuickNode, Pimlico) for the trackers; Quasar stores them encrypted and refuses private and loopback RPC hosts.
 

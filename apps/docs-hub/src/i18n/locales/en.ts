@@ -1553,6 +1553,15 @@ export const en: DocsHubLabels = {
       'quasar-cloud-and-quasar-community': '☁️ Quasar Cloud and Quasar Community',
       'which-path-fits-your-stack': 'Which Path Fits Your Stack',
       'next-steps': '📚 Next Steps',
+      'guides/siwx-jwt-external-auth#next-steps': '📚 Next Steps',
+      'guides/quasar-transaction-sync#next-steps': '📚 Next Steps',
+      'guides/react-transaction-tracking#next-steps': '📚 Next Steps',
+      'guides/why-web3-transaction-state-is-broken#next-steps': '📚 Next Steps',
+      'guides/starter-templates#next-steps': '📚 Next Steps',
+      'guides/siwx-supabase#next-steps': '📚 Next Steps',
+      'guides/full-stack-react#next-steps': '📚 Next Steps',
+      'guides/erc-4337-sovereign-account-abstraction#next-steps': '📚 Next Steps',
+      'guides/multi-chain-auth-siwx-caip122#next-steps': '📚 Next Steps',
 
       // Quasar: Apps & Keys
       'create-an-app': '🛠️ Create an App',
@@ -1619,8 +1628,13 @@ export const en: DocsHubLabels = {
       'architectural-principles': 'Architectural Principles',
 
       // Guides Details
-      'before-you-start': 'Before You Start',
+      'guides/siwx-jwt-external-auth#before-you-start': 'Before You Start',
+      'guides/quasar-transaction-sync#before-you-start': 'Before You Start',
+      'guides/react-transaction-tracking#before-you-start': 'Before You Start',
+      'guides/full-stack-react#before-you-start': 'Before You Start',
+      'guides/siwx-supabase#before-you-start': 'Before You Start',
       'step-1-install-the-packages': 'Step 1: Install the Packages',
+      'guides/full-stack-react#step-1-install-the-packages': 'Step 1: Install the Packages',
       'step-2-configure-the-network': 'Step 2: Configure the Network',
       'step-3-add-the-siwx-routes': 'Step 3: Add the SIWX Routes',
       'step-4-create-the-transaction-store': 'Step 4: Create the Transaction Store',
@@ -1644,8 +1658,10 @@ export const en: DocsHubLabels = {
       'step-3-connect-coinbase-cdp-custom-authentication': 'Step 3: Connect Coinbase CDP Custom Authentication',
       'step-4-trust-the-token-in-your-own-services': 'Step 4: Trust the Token in Your Own Services',
       'what-ends-up-in-the-token': 'What Ends Up in the Token',
-      'security-and-key-rotation': 'Security and Key Rotation',
-      'how-it-works': 'How It Works',
+      'guides/siwx-jwt-external-auth#security-and-key-rotation': 'Security and Key Rotation',
+      'guides/siwx-supabase#security-and-key-rotation': 'Security and Key Rotation',
+      'guides/siwx-jwt-external-auth#how-it-works': 'How It Works',
+      'guides/siwx-supabase#how-it-works': 'How It Works',
       'siwx-or-the-supabase-web3-sign-in': 'SIWX or the Supabase Web3 Sign-In?',
       'step-1-add-the-role-claim-to-the-token': 'Step 1: Add the Role Claim to the Token',
       'step-2-register-your-jwks-with-supabase': 'Step 2: Register Your JWKS with Supabase',
@@ -1915,8 +1931,8 @@ export const en: DocsHubLabels = {
         },
         {
           label: 'Emails',
-          cloud: 'Onboarding and low-quota emails',
-          community: 'None',
+          cloud: 'Onboarding and low-quota emails, and payment emails with Quasar Payments',
+          community: 'Payment emails to buyers and merchants, with your own Resend key; no account emails',
         },
       ],
       editionsBusinessPart1:
@@ -1924,7 +1940,7 @@ export const en: DocsHubLabels = {
       editionsTermsLink: 'Terms of Service',
       editionsBusinessPart2: ', Section 1). The Community Edition is open to everyone.',
       editionsNotePart1:
-        'Every new organization in Quasar Cloud gets 1,000 free quota units and can buy more when Billing in the dashboard offers them. Features, limits and the free units may change. The Community Edition has no SIWX sign-in, no passkeys, no transactional email, no billing and no customer portal. To move an organization from Quasar Cloud to your node with its keys and history, see ',
+        'Every new organization in Quasar Cloud gets 1,000 free quota units and can buy more when Billing in the dashboard offers them. Features, limits and the free units may change. The Community Edition has no SIWX sign-in, no passkeys, no account emails, no billing and no customer portal. To move an organization from Quasar Cloud to your node with its keys and history, see ',
       editionsMigrateLink: 'Move from Quasar Cloud to Community',
       editionsNotePart2: '; to set up a node, see ',
       editionsSelfHostLink: 'Self-Hosting',

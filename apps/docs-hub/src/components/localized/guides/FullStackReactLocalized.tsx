@@ -297,8 +297,8 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
         <CodeSnippet index={13} />
         <Callout type="warning">
           Ніколи не довіряйте об&apos;єкту сесії, надісланому браузером у тілі запиту: стан SIWX із{' '}
-          <Code>@tuwaio/sdk/siwx</Code> на фронтенді є виключно станом UI. Лише криптографічна кука, прочитана на
-          сервері, є юридичним і технічним доказом автентифікації.
+          <Code>@tuwaio/sdk/siwx</Code> на фронтенді є виключно станом UI. Вхід підтверджує лише кука, прочитана на
+          сервері.
         </Callout>
 
         <Hr />

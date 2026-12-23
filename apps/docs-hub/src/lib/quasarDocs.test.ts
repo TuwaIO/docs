@@ -29,15 +29,15 @@ describe('Quasar webhooks documentation limits', () => {
     expect(webhooksLocalized).not.toMatch(/500\s*个接收节点/);
   });
 
-  it('distinguishes automatic 1-minute webhook backoff from manual retry 2-second backoff in en, uk, and zh-CN', () => {
+  it('distinguishes the automatic retries, with their backoff, from a manual resend, tried once, in en, uk, and zh-CN', () => {
     expect(webhooksMdx).toContain('starts at 1 minute');
-    expect(webhooksMdx).toContain('starting at 2 seconds');
+    expect(webhooksMdx).toContain('A manual resend is tried once');
 
     expect(webhooksLocalized).toContain('від 1 хвилини');
-    expect(webhooksLocalized).toContain('від 2 секунд');
+    expect(webhooksLocalized).toContain('Ручний повтор має одну спробу');
 
     expect(webhooksLocalized).toContain('起始间隔 1 分钟');
-    expect(webhooksLocalized).toContain('起始间隔 2 秒');
+    expect(webhooksLocalized).toContain('手动重发只尝试一次');
   });
 });
 

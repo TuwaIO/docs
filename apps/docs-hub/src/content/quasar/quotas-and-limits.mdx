@@ -82,7 +82,7 @@ The allowance is small, so watch the usage of your organization in the dashboard
 | Requests to erase or export an address | 10 a minute per app, and in Quasar Cloud also 60 an hour per app (fewer for [free organizations](#free-organizations)). Each page of an export through the API is a request; a dry run counts towards the minute only |
 | Webhook response time                  | 10 seconds per delivery attempt                                                                                                                                                                                       |
 
-A synced transaction must also pass the safety limits of Pulsar (sizes of the text fields and of `payload`); a transaction that does not is rejected with `400`.
+A synced transaction has size limits too: `title` up to 100 characters, `description` up to 256, `payload` up to 4 KB. A transaction past any of them is rejected with `400`.
 
 ### Free Organizations [#free-organizations]
 

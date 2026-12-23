@@ -281,8 +281,9 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
           </tbody>
         </Table>
         <P>
-          Усі синхронізовані транзакції також проходять валідацію лімітів безпеки Pulsar (граничний розмір текстових
-          полів та об&apos;єкта <Code>payload</Code>); за перевищення повертається помилка <Code>400 Bad Request</Code>.
+          Розмір транзакції, яку ви синхронізуєте, теж обмежений: <Code>title</Code> до 100 символів,{' '}
+          <Code>description</Code> до 256, <Code>payload</Code> до 4 КБ. Транзакція, що перевищує будь-яку з цих меж,
+          відхиляється з <Code>400</Code>.
         </P>
         <H3 id="free-organizations">Безкоштовні організації</H3>
         <P>
@@ -573,8 +574,8 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
         </tbody>
       </Table>
       <P>
-        此外，所有同步交易体还必须符合 Pulsar 的数据安全规格校验（文本字段与 <Code>payload</Code>{' '}
-        载荷长度上限）；非法结构将直接拒绝并返回 HTTP 400。
+        同步的交易也有大小限制：<Code>title</Code> 最多 100 个字符，<Code>description</Code> 最多 256 个字符，
+        <Code>payload</Code> 最大 4 KB。超出任何一项的交易都会被拒绝，并返回 <Code>400</Code>。
       </P>
       <H3 id="free-organizations">免费组织</H3>
       <P>

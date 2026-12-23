@@ -261,8 +261,8 @@ export function SiwxSupabaseLocalized({ locale }: { locale: Locale }) {
         表中人工写入假邮箱或用户行。这种做法破坏了多链一致性，且在处理智能合约账户或跨系统统一认证时极易出现断层。
       </P>
       <P>
-        本指南提供更纯粹的原生集成架构：Supabase 直接信任由 SIWX 签发的短时效非对称 JWT，并在 PostgreSQL 内核级别通过
-        Row Level Security (RLS) 行级策略保障数据物理隔离：
+        本指南提供更纯粹的原生集成架构：Supabase 直接信任由 SIWX 签发的短时效非对称 JWT，并由 PostgreSQL 的 Row Level
+        Security (RLS) 行级策略限定每个钱包只能读写自己的数据：
       </P>
 
       <Callout type="info">

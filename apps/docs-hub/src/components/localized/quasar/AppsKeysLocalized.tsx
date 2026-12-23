@@ -72,7 +72,7 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
               <Td>
                 <Code>x-tuwa-secret-key</Code>
               </Td>
-              <Td>Усі ендпоінти: синхронізація транзакцій, керування вебхуками, читання історії</Td>
+              <Td>Усі ендпоінти: синхронізація транзакцій і читання історії</Td>
             </Tr>
             <Tr>
               <Td>
@@ -150,9 +150,9 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
                 <strong>Domain allowlist</strong>
               </Td>
               <Td>
-                Якщо список не порожній, запити повинні містити заголовки <Code>Origin</Code> або <Code>Referer</Code>{' '}
-                із дозволеного списку доменів. Запити типу Server-to-Server з <Code>@tuwaio/quasar-sdk</Code> таких
-                заголовків не надсилають, тому для серверних застосунків залишайте це поле порожнім.
+                Якщо список не порожній, запит із вебсайту має надходити з одного з цих доменів (інакше <Code>403</Code>
+                ). Запит із секретним ключем без заголовків <Code>Origin</Code> і <Code>Referer</Code>, наприклад із
+                вашого сервера, проходить без цієї перевірки. Публічному ключу завжди потрібен дозволений сайт.
               </Td>
             </Tr>
           </tbody>
@@ -222,7 +222,7 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
         <tbody>
           <Tr>
             <Td>
-              <strong>Secret key (服务端私钥)</strong>
+              <strong>Secret key (服务端密钥)</strong>
             </Td>
             <Td>
               <Code>sk_live_</Code>, <Code>sk_test_</Code>
@@ -230,11 +230,11 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
             <Td>
               <Code>x-tuwa-secret-key</Code>
             </Td>
-            <Td>全量接口：同步链上交易、Webhook 回调订阅、查询全局历史记录</Td>
+            <Td>所有接口：同步交易和读取历史记录</Td>
           </Tr>
           <Tr>
             <Td>
-              <strong>Public key (前端公钥)</strong>
+              <strong>Public key (可公开密钥)</strong>
             </Td>
             <Td>
               <Code>pk_live_</Code>, <Code>pk_test_</Code>
@@ -264,7 +264,7 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
         </Li>
         <Li>
           <strong>加密存储与哈希检索：</strong>Quasar 对 Secret Key 加密存储，并通过其 SHA-256
-          哈希进行查找。在控制台明文查看密钥必须通过账户密码及 2FA 双重身份验证。
+          哈希进行查找。在控制台查看密钥明文需要输入账户密码（如已启用 2FA，还需输入验证码）。
         </Li>
         <Li>
           <strong>密钥紧急轮换 (Key Rolling)：</strong>
@@ -302,8 +302,9 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
               <strong>Domain allowlist (域名白名单)</strong>
             </Td>
             <Td>
-              配置后请求必须携带合法匹配的 <Code>Origin</Code> 或 <Code>Referer</Code> 头部。标准后端环境使用{' '}
-              <Code>@tuwaio/quasar-sdk</Code> 发起的请求不包含此类浏览器头部，因此纯后端应用请保持该列表为空。
+              列表不为空时，来自网站的请求必须出自其中一个域名（否则返回 <Code>403</Code>）。使用 Secret Key 且不带{' '}
+              <Code>Origin</Code> 和 <Code>Referer</Code> 头部的请求（例如来自您的服务器）不做此项检查。Public Key
+              始终需要来自允许的网站。
             </Td>
           </Tr>
         </tbody>
@@ -321,9 +322,9 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
       <Hr />
       <H2 id="isolation-between-apps">🏢 应用间多租户严格隔离</H2>
       <P>
-        Quasar 在每个进入 API 网关的请求中直接反解应用标识，所有的读取与写入在数据库层面均被 <Code>appId</Code>{' '}
-        严格限制：同一组织内不同应用的交易历史绝对物理隔离，互不可见。Webhook
-        投递在分发时也严格比对归属组织与应用，杜绝越权风险。
+        Quasar
+        根据每个请求的密钥确定所属应用，只读取和写入该应用的交易：即使在同一组织内，一个应用的历史记录也不会包含另一个应用的交易。Webhook
+        投递在发送前会核对端点所属的组织和应用。
       </P>
     </>
   );

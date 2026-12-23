@@ -605,7 +605,7 @@ function webhookFile(o: StackOptions): GeneratedFile {
       '',
       '// Quasar posts the final status of each synced transaction, signed with x-quasar-signature (hex HMAC-SHA256 of',
       '// the raw body). Verify before parsing, answer within 10 seconds, and keep the handler idempotent: a failed',
-      '// delivery is retried up to 5 times.',
+      '// delivery is retried, up to 5 attempts in all.',
       next
         ? 'export async function POST(request: Request) {'
         : 'export async function handleQuasarWebhook(request: Request): Promise<Response> {',
