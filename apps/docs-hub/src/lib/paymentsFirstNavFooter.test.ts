@@ -85,6 +85,17 @@ describe('Payments-first footer in @tuwaio/docs-ui', () => {
     }
   });
 
+  // The footer under the articles is the one every documentation site shares, that of the React pages is of the hub itself
+  it('leads to the comparisons at one address from both footers', () => {
+    const shared = renderToStaticMarkup(createElement(DocsUiFooter, { logo: null }));
+    const own = renderToStaticMarkup(
+      createElement(I18nProvider, { initialLocale: 'en', children: createElement(HubFooter, { framed: true }) }),
+    );
+    const addressIn = (html: string) => html.match(/<a [^>]*href="([^"]+)"[^>]*>Comparisons</)?.[1];
+    expect(addressIn(shared)).toBe('https://docs.tuwa.io/comparisons/payments');
+    expect(addressIn(own)).toBe('/comparisons/payments');
+  });
+
   it('defines Payments-first footer groups (Payments, Ecosystem, About)', () => {
     expect(baseFooterColumns.map((col) => col.id)).toEqual(['payments', 'ecosystem', 'company']);
     expect(baseFooterColumns.map((col) => col.title)).toEqual(['Payments', 'Ecosystem', 'About']);
