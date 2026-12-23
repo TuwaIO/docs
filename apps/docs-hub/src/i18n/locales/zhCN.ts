@@ -1306,7 +1306,7 @@ export const zhCN: DocsHubLabels = {
       quasar: 'Quasar',
       countries: '国家和地区',
       ...countrySidebar(countryTitles),
-      comparisons: '对比',
+      comparisons: '对比分析',
       configurator: '配置器',
       playground: '演练场',
       index: '概览',

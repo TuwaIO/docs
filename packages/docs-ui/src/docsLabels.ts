@@ -248,7 +248,7 @@ const uk: DocsLabels = {
       quasarCommunity: 'Quasar Community',
       services: 'Послуги',
       brand: 'Бренд',
-      status: 'Стан систем',
+      status: 'Стан системи',
     },
     policiesAriaLabel: 'Політики',
     allPolicies: 'Усі політики',
