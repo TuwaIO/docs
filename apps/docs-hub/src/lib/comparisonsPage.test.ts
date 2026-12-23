@@ -250,13 +250,22 @@ describe.each(PAGES)('the page %s', (route, { comparison, render, texts, section
         'TUWA',
         product.shortName ?? product.name,
       ]);
-      // The other profiles and names keep their place, out of sight: the radar and the tabs under it never move
+      // What the page says of the other products keeps its place, out of sight: the names, the profiles, the scores and
+      // the facts of the open axis. The radar, the tabs under it and the sections after them never move
       const inOneCell = [...html.matchAll(/<(div|span) class="([^"]*\[grid-area:1\/1\][^"]*)">/g)];
-      expect(inOneCell).toHaveLength(2 * competitors.length);
+      const facts = comparison.criteria.filter((criterion) => criterion.axis === comparison.axes[0]!.id);
+      expect(facts.length).toBeGreaterThan(1);
+      expect(inOneCell).toHaveLength((3 + facts.length) * competitors.length);
       const inSight = inOneCell.filter(([, , classes]) => !classes!.split(' ').includes('invisible'));
-      expect(inSight.map(({ index }) => words(html.slice(index, index + 900)).startsWith(fullNameOf(product)))).toEqual(
-        [true, true],
-      );
+      const saidOf = (index: number) => words(html.slice(index, index + 1600));
+      expect(inSight).toHaveLength(3 + facts.length);
+      expect(inSight.slice(0, 2).map(({ index }) => saidOf(index).startsWith(fullNameOf(product)))).toEqual([
+        true,
+        true,
+      ]);
+      expect(saidOf(inSight[2]!.index)).toMatch(/^TUWA \d+ · /);
+      expect(saidOf(inSight[2]!.index)).toContain(` · ${fullNameOf(product)} `);
+      for (const { index } of inSight.slice(3)) expect(saidOf(index)).toContain(`${product.name}: `);
     },
   );
 

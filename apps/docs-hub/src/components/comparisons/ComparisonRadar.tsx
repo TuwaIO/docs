@@ -4,11 +4,21 @@ import { ExternalLinkIcon } from '@tuwaio/nova-core';
 import { useEffect, useRef, useState } from 'react';
 
 import { useI18n } from '@/i18n';
-import { type Axis, fullNameOf, type Product, productScores, shortNameOf } from '@/lib/comparisons';
+import { type Axis, type Criterion, fullNameOf, type Product, productScores, shortNameOf } from '@/lib/comparisons';
 
 import { useComparison } from './ComparisonContext';
 import { capsClassName, chipClassName, frameClassName, noteClassName } from './comparisonStyles';
 import { MarkIcon, SourceRef } from './MarkIcon';
+
+/**
+ * What is said of a product, in the cell it shares with the same of every other one: the cell is as large as the largest
+ * of them, so nothing moves when another product is chosen.
+ *
+ * @param shown - Whether it is of the chosen product; the others are out of sight, out of reach of the keyboard and of a
+ *   screen reader.
+ * @returns The classes of its place.
+ */
+const inOneCell = (shown: boolean) => `[grid-area:1/1] ${shown ? '' : 'invisible'}`;
 
 /** A drawing of the radar, in the units of its `viewBox`. */
 interface Geometry {
@@ -324,7 +334,7 @@ function ScoreBar({ value, lit = false }: { value: number; lit?: boolean }) {
  */
 export function ComparisonRadar() {
   const { t } = useI18n();
-  const { comparison, texts, selected, select, axisText, criterionText, segmentLabel, noteOf } = useComparison();
+  const { comparison, texts, selected, select, axisText, criterionText, segmentLabel } = useComparison();
   const { axes, segments, tuwa, competitors } = comparison;
   const [activeAxis, setActiveAxis] = useState(axes[0]!.id);
 
@@ -357,7 +367,7 @@ export function ComparisonRadar() {
               {/* As wide as the longest name: on the narrowest phones it takes a line of its own, and does for all */}
               <span className="grid">
                 {competitors.map((product) => (
-                  <span key={product.id} className={`[grid-area:1/1] ${product.id === selected.id ? '' : 'invisible'}`}>
+                  <span key={product.id} className={inOneCell(product.id === selected.id)}>
                     {fullNameOf(product)}
                   </span>
                 ))}
@@ -418,7 +428,8 @@ export function ComparisonRadar() {
           </div>
 
           {/* Every profile in one cell, the chosen one in sight: the cell is as high as the longest of them, and the radar
-              and the tabs stay where they are when another product is chosen */}
+              and the tabs stay where they are when another product is chosen. So do the scores and the facts of the open
+              axis, whose lengths moved the sections under them */}
           <div className="grid">
             {competitors.map((product) => (
               <ProductProfile
@@ -471,7 +482,7 @@ export function ComparisonRadar() {
         </div>
 
         <div id="axis-panel" role="tabpanel" aria-labelledby={`axis-tab-${axis.id}`} className="p-4 md:p-6">
-          <AxisHead axis={axis} name={name} scores={[tuwaScores, selectedScores]} />
+          <AxisHead axis={axis} />
           {axisNote && (
             <p className={`m-0 mt-4 text-[13px] leading-normal text-[var(--tuwa-text-secondary)] ${noteClassName}`}>
               {axisNote}
@@ -492,21 +503,17 @@ export function ComparisonRadar() {
                       {description}
                     </p>
                   </div>
-                  {[tuwa, selected].map((product) => {
-                    const item = product.facts[criterion.id]!;
-                    return (
-                      <div key={product.id} className="flex items-start gap-2.5">
-                        <span className="mt-0.5 inline-flex">
-                          <MarkIcon mark={item.mark} />
-                        </span>
-                        <p className="m-0 text-[13px] leading-normal text-[var(--tuwa-text-secondary)]">
-                          <span className="font-semibold text-[var(--tuwa-text-primary)]">{product.name}: </span>
-                          {noteOf(product, criterion)}
-                          <SourceRef url={item.sourceUrl} />
-                        </p>
-                      </div>
-                    );
-                  })}
+                  <AxisFact product={tuwa} criterion={criterion} />
+                  <div className="grid">
+                    {competitors.map((product) => (
+                      <AxisFact
+                        key={product.id}
+                        product={product}
+                        criterion={criterion}
+                        className={inOneCell(product.id === selected.id)}
+                      />
+                    ))}
+                  </div>
                 </div>
               );
             })}
@@ -518,16 +525,54 @@ export function ComparisonRadar() {
 }
 
 /** The head of the open axis: what it measures and the two scores. */
-function AxisHead({ axis, name, scores }: { axis: Axis; name: string; scores: [number[], number[]] }) {
-  const { comparison, axisText } = useComparison();
+function AxisHead({ axis }: { axis: Axis }) {
+  const { comparison, axisText, selected } = useComparison();
   const index = comparison.axes.indexOf(axis);
   return (
     <div className="flex flex-col gap-1.5 md:flex-row md:items-baseline md:justify-between md:gap-6">
       <p className="m-0 text-[15px] font-medium leading-[1.4] text-[var(--tuwa-text-primary)]">
         {axisText(axis).question}
       </p>
-      <p className="m-0 font-mono text-xs text-[var(--tuwa-text-secondary)] md:whitespace-nowrap">
-        TUWA {scores[0][index]} · {name} {scores[1][index]}
+      <p className="m-0 grid font-mono text-xs text-[var(--tuwa-text-secondary)] md:text-right md:whitespace-nowrap">
+        {comparison.competitors.map((product) => (
+          <span key={product.id} className={inOneCell(product.id === selected.id)}>
+            TUWA {productScores(comparison, comparison.tuwa)[index]} · {fullNameOf(product)}{' '}
+            {productScores(comparison, product)[index]}
+          </span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * A fact of the open axis: the mark of a product on a criterion, and the note with its source.
+ *
+ * @param props.product - The product.
+ * @param props.criterion - The criterion.
+ * @param props.className - Its place among the facts of the other products ({@link inOneCell}).
+ * @returns The fact.
+ */
+function AxisFact({
+  product,
+  criterion,
+  className = '',
+}: {
+  product: Product;
+  criterion: Criterion;
+  className?: string;
+}) {
+  const { noteOf } = useComparison();
+  const fact = product.facts[criterion.id]!;
+  return (
+    <div className={`flex items-start gap-2.5 ${className}`}>
+      <span className="mt-0.5 inline-flex">
+        <MarkIcon mark={fact.mark} />
+      </span>
+      <p className="m-0 text-[13px] leading-normal text-[var(--tuwa-text-secondary)]">
+        <span className="font-semibold text-[var(--tuwa-text-primary)]">{product.name}: </span>
+        {noteOf(product, criterion)}
+        <SourceRef url={fact.sourceUrl} />
       </p>
     </div>
   );
@@ -554,7 +599,7 @@ function ProductProfile({ product, counterpart, shown }: { product: Product; cou
   const texts = useComparison().productText(product);
   const label = `m-0 text-[var(--tuwa-text-secondary)] ${capsClassName}`;
   return (
-    <div className={`flex flex-col gap-4 border-t pt-5 [grid-area:1/1] ${shown ? '' : 'invisible'} ${lineClassName}`}>
+    <div className={`flex flex-col gap-4 border-t pt-5 ${inOneCell(shown)} ${lineClassName}`}>
       <div className="flex flex-col items-start gap-2.5">
         <a
           href={product.url}
