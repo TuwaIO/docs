@@ -139,7 +139,7 @@ export const baseFooterColumns: readonly FooterNavColumn[] = [
       { id: 'quasar', title: 'Quasar', href: 'https://tuwa.io/quasar' },
       { id: 'pricing', title: 'Pricing', href: 'https://tuwa.io/pricing' },
       { id: 'docs', title: 'Docs', href: 'https://docs.tuwa.io' },
-      { id: 'comparisons', title: 'Comparisons', href: 'https://docs.tuwa.io/comparisons' },
+      { id: 'comparisons', title: 'Comparisons', href: 'https://docs.tuwa.io/comparisons/payments' },
       { id: 'quasarCommunity', title: 'Quasar Community', href: 'https://github.com/TuwaIO/quasar-community' },
     ],
   },

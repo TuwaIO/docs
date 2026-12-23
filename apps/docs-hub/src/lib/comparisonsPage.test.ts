@@ -569,8 +569,8 @@ describe('the components of a comparison page', () => {
     const method = read('Methodology.tsx');
     expect(method).toContain('event.target.closest(\'a[href^="#source-"]\')');
     expect(method).toContain("document.addEventListener('click', onClick, true)");
-    expect(method).toContain('showSource(window.location.hash);');
-    expect(method).toContain("source.setAttribute('data-cited', '');");
+    expect(method).toContain('showSource(window.location.hash, document);');
+    expect(method).toContain("showSource(link.getAttribute('href')!, document);");
     // Some browsers have opened the group by then, and React would report the attribute as a difference
     expect(method).toMatch(/<details key=\{product\.id\} suppressHydrationWarning/);
     // The number and the host have colours of their own, which that of the row does not reach
