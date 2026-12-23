@@ -156,7 +156,7 @@ apps/docs-hub/
 │   │   │   ├── layout.tsx           # Header + Footer shell of the main screen
 │   │   │   ├── page.tsx             # Main screen: hero, timeline, quick start
 │   │   │   ├── payments/page.tsx    # Quasar Payments: how a payment goes, the ways to start, what to read next
-│   │   │   ├── comparisons/         # page.tsx: the packages beside other tools; payments/page.tsx: Quasar Payments
+│   │   │   ├── comparisons/         # The packages beside other tools; payments/: Quasar Payments (page.ts, out of Nextra's page map)
 │   │   │   ├── configurator/page.tsx # Stack Configurator
 │   │   │   └── playground/page.tsx  # Interactive Web3 Playground
 │   │   ├── guides/

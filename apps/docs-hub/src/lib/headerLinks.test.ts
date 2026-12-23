@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import type { PageMapItem } from 'nextra';
 import { normalizePages } from 'nextra/normalize-pages';
@@ -9,7 +10,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Header } from '../components/Header';
-import meta from '../content/_meta';
 import { en, I18nProvider, uk, zhCN } from '../i18n';
 
 // The hub has two headers: its own over the React pages and the one of Nextra over the MDX sections. A reader goes from
@@ -49,19 +49,34 @@ const SECTIONS = [
 ];
 
 /**
- * The page map Nextra makes of the content of the hub: its `_meta`, the hidden index, the sections written in MDX and the
- * React pages outside the header, which it names by their titles for search engines.
+ * The page map of the hub, by the functions of Nextra that make it at the build: the MDX pages of `src/content` and every
+ * `page.tsx` of `src/app` outside a dynamic folder. A list written by hand here knew nothing of a new React page, whose
+ * address Nextra puts before the one that `_meta` gives the section.
  */
-const pageMap = normalizePageMap([
-  { data: meta },
-  { name: 'index', route: '/', frontMatter: {} },
-  ...['countries', 'guides', 'quasar'].map((name) => ({
-    name,
-    route: `/${name}`,
-    children: [{ name: 'index', route: `/${name}`, frontMatter: {} }],
-  })),
-  { name: 'policies', route: '/policies', frontMatter: { title: 'TUWA Policies: Terms, Privacy and More' } },
-] as unknown as PageMapItem[]) as PageMapItem[];
+const hub = path.resolve(__dirname, '../..');
+const nextraFile = (file: string) =>
+  import(pathToFileURL(path.join(hub, 'node_modules/nextra/dist/server/page-map', file)).href);
+const { findMetaAndPageFilePaths } = await nextraFile('find-meta-and-page-file-paths.js');
+const { convertToPageMap } = await nextraFile('to-page-map.js');
+interface FoundItem {
+  name: string;
+  route: string;
+  children?: FoundItem[];
+  __pagePath?: string;
+  __metaPath?: string;
+}
+const found = convertToPageMap({
+  filePaths: await findMetaAndPageFilePaths({ dir: path.join(hub, 'src/app'), cwd: hub, contentDir: 'src/content' }),
+}).pageMap as FoundItem[];
+/** The items as the build fills them: a page with its front matter, `_meta` with its data. */
+const filled = async (items: FoundItem[]): Promise<PageMapItem[]> =>
+  Promise.all(
+    items.map(async ({ __pagePath, __metaPath, children, ...item }) => {
+      if (__metaPath) return { data: (await import(path.join(hub, __metaPath))).default };
+      return { ...item, ...(children ? { children: await filled(children) } : { frontMatter: { title: __pagePath } }) };
+    }),
+  ) as Promise<PageMapItem[]>;
+const pageMap = normalizePageMap(await filled(found)) as PageMapItem[];
 
 const render = (element: ReactNode, locale: 'en' | 'uk' | 'zh-CN', pathname: string) => {
   page.pathname = pathname;
@@ -78,8 +93,9 @@ describe.each(LANGUAGES)('the headers of the hub in %s', (locale, labels, prefix
   const own = linksOf(html, labels.nav.mainNavAria);
   render(createElement(NextraLocalizedShell, { logo: null, pageMap, children: null }), locale, `${prefix}/guides`);
   const nextra = normalizePages({ list: layout.props.pageMap as PageMapItem[], route: `${prefix}/guides` });
-  const linkOf = (item: { title?: ReactNode; href?: string; route?: string }) => ({
-    href: item.href || item.route,
+  // The address, as the navbar of Nextra picks it: that of a page of its page map before the one of `_meta`
+  const linkOf = (item: { title?: ReactNode; href?: string; route?: string; firstChildRoute?: string }) => ({
+    href: ('frontMatter' in item ? item.route : item.firstChildRoute) || item.href || item.route,
     title: item.title,
   });
 
@@ -107,8 +123,15 @@ describe.each(LANGUAGES)('the headers of the hub in %s', (locale, labels, prefix
   // The main page is behind the logo, as on every other page of the hub
   it('name each of them once in the menus of phones, and that of Nextra the policies after them, in few words', () => {
     expect(linksOf(html, labels.nav.mobileNavAria)).toEqual(own);
-    const menu = nextra.directories.filter((item) => item.type !== 'separator').map(linkOf);
-    expect(menu).toEqual([...own, { href: `${prefix}/policies`, title: labels.nextra.sidebar.policies }]);
+    const sections = nextra.directories.filter((item) => item.type !== 'separator');
+    expect(sections.map(linkOf)).toEqual([
+      ...own,
+      { href: `${prefix}/policies`, title: labels.nextra.sidebar.policies },
+    ]);
+    // A section with pages of its own is a folder there, and lists them by their titles: only the MDX sections are
+    expect(sections.filter(({ children }) => children?.length).map(({ route }) => route)).toEqual(
+      ['/guides', '/quasar', '/countries'].map((route) => `${prefix}${route}`),
+    );
   });
 });
 
