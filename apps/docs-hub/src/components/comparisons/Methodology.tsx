@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 
 import { formatLabel, useI18n } from '@/i18n';
 import { formatCheckDate, fullNameOf, MARKS, sourcesByProduct, verifiedAsOf } from '@/lib/comparisons';
+import { showSource } from '@/lib/comparisons/showSource';
 
 import { useComparison } from './ComparisonContext';
 import { capsClassName, frameClassName, noteClassName } from './comparisonStyles';
@@ -14,19 +15,6 @@ const ISSUE_URL = 'https://github.com/TuwaIO/docs/issues/new?title=Comparisons%3
 
 const lineClassName = 'border-[var(--tuwa-border-primary)]';
 const linkClassName = 'text-[var(--tuwa-text-accent)] underline decoration-1 underline-offset-[3px]';
-
-/**
- * Opens the group that holds the source an address names (`#source-12`), before the browser goes to it, and marks that
- * source: a group has up to eighteen of them, and `:target` stays empty after a click in some browsers.
- */
-function showSource(hash: string) {
-  const source = /^#source-\d+$/.test(hash) ? document.getElementById(hash.slice(1)) : null;
-  const group = source?.closest('details');
-  if (!source || !group) return;
-  group.open = true;
-  document.querySelector('[data-cited]')?.removeAttribute('data-cited');
-  source.setAttribute('data-cited', '');
-}
 
 /**
  * How the radar is computed, what the marks mean, who wrote the page and the sources its footnotes point to, in paper and
@@ -48,10 +36,10 @@ export function Methodology() {
   const heading = `m-0 text-[var(--tuwa-text-primary)] ${capsClassName}`;
 
   useEffect(() => {
-    showSource(window.location.hash);
+    showSource(window.location.hash, document);
     const onClick = (event: MouseEvent) => {
       const link = event.target instanceof Element ? event.target.closest('a[href^="#source-"]') : null;
-      if (link) showSource(link.getAttribute('href')!);
+      if (link) showSource(link.getAttribute('href')!, document);
     };
     // On the way down: whoever scrolls to the source finds it in an open group
     document.addEventListener('click', onClick, true);

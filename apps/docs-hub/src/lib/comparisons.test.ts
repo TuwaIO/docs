@@ -18,6 +18,7 @@ import {
 } from './comparisons';
 import { PACKAGES } from './comparisons/packages';
 import { PAYMENTS } from './comparisons/payments';
+import { showSource } from './comparisons/showSource';
 import { type ComparisonTexts, packagesTexts } from './comparisons/texts';
 
 // The data of the two comparisons: the marks and their sources, the scores the page computes from them, what a payment
@@ -231,6 +232,49 @@ describe('what a payment costs', () => {
     const digits = (sums: string[]) => sums.map((sum) => sum.replace(/\D/g, ''));
     expect(digits(costs.sums)).toEqual(['20', '100', '1000']);
     expect(digits(paymentsComparisonTexts.en.costs!.sums)).toEqual(['20', '100', '1000']);
+  });
+});
+
+describe('a footnote', () => {
+  /** A page with two groups of sources, closed as they are at first. */
+  const pageOf = () => {
+    const groups = [{ open: false }, { open: false }];
+    const sources = new Map(
+      [1, 2, 3].map((number) => {
+        const attributes = new Set<string>();
+        const source = {
+          attributes,
+          closest: (selector: string) => (selector === 'details' ? groups[number === 3 ? 1 : 0] : null),
+          setAttribute: (name: string) => attributes.add(name),
+          removeAttribute: (name: string) => attributes.delete(name),
+        };
+        return [`source-${number}`, source];
+      }),
+    );
+    const page = {
+      getElementById: (id: string) => sources.get(id) ?? null,
+      querySelector: () => [...sources.values()].find(({ attributes }) => attributes.has('data-cited')) ?? null,
+    } as unknown as Document;
+    const cited = () => [...sources].filter(([, { attributes }]) => attributes.has('data-cited')).map(([id]) => id);
+    return { page, groups, cited };
+  };
+
+  it('opens the closed group of its source, and marks that source alone', () => {
+    const { page, groups, cited } = pageOf();
+    showSource('#source-2', page);
+    expect(groups).toEqual([{ open: true }, { open: false }]);
+    expect(cited()).toEqual(['source-2']);
+    // The next one takes the mark; the group a reader has seen stays open
+    showSource('#source-3', page);
+    expect(groups).toEqual([{ open: true }, { open: true }]);
+    expect(cited()).toEqual(['source-3']);
+  });
+
+  it.each(['', '#criteria', '#source-', '#source-9', '#source-2x', '#sources'])('is no other anchor: "%s"', (hash) => {
+    const { page, groups, cited } = pageOf();
+    showSource(hash, page);
+    expect(groups).toEqual([{ open: false }, { open: false }]);
+    expect(cited()).toEqual([]);
   });
 });
 
