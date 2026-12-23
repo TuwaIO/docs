@@ -61,16 +61,30 @@ export function quietSkippedPageTransitions(target: Pick<Window, 'addEventListen
 }
 
 /**
- * Asks for the font of the text before the page is laid out. The stylesheets carry that font inside them, but a browser
+ * Opens the font of the text before the page is laid out. The stylesheets carry that font inside them, but a browser
  * opens a font only once it has laid out a text in it: the first frame stood in the font of the system, then the lines
  * were broken again in Geist, and what was under them moved. It runs inline in the page head, after the stylesheets,
  * which a script waits for. It is serialised with `toString()`, so it uses only its argument.
  *
- * @param fonts - `document.fonts`.
+ * @param faces - `document.fonts`: the faces the stylesheets declare, in their order.
  */
-export function openTextFonts(fonts: Pick<FontFaceSet, 'load'> | undefined): void {
-  // A letter of each file of the font: the Latin one, and the Cyrillic one
-  for (const letter of ['a', '\u044f']) fonts?.load("16px 'Geist'", letter).catch(() => {});
+export function openTextFonts(faces: Iterable<Pick<FontFace, 'family' | 'unicodeRange' | 'load'>> | undefined): void {
+  // A Latin letter and a Cyrillic one: each alphabet is a face of its own. A letter is drawn in the last face that has
+  // it, while `document.fonts.load` opens every one, files of Nova Core that no page reads included
+  for (const letter of [0x61, 0x44f]) {
+    let drawn: Pick<FontFace, 'load'> | undefined;
+    for (const face of faces ?? []) {
+      const has = face.unicodeRange.split(',').some((range) => {
+        const [first = 0, last = first] = range
+          .replace(/[^\da-f-]/gi, '')
+          .split('-')
+          .map((code) => parseInt(code, 16));
+        return first <= letter && letter <= last;
+      });
+      if (has && /^['"]?Geist['"]?$/.test(face.family)) drawn = face;
+    }
+    drawn?.load().catch(() => {});
+  }
 }
 
 /**
