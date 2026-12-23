@@ -1,13 +1,9 @@
 export default {
-  main: {
-    title: 'Main Screen',
-    href: '/',
-  },
   index: {
     display: 'hidden',
   },
-  // A link of the sidebar only: without `type: 'page'` it takes no place in the header
   payments: {
+    type: 'page',
     title: 'Payments',
     href: '/payments',
   },
@@ -37,5 +33,10 @@ export default {
     type: 'page',
     title: 'Playground',
     href: '/playground',
+  },
+  // In the menu of phones alone. Without a name of its own it had the title of the page for search engines there
+  policies: {
+    title: 'TUWA Policies',
+    href: '/policies',
   },
 };

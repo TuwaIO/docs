@@ -162,7 +162,7 @@ describe('the Nextra header of @tuwaio/docs-ui', () => {
     for (const image of images) expect(image).toContain('width:126px');
   });
 
-  // From 1024px the titles of the links took the room of the pages: at 1280px a reader saw four sections of the six
+  // From 1024px the titles of the links took the room of the pages: at 1280px a reader saw four sections of the hub
   it('does not let the logo link shrink, and shows the link titles from 1440px with the title as their name', () => {
     const html = renderToStaticMarkup(
       createElement(Navbar, {
@@ -170,7 +170,7 @@ describe('the Nextra header of @tuwaio/docs-ui', () => {
         children: createElement('button', { type: 'button' }, 'EN'),
       }),
     );
-    // Icons alone stand closer: in a window of 1280px the six sections then fit beside a scrollbar too
+    // Icons alone stand closer: in a window of 1280px all the sections then fit beside a scrollbar too
     expect(html).toMatch(/<a [^>]*title="Storybook"[^>]* class="[^"]*tuwadocs:px-1\.5 tuwadocs:min-\[90rem\]:px-3 /);
     expect(html).toContain('<nav class="tuwadocs:[&amp;&gt;:first-child]:shrink-0">');
     expect(html).toMatch(
@@ -256,7 +256,7 @@ describe('the header of the hub pages', () => {
   });
 
   it('switches between the inline links and the menu at one breakpoint, 1024px', () => {
-    // Between 768 and 1024px the five links and both switchers need the whole row in Ukrainian; at `md` they touched
+    // Between 768 and 1024px there is no room for the links and both switchers in Ukrainian; at `md` they touched
     const shown = [...source.matchAll(/hidden (\w+):flex/g)].map(([, breakpoint]) => breakpoint);
     const hidden = [...source.matchAll(/[`" ](\w+):hidden /g)].map(([, breakpoint]) => breakpoint);
     expect(shown).toEqual(['lg', 'lg', 'lg']);

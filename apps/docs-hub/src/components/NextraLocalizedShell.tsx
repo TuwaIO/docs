@@ -1,6 +1,6 @@
 'use client';
 
-import { docsLabels, getPolicyPageUrl, localizePageMap, prefixPageMapRoutes } from '@tuwaio/docs-ui';
+import { baseNavLinks, docsLabels, getPolicyPageUrl, localizePageMap, prefixPageMapRoutes } from '@tuwaio/docs-ui';
 import { localeOfPath, localizedPath } from '@tuwaio/docs-ui/locale';
 import { NextraDocsLayout } from '@tuwaio/docs-ui/nextra';
 import { useLocaleRouting } from '@tuwaio/docs-ui/routing';
@@ -474,6 +474,12 @@ export function NextraPageWrapper({
 }
 
 /**
+ * The links at the right of the header, without the page of Payments on tuwa.io: the hub has a section of that name, the
+ * first one of the row.
+ */
+const NAVBAR_LINKS = baseNavLinks.filter(({ title }) => title !== 'Payments');
+
+/**
  * Client wrapper around the Nextra `Layout`: `NextraDocsLayout` of `@tuwaio/docs-ui` (the layout of every TUWA
  * documentation site) in the language of the reader, with the sidebar `pageMap` translated by route
  * (`localizePageMap` with `nextra.sidebar` of the hub dictionaries).
@@ -503,6 +509,7 @@ export function NextraLocalizedShell({
     <NextraDocsLayout
       logo={logo}
       logoLink={urlLocale ? localizedPath('/', urlLocale) : undefined}
+      links={NAVBAR_LINKS}
       pageMap={localizedPageMap}
       docsRepositoryBase="https://github.com/TuwaIO/docs/tree/main/apps/docs-hub"
       locale={locale}

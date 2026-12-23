@@ -196,6 +196,12 @@ describe('the file tabs', () => {
       before: false,
       after: true,
     });
+    // The tracking after the last letter of a label is empty. In a window of 1280px beside a scrollbar of 17px the
+    // sections of the hub are 2px wider than their row: an arrow would hide half of the last one for nothing
+    expect(scrollEdges({ scrollLeft: 0, clientWidth: 593, scrollWidth: 595 })).toEqual({ before: false, after: false });
+    expect(scrollEdges({ scrollLeft: 2, clientWidth: 593, scrollWidth: 595 })).toEqual({ before: false, after: false });
+    expect(scrollEdges({ scrollLeft: 0, clientWidth: 592, scrollWidth: 595 })).toEqual({ before: false, after: true });
+    expect(scrollEdges({ scrollLeft: 3, clientWidth: 592, scrollWidth: 595 })).toEqual({ before: true, after: false });
   });
 
   it('move the row by most of what is in sight, never less than a tab', () => {

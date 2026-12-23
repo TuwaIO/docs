@@ -31,8 +31,8 @@ const menuLabelClassName =
  * of 1px: the logo (in a cell of 320px from 1280px), then from `lg` (1024px) the links in mono caps, the language and
  * the theme (the language first, as on every TUWA site). Below `lg` a square menu button opens a panel of the same
  * glass under the header with the links in mono caps on lines of 1px and, under them, the language and the theme, each
- * on a row with its name: on a phone the header keeps the logo at the size of tuwa.io and the button (at 768px the five
- * links and both switchers need the whole row in Ukrainian). The panel closes on a link, the scrim, Escape or a wider
+ * on a row with its name: on a phone the header keeps the logo at the size of tuwa.io and the button (at 768px the seven
+ * links and both switchers do not fit in Ukrainian). The panel closes on a link, the scrim, Escape or a wider
  * window, and locks the page scroll while open.
  *
  * @param props.logo - The logo link, rendered on the server by the layout.
@@ -48,7 +48,9 @@ export function Header({ logo }: { logo: ReactNode }) {
   const isSystemTheme = theme === 'system';
   const themeLabel = themeSwitchLabel(currentTheme, isSystemTheme, docsLabels[locale].themeState);
 
+  // The sections of the header over the MDX pages (`content/_meta.tsx`), in their order
   const navLinks = [
+    { href: '/payments', label: t.nav.payments },
     { href: '/guides', label: t.nav.guides },
     { href: '/quasar', label: t.nav.quasar },
     { href: '/countries', label: t.nav.countries },
@@ -89,13 +91,13 @@ export function Header({ logo }: { logo: ReactNode }) {
           {logo}
         </div>
 
-        <nav aria-label={t.nav.mainNavAria} className="hidden lg:flex items-stretch pl-[6px]">
+        <nav aria-label={t.nav.mainNavAria} className="hidden lg:flex items-stretch pl-0 xl:pl-[6px]">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={isCurrent(pathname, link.href) ? 'page' : undefined}
-              className="flex items-center px-[18px] font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--tuwa-text-secondary)] transition-colors hover:text-[var(--tuwa-text-primary)] aria-[current=page]:text-[var(--tuwa-text-primary)]"
+              className="flex items-center px-[10px] xl:px-[14px] min-[90rem]:px-[18px] font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--tuwa-text-secondary)] transition-colors hover:text-[var(--tuwa-text-primary)] aria-[current=page]:text-[var(--tuwa-text-primary)]"
             >
               {link.label}
             </Link>

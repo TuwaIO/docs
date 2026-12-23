@@ -1,12 +1,11 @@
 'use client';
 
-import { ARROW_RIGHT, PixelArt } from '@tuwaio/docs-ui';
+import { ARROW_RIGHT, drawTexts, PixelArt } from '@tuwaio/docs-ui';
 import { ExternalLinkIcon } from '@tuwaio/nova-core';
 import { useLayoutEffect, useSyncExternalStore } from 'react';
 
 import Link from '@/components/LocaleNextLink';
 import { useI18n } from '@/i18n';
-import { drawTexts } from '@/lib/addressLanguage';
 import { productsInOrder } from '@/lib/ecosystem';
 
 import {
@@ -95,7 +94,7 @@ export function NotFoundContent() {
   const path = useSyncExternalStore(noSubscription, readPath, noPath);
   const shownPath = path.length > PATH_LENGTH ? `${path.slice(0, PATH_LENGTH)}…` : path;
 
-  // The page is in the language of its address now: its texts, held until then, are drawn with this very change
+  // The page is in the language of its reader now: its texts, held until then, are drawn with this very change
   useLayoutEffect(() => {
     if (resolved) drawTexts();
   }, [resolved]);

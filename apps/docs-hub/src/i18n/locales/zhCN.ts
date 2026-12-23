@@ -9,7 +9,7 @@ import countryTitles from '../zh-CN/countries/_meta';
  */
 export const zhCN: DocsHubLabels = {
   nav: {
-    mainScreen: '主屏幕',
+    payments: docsLabels['zh-CN'].siteNav.payments,
     guides: '指南',
     quasar: 'Quasar',
     countries: '国家和地区',
@@ -1301,7 +1301,7 @@ export const zhCN: DocsHubLabels = {
   nextra: {
     ...docsLabels['zh-CN'].nextra,
     sidebar: {
-      main: '主屏幕',
+      payments: docsLabels['zh-CN'].siteNav.payments,
       guides: '指南',
       quasar: 'Quasar',
       countries: '国家和地区',
