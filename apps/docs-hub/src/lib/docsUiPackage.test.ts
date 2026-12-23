@@ -138,11 +138,11 @@ describe('the stylesheets of @tuwaio/docs-ui', () => {
   });
 
   // An app that loads Nova Core itself would otherwise carry it twice, with a frozen copy over its own version. Of its
-  // fonts only that of the text is here, whole (fonts.test.ts): a file of it would come after the first paint
+  // fonts only that of the text is here, whole, beside the faces that hold the place of Geist Mono (fonts.test.ts)
   it('has a stylesheet without Nova Core for an app that loads it itself', () => {
     const css = readFileSync(join(dist, 'site.css'), 'utf8');
     const families = [...css.matchAll(/@font-face\s*\{\s*font-family: '([^']+)'/g)].map((match) => match[1]);
-    expect(families.sort()).toEqual(['Geist', 'Geist', 'Geist Mono Fallback', 'Geist Mono Fallback']);
+    expect(new Set(families)).toEqual(new Set(['Geist', 'Geist Mono Fallback']));
     expect(css).not.toContain('novacore\\:');
     expect(css).toContain('--nextra-primary-hue');
   });
