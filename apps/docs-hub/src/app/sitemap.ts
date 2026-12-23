@@ -5,7 +5,7 @@ import { getHubPages } from '@/lib/hubPages';
 import { SITE_URL } from '@/lib/site';
 
 /**
- * `/sitemap.xml`: the main page, `/payments`, `/comparisons`, `/configurator`, `/playground`, `/policies` and every MDX page of the hub, built at
+ * `/sitemap.xml`: the main page, `/payments`, the two comparisons, `/configurator`, `/playground`, `/policies` and every MDX page of the hub, built at
  * build time.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     '/',
     '/payments',
+    '/comparisons/payments',
     '/comparisons',
     '/configurator',
     '/playground',

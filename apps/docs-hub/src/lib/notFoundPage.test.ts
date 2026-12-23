@@ -72,7 +72,7 @@ describe('the 404 page', () => {
   it('leads to the sections of the hub in the language of the reader, Payments first', () => {
     const sections = [
       ...['/payments', '/guides', '/quasar', '/countries'],
-      ...['/configurator', '/playground', '/comparisons', '/policies'],
+      ...['/configurator', '/playground', '/comparisons/payments', '/policies'],
     ];
     expect(cells(markup).map(({ href }) => href)).toEqual(sections);
     expect(cells(render('uk')).map(({ href }) => href)).toEqual(sections.map((href) => `/uk${href}`));
@@ -88,8 +88,8 @@ describe('the 404 page', () => {
 
   // Whoever came to a page that is not there looks for a section by its name in the header
   it('leads to every section of the header', () => {
-    const links = [...read('components/Header.tsx').matchAll(/\{ href: '(\/[a-z]+)', label: t\.nav\./g)];
-    expect(links.length).toBeGreaterThan(4);
+    const links = [...read('components/Header.tsx').matchAll(/\{ href: '(\/[a-z/]+)', label: t\.nav\./g)];
+    expect(links).toHaveLength(7);
     const shown = cells(markup).map(({ href }) => href);
     for (const [, href] of links) expect(shown).toContain(href);
   });

@@ -1,7 +1,7 @@
 import type { DocsLabels, PolicySlug } from '@tuwaio/docs-ui';
 import type { TuwaLocale } from '@tuwaio/docs-ui/locale';
 
-import type { AxisId, SegmentId } from '../lib/comparisons';
+import type { PackagesAxisId, PackagesSegmentId } from '../lib/comparisons/packages';
 import type { StyleKit } from '../lib/playground/customization';
 import type { ThemeId } from '../lib/playground/themes';
 import type { PluralLabel } from '../lib/plural';
@@ -14,7 +14,7 @@ export type SimulatedOutcomeKey = 'succeed' | 'fail' | 'replace' | 'cancel' | 'r
 export type Locale = TuwaLocale;
 
 /**
- * Localized strings for a single product in `/comparisons`.
+ * Localized strings for a single product of a comparison.
  */
 export interface ComparisonProductTranslation {
   summary: string;
@@ -270,6 +270,8 @@ export interface DocsHubLabels {
     yes: string;
     partial: string;
     no: string;
+    /** The fourth mark of the comparisons: not mentioned on the pages of the product */
+    undocumented: string;
   };
   home: {
     hero: {
@@ -395,56 +397,27 @@ export interface DocsHubLabels {
   comparisons: {
     /** The short names of the sections of the page, for their bars (`01 / Radar`); `next` names its end, for the flight plan */
     sections: { radar: string; criteria: string; alternatives: string; bundle: string; method: string; next: string };
-    badge: string;
     titlePrefix: string;
     titleHighlight: string;
     description: string;
-    verifiedPrefix: string;
-    methodologyLink: string;
-    radar: {
-      sectionTitle: string;
-      sectionDescription: string;
-      compareLabel: string;
-      chartLabel: string;
-      axisColumn: string;
-      favorsHostedNote: string;
-    };
+    /** The way from one comparison to the other, at the top of both pages */
+    switch: { aria: string; payments: string; packages: string };
+    radar: { sectionTitle: string; chartLabel: string };
+    /** The table of the criteria. Its lead and its caption (`{products}`, `{criteria}`) are those of both pages */
     matrix: {
       sectionTitle: string;
-      sectionDescription: string;
-      allAxes: string;
+      lead: string;
+      caption: string;
       criterionColumn: string;
       licenseRow: string;
       pricingRow: string;
-      sourceLabel: string;
     };
-    chooseInstead: {
-      sectionTitle: string;
-      sectionDescription: string;
-      vsTuwa: string;
-      pickWhen: string;
-      howTuwaDiffers: string;
-    };
-    methodology: {
-      sectionTitle: string;
-      howScoresWorkTitle: string;
-      howScoresWorkP1: string;
-      howScoresWorkP2: string;
-      whyOnboardingTitle: string;
-      whyOnboardingP1: string;
-      whyOnboardingP2: string;
-      reportErrorTitle: string;
-      reportErrorP1: string;
-      openIssue: string;
-      transparencyTitle: string;
-      transparencyText: string;
-    };
-    cta: {
-      configureStack: string;
-      readOverview: string;
-    };
-    segments: Record<SegmentId, { label: string }>;
-    axes: Record<AxisId, { label: string; question: string }>;
+    chooseInstead: { sectionTitle: string; pickWhen: string; howTuwaDiffers: string };
+    methodology: { sectionTitle: string };
+    /** Who wrote the comparison and how to correct it, the same on both pages; `{date}` is the day of the check */
+    disclaimer: { title: string; part1: string; issueLink: string; part2: string; email: string; part3: string };
+    segments: Record<PackagesSegmentId, { label: string }>;
+    axes: Record<PackagesAxisId, { label: string; question: string }>;
     criteria: Record<string, { label: string; description: string }>;
     products: Record<string, ComparisonProductTranslation>;
   };
@@ -641,6 +614,8 @@ export interface DocsHubLabels {
     kicker: string;
     title: string;
     lead: string;
+    /** What Quasar does not do: the comparison names it as the source of three marks of TUWA */
+    limits: string;
     /** The reference of the checkout and the SDK: a button under the title and the first row of "Read next" */
     reference: string;
     /** The reference of the API of Quasar: the second button and the second row */
@@ -657,6 +632,7 @@ export interface DocsHubLabels {
     /** The rows of "Read next" after the two references */
     quota: string;
     countries: string;
+    comparison: string;
   };
   policies: {
     badge: string;
@@ -719,10 +695,9 @@ export interface DocsHubLabels {
     };
     comparisonsExtra: {
       verifiedBadge: string;
-      productsCount: string;
-      criteriaCount: string;
+      productsCount: PluralLabel;
+      criteriaCount: PluralLabel;
       radarIntro: string;
-      criteriaIntro: string;
       chooseInsteadIntro: string;
       methodologyIntro: string;
       bundleTitle: string;
@@ -751,13 +726,14 @@ export interface DocsHubLabels {
       markPartialBody: string;
       markNoLead: string;
       markNoBody: string;
+      markUndocumentedLead: string;
+      markUndocumentedBody: string;
       whatWeCompareHeading: string;
       whatWeCompareBody: string;
-      transparencyPart1: string;
-      transparencyFileLink: string;
-      transparencyPart2: string;
-      transparencyIssueLink: string;
-      transparencyPart3: string;
+      /** The line on the file with the data, around its link */
+      dataPart1: string;
+      dataLink: string;
+      dataPart2: string;
       sourcesHeading: string;
     };
     configuratorExtra: {

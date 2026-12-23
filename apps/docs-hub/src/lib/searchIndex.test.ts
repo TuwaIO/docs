@@ -3,18 +3,24 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 
-import { createElement, type ReactElement } from 'react';
+import { createElement, type ReactElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildSearchIndex, findPrerenderedPages } from '../../../../packages/docs-ui/src/searchIndex';
-import { ComparisonsContent } from '../components/comparisons/ComparisonsContent';
+import { PackagesComparison } from '../components/comparisons/PackagesComparison';
+import { PaymentsComparison } from '../components/comparisons/PaymentsComparison';
 import { ConfiguratorHeader, StackConfigurator } from '../components/configurator/StackConfigurator';
 import { NotFoundContent } from '../components/NotFoundContent';
 import { PaymentsContent } from '../components/PaymentsContent';
 import { PlaygroundHeader } from '../components/playground/PlaygroundLoader';
 import { PoliciesContent } from '../components/PoliciesContent';
 import { en, I18nProvider, uk, zhCN } from '../i18n';
+import { paymentsComparisonTexts } from '../i18n/paymentsComparison';
+
+vi.mock('nextra/components', () => ({
+  Callout: ({ children }: { children: ReactNode }) => createElement('aside', null, children),
+}));
 
 // Next 16.4 builds on Vercel with its adapter, which keeps prerendered pages in `.next/server/route-cache/<kind>/
 // <hash of the route>/$/<path>.html` instead of `.next/server/app/<path>.html`; `pagefind --site .next/server/app` found
@@ -58,7 +64,8 @@ describe('the pages of the hub made in React', () => {
     const made: Record<string, string> = {
       payments: draw(createElement(PaymentsContent)),
       policies: draw(createElement(PoliciesContent, { dates: [] })),
-      comparisons: draw(createElement(ComparisonsContent)),
+      comparisons: draw(createElement(PackagesComparison)),
+      'comparisons/payments': draw(createElement(PaymentsComparison, { texts: paymentsComparisonTexts[locale] })),
       configurator: draw(createElement(ConfiguratorHeader)) + draw(createElement(StackConfigurator)),
       playground: draw(createElement(PlaygroundHeader)),
       '_not-found': draw(createElement(NotFoundContent)),
@@ -78,6 +85,7 @@ describe('the pages of the hub made in React', () => {
       const pages = await indexOf(locale);
       expect(pages.map(({ url, meta }) => [url, meta.title])).toEqual([
         ['/comparisons.html', `${texts.comparisons.titlePrefix} ${texts.comparisons.titleHighlight}`],
+        ['/comparisons/payments.html', paymentsComparisonTexts[locale].title],
         ['/configurator.html', texts.configurator.titleHighlight],
         ['/guides.html', 'Guides'],
         ['/payments.html', texts.payments.title],
@@ -96,6 +104,9 @@ describe('the pages of the hub made in React', () => {
     expect(textOf('/policies.html')).toContain('Privacy Policy');
     expect(textOf('/comparisons.html')).toContain('RainbowKit');
     expect(textOf('/comparisons.html')).toContain(en.ui.comparisonsExtra.bundleTitle);
+    // Every product of the table, though a phone shows one of them at a time
+    for (const name of ['BTCPay Server', 'NOWPayments', 'Stripe stablecoin payments', 'Quasar Community Edition'])
+      expect(textOf('/comparisons/payments.html')).toContain(name);
     for (const { url, content } of pages)
       expect(content, url).not.toMatch(/\b(?:orbit|satellite|pulsar|nova|siwx)-(?:core|evm|solana|react)\b/);
     expect(textOf('/configurator.html')).not.toContain('pnpm');

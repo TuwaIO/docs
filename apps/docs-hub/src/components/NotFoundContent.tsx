@@ -32,7 +32,7 @@ const destinationHrefs = [
   '/countries',
   '/configurator',
   '/playground',
-  '/comparisons',
+  '/comparisons/payments',
   '/policies',
 ] as const;
 

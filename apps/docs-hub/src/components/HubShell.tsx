@@ -12,7 +12,15 @@ import { Footer } from './Footer';
 import { Header } from './Header';
 
 /** The pages whose column has the frame of the main page: under them the footer takes the sides of that frame. */
-const FRAMED_PAGES = ['/', '/payments', '/comparisons', '/configurator', '/policies', '/playground'];
+const FRAMED_PAGES = [
+  '/',
+  '/payments',
+  '/comparisons',
+  '/comparisons/payments',
+  '/configurator',
+  '/policies',
+  '/playground',
+];
 
 /**
  * The frame of the React pages of the Docs Hub (the main page, Payments, comparisons, configurator, playground, policies

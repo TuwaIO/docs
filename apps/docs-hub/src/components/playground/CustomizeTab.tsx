@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@tuwaio/nova-core/utils';
+import { ChevronDownIcon } from '@tuwaio/sdk/nova-icons/24/outline';
 import type { ReactNode } from 'react';
 
 import { useI18n } from '@/i18n';
@@ -207,20 +208,27 @@ export function CustomizeTab() {
           <span>
             {cust.toastPositionLabel} <code className="font-mono text-[11px]">position</code>
           </span>
-          <select
-            value={customization.toastPosition}
-            onChange={(event) => {
-              const position = TOAST_POSITIONS.find((value) => value === event.target.value);
-              if (position) changeCustomization({ toastPosition: position });
-            }}
-            className="cursor-pointer border border-[var(--tuwa-border-strong)] bg-[var(--tuwa-docs-raised)] px-3 py-2 text-sm text-[var(--tuwa-text-primary)]"
-          >
-            {TOAST_POSITIONS.map((position) => (
-              <option key={position} value={position}>
-                {position}
-              </option>
-            ))}
-          </select>
+          {/* A chevron in place of the native arrow: WebKit rounds the corners of a native list, whatever its styles say */}
+          <span className="relative">
+            <select
+              value={customization.toastPosition}
+              onChange={(event) => {
+                const position = TOAST_POSITIONS.find((value) => value === event.target.value);
+                if (position) changeCustomization({ toastPosition: position });
+              }}
+              className="w-full cursor-pointer appearance-none border border-[var(--tuwa-border-strong)] bg-[var(--tuwa-docs-raised)] py-2 pr-9 pl-3 text-sm text-[var(--tuwa-text-primary)]"
+            >
+              {TOAST_POSITIONS.map((position) => (
+                <option key={position} value={position}>
+                  {position}
+                </option>
+              ))}
+            </select>
+            <ChevronDownIcon
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[var(--tuwa-text-secondary)]"
+            />
+          </span>
         </label>
       </Layer>
 

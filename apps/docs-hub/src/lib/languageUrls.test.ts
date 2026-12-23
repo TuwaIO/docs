@@ -93,6 +93,7 @@ describe('language in the URL', () => {
       '/countries',
       '/countries/ukraine',
       '/comparisons',
+      '/comparisons/payments',
       '/playground',
     ]) {
       expect(hasLanguageUrl(route)).toBe(true);
@@ -149,6 +150,20 @@ describe('language in the URL', () => {
       description: expect.stringContaining('RainbowKit'),
     });
     expect(localizedJsonLd(data, '/comparisons')).toBe(data);
+    // A page with a headline has it in the language too
+    expect(localizedJsonLd({ ...data, headline: 'A' }, '/comparisons', 'uk').headline).toContain('порівняно');
+  });
+
+  // Breadcrumbs that led from a Ukrainian page to an English one above it named two languages in one path
+  it('names the pages above a page in its language as well', () => {
+    const crumbs = ['', '/comparisons', '/comparisons/payments', '/comparisons-of-others'];
+    const data = { itemListElement: crumbs.map((route) => ({ item: `https://docs.tuwa.io${route}` })) };
+    expect(localizedJsonLd(data, '/comparisons/payments', 'uk').itemListElement.map(({ item }) => item)).toEqual([
+      'https://docs.tuwa.io',
+      'https://docs.tuwa.io/uk/comparisons',
+      'https://docs.tuwa.io/uk/comparisons/payments',
+      'https://docs.tuwa.io/comparisons-of-others',
+    ]);
   });
 
   // Nextra finds the active page and its sidebar by comparing these routes with the URL

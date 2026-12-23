@@ -22,7 +22,7 @@ export default {
   comparisons: {
     type: 'page',
     title: 'Comparisons',
-    href: '/comparisons',
+    href: '/comparisons/payments',
   },
   configurator: {
     type: 'page',

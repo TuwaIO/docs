@@ -23,6 +23,7 @@ import {
   loadNextraSlugger,
 } from '../../../../packages/docs-ui/src/translationCheck';
 import { en, uk, zhCN } from '../i18n';
+import { paymentsComparisonTexts } from '../i18n/paymentsComparison';
 import countryTitles from '../i18n/uk/countries/_meta';
 
 // The project documentation sites (Orbit, SIWX, Satellite Connect, Pulsar, SDK) are in English, Ukrainian and
@@ -159,7 +160,10 @@ describe('the interface texts of the documentation sites', () => {
       .filter((file) => file.endsWith('.tsx'))
       .map((file) => join(hub, 'components/localized', file));
     expect(localized.length).toBeGreaterThan(10);
-    for (const file of [join(hub, 'i18n/locales/uk.ts'), join(hub, 'i18n/locales/zhCN.ts'), ...localized]) {
+    const texts = ['locales', 'paymentsComparison'].flatMap((folder) =>
+      ['uk.ts', 'zhCN.ts'].map((file) => join(hub, 'i18n', folder, file)),
+    );
+    for (const file of [...texts, ...localized]) {
       const source = readFileSync(file, 'utf8');
       expect(source, file).not.toMatch(/руші/i);
       expect(source, file).not.toContain('基语');
@@ -195,7 +199,7 @@ describe('the interface texts of the documentation sites', () => {
       typeof value === 'string'
         ? [[key, value]]
         : Object.entries(value ?? {}).flatMap(([name, inner]) => textsOf(inner, name));
-    const texts = [...textsOf(uk), ...textsOf(docsLabels.uk)];
+    const texts = [...textsOf(uk), ...textsOf(docsLabels.uk), ...textsOf(paymentsComparisonTexts.uk)];
     // A title in two parts is read as one; the configurator shows the second part alone
     const inTwoParts = [uk.home.hero, uk.home.timeline, uk.comparisons, uk.playground].map(
       ({ titlePrefix, titleHighlight }) => `${titlePrefix} ${titleHighlight}`,

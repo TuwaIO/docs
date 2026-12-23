@@ -1740,6 +1740,12 @@ html {
   }
 }
 
+/* A part that takes the focus only for the keyboard to go on from it. The frame above tells where the page has landed;
+   the outline of the browser stayed around the part until a click elsewhere */
+[data-anchor-target]:focus-visible {
+  outline: none;
+}
+
 /* The handoff of a page (`PixelHandoff`): while the pixels of the icons fly from one part of the page to another, both
    sets of icons hide; before it the icons the pixels land on wait without their pixels. The attribute stands on a pixel
    picture or on a part around one. Without the script, or for reduced motion, nothing sets `data-handoff` and every

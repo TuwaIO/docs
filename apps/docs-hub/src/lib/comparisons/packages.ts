@@ -1,65 +1,15 @@
-// The data of `/comparisons`: the radar axes, their criteria and a fact with a source for every product and criterion.
-// Scores are computed from the facts, never typed by hand. Recheck every fact each quarter: competitors change their
-// pricing and features often. Update `checkedAt` of a fact when you recheck it; the page shows the oldest date.
+// The data of `/comparisons`: how TUWA compares with the tools an app would otherwise combine for wallets, sign-in and
+// transactions. The axes of the radar, their criteria and a fact with a source for every product and criterion. Recheck
+// every fact each quarter: products change their pricing and features often. Update `checkedAt` of a fact when you recheck
+// it; the page shows the oldest date.
 
-/** Axis of the radar */
-export type AxisId = 'custody' | 'openness' | 'cost' | 'lifecycle' | 'onboarding' | 'chains';
+import type { Axis, Comparison, Criterion, Fact, Mark, Product, Segment } from './types';
 
-/** How a product meets a criterion: `partial` covers only some of its wallets, transactions or plans */
-export type Mark = 'yes' | 'partial' | 'no';
+/** The axes, the segments: the dictionaries name each of them. */
+export type PackagesAxisId = 'custody' | 'openness' | 'cost' | 'lifecycle' | 'onboarding' | 'chains';
+export type PackagesSegmentId = 'connectors' | 'embedded' | 'platforms' | 'indexing';
 
-/** Market segment of a competitor, with the part of TUWA that does the same job */
-export type SegmentId = 'connectors' | 'embedded' | 'platforms' | 'indexing';
-
-export interface Axis {
-  id: AxisId;
-  label: string;
-  /** What the axis measures */
-  question: string;
-  /** `true` for the axes where the hosted platforms are stronger than TUWA by design */
-  favorsHosted?: boolean;
-}
-
-export interface Criterion {
-  id: string;
-  axis: AxisId;
-  label: string;
-  description: string;
-}
-
-export interface Fact {
-  mark: Mark;
-  note: string;
-  sourceUrl: string;
-  /** ISO date of the last check against the source */
-  checkedAt: string;
-}
-
-export interface Segment {
-  id: SegmentId;
-  label: string;
-  /** The TUWA projects that do the job of this segment */
-  counterpart: string;
-}
-
-export interface Product {
-  id: string;
-  name: string;
-  /** `null` for TUWA */
-  segment: SegmentId | null;
-  url: string;
-  /** One line: what the product is */
-  summary: string;
-  license: string;
-  pricing: { text: string; sourceUrl: string; checkedAt: string };
-  /** When to pick this product instead of TUWA (empty for TUWA) */
-  chooseWhen: string;
-  /** How TUWA differs in the same job (empty for TUWA) */
-  tuwaDifference: string;
-  facts: Record<string, Fact>;
-}
-
-const CHECKED = '2026-10-01';
+const CHECKED = '2026-12-23';
 
 const fact = (mark: Mark, note: string, sourceUrl: string, checkedAt = CHECKED): Fact => ({
   mark,
@@ -68,7 +18,7 @@ const fact = (mark: Mark, note: string, sourceUrl: string, checkedAt = CHECKED):
   checkedAt,
 });
 
-export const AXES: Axis[] = [
+const AXES: (Axis & { id: PackagesAxisId })[] = [
   { id: 'custody', label: 'Self-Custody', question: 'Do keys and user records stay with users and with you?' },
   { id: 'openness', label: 'Openness', question: 'Can you read, fork and run every part without the vendor?' },
   { id: 'cost', label: 'Cost at Scale', question: 'Does the bill stay flat as your user base grows?' },
@@ -81,12 +31,11 @@ export const AXES: Axis[] = [
     id: 'onboarding',
     label: 'Onboarding',
     question: 'Can users without a wallet sign in and transact?',
-    favorsHosted: true,
   },
-  { id: 'chains', label: 'Chain Coverage', question: 'How many chain families does it reach?', favorsHosted: true },
+  { id: 'chains', label: 'Chain Coverage', question: 'How many chain families does it reach?' },
 ];
 
-export const CRITERIA: Criterion[] = [
+const CRITERIA: Criterion[] = [
   {
     id: 'own-wallets',
     axis: 'custody',
@@ -187,7 +136,7 @@ export const CRITERIA: Criterion[] = [
   },
 ];
 
-export const SEGMENTS: Segment[] = [
+const SEGMENTS: (Segment & { id: PackagesSegmentId })[] = [
   { id: 'connectors', label: 'Wallet Connection UI', counterpart: 'Satellite Connect + Nova Connect' },
   { id: 'embedded', label: 'Embedded Wallets & Auth', counterpart: 'SIWX + Satellite Connect' },
   { id: 'platforms', label: 'Wallet & Transaction Platforms', counterpart: 'Pulsar + Quasar' },
@@ -206,7 +155,7 @@ const TUWA_SOURCES = {
   roadmap: 'https://tuwa.io/',
 };
 
-export const TUWA: Product = {
+const TUWA: Product = {
   id: 'tuwa',
   name: 'TUWA',
   segment: null,
@@ -278,7 +227,7 @@ export const TUWA: Product = {
     ),
     evm: fact('yes', 'Built on wagmi and viem.', TUWA_SOURCES.hub),
     solana: fact('yes', 'Built on @solana/kit and Wallet Standard.', TUWA_SOURCES.hub),
-    'other-chains': fact('no', 'Starknet, Tron, Bitcoin and TON are on the roadmap (Phase 8).', TUWA_SOURCES.roadmap),
+    'other-chains': fact('no', 'Starknet, Tron, Bitcoin and TON are on the roadmap (Phase 9).', TUWA_SOURCES.roadmap),
   },
 };
 
@@ -297,6 +246,7 @@ const CONNECTKIT = {
 const APPKIT = {
   overview: 'https://docs.reown.com/appkit/overview',
   socials: 'https://docs.reown.com/appkit/authentication/socials',
+  networks: 'https://docs.reown.com/appkit/networks/ton',
   license: 'https://github.com/reown-com/appkit/blob/main/LICENSE.md',
   pricing: 'https://reown.com/pricing',
 };
@@ -308,28 +258,46 @@ const PRIVY = {
   wallets: 'https://docs.privy.io/wallets/overview',
   chains: 'https://docs.privy.io/wallets/overview/chains',
   webhooks: 'https://docs.privy.io/api-reference/webhooks/transaction/confirmed',
+  replaced: 'https://docs.privy.io/api-reference/webhooks/transaction/replaced',
   gas: 'https://docs.privy.io/wallets/gas-and-asset-management/gas/setup',
   npm: 'https://www.npmjs.com/package/@privy-io/react-auth',
 };
 
 const DYNAMIC = {
-  pricing: 'https://www.dynamic.xyz/pricing',
-  quickstart: 'https://www.dynamic.xyz/docs/react-sdk/quickstart',
+  pricing: 'https://www.fireblocks.com/dynamic-pricing',
+  quickstart: 'https://www.dynamic.xyz/docs/react/reference/quickstart',
   provider: 'https://www.dynamic.xyz/docs/react/reference/providers/dynamiccontextprovider',
   shares: 'https://www.dynamic.xyz/docs/embedded-wallets/mpc/how-shares-work',
   chains: 'https://www.dynamic.xyz/docs/embedded-wallets/chains/overview',
-  events: 'https://www.dynamic.xyz/docs/embedded-wallets/on-chain-events',
+  events: 'https://www.dynamic.xyz/docs/embedded-wallets/transaction-events',
   gas: 'https://www.dynamic.xyz/docs/embedded-wallets/gas-sponsorship',
   npm: 'https://www.npmjs.com/package/@dynamic-labs/sdk-react-core',
 };
 
+const OPENFORT = {
+  configuration: 'https://www.openfort.io/docs/products/embedded-wallet/react/ui/configuration',
+  onDevice: 'https://www.openfort.io/docs/products/embedded-wallet/security/on-device',
+  userManagement: 'https://www.openfort.io/docs/configuration/user-management',
+  license: 'https://github.com/openfort-xyz/openfort-react/blob/main/LICENSE',
+  pricing: 'https://www.openfort.io/pricing',
+  react: 'https://www.openfort.io/docs/products/embedded-wallet/react',
+  whyOpenfort: 'https://www.openfort.io/docs/overview/why-openfort',
+  webhooks: 'https://www.openfort.io/docs/configuration/webhooks',
+  actions: 'https://www.openfort.io/docs/products/embedded-wallet/react/wallet/actions',
+  authentication: 'https://www.openfort.io/docs/products/embedded-wallet/authentication',
+  embeddedWallet: 'https://www.openfort.io/docs/products/embedded-wallet',
+  funding: 'https://www.openfort.io/docs/configuration/funding',
+  chains: 'https://www.openfort.io/docs/configuration/chains',
+};
+
 const THIRDWEB = {
   pricing: 'https://thirdweb.com/pricing',
-  security: 'https://portal.thirdweb.com/connect/in-app-wallet/security',
+  security: 'https://portal.thirdweb.com/wallets/security',
   sdk: 'https://portal.thirdweb.com/typescript/v5/getting-started',
   github: 'https://github.com/thirdweb-dev/js',
   engine: 'https://github.com/thirdweb-dev/engine',
-  transactions: 'https://portal.thirdweb.com/engine',
+  transactions: 'https://portal.thirdweb.com/engine/v3',
+  webhooks: 'https://portal.thirdweb.com/engine/v2/features/webhooks',
   solana: 'https://portal.thirdweb.com/wallets/solana',
 };
 
@@ -338,7 +306,7 @@ const ALCHEMY = {
   wallets: 'https://www.alchemy.com/docs/wallets',
   deprecated: 'https://www.alchemy.com/docs/wallets/account-kit-deprecated',
   callsStatus:
-    'https://www.alchemy.com/docs/wallets/api-reference/smart-wallets/wallet-api-endpoints/wallet-api-endpoints/wallet-get-calls-status',
+    'https://www.alchemy.com/docs/wallets/api-reference/smart-wallets/wallet-api-endpoints/wallet-get-calls-status',
   webhooks: 'https://www.alchemy.com/docs/reference/notify-api-quickstart',
   chains: 'https://www.alchemy.com/docs/reference/node-supported-chains',
   github: 'https://github.com/alchemyplatform/aa-sdk',
@@ -351,7 +319,7 @@ const THE_GRAPH = {
   tooling: 'https://github.com/graphprotocol/graph-tooling',
 };
 
-export const COMPETITORS: Product[] = [
+const COMPETITORS: Product[] = [
   {
     id: 'rainbowkit',
     name: 'RainbowKit',
@@ -366,7 +334,7 @@ export const COMPETITORS: Product[] = [
     },
     chooseWhen: 'Your app is EVM-only and you want a polished, well-known connect modal with the least setup.',
     tuwaDifference:
-      'Satellite Connect keeps the connection in a headless store for EVM and Solana, and Pulsar follows every transaction to Success, Failed or Replaced, not only until the first confirmation.',
+      'Satellite Connect keeps the connection in a headless store for EVM and Solana, and Pulsar follows every transaction to Success, Failed or Replaced.',
     facts: {
       'own-wallets': fact('yes', 'Wallets connect through wagmi connectors and WalletConnect.', RAINBOWKIT.install),
       'no-vendor-keys': fact('yes', 'No embedded wallets.', RAINBOWKIT.install),
@@ -437,12 +405,12 @@ export const COMPETITORS: Product[] = [
       'free-to-ship': fact('yes', 'Free; the Family Accounts integration is free too.', CONNECTKIT.family),
       'no-mau-billing': fact('yes', 'No usage billing.', CONNECTKIT.github),
       'free-self-host': fact('yes', 'The library has no server to host.', CONNECTKIT.github),
-      'tracks-to-final': fact('no', 'Not documented.', CONNECTKIT.start),
-      'survives-reload': fact('no', 'Not documented.', CONNECTKIT.start),
+      'tracks-to-final': fact('undocumented', 'Not documented.', CONNECTKIT.start),
+      'survives-reload': fact('undocumented', 'Not documented.', CONNECTKIT.start),
       'status-webhooks': fact('no', 'Client-side only.', CONNECTKIT.start),
       'email-social': fact('yes', 'Email or phone sign-up through Family Accounts.', CONNECTKIT.family),
       'embedded-wallets': fact('yes', 'Family Accounts, secured by a passkey or password.', CONNECTKIT.family),
-      'gas-or-onramp': fact('no', 'Not documented.', CONNECTKIT.family),
+      'gas-or-onramp': fact('undocumented', 'Not documented.', CONNECTKIT.family),
       evm: fact('yes', 'Built on wagmi.', CONNECTKIT.start),
       solana: fact('no', 'EVM only.', CONNECTKIT.start),
       'other-chains': fact('no', 'EVM only.', CONNECTKIT.start),
@@ -451,8 +419,9 @@ export const COMPETITORS: Product[] = [
   {
     id: 'appkit',
     name: 'Reown AppKit',
+    shortName: 'AppKit',
     segment: 'connectors',
-    url: 'https://reown.com/appkit',
+    url: 'https://reown.com/reown-sdk',
     summary: 'Connect modal with email and social login, on-ramp and swaps, from the WalletConnect team.',
     license: 'Reown Community License',
     pricing: {
@@ -502,7 +471,7 @@ export const COMPETITORS: Product[] = [
       'gas-or-onramp': fact('yes', 'On-ramp, and swaps on EVM.', APPKIT.overview),
       evm: fact('yes', 'EVM chains.', APPKIT.overview),
       solana: fact('yes', 'Solana.', APPKIT.overview),
-      'other-chains': fact('yes', 'Bitcoin.', APPKIT.overview),
+      'other-chains': fact('yes', 'Bitcoin, TON and TRON.', APPKIT.networks),
     },
   },
   {
@@ -513,7 +482,7 @@ export const COMPETITORS: Product[] = [
     summary: 'Embedded wallets and user authentication as a managed service.',
     license: 'Apache-2.0 SDK, managed service',
     pricing: {
-      text: 'Free up to 499 MAU; Scale $299/month (500–2,499 MAU); above 10,000 MAU $2,000 + $0.05 per MAU.',
+      text: 'Free up to 499 MAU; Core $299/month (500–2,499 MAU); Scale $499/month (2,500–9,999); above 10,000 MAU $2,000 + $0.05 per MAU.',
       sourceUrl: PRIVY.pricing,
       checkedAt: CHECKED,
     },
@@ -537,10 +506,10 @@ export const COMPETITORS: Product[] = [
       'free-self-host': fact('no', 'Managed service only.', PRIVY.wallets),
       'tracks-to-final': fact(
         'partial',
-        'transaction.broadcasted and transaction.confirmed events for transactions of Privy wallets.',
-        PRIVY.webhooks,
+        'Transactions of Privy wallets: broadcasted, confirmed, reverted, failed and replaced.',
+        PRIVY.replaced,
       ),
-      'survives-reload': fact('no', 'Not documented.', PRIVY.wallets),
+      'survives-reload': fact('undocumented', 'Not documented.', PRIVY.wallets),
       'status-webhooks': fact(
         'partial',
         'For Privy wallets; the pricing page lists webhooks with the Enterprise plan.',
@@ -562,16 +531,16 @@ export const COMPETITORS: Product[] = [
     id: 'dynamic',
     name: 'Dynamic',
     segment: 'embedded',
-    url: 'https://www.dynamic.xyz',
-    summary: 'Authentication and MPC embedded wallets as a managed service.',
+    url: 'https://www.fireblocks.com/dynamic',
+    summary: 'Authentication and MPC embedded wallets by Fireblocks, as a managed service.',
     license: 'MIT SDK, managed service',
     pricing: {
-      text: 'Free up to 1,000 MAU, then $0.05 per MAU; $249/month up to 5,000 MAU.',
+      text: 'Free sandbox. Live from $249/month up to 5,000 MAU, then $0.05 per MAU.',
       sourceUrl: DYNAMIC.pricing,
       checkedAt: CHECKED,
     },
     chooseWhen:
-      'You need embedded wallets on the widest list of chains, with enterprise policies and delegated access, managed for you.',
+      'You need embedded wallets on many chains, with enterprise policies and delegated access, managed for you.',
     tuwaDifference:
       'TUWA never holds a key share: users sign with their own wallets, sessions stay on your server, and nothing is billed per user.',
     facts: {
@@ -589,22 +558,100 @@ export const COMPETITORS: Product[] = [
       ),
       'oss-backend': fact('no', 'Managed service only.', DYNAMIC.shares),
       'no-vendor-key': fact('no', 'environmentId from the dashboard is required.', DYNAMIC.provider),
-      'free-to-ship': fact('yes', 'Free up to 1,000 MAU.', DYNAMIC.pricing),
-      'no-mau-billing': fact('no', '$0.05 per MAU above 1,000.', DYNAMIC.pricing),
+      'free-to-ship': fact('no', 'A free sandbox; live mode needs a paid plan, from $249/month.', DYNAMIC.pricing),
+      'no-mau-billing': fact('no', '$249/month up to 5,000 MAU, then $0.05 per MAU.', DYNAMIC.pricing),
       'free-self-host': fact('no', 'Managed service only.', DYNAMIC.shares),
       'tracks-to-final': fact(
         'partial',
-        'wallet.activity reports confirmed activity of embedded wallets.',
+        'Gas-sponsored EVM transactions, from broadcast to completed, reverted or failed.',
         DYNAMIC.events,
       ),
-      'survives-reload': fact('no', 'Not documented.', DYNAMIC.quickstart),
-      'status-webhooks': fact('partial', 'wallet.activity webhooks, for embedded wallets.', DYNAMIC.events),
+      'survives-reload': fact('undocumented', 'Not documented.', DYNAMIC.quickstart),
+      'status-webhooks': fact(
+        'partial',
+        'wallet.transaction events for gas-sponsored EVM transactions, wallet.activity for embedded wallets.',
+        DYNAMIC.events,
+      ),
       'email-social': fact('yes', 'Email, SMS, social and passkey sign-up.', DYNAMIC.quickstart),
       'embedded-wallets': fact('yes', 'MPC embedded wallets.', DYNAMIC.shares),
-      'gas-or-onramp': fact('yes', 'Gas sponsorship for embedded wallets.', DYNAMIC.gas),
+      'gas-or-onramp': fact(
+        'yes',
+        'Gas sponsorship on EVM and Solana; on mainnet with the Enterprise plan.',
+        DYNAMIC.gas,
+      ),
       evm: fact('yes', 'All EVM networks.', DYNAMIC.chains),
       solana: fact('yes', 'Solana.', DYNAMIC.chains),
       'other-chains': fact('yes', 'Bitcoin, Sui, TON, Stellar, Tron and more.', DYNAMIC.chains),
+    },
+  },
+  {
+    id: 'openfort',
+    name: 'Openfort',
+    segment: 'embedded',
+    url: 'https://www.openfort.io',
+    summary:
+      'Embedded and server wallets with gas sponsorship and funding, as a managed service on an open-source signer.',
+    license: 'BSD-2-Clause and Apache-2.0 SDKs, MIT signer, managed service',
+    pricing: {
+      text: 'Free: 2,000 operations a month, then an upgrade is required. Growth $99/month (25,000), then $0.008 per operation.',
+      sourceUrl: OPENFORT.pricing,
+      checkedAt: CHECKED,
+    },
+    chooseWhen:
+      'Many of your users have no wallet, and you want embedded wallets with gas sponsorship and funding, a bill per operation and a signer you can host yourself.',
+    tuwaDifference:
+      'TUWA connects the wallets users already have and creates none. Sessions stay on your server, and the whole backend, Quasar Community Edition, runs on your own servers.',
+    facts: {
+      'own-wallets': fact('yes', 'External Ethereum wallets sign in with SIWE.', OPENFORT.configuration),
+      'no-vendor-keys': fact(
+        'partial',
+        'User wallets: a key in three shares, one of them encrypted on Openfort servers, or on yours with OpenSigner. Company wallets are custodial and sign in a TEE.',
+        OPENFORT.onDevice,
+      ),
+      'no-vendor-accounts': fact(
+        'no',
+        'Every user is an Openfort user, also with your own login.',
+        OPENFORT.userManagement,
+      ),
+      'oss-client': fact('yes', '@openfort/react: BSD-2-Clause. @openfort/openfort-js: Apache-2.0.', OPENFORT.license),
+      'oss-backend': fact(
+        'partial',
+        'OpenSigner, the key management, is MIT and self-hostable. The platform is not.',
+        OPENFORT.pricing,
+      ),
+      'no-vendor-key': fact('no', 'A publishable key from the Openfort dashboard.', OPENFORT.react),
+      'free-to-ship': fact(
+        'yes',
+        'Free: 2,000 operations a month. Above that, billable requests stop until you upgrade.',
+        OPENFORT.pricing,
+      ),
+      'no-mau-billing': fact(
+        'yes',
+        'Billed per operation: creating a wallet, signing, broadcasting, a webhook. Sign-ins are free.',
+        OPENFORT.pricing,
+      ),
+      'free-self-host': fact('partial', 'The key management (OpenSigner), not the platform.', OPENFORT.whyOpenfort),
+      'tracks-to-final': fact(
+        'partial',
+        'Transactions sent through Openfort: submitted, then succeeded or failed.',
+        OPENFORT.webhooks,
+      ),
+      'survives-reload': fact('undocumented', 'Not documented.', OPENFORT.actions),
+      'status-webhooks': fact(
+        'yes',
+        'Signed webhooks for transactions sent through Openfort. One endpoint on the Free plan.',
+        OPENFORT.webhooks,
+      ),
+      'email-social': fact('yes', 'Email, SMS, social login and guest accounts.', OPENFORT.authentication),
+      'embedded-wallets': fact('yes', 'Embedded wallets for web, mobile and games.', OPENFORT.embeddedWallet),
+      'gas-or-onramp': fact(
+        'yes',
+        'Gas sponsorship, and funding by card, Apple Pay, Google Pay or bank transfer.',
+        OPENFORT.funding,
+      ),
+      evm: fact('yes', 'EVM networks.', OPENFORT.chains),
+      solana: fact('yes', 'Solana, mainnet and devnet.', OPENFORT.chains),
+      'other-chains': fact('no', 'EVM and Solana.', OPENFORT.pricing),
     },
   },
   {
@@ -646,14 +693,18 @@ export const COMPETITORS: Product[] = [
         "Transactions sent through thirdweb's Transactions API, with timelines.",
         THIRDWEB.transactions,
       ),
-      'survives-reload': fact('no', 'Not documented.', THIRDWEB.sdk),
-      'status-webhooks': fact('yes', '1,000 deliveries included, then $0.10 per 1,000.', THIRDWEB.pricing),
+      'survives-reload': fact('undocumented', 'Not documented.', THIRDWEB.sdk),
+      'status-webhooks': fact(
+        'partial',
+        'In Engine V2, the previous version, your server is told when a transaction is sent, mined or fails.',
+        THIRDWEB.webhooks,
+      ),
       'email-social': fact('yes', 'Email, phone and social sign-in.', THIRDWEB.security),
       'embedded-wallets': fact('yes', 'In-app wallets.', THIRDWEB.security),
       'gas-or-onramp': fact('yes', 'Gas sponsorship.', THIRDWEB.pricing),
       evm: fact('yes', '2,500+ EVM chains.', THIRDWEB.pricing),
       solana: fact('yes', 'Solana server wallets and API.', THIRDWEB.solana),
-      'other-chains': fact('no', 'Not documented.', THIRDWEB.pricing),
+      'other-chains': fact('undocumented', 'Not documented.', THIRDWEB.pricing),
     },
   },
   {
@@ -664,7 +715,7 @@ export const COMPETITORS: Product[] = [
     summary: 'RPC and data platform with Wallet APIs for smart wallets and gas sponsorship.',
     license: 'MIT SDK, cloud backend',
     pricing: {
-      text: 'Free: 30M compute units a month; pay as you go from $0.525 per 1M compute units.',
+      text: 'Free: 30M compute units a month; pay as you go $0.50 per 1M, $0.45 above 300M.',
       sourceUrl: ALCHEMY.pricing,
       checkedAt: CHECKED,
     },
@@ -675,7 +726,7 @@ export const COMPETITORS: Product[] = [
     facts: {
       'own-wallets': fact(
         'yes',
-        'Wallet APIs work with any embedded wallet or key management solution.',
+        'Works with Privy, Turnkey or any viem-compatible wallet as the signer.',
         ALCHEMY.wallets,
       ),
       'no-vendor-keys': fact(
@@ -699,7 +750,7 @@ export const COMPETITORS: Product[] = [
         'wallet_getCallsStatus, for calls sent through Wallet APIs.',
         ALCHEMY.callsStatus,
       ),
-      'survives-reload': fact('no', 'Not documented.', ALCHEMY.wallets),
+      'survives-reload': fact('undocumented', 'Not documented.', ALCHEMY.wallets),
       'status-webhooks': fact(
         'partial',
         'Address Activity and Custom webhooks report on-chain activity, not the status of a sent transaction.',
@@ -711,7 +762,11 @@ export const COMPETITORS: Product[] = [
         'Account Kit embedded wallets are deprecated; Alchemy recommends Privy.',
         ALCHEMY.deprecated,
       ),
-      'gas-or-onramp': fact('yes', 'Gas sponsorship on EVM, fee and rent sponsorship on Solana.', ALCHEMY.wallets),
+      'gas-or-onramp': fact(
+        'yes',
+        'Gas sponsorship on EVM, fee and rent sponsorship on Solana. On the Free plan for testnets only.',
+        ALCHEMY.wallets,
+      ),
       evm: fact('yes', 'EVM networks.', ALCHEMY.chains),
       solana: fact('yes', 'Solana.', ALCHEMY.chains),
       'other-chains': fact('yes', 'Bitcoin, Sui, Aptos and more through Chain APIs.', ALCHEMY.chains),
@@ -759,62 +814,19 @@ export const COMPETITORS: Product[] = [
       'gas-or-onramp': fact('no', 'Not its job.', THE_GRAPH.networks),
       evm: fact('yes', 'Ethereum and many EVM networks.', THE_GRAPH.networks),
       solana: fact('yes', 'Solana.', THE_GRAPH.networks),
-      'other-chains': fact('yes', 'Bitcoin, NEAR, Starknet, Stellar, TRON and more.', THE_GRAPH.networks),
+      'other-chains': fact('yes', 'Bitcoin, Stellar, TRON and more.', THE_GRAPH.networks),
     },
   },
 ];
 
-export const PRODUCTS: Product[] = [TUWA, ...COMPETITORS];
-
-const MARK_VALUE: Record<Mark, number> = { yes: 1, partial: 0.5, no: 0 };
-
-/**
- * Score of a product on an axis: the share of the axis criteria it meets, a partial one counting half.
- *
- * @param product - The product.
- * @param axis - The axis.
- * @returns A score from 0 to 100, rounded.
- */
-export function axisScore(product: Product, axis: AxisId): number {
-  const criteria = CRITERIA.filter((criterion) => criterion.axis === axis);
-  const total = criteria.reduce((sum, criterion) => sum + MARK_VALUE[product.facts[criterion.id]?.mark ?? 'no'], 0);
-  return Math.round((total / criteria.length) * 100);
-}
-
-/** Scores of a product on every axis, in the order of `AXES` */
-export function productScores(product: Product): number[] {
-  return AXES.map((axis) => axisScore(product, axis.id));
-}
-
-/** The oldest `checkedAt` of all facts and prices: the date the whole comparison is verified as of */
-export function verifiedAsOf(): string {
-  const dates = PRODUCTS.flatMap((product) => [
-    product.pricing.checkedAt,
-    ...Object.values(product.facts).map((item) => item.checkedAt),
-  ]);
-  return dates.sort()[0];
-}
-
-/** Every distinct source URL, numbered in the order they first appear (product by product, criterion by criterion) */
-export function sourceIndex(): Map<string, number> {
-  const index = new Map<string, number>();
-  for (const product of PRODUCTS) {
-    for (const criterion of CRITERIA) {
-      const url = product.facts[criterion.id]?.sourceUrl;
-      if (url && !index.has(url)) index.set(url, index.size + 1);
-    }
-    if (!index.has(product.pricing.sourceUrl)) index.set(product.pricing.sourceUrl, index.size + 1);
-  }
-  return index;
-}
-
-/** Formats an ISO date according to the active locale (default: `en-US`) */
-export function formatCheckDate(iso: string, locale?: string): string {
-  const bcp47 = locale === 'uk' ? 'uk-UA' : locale === 'zh-CN' ? 'zh-CN' : 'en-US';
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp47, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
-}
+export const PACKAGES: Comparison = {
+  id: 'packages',
+  route: '/comparisons',
+  axes: AXES,
+  criteria: CRITERIA,
+  segments: SEGMENTS,
+  tuwa: TUWA,
+  competitors: COMPETITORS,
+  defaultProduct: 'rainbowkit',
+  dataUrl: 'https://github.com/TuwaIO/docs/blob/main/apps/docs-hub/src/lib/comparisons/packages.ts',
+};
