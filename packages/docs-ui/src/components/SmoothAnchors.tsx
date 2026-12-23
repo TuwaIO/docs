@@ -19,8 +19,8 @@ const LANDED_MS = 1200;
  * browser. Mount it once, anywhere on the page.
  *
  * Side effects: a click listener on the document and wheel and touch listeners on the window while it is mounted; it
- * scrolls the window, adds an entry to the browser history, sets `tabindex="-1"` on a part that cannot take the focus
- * and focuses it.
+ * scrolls the window, adds an entry to the browser history, sets `tabindex="-1"` on a part that cannot take the focus,
+ * with `data-anchor-target` (`site.css` gives such a part no outline), and focuses it.
  *
  * @returns Nothing visible.
  */
@@ -30,8 +30,10 @@ export function SmoothAnchors(): null {
     let landing: ReturnType<typeof setTimeout> | undefined;
 
     const land = (target: HTMLElement, reduced: boolean) => {
-      if (!target.matches('a[href], button, input, select, textarea, [tabindex]'))
+      if (!target.matches('a[href], button, input, select, textarea, [tabindex]')) {
         target.setAttribute('tabindex', '-1');
+        target.setAttribute('data-anchor-target', '');
+      }
       target.focus({ preventScroll: true });
       if (reduced) return;
       clearTimeout(landing);
