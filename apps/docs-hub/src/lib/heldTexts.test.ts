@@ -11,10 +11,19 @@ import { LOCALE_STORAGE_KEY, resolveClientLocale } from '../../../../packages/do
 // language. Drawn before that, they take other lines and the page moves under the reader
 
 const attributes = new Set<string>();
+/** The fonts the page needs, as its browser tells of them: here already, unless a test says otherwise. */
+let fonts: { ready: Promise<unknown> };
 const root = {
   setAttribute: (name: string) => attributes.add(name),
   removeAttribute: (name: string) => attributes.delete(name),
+  hasAttribute: (name: string) => attributes.has(name),
+  // The browser lays the page out to say how high it is, and asks for the fonts of its texts as it does
+  get offsetHeight() {
+    fonts = neededFonts;
+    return 0;
+  },
 };
+let neededFonts: typeof fonts;
 
 /** What a browser says of its reader. */
 interface Browser {
@@ -47,8 +56,14 @@ const holds = () => {
 describe('the texts of a 404', () => {
   beforeEach(() => {
     attributes.clear();
+    fonts = neededFonts = { ready: Promise.resolve() };
     vi.useFakeTimers();
-    vi.stubGlobal('document', { documentElement: root });
+    vi.stubGlobal('document', {
+      documentElement: root,
+      get fonts() {
+        return fonts;
+      },
+    });
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -65,11 +80,39 @@ describe('the texts of a 404', () => {
     ['a later language of the browser', { languages: ['fr-FR', 'uk'] }],
     ['the place of the reader', { timeZone: 'Europe/Kyiv' }],
     ['the system of the reader', { systemLocale: 'uk-UA' }],
-  ] as [string, Browser][])('wait for the language of the reader, known from %s', (_, browser) => {
+  ] as [string, Browser][])('wait for the language of the reader, known from %s', async (_, browser) => {
     openIn(browser);
     expect(resolveClientLocale()).not.toBe('en');
     expect(holds()).toBe(true);
     drawTexts();
+    await fonts.ready;
+    expect(attributes.size).toBe(0);
+  });
+
+  // The letters of another language are in a font file of their own, which a browser asks for once they stand on the
+  // page. Drawn before it came, the texts stood in another font first and moved the page as they got theirs
+  it('wait for the font of that language too', async () => {
+    let arrive: (value?: unknown) => void = () => undefined;
+    neededFonts = { ready: new Promise((done) => (arrive = done)) };
+    openIn({ pathname: '/uk/nowhere' });
+    expect(holds()).toBe(true);
+    drawTexts();
+    await Promise.resolve();
+    expect(attributes.size).toBe(1);
+    arrive();
+    await fonts.ready;
+    expect(attributes.size).toBe(0);
+  });
+
+  it('are drawn after 3 seconds in any font, if theirs never came', () => {
+    neededFonts = { ready: new Promise(() => undefined) };
+    openIn({ pathname: '/uk/nowhere' });
+    expect(holds()).toBe(true);
+    vi.advanceTimersByTime(1_000);
+    drawTexts();
+    vi.advanceTimersByTime(1_999);
+    expect(attributes.size).toBe(1);
+    vi.advanceTimersByTime(1);
     expect(attributes.size).toBe(0);
   });
 

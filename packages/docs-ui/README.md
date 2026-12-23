@@ -233,7 +233,7 @@ export function useLanguageSwitch(locale: TuwaLocale, setLocale: (locale: TuwaLo
 
 Picking a language goes to its URL with the query and the anchor. A reader with a saved or detected language who opens the English URL of such a page is taken to the URL of that language; crawlers stay where they are. The site gives the provider the language of the URL (the `[lang]` root layout) so the server renders it, and adds a route under `[lang]` for each page. The docs hub is built this way, with every page translated.
 
-An address with no page gets one 404 (`global-not-found.tsx`), prerendered in English for every reader, and the browser puts it in their language once its scripts have run. `HOLD_TEXTS` keeps its English texts from showing, and from moving the page, until then: render it as an inline script at the top of the `<body>`, and call `drawTexts()` in a layout effect once the language is known. `site.css` hides what waits, for 3 seconds at most, and a reader of English sees the page at once:
+An address with no page gets one 404 (`global-not-found.tsx`), prerendered in English for every reader, and the browser puts it in their language once its scripts have run. `HOLD_TEXTS` keeps its English texts from showing, and from moving the page, until then: render it as an inline script at the top of the `<body>`, and call `drawTexts()` in a layout effect once the language is known: the texts are drawn as soon as their font has come. `site.css` hides what waits, for 3 seconds at most, and a reader of English sees the page at once:
 
 ```tsx
 <script dangerouslySetInnerHTML={{ __html: HOLD_TEXTS }} />

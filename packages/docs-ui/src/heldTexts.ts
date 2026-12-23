@@ -76,7 +76,14 @@ export const HOLD_TEXTS = `(${holdTexts.toString()})(${[
   .join(', ')})`;
 
 /**
- * Draws the texts of the page: they are in the language of the reader now. Call it in a layout effect, so that they are
- * drawn with the very change that put them in it. Side effect: changes `<html>`.
+ * Draws the texts a page holds: they are in the language of the reader now. Call it in a layout effect, once the page is
+ * in that language. They wait for their font as well: its letters come in a file of their own, and drawn before it the
+ * texts stood in another font first and moved the page as they got theirs. Side effect: changes `<html>`.
  */
-export const drawTexts = () => document.documentElement.removeAttribute(TEXTS_PENDING);
+export const drawTexts = () => {
+  const root = document.documentElement;
+  if (!root.hasAttribute(TEXTS_PENDING)) return;
+  // The browser asks for a font as it lays out the first text in it, and only then has one to wait for
+  void root.offsetHeight;
+  void document.fonts.ready.then(() => root.removeAttribute(TEXTS_PENDING));
+};
