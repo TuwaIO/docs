@@ -72,6 +72,12 @@ const GROUPS = [
 ] as const;
 
 const NEXT = [
+  // The setup files of a shop, on both chain families: `stackQuery` of the Stack Configurator writes this query
+  {
+    id: 'configurator',
+    href: '/configurator?fw=next&chains=evm%2Csolana&ui=nova&payments=1',
+    address: 'docs.tuwa.io/configurator',
+  },
   { id: 'reference', href: REFERENCE_URL, address: 'payments.docs.tuwa.io' },
   { id: 'api', href: '/quasar/api', address: 'docs.tuwa.io/quasar/api' },
   { id: 'quota', href: '/quasar/quotas-and-limits#payments', address: 'docs.tuwa.io/quasar/quotas-and-limits' },

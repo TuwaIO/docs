@@ -750,6 +750,10 @@ export const en: DocsHubLabels = {
         'Matches your stack: EVM and Solana with Nova Connect and Nova Transactions.',
       'The full stack: SIWX, Quasar sync and history, webhooks.':
         'The full stack: SIWX, Quasar sync and history, webhooks.',
+      'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
+        'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.',
+      'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
+        'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.',
       'EVM only, with SIWX sign-in.': 'EVM only, with SIWX sign-in.',
       'Solana only, with SIWX sign-in and a Codama program.': 'Solana only, with SIWX sign-in and a Codama program.',
       'The closest template: it uses Nova; the files below replace it with your own UI.':
@@ -770,6 +774,7 @@ export const en: DocsHubLabels = {
       'Multi-Chain Auth with SIWX': 'Multi-Chain Auth with SIWX',
       'Sync Transactions to Quasar': 'Sync Transactions to Quasar',
       'Quasar Webhooks': 'Quasar Webhooks',
+      'Quasar Payments': 'Quasar Payments',
       'TUWA_AGENTS.md': 'TUWA_AGENTS.md',
       'Sovereign Account Abstraction (ERC-4337)': 'Sovereign Account Abstraction (ERC-4337)',
       'Why Web3 Tx State is Broken': 'Why Web3 Tx State is Broken',
@@ -1025,7 +1030,7 @@ export const en: DocsHubLabels = {
     meta: {
       steps: '4 steps',
       parts: '4 parts',
-      pages: '5 pages',
+      pages: '6 pages',
     },
     steps: {
       invoice: {
@@ -1068,6 +1073,7 @@ export const en: DocsHubLabels = {
         action: 'Payment events',
       },
     },
+    configurator: 'Setup files for a shop',
     quota: 'Quota for Payments',
     countries: 'Countries',
     comparison: 'Comparison with other products',
@@ -1253,10 +1259,14 @@ export const en: DocsHubLabels = {
       uiHintHeadless: 'Your own components on the Satellite and Pulsar stores.',
       featuresLabel: 'Features',
       featuresHintQuasar: 'Quasar syncs the transactions of a signed-in wallet, so it turns on SIWX.',
+      featuresHintPayments:
+        'Payments: your server issues an invoice for an order, the buyer pays to your wallet, and a webhook says that it is paid.',
+      featuresHintPaymentPage: 'Without Nova UI Kit the buyer pays on the payment page of Quasar.',
       featuresHintDefault:
-        'SIWX signs users in with their wallet (CAIP-122); Quasar adds history across devices and webhooks.',
+        'SIWX signs users in with their wallet (CAIP-122). Quasar sync adds history across devices and webhooks. Payments takes crypto for your orders.',
       siwxChoice: 'SIWX sign-in',
       quasarChoice: 'Quasar sync',
+      paymentsChoice: 'Payments',
       fastestStart: 'Fastest start: a starter template',
       starterTemplate: 'Starter template',
       runCommandAndPick: 'Run the command and pick ',

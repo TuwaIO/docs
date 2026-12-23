@@ -18,6 +18,11 @@ export interface StackOptions {
   siwx: boolean;
   /** Transaction sync, history and webhooks through Quasar; needs `siwx` */
   quasar: boolean;
+  /**
+   * Quasar Payments: the server issues the invoice of an order, the buyer pays it in the checkout of Nova Payments (with
+   * a UI of your own, on the payment page of Quasar), and a webhook says that it is paid
+   */
+  payments: boolean;
 }
 
 export type FileLanguage = 'ts' | 'tsx' | 'css' | 'dotenv';
@@ -54,6 +59,7 @@ export const DEFAULT_STACK_OPTIONS: StackOptions = {
   ui: 'nova',
   siwx: false,
   quasar: false,
+  payments: false,
 };
 
 export const FRAMEWORK_LABELS: Record<Framework, string> = {
@@ -64,7 +70,7 @@ export const FRAMEWORK_LABELS: Record<Framework, string> = {
 
 /**
  * Applies the rules between options: at least one chain family, no Nova without React, and Quasar sync only for a
- * signed-in wallet.
+ * signed-in wallet. Payments needs none of the others.
  */
 export function normalizeStackOptions(options: StackOptions): StackOptions {
   return {
@@ -74,13 +80,22 @@ export function normalizeStackOptions(options: StackOptions): StackOptions {
     ui: options.framework === 'vanilla' ? 'headless' : options.ui,
     siwx: options.siwx || options.quasar,
     quasar: options.quasar,
+    payments: options.payments,
   };
 }
 
-/** A short unique id of a stack, for example `next-evm-solana-nova-siwx-quasar` */
+/** A short unique id of a stack, for example `next-evm-solana-nova-siwx-quasar-payments` */
 export function stackKey(options: StackOptions): string {
   const o = normalizeStackOptions(options);
-  return [o.framework, o.evm && 'evm', o.solana && 'solana', o.ui, o.siwx && 'siwx', o.quasar && 'quasar']
+  return [
+    o.framework,
+    o.evm && 'evm',
+    o.solana && 'solana',
+    o.ui,
+    o.siwx && 'siwx',
+    o.quasar && 'quasar',
+    o.payments && 'payments',
+  ]
     .filter(Boolean)
     .join('-');
 }
@@ -97,8 +112,10 @@ export function allStackOptions(): StackOptions[] {
       for (const ui of ['nova', 'headless'] as const) {
         for (const siwx of [false, true]) {
           for (const quasar of [false, true]) {
-            const options = normalizeStackOptions({ framework, evm, solana, ui, siwx, quasar });
-            stacks.set(stackKey(options), options);
+            for (const payments of [false, true]) {
+              const options = normalizeStackOptions({ framework, evm, solana, ui, siwx, quasar, payments });
+              stacks.set(stackKey(options), options);
+            }
           }
         }
       }
@@ -114,7 +131,10 @@ const readParam = (query: QueryInput, name: string): string | undefined => {
   return (Array.isArray(value) ? value[0] : value) ?? undefined;
 };
 
-/** Reads the options from the query string of `/configurator` (`?fw=vite&chains=evm,solana&ui=headless&auth=siwx`) */
+/**
+ * Reads the options from the query string of `/configurator`
+ * (`?fw=vite&chains=evm,solana&ui=headless&auth=siwx&payments=1`)
+ */
 export function parseStackOptions(query: QueryInput): StackOptions {
   const fw = readParam(query, 'fw');
   const chains = readParam(query, 'chains')?.split(',');
@@ -125,6 +145,7 @@ export function parseStackOptions(query: QueryInput): StackOptions {
     ui: readParam(query, 'ui') === 'headless' ? 'headless' : 'nova',
     siwx: readParam(query, 'auth') === 'siwx',
     quasar: readParam(query, 'quasar') === '1',
+    payments: readParam(query, 'payments') === '1',
   });
 }
 
@@ -137,6 +158,7 @@ export function stackQuery(options: StackOptions): string {
   params.set('ui', o.ui);
   if (o.siwx) params.set('auth', 'siwx');
   if (o.quasar) params.set('quasar', '1');
+  if (o.payments) params.set('payments', '1');
   return params.toString();
 }
 
@@ -195,6 +217,21 @@ const clientEnv = (o: StackOptions, name: string) =>
 
 const isReact = (o: StackOptions) => o.framework !== 'vanilla';
 
+/** Whether the app has an API of its own: the sign-in, or the invoices of its orders */
+const hasApi = (o: StackOptions) => o.siwx || o.payments;
+
+/** Whether Quasar sends webhooks to the app */
+const hasWebhooks = (o: StackOptions) => o.quasar || o.payments;
+
+/** Whether the app shows the checkout itself; without Nova the buyer pays on the payment page of Quasar */
+const hasCheckout = (o: StackOptions) => o.payments && o.ui === 'nova';
+
+/** `a`, `a and b` or `a, b, and c`, of the parts that are not `false` */
+function listed(...parts: (string | false)[]): string {
+  const list = parts.filter((part): part is string => typeof part === 'string');
+  return list.length < 3 ? list.join(' and ') : `${list.slice(0, -1).join(', ')}, and ${list.at(-1)}`;
+}
+
 /** The `'use client'` line of client modules in Next.js */
 const clientDirective = (o: StackOptions) => o.framework === 'next' && "'use client';\n";
 
@@ -207,13 +244,17 @@ const PATHS = {
   vanillaAuth: 'src/auth/siwx',
   providers: 'src/providers/Providers',
   historyLoader: 'src/providers/HistoryLoader',
+  quasarClient: 'src/lib/quasar',
   quasarActions: 'src/app/quasarActions',
   quasarApi: 'src/api/quasar',
+  checkoutActions: 'src/app/checkoutActions',
+  checkoutApi: 'src/api/checkout',
   authStores: 'src/lib/authStores',
   connectWallets: 'src/components/ConnectWallets',
   signInButton: 'src/components/SignInButton',
   incrementButton: 'src/components/IncrementButton',
   solanaTxButton: 'src/components/SolanaTxButton',
+  payButton: 'src/components/PayButton',
   actions: 'src/actions',
 } as const;
 
@@ -258,6 +299,9 @@ function appConfigFile(o: StackOptions): GeneratedFile {
       o.evm && named(['createConfig', 'injected'], '@wagmi/core'),
       o.evm && named(['mainnet', 'sepolia'], 'viem/chains'),
       o.evm && '',
+      o.evm &&
+        hasCheckout(o) &&
+        '// The networks of your payment methods belong here: the checkout switches the wallet to them',
       o.evm && 'export const appChains = [sepolia, mainnet] as const;',
       o.evm && '',
       o.evm &&
@@ -271,6 +315,7 @@ function appConfigFile(o: StackOptions): GeneratedFile {
       o.evm && '});',
       o.evm && o.solana && '',
       o.solana && '// An RPC URL for each Solana cluster the app uses, by cluster name: mainnet, devnet, testnet',
+      o.solana && hasCheckout(o) && '// The public RPC of mainnet refuses browsers: give it a URL of your own provider',
       o.solana && 'export const solanaRPCUrls = {',
       o.solana && "  devnet: 'https://api.devnet.solana.com',",
       o.solana && '};',
@@ -466,6 +511,46 @@ function siwxRouteFile(o: StackOptions): GeneratedFile {
   };
 }
 
+/** The statement that creates the Quasar client of the server */
+const quasarClient = (o: StackOptions) =>
+  lines(
+    'const quasar = new Quasar({',
+    "  secretKey: process.env.QUASAR_SECRET_KEY ?? '',",
+    `  baseUrl: process.env.${o.framework === 'next' ? 'NEXT_PUBLIC_QUASAR_BASE_URL' : 'QUASAR_BASE_URL'}, // a self-hosted node; Quasar Cloud when unset`,
+    '});',
+  );
+
+/** Sync and Payments share one client; with one of the two, the file that needs the client creates it */
+const sharesClient = (o: StackOptions) => o.quasar && o.payments;
+
+/** The import of the shared client in the file `from` */
+const sharedClient = (o: StackOptions, from: string) =>
+  sharesClient(o) &&
+  named(['quasar'], modulePath(o, from, o.framework === 'next' ? PATHS.quasarClient : 'server/quasarClient'));
+
+function quasarClientFile(o: StackOptions): GeneratedFile {
+  return {
+    path: o.framework === 'next' ? `${PATHS.quasarClient}.ts` : 'server/quasarClient.ts',
+    language: 'ts',
+    code: lines(
+      named(['Quasar'], '@tuwaio/quasar-sdk'),
+      '',
+      '// Server only: with the secret key it writes the history and issues invoices in the name of the app',
+      `export ${quasarClient(o)}`,
+      '',
+    ),
+  };
+}
+
+/**
+ * The check that the signed-in wallet sent a transaction. The checkout of Payments may switch the network of the
+ * wallet, and the session is then of the account alone (`sessionScope` of Nova Connect).
+ */
+const sentBySession = (o: StackOptions) =>
+  hasCheckout(o)
+    ? 'isSessionMatchingTarget(session, tx.from)'
+    : 'isSessionMatchingTarget(session, tx.from, tx.chainId)';
+
 function quasarActionsFile(o: StackOptions): GeneratedFile {
   const path = `${PATHS.quasarActions}.ts`;
   return {
@@ -474,17 +559,14 @@ function quasarActionsFile(o: StackOptions): GeneratedFile {
     code: lines(
       "'use server';",
       '',
-      named(['Quasar', 'QuasarSDKError', 'type Transaction'], '@tuwaio/quasar-sdk'),
+      named([!sharesClient(o) && 'Quasar', 'QuasarSDKError', 'type Transaction'], '@tuwaio/quasar-sdk'),
       named(['getSiwxServerSession', 'isSessionMatchingTarget'], sources(o).siwxServer),
       named(['cookies'], 'next/headers'),
       '',
       named(['sessionStore'], modulePath(o, path, PATHS.authStores)),
+      sharedClient(o, path),
       '',
-      'const quasar = new Quasar({',
-      "  secretKey: process.env.QUASAR_SECRET_KEY ?? '',",
-      '  baseUrl: process.env.NEXT_PUBLIC_QUASAR_BASE_URL, // a self-hosted node; Quasar Cloud when unset',
-      '});',
-      '',
+      !sharesClient(o) && lines(quasarClient(o), ''),
       "const APP_NAME = 'my-app'; // keeps the history of this app apart inside one Quasar app",
       '',
       'async function getSession() {',
@@ -493,7 +575,7 @@ function quasarActionsFile(o: StackOptions): GeneratedFile {
       '',
       'export async function syncTransaction(tx: Transaction): Promise<{ success: boolean; error?: string }> {',
       '  const session = await getSession();',
-      '  if (!session || !isSessionMatchingTarget(session, tx.from, tx.chainId)) {',
+      `  if (!session || !${sentBySession(o)}) {`,
       "    return { success: false, error: 'The signed-in wallet did not send this transaction.' };",
       '  }',
       '',
@@ -524,27 +606,25 @@ function quasarActionsFile(o: StackOptions): GeneratedFile {
 }
 
 function quasarServerFile(o: StackOptions): GeneratedFile {
+  const path = 'server/quasar.ts';
   return {
-    path: 'server/quasar.ts',
+    path,
     language: 'ts',
     code: lines(
-      named(['Quasar', 'QuasarSDKError', 'type Transaction'], '@tuwaio/quasar-sdk'),
+      named([!sharesClient(o) && 'Quasar', 'QuasarSDKError', 'type Transaction'], '@tuwaio/quasar-sdk'),
       named(['getSiwxServerSession', 'isSessionMatchingTarget'], sources(o).siwxServer),
       '',
       named(['sessionStore'], './authStores'),
+      sharedClient(o, path),
       '',
-      'const quasar = new Quasar({',
-      "  secretKey: process.env.QUASAR_SECRET_KEY ?? '',",
-      '  baseUrl: process.env.QUASAR_BASE_URL, // a self-hosted node; Quasar Cloud when unset',
-      '});',
-      '',
+      !sharesClient(o) && lines(quasarClient(o), ''),
       "const APP_NAME = 'my-app'; // keeps the history of this app apart inside one Quasar app",
       '',
       '// POST /api/quasar/sync: a new transaction of the wallet signed in with the session cookie of the request',
       'export async function handleQuasarSync(request: Request): Promise<Response> {',
       '  const session = await getSiwxServerSession({ cookieSource: request, sessionStore });',
       '  const tx = (await request.json()) as Transaction;',
-      '  if (!session || !isSessionMatchingTarget(session, tx.from, tx.chainId)) {',
+      `  if (!session || !${sentBySession(o)}) {`,
       "    return Response.json({ error: 'The signed-in wallet did not send this transaction.' }, { status: 401 });",
       '  }',
       '',
@@ -574,42 +654,180 @@ function quasarServerFile(o: StackOptions): GeneratedFile {
   };
 }
 
-const WEBHOOK_BODY = `  const secret = process.env.QUASAR_WEBHOOK_SECRET;
-  const signature = request.headers.get('x-quasar-signature');
-  if (!secret || !signature) {
-    return Response.json({ error: 'Missing signature' }, { status: 401 });
-  }
-
-  const body = await request.text();
-  const expected = Buffer.from(createHmac('sha256', secret).update(body).digest('hex'), 'hex');
-  const received = Buffer.from(signature, 'hex');
-  if (received.length !== expected.length || !timingSafeEqual(received, expected)) {
-    return Response.json({ error: 'Invalid signature' }, { status: 401 });
-  }
-
-  // \`status\` is Success, Failed or Replaced; \`metadata\` is the payload of the Pulsar transaction
-  const event = JSON.parse(body) as { txKey: string; status: string; txType: string; metadata: unknown };
-  if (event.status === 'Success') {
-    // Fulfill the order, credit the balance, notify the user…
-  }
-
-  return Response.json({ received: true });`;
-
 function webhookFile(o: StackOptions): GeneratedFile {
   const next = o.framework === 'next';
+  const posted = listed(
+    o.quasar && 'the final status of each synced transaction',
+    o.payments && 'each step of a payment',
+  );
   return {
     path: next ? 'src/app/api/webhooks/quasar/route.ts' : 'server/webhooks.ts',
     language: 'ts',
     code: lines(
-      named(['createHmac', 'timingSafeEqual'], 'node:crypto'),
+      named(
+        [o.payments && 'isPaymentWebhookEvent', 'QuasarWebhookError', 'verifyWebhook', 'WEBHOOK_SIGNATURE_HEADER'],
+        '@tuwaio/quasar-sdk',
+      ),
       '',
-      '// Quasar posts the final status of each synced transaction, signed with x-quasar-signature (hex HMAC-SHA256 of',
-      '// the raw body). Verify before parsing, answer within 10 seconds, and keep the handler idempotent: a failed',
-      '// delivery is retried, up to 5 attempts in all.',
+      `// Quasar posts ${posted} here.`,
+      '// verifyWebhook checks the signature over the raw body and refuses a request sent more than 5 minutes ago. Answer',
+      '// within 10 seconds, and keep the handler idempotent: a failed delivery is retried, up to 5 attempts in all.',
       next
         ? 'export async function POST(request: Request) {'
         : 'export async function handleQuasarWebhook(request: Request): Promise<Response> {',
-      WEBHOOK_BODY,
+      '  const secret = process.env.QUASAR_WEBHOOK_SECRET;',
+      "  if (!secret) return Response.json({ error: 'QUASAR_WEBHOOK_SECRET is not set' }, { status: 500 });",
+      '',
+      '  try {',
+      '    const event = await verifyWebhook({',
+      '      body: await request.text(),',
+      '      signature: request.headers.get(WEBHOOK_SIGNATURE_HEADER),',
+      '      secret,',
+      '    });',
+      '',
+      o.payments &&
+        lines(
+          '    // Fulfil the order here, once: the page of the buyer only shows that it is paid',
+          "    if (isPaymentWebhookEvent(event) && event.type === 'invoice.paid') {",
+          "      console.info('Paid order', event.data.invoice?.metadata?.orderId);",
+          '    }',
+        ),
+      o.quasar &&
+        lines(
+          '    // `status` is Success, Failed or Replaced; `metadata` is the payload of the Pulsar transaction',
+          "    if ('txKey' in event && event.status === 'Success') {",
+          "      console.info('Confirmed transaction', event.txType, event.metadata);",
+          '    }',
+        ),
+      '    return Response.json({ received: true });',
+      '  } catch (error) {',
+      '    if (error instanceof QuasarWebhookError) return Response.json({ error: error.code }, { status: 401 });',
+      '    throw error;',
+      '  }',
+      '}',
+      '',
+    ),
+  };
+}
+
+const PRODUCTS = `// What the app sells. The browser sends only the ID of a product: a price from there could be any
+const PRODUCTS = [{ id: 'mug', name: 'Mug', unitPrice: '5.00' }];`;
+
+/** The type of what the server answers a purchase with: what opens the checkout, or the payment page */
+const checkoutStart = (o: StackOptions) =>
+  `export type CheckoutStart = { ${hasCheckout(o) ? 'checkoutToken: string; payUrl: string | null' : 'payUrl: string'} } | { error: string };`;
+
+/** The call that issues the invoice of an order, from `product` and `appUrl` */
+const createInvoice = (o: StackOptions) =>
+  lines(
+    '  // Save the order in your database first, and use its ID',
+    '  const orderId = crypto.randomUUID();',
+    '',
+    '  try {',
+    `    const { ${hasCheckout(o) ? 'checkoutToken, ' : ''}payUrl } = await quasar.payments.createInvoice(`,
+    '      {',
+    "        currency: 'USD',",
+    "        lineItems: [{ name: product.name, quantity: '1', unitPrice: product.unitPrice }],",
+    '        metadata: { orderId }, // comes back in the webhooks',
+    '        expiresInMinutes: 60,',
+    '        successUrl: appUrl, // where the buyer returns after the payment',
+    '        cancelUrl: appUrl,',
+    '      },',
+    '      { idempotencyKey: orderId }, // the same order asked for again gets the same invoice',
+    '    );',
+  );
+
+function checkoutActionsFile(o: StackOptions): GeneratedFile {
+  const path = `${PATHS.checkoutActions}.ts`;
+  return {
+    path,
+    language: 'ts',
+    code: lines(
+      "'use server';",
+      '',
+      named([!sharesClient(o) && 'Quasar', 'QuasarSDKError'], '@tuwaio/quasar-sdk'),
+      sharesClient(o) && '',
+      sharedClient(o, path),
+      '',
+      !sharesClient(o) && lines(quasarClient(o), ''),
+      "const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';",
+      '',
+      PRODUCTS,
+      '',
+      checkoutStart(o),
+      '',
+      '// Issues the invoice of an order. Anybody can call it: before you go live, limit how often one visitor may',
+      'export async function startCheckout(productId: string): Promise<CheckoutStart> {',
+      '  const product = PRODUCTS.find(({ id }) => id === productId);',
+      "  if (!product) return { error: 'There is no such product.' };",
+      '',
+      createInvoice(o),
+      hasCheckout(o)
+        ? "    return checkoutToken ? { checkoutToken, payUrl } : { error: 'This invoice cannot be paid.' };"
+        : "    return payUrl ? { payUrl } : { error: 'This invoice has no payment page.' };",
+      '  } catch (error) {',
+      "    return { error: error instanceof QuasarSDKError ? error.message : 'Quasar is unavailable.' };",
+      '  }',
+      '}',
+      '',
+    ),
+  };
+}
+
+function checkoutServerFile(o: StackOptions): GeneratedFile {
+  const path = 'server/checkout.ts';
+  return {
+    path,
+    language: 'ts',
+    code: lines(
+      named([!sharesClient(o) && 'Quasar', 'QuasarSDKError'], '@tuwaio/quasar-sdk'),
+      sharesClient(o) && '',
+      sharedClient(o, path),
+      '',
+      !sharesClient(o) && lines(quasarClient(o), ''),
+      "const appUrl = process.env.APP_URL ?? 'http://localhost:5173';",
+      '',
+      PRODUCTS,
+      '',
+      '// POST /api/checkout { productId }: issues the invoice of an order. Anybody can call it: before you go live, limit',
+      '// how often one visitor may',
+      'export async function handleCheckout(request: Request): Promise<Response> {',
+      '  const body = (await request.json().catch(() => null)) as { productId?: string } | null;',
+      '  const product = PRODUCTS.find(({ id }) => id === body?.productId);',
+      "  if (!product) return Response.json({ error: 'There is no such product.' }, { status: 404 });",
+      '',
+      createInvoice(o),
+      hasCheckout(o)
+        ? "    if (!checkoutToken) return Response.json({ error: 'This invoice cannot be paid.' }, { status: 409 });"
+        : "    if (!payUrl) return Response.json({ error: 'This invoice has no payment page.' }, { status: 409 });",
+      `    return Response.json({ ${hasCheckout(o) ? 'checkoutToken, ' : ''}payUrl });`,
+      '  } catch (error) {',
+      "    const message = error instanceof QuasarSDKError ? error.message : 'Quasar is unavailable.';",
+      '    return Response.json({ error: message }, { status: 502 });',
+      '  }',
+      '}',
+      '',
+    ),
+  };
+}
+
+/** The browser side of the checkout endpoint of a Vite or Vanilla app */
+function checkoutApiFile(o: StackOptions): GeneratedFile {
+  return {
+    path: `${PATHS.checkoutApi}.ts`,
+    language: 'ts',
+    code: lines(
+      checkoutStart(o),
+      '',
+      '// Asks the server for the invoice of an order (server/checkout.ts)',
+      'export async function startCheckout(productId: string): Promise<CheckoutStart> {',
+      "  const res = await fetch('/api/checkout', {",
+      "    method: 'POST',",
+      "    headers: { 'Content-Type': 'application/json' },",
+      '    body: JSON.stringify({ productId }),',
+      '  });',
+      '  const body = (await res.json().catch(() => null)) as CheckoutStart | null;',
+      '  return body ?? { error: `The server answered with status ${res.status}` };',
       '}',
       '',
     ),
@@ -655,29 +873,36 @@ function serverFiles(o: StackOptions): GeneratedFile[] {
       path: 'server/index.ts',
       language: 'ts',
       code: lines(
+        o.payments && named(['handleCheckout'], './checkout'),
         o.quasar && named(['handleQuasarHistory', 'handleQuasarSync'], './quasar'),
-        named(['siwxHandler'], './siwx'),
-        o.quasar && named(['handleQuasarWebhook'], './webhooks'),
+        o.siwx && named(['siwxHandler'], './siwx'),
+        hasWebhooks(o) && named(['handleQuasarWebhook'], './webhooks'),
         '',
         '/**',
-        ` * The API of the app: SIWX sign-in${o.quasar ? ', Quasar sync and history, and the Quasar webhooks' : ''}. It only uses the`,
+        ` * The API of the app: ${listed(o.siwx && 'SIWX sign-in', o.quasar && 'Quasar sync and history', o.payments && 'invoices for the orders', hasWebhooks(o) && 'the Quasar webhooks')}. It only uses the`,
         ' * Fetch API, so Bun (`Bun.serve({ port: 8787, fetch: handleApi })`), Deno, Cloudflare Workers or Hono',
         " * (`app.all('/api/*', (c) => handleApi(c.req.raw))`) run it as well as server/serve.ts.",
         ' */',
         'export async function handleApi(request: Request): Promise<Response> {',
         '  const { pathname } = new URL(request.url);',
         '',
-        "  if (pathname.startsWith('/api/siwx/')) {",
-        "    if (request.method === 'GET') return siwxHandler.GET(request);",
-        "    if (request.method === 'DELETE') return siwxHandler.DELETE(request);",
-        '    return siwxHandler.POST(request);',
-        '  }',
+        o.siwx &&
+          lines(
+            "  if (pathname.startsWith('/api/siwx/')) {",
+            "    if (request.method === 'GET') return siwxHandler.GET(request);",
+            "    if (request.method === 'DELETE') return siwxHandler.DELETE(request);",
+            '    return siwxHandler.POST(request);',
+            '  }',
+          ),
         o.quasar &&
           lines(
             "  if (pathname === '/api/quasar/sync' && request.method === 'POST') return handleQuasarSync(request);",
             "  if (pathname === '/api/quasar/history') return handleQuasarHistory(request);",
-            "  if (pathname === '/api/webhooks/quasar' && request.method === 'POST') return handleQuasarWebhook(request);",
           ),
+        o.payments &&
+          "  if (pathname === '/api/checkout' && request.method === 'POST') return handleCheckout(request);",
+        hasWebhooks(o) &&
+          "  if (pathname === '/api/webhooks/quasar' && request.method === 'POST') return handleQuasarWebhook(request);",
         '',
         "  return new Response('Not found', { status: 404 });",
         '}',
@@ -714,6 +939,32 @@ function providersFile(o: StackOptions): GeneratedFile {
   const adapterValue = adapters.length === 1 ? adapters[0] : `[\n  ${adapters.join(',\n  ')},\n]`;
   const poolSource = o.quasar ? 'useHistoryStore' : 'usePulsarStore';
   const watcherSiwx = !nova && o.siwx ? ' siwx={siwx}' : '';
+  const checkout = hasCheckout(o);
+  const paymentsAdapters = [
+    o.evm && 'paymentsEVMAdapter(wagmiConfig)',
+    o.solana && 'paymentsSolanaAdapter({ rpcUrls: solanaRPCUrls })',
+  ].filter(Boolean);
+
+  const checkoutConfig =
+    checkout &&
+    lines(
+      '',
+      '// How the checkout pays from the connected wallet',
+      `const paymentsAdapters = [${paymentsAdapters.join(', ')}];`,
+      '',
+      '// Every payment of the checkout goes to the Pulsar store: it gets its toast and stays in the history',
+      'const paymentsPulsar: PaymentsPulsar = {',
+      '  injectExternalPendingTxs: (txs) => pulsarStore.getState().injectExternalPendingTxs(txs as AppTransaction[]),',
+      '  updateTxParams: (txKey, fields) => pulsarStore.getState().updateTxParams(txKey, fields),',
+      '  subscribeTxFinished: (listener) => pulsarStore.getState().subscribeTxFinished(listener),',
+      '  get transactionsPool() {',
+      '    return pulsarStore.getState().transactionsPool;',
+      '  },',
+      '};',
+      '',
+      '// A self-hosted node; Quasar Cloud when empty',
+      `const quasarBaseUrl = ${clientEnv(o, 'QUASAR_BASE_URL')} || undefined;`,
+    );
 
   const transactionsUI =
     nova &&
@@ -773,6 +1024,9 @@ function providersFile(o: StackOptions): GeneratedFile {
       '  destroyer: async () => {',
       "    await fetch('/api/siwx/logout', { method: 'POST' });",
       '  },',
+      checkout &&
+        '  // The checkout may switch the network of the wallet: the session is of the account on every network',
+      checkout && "  sessionScope: 'account',",
       '};',
     );
 
@@ -803,7 +1057,13 @@ function providersFile(o: StackOptions): GeneratedFile {
         '        withBalance',
         '        withChain',
         '      >',
-        '        {children}',
+        checkout
+          ? lines(
+              '        <NovaPaymentsProvider baseUrl={quasarBaseUrl} adapters={paymentsAdapters} pulsar={paymentsPulsar}>',
+              '          {children}',
+              '        </NovaPaymentsProvider>',
+            )
+          : '        {children}',
         '      </NovaConnectProvider>',
         '    </SatelliteConnectProvider>',
         '  );',
@@ -841,6 +1101,9 @@ function providersFile(o: StackOptions): GeneratedFile {
       clientDirective(o),
       o.evm && named(['EVMConnectorsWatcher'], '@tuwaio/evm-sdk/nova-connect'),
       o.evm && named(['satelliteEVMAdapter'], s.evmSatellite),
+      checkout && named(['NovaPaymentsProvider', 'type PaymentsPulsar'], '@tuwaio/payments-sdk'),
+      checkout && o.evm && named(['paymentsEVMAdapter'], '@tuwaio/payments-sdk/evm'),
+      checkout && o.solana && named(['paymentsSolanaAdapter'], '@tuwaio/payments-sdk/solana'),
       nova && named(['NovaConnectProvider', 'type NovaConnectProviderProps'], '@tuwaio/sdk/nova-connect'),
       nova && named(['NovaTransactionsProvider'], '@tuwaio/sdk/nova-transactions/providers'),
       nova && named(['getAdapterFromConnectorType'], '@tuwaio/sdk/orbit'),
@@ -854,6 +1117,7 @@ function providersFile(o: StackOptions): GeneratedFile {
       named(configNames(o, { chains: true, rpc: true, wagmi: true }), modulePath(o, path, PATHS.appConfig)),
       named(
         [
+          checkout && 'pulsarStore',
           o.quasar && nova && 'removeTx',
           o.quasar && nova && 'useHistoryPagination',
           o.quasar && nova && 'useHistoryStore',
@@ -862,9 +1126,11 @@ function providersFile(o: StackOptions): GeneratedFile {
         modulePath(o, path, PATHS.pulsarStore),
       ),
       o.quasar && named(['HistoryLoader'], modulePath(o, path, PATHS.historyLoader)),
+      checkout && named(['AppTransaction'], modulePath(o, path, PATHS.transactions), true),
       '',
       '// Created once: a new adapter array on every render makes SatelliteConnectProvider update its store each time',
       `const satelliteAdapters = ${adapterValue};`,
+      checkoutConfig,
       siwxConfig,
       transactionsUI,
       poolInitializer,
@@ -1218,6 +1484,100 @@ function solanaTxButtonFile(o: StackOptions): GeneratedFile {
 }
 
 /** The page content: `src/app/page.tsx` in Next.js, `src/App.tsx` in Vite */
+function payButtonFile(o: StackOptions): GeneratedFile {
+  const path = `${PATHS.payButton}.tsx`;
+  const checkout = hasCheckout(o);
+  const source = o.framework === 'next' ? PATHS.checkoutActions : PATHS.checkoutApi;
+  const askServer = [
+    "    const result = await startCheckout(productId).catch(() => ({ error: 'The app did not answer. Try again.' }));",
+    "    if ('error' in result) {",
+    '      setError(result.error);',
+    '      setIsBusy(false);',
+    '      return;',
+    '    }',
+  ];
+  return {
+    path,
+    language: 'tsx',
+    code: lines(
+      clientDirective(o),
+      checkout && named(['PaymentCheckout'], '@tuwaio/payments-sdk'),
+      named(['type ReactNode', 'useState'], 'react'),
+      '',
+      named([checkout && 'type CheckoutStart', 'startCheckout'], modulePath(o, path, source)),
+      '',
+      checkout && 'type Checkout = Exclude<CheckoutStart, { error: string }>;',
+      checkout && '',
+      ...(checkout
+        ? [
+            '// The server issues an invoice, and its checkout opens in a modal: the buyer picks a token and a network, and pays',
+            '// from the connected wallet or with a QR code',
+          ]
+        : [
+            '// The server issues an invoice, and the buyer pays it on the payment page of Quasar, which brings them back',
+          ]),
+      'export function PayButton({ productId, children }: { productId: string; children: ReactNode }) {',
+      checkout && '  const [checkout, setCheckout] = useState<Checkout | null>(null);',
+      checkout && '  const [isOpen, setIsOpen] = useState(false);',
+      checkout && '  const [isPaid, setIsPaid] = useState(false);',
+      '  const [isBusy, setIsBusy] = useState(false);',
+      "  const [error, setError] = useState('');",
+      '',
+      '  const pay = async () => {',
+      checkout &&
+        lines(
+          '    // An invoice nobody has paid yet opens again: with a second one the buyer could pay twice',
+          '    if (checkout && !isPaid) {',
+          '      setIsOpen(true);',
+          '      return;',
+          '    }',
+        ),
+      '    setIsBusy(true);',
+      "    setError('');",
+      ...askServer,
+      checkout
+        ? lines('    setCheckout(result);', '    setIsPaid(false);', '    setIsOpen(true);', '    setIsBusy(false);')
+        : '    window.location.assign(result.payUrl);',
+      '  };',
+      '',
+      '  return (',
+      '    <>',
+      // Nova brings Tailwind CSS, whose reset takes the frame off a button
+      checkout
+        ? lines(
+            '      <button',
+            '        type="button"',
+            '        onClick={pay}',
+            '        disabled={isBusy}',
+            '        className="cursor-pointer border border-current px-4 py-2 font-mono text-sm disabled:opacity-50"',
+            '      >',
+          )
+        : '      <button type="button" onClick={pay} disabled={isBusy}>',
+      '        {children}',
+      '      </button>',
+      '      {error && <p role="alert">{error}</p>}',
+      checkout &&
+        lines(
+          '      {checkout && (',
+          '        <PaymentCheckout',
+          '          key={checkout.checkoutToken}',
+          '          token={checkout.checkoutToken}',
+          '          payUrl={checkout.payUrl}',
+          '          open={isOpen}',
+          '          onOpenChange={setIsOpen}',
+          '          // For this page only: the order is fulfilled by the webhook',
+          '          onPaid={() => setIsPaid(true)}',
+          '        />',
+          '      )}',
+        ),
+      '    </>',
+      '  );',
+      '}',
+      '',
+    ),
+  };
+}
+
 function pageFile(o: StackOptions): GeneratedFile {
   const next = o.framework === 'next';
   const path = next ? 'src/app/page.tsx' : 'src/App.tsx';
@@ -1228,9 +1588,10 @@ function pageFile(o: StackOptions): GeneratedFile {
     code: lines(
       clientDirective(o),
       nova && named(['ConnectButton'], '@tuwaio/sdk/nova-connect/components'),
-      nova && o.evm && '',
+      nova && (o.evm || o.payments) && '',
       !nova && named(['ConnectWallets'], modulePath(o, path, PATHS.connectWallets)),
       o.evm && named(['IncrementButton'], modulePath(o, path, PATHS.incrementButton)),
+      o.payments && named(['PayButton'], modulePath(o, path, PATHS.payButton)),
       !nova && o.siwx && named(['SignInButton'], modulePath(o, path, PATHS.signInButton)),
       '',
       next ? 'export default function HomePage() {' : 'export function App() {',
@@ -1238,6 +1599,7 @@ function pageFile(o: StackOptions): GeneratedFile {
       '    <main>',
       nova ? '      <ConnectButton />' : '      <ConnectWallets />',
       !nova && o.siwx && '      <SignInButton />',
+      o.payments && '      <PayButton productId="mug">Buy the mug for $5</PayButton>',
       o.evm && '      <IncrementButton />',
       o.solana && '      {/* <SolanaTxButton instruction={getIncrementInstruction(...)} /> with your Codama client */}',
       '    </main>',
@@ -1248,6 +1610,15 @@ function pageFile(o: StackOptions): GeneratedFile {
   };
 }
 
+/** The stylesheets of Nova; the checkout has one of its own */
+const novaStyles = (o: StackOptions) =>
+  lines(
+    "@import '@tuwaio/sdk/styles/all.css';",
+    hasCheckout(o) && "@import '@tuwaio/payments-sdk/styles.css';",
+    "@import 'tailwindcss';",
+    '',
+  );
+
 function nextEntryFiles(o: StackOptions): GeneratedFile[] {
   const nova = o.ui === 'nova';
   return [
@@ -1256,7 +1627,7 @@ function nextEntryFiles(o: StackOptions): GeneratedFile[] {
           {
             path: 'src/app/globals.css',
             language: 'css' as const,
-            code: lines("@import '@tuwaio/sdk/styles/all.css';", "@import 'tailwindcss';", ''),
+            code: novaStyles(o),
           },
         ]
       : []),
@@ -1315,7 +1686,7 @@ function viteEntryFiles(o: StackOptions): GeneratedFile[] {
     files.push({
       path: 'src/styles/app.css',
       language: 'css',
-      code: lines("@import '@tuwaio/sdk/styles/all.css';", "@import 'tailwindcss';", ''),
+      code: novaStyles(o),
     });
   }
   return files;
@@ -1325,7 +1696,7 @@ function viteEntryFiles(o: StackOptions): GeneratedFile[] {
 function viteConfigFile(o: StackOptions): GeneratedFile {
   const react = isReact(o);
   const tailwind = o.ui === 'nova';
-  const proxy = o.siwx;
+  const proxy = hasApi(o);
   const plugins = [react && 'react()', tailwind && 'tailwindcss()'].filter(Boolean);
   return {
     path: 'vite.config.ts',
@@ -1625,6 +1996,7 @@ function vanillaMainFile(o: StackOptions): GeneratedFile {
       o.evm && named(['sepolia'], 'viem/chains'),
       '',
       o.evm && named(['incrementCounter'], './actions'),
+      o.payments && named(['startCheckout'], './api/checkout'),
       o.siwx && named(['authStore', 'restoreSession', 'signIn', 'signOut'], './auth/siwx'),
       named(['initializeSatellite', 'satelliteStore'], './stores/satellite'),
       named(['pulsarStore'], './stores/pulsarStore'),
@@ -1646,6 +2018,22 @@ function vanillaMainFile(o: StackOptions): GeneratedFile {
       '  return element;',
       '}',
       '',
+      o.payments &&
+        lines(
+          "let checkoutError = '';",
+          '',
+          '// The server issues an invoice, and the buyer pays it on the payment page of Quasar, which brings them back',
+          'async function buy(productId: string) {',
+          "  const result = await startCheckout(productId).catch(() => ({ error: 'The app did not answer. Try again.' }));",
+          "  if (!('error' in result)) {",
+          '    window.location.assign(result.payUrl);',
+          '    return;',
+          '  }',
+          '  checkoutError = result.error;',
+          '  render();',
+          '}',
+          '',
+        ),
       '// Renders the wallets, the session and the last transaction; called on every store change',
       'function render() {',
       '  const { activeConnection, connectionError } = satelliteStore.getState();',
@@ -1653,6 +2041,8 @@ function vanillaMainFile(o: StackOptions): GeneratedFile {
       '  const lastKey = getLastTxKey();',
       '  const lastTx = lastKey ? transactionsPool[lastKey] : undefined;',
       '  app.replaceChildren();',
+      o.payments && "  app.append(button('Buy the mug for $5', () => buy('mug')));",
+      o.payments && '  if (checkoutError) app.append(paragraph(checkoutError));',
       '',
       '  if (!activeConnection?.isConnected) {',
       '    for (const [adapter, connectors] of Object.entries(satelliteStore.getState().getConnectors())) {',
@@ -1692,26 +2082,33 @@ function vanillaMainFile(o: StackOptions): GeneratedFile {
 // Environment, packages, template and guides
 
 function envFile(o: StackOptions): GeneratedFile | null {
-  if (!o.siwx) return null;
+  if (!hasApi(o)) return null;
   const next = o.framework === 'next';
+  const origin = listed(
+    o.siwx && 'sign-in messages must carry its host',
+    o.payments && 'the checkout returns the buyer to it',
+  );
+  // The browser asks Quasar too: whether it answers before a transaction, and for the invoice of the checkout
+  const readsNodeUrl = o.quasar || hasCheckout(o);
   return {
     path: next ? '.env.local' : '.env',
     language: 'dotenv',
     code: lines(
-      next ? '# The origin of the app: sign-in messages must carry its host' : '# Server (server/serve.ts)',
+      next ? `# The origin of the app: ${origin}` : '# Server (server/serve.ts)',
       next ? 'NEXT_PUBLIC_APP_URL=http://localhost:3000' : 'APP_URL=http://localhost:5173',
-      o.quasar &&
+      hasWebhooks(o) &&
         lines(
           '',
-          '# Quasar: the secret key of the app (dashboard → Apps & Keys), server only',
+          `# Quasar: the secret key of the ${o.payments ? 'Payments app' : 'app'} (dashboard → Apps & Keys), server only`,
+          o.payments && '# A test key (sk_test_…) takes payments on test networks only',
           'QUASAR_SECRET_KEY=sk_test_your_key',
           '# The webhook signing secret of the endpoint (whsec_…)',
           'QUASAR_WEBHOOK_SECRET=',
-          next
-            ? '# A self-hosted Quasar node; leave empty for Quasar Cloud'
-            : '# A self-hosted Quasar node; leave both empty for Quasar Cloud',
+          readsNodeUrl && !next
+            ? '# A self-hosted Quasar node; leave both empty for Quasar Cloud'
+            : '# A self-hosted Quasar node; leave empty for Quasar Cloud',
           next ? 'NEXT_PUBLIC_QUASAR_BASE_URL=' : 'QUASAR_BASE_URL=',
-          !next && 'VITE_QUASAR_BASE_URL=',
+          !next && readsNodeUrl && 'VITE_QUASAR_BASE_URL=',
         ),
       '',
     ),
@@ -1728,7 +2125,7 @@ const SOLANA_PEERS = [
 ];
 
 function packageLists(o: StackOptions): { packages: string[]; devPackages: string[] } {
-  const server = o.framework !== 'next' && o.siwx;
+  const server = o.framework !== 'next' && hasApi(o);
   if (o.framework === 'vanilla') {
     const packages = [
       '@tuwaio/orbit-core',
@@ -1751,7 +2148,7 @@ function packageLists(o: StackOptions): { packages: string[]; devPackages: strin
       // The server verifies a sign-in with the package of its chain, which @tuwaio/siwx-server imports at runtime
       ...(o.siwx && o.evm ? ['@tuwaio/siwx-evm'] : []),
       ...(o.siwx && o.solana ? ['@tuwaio/siwx-solana'] : []),
-      ...(o.quasar ? ['@tuwaio/quasar-sdk'] : []),
+      ...(hasWebhooks(o) ? ['@tuwaio/quasar-sdk'] : []),
       ...(server ? ['@hono/node-server'] : []),
     ];
     return { packages, devPackages: server ? ['tsx'] : [] };
@@ -1760,7 +2157,10 @@ function packageLists(o: StackOptions): { packages: string[]; devPackages: strin
     '@tuwaio/sdk',
     ...(o.evm ? ['@tuwaio/evm-sdk', '@wagmi/core', 'viem'] : []),
     ...(o.solana ? ['@tuwaio/solana-sdk', '@wallet-standard/react', ...SOLANA_PEERS] : []),
-    ...(o.quasar ? ['@tuwaio/quasar-sdk'] : []),
+    ...(hasCheckout(o) ? ['@tuwaio/payments-sdk'] : []),
+    // What the checkout sends a payment from a Solana wallet with
+    ...(hasCheckout(o) && o.solana ? ['@solana-program/system', '@solana-program/token'] : []),
+    ...(hasWebhooks(o) ? ['@tuwaio/quasar-sdk'] : []),
     ...(server ? ['@hono/node-server'] : []),
   ];
   const devPackages = [
@@ -1778,9 +2178,18 @@ function templateFor(o: StackOptions): StackTemplate {
     return {
       name: 'vite-tuwa',
       note:
-        o.siwx || o.ui === 'headless' || !(o.evm && o.solana)
+        hasApi(o) || o.ui === 'headless' || !(o.evm && o.solana)
           ? 'The closest template: EVM and Solana with Nova, without a server. The files below add the rest.'
           : 'Matches your stack: EVM and Solana with Nova Connect and Nova Transactions.',
+    };
+  }
+  if (o.payments) {
+    return {
+      name: 'nextjs-tuwa-payments',
+      note:
+        o.siwx || o.ui === 'headless'
+          ? 'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.'
+          : 'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.',
     };
   }
   if (o.quasar) {
@@ -1814,12 +2223,9 @@ function guidesFor(o: StackOptions): { title: string; href: string }[] {
           { title: 'Pulsar trackers standalone', href: 'https://pulsar.docs.tuwa.io/evmStandalone' },
         ]),
     ...(o.siwx ? [{ title: 'Multi-Chain Auth with SIWX', href: '/guides/multi-chain-auth-siwx-caip122' }] : []),
-    ...(o.quasar
-      ? [
-          { title: 'Sync Transactions to Quasar', href: '/guides/quasar-transaction-sync' },
-          { title: 'Quasar Webhooks', href: '/quasar/webhooks' },
-        ]
-      : []),
+    ...(o.payments ? [{ title: 'Quasar Payments', href: '/payments' }] : []),
+    ...(o.quasar ? [{ title: 'Sync Transactions to Quasar', href: '/guides/quasar-transaction-sync' }] : []),
+    ...(hasWebhooks(o) ? [{ title: 'Quasar Webhooks', href: '/quasar/webhooks' }] : []),
     { title: 'TUWA_AGENTS.md', href: 'https://github.com/TuwaIO/workflows/blob/main/TUWA_AGENTS.md' },
   ];
 }
@@ -1831,10 +2237,10 @@ function commandsFor(o: StackOptions): { label: string; command: string }[] {
       : `npm create vite@latest my-app -- --template ${o.framework === 'vite' ? 'react-ts' : 'vanilla-ts'}`;
   return [
     { label: 'Create the app', command: create },
-    ...(o.framework !== 'next' && o.siwx
+    ...(o.framework !== 'next' && hasApi(o)
       ? [{ label: 'Run the API next to Vite', command: 'npx tsx watch --env-file=.env server/serve.ts' }]
       : []),
-    ...(o.quasar
+    ...(hasWebhooks(o)
       ? [
           {
             label: 'Relay Quasar webhooks to localhost',
@@ -1865,6 +2271,7 @@ export function generateStack(input: StackOptions): GeneratedStack {
     if (o.ui === 'headless' && o.siwx) files.push(signInButtonFile(o));
     if (o.evm) files.push(incrementButtonFile(o));
     if (o.solana) files.push(solanaTxButtonFile(o));
+    if (o.payments) files.push(payButtonFile(o));
     files.push(pageFile(o));
     files.push(...(o.framework === 'next' ? nextEntryFiles(o) : viteEntryFiles(o)));
   } else {
@@ -1873,13 +2280,16 @@ export function generateStack(input: StackOptions): GeneratedStack {
     files.push(vanillaMainFile(o));
   }
 
-  if (o.quasar && o.framework !== 'next') files.push(quasarApiFile());
-  if (o.siwx) {
-    files.push(authStoresFile(o), siwxRouteFile(o));
-    if (o.quasar) files.push(o.framework === 'next' ? quasarActionsFile(o) : quasarServerFile(o), webhookFile(o));
-    if (o.framework !== 'next') files.push(...serverFiles(o));
-  }
-  if (o.framework !== 'next') files.push(viteConfigFile(o));
+  const next = o.framework === 'next';
+  if (o.quasar && !next) files.push(quasarApiFile());
+  if (o.payments && !next) files.push(checkoutApiFile(o));
+  if (o.siwx) files.push(authStoresFile(o), siwxRouteFile(o));
+  if (sharesClient(o)) files.push(quasarClientFile(o));
+  if (o.quasar) files.push(next ? quasarActionsFile(o) : quasarServerFile(o));
+  if (o.payments) files.push(next ? checkoutActionsFile(o) : checkoutServerFile(o));
+  if (hasWebhooks(o)) files.push(webhookFile(o));
+  if (hasApi(o) && !next) files.push(...serverFiles(o));
+  if (!next) files.push(viteConfigFile(o));
 
   const env = envFile(o);
   if (env) files.push(env);
@@ -1909,6 +2319,8 @@ export function agentPrompt(stack: GeneratedStack, installCommand: string): stri
     o.ui === 'nova' ? 'Nova UI Kit components' : 'my own UI on the headless TUWA stores',
     o.siwx && 'wallet sign-in with SIWX and server sessions',
     o.quasar && 'transaction sync, history and webhooks through Quasar',
+    o.payments &&
+      `payments through Quasar Payments: invoices issued on the server, ${hasCheckout(o) ? 'the checkout of Nova Payments' : 'the payment page of Quasar'} and webhooks`,
   ]
     .filter(Boolean)
     .join(', ');

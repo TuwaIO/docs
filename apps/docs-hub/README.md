@@ -116,7 +116,7 @@ A step that fails (registry, jsDelivr or GitHub unreachable) keeps its last save
 
 ### Stack Configurator
 
-`/configurator` (and its compact version in Quick Start) generates the install command, the setup files and the closest starter template of a TUWA app with `src/lib/configurator/generate.ts`. Its code follows `TUWA_AGENTS.md`. After changing the generator or releasing TUWA packages, check every stack it can generate:
+`/configurator` (and its compact version in Quick Start) generates the install command, the setup files and the closest starter template of a TUWA app with `src/lib/configurator/generate.ts`; with Payments (`payments=1` in the query) these are the files of a shop on Quasar Payments, and the template is Cosmos Store. Its code follows `TUWA_AGENTS.md`. After changing the generator or releasing TUWA packages, check every stack it can generate:
 
 ```bash
 cd ../../tools/configurator-check

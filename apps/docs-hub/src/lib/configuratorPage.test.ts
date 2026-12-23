@@ -97,6 +97,19 @@ describe('the configurator page', () => {
     expect(width('Скопіювати посилання на конфігурацію')).toBeGreaterThan(room);
   });
 
+  it('names the guides to read next in the language of the reader', () => {
+    const [guide] = stack.guides;
+    const markup = inEnglish(createElement(StackConfigurator), 'uk');
+    expect(markup).toContain(uk.configurator.guideTitles[guide.title]);
+    expect(markup).not.toContain(guide.title);
+  });
+
+  // The template stands above the files: its note said in two languages that they were above it
+  it('says where the files are as they stand on the page', () => {
+    for (const { configurator: texts } of [uk, zhCN])
+      expect(Object.values(texts.templateNotes).join(' ')).not.toMatch(/вище|上方/);
+  });
+
   it('takes its icons from Nova, none from heroicons', () => {
     for (const source of [configurator, tabsSource, codeSource]) expect(source).not.toContain('@heroicons');
     expect(configurator).toMatch(/import \{ CpuChipIcon, LinkIcon \} from '@tuwaio\/sdk\/nova-icons\/24\/outline'/);

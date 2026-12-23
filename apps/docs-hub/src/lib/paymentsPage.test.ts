@@ -23,6 +23,7 @@ const languageRoute = await import('../app/[lang]/(home)/payments/page');
 const { default: sitemap } = await import('../app/sitemap');
 const { default: topMeta } = await import('../content/_meta');
 const { PAYMENTS } = await import('./comparisons/payments');
+const { DEFAULT_STACK_OPTIONS, stackQuery } = await import('./configurator/generate');
 const { getPackageDetails } = await import('./packages');
 const { hasLanguageUrl } = await import('./languageUrls');
 const { getLlmsIndex } = await import('./llms');
@@ -165,15 +166,16 @@ describe('the Payments page', () => {
   });
 
   it.each(LANGUAGES)(
-    'ends with five pages to read, each row one link that names its address: %s',
+    'ends with six pages to read, each row one link that names its address: %s',
     (locale, labels, prefix) => {
-      const { reference, api, quota, countries, comparison, meta } = labels.payments;
+      const { configurator, reference, api, quota, countries, comparison, meta } = labels.payments;
       const part = partOf(render(locale), 'next');
       const rows = part
         .split('<li')
         .slice(1)
         .map((row) => `<li${row.split('</li>')[0]}`);
       expect(rows.map(words)).toEqual([
+        `${configurator} docs.tuwa.io/configurator`,
         `${reference} payments.docs.tuwa.io`,
         `${api} docs.tuwa.io/quasar/api`,
         `${quota} docs.tuwa.io/quasar/quotas-and-limits`,
@@ -181,6 +183,7 @@ describe('the Payments page', () => {
         `${comparison} docs.tuwa.io/comparisons/payments`,
       ]);
       expect(rows.flatMap(hrefsOf)).toEqual([
+        `${prefix}/configurator?${stackQuery({ ...DEFAULT_STACK_OPTIONS, solana: true, payments: true })}`,
         REFERENCE,
         `${prefix}/quasar/api`,
         `${prefix}/quasar/quotas-and-limits#payments`,
@@ -209,7 +212,7 @@ describe('the Payments page', () => {
 
   it('opens another site in a new tab and a page of the hub in this one', () => {
     const anchors = [...render('uk').matchAll(/<a [^>]*>/g)].map(([anchor]) => anchor);
-    expect(anchors).toHaveLength(11);
+    expect(anchors).toHaveLength(12);
     for (const anchor of anchors) {
       const leaves = anchor.includes(' href="https://');
       expect(anchor.includes('target="_blank" rel="noopener noreferrer"'), anchor).toBe(leaves);

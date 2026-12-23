@@ -775,18 +775,22 @@ export const uk: DocsHubLabels = {
     },
     templateNotes: {
       'No template uses Vanilla TypeScript: the files below are the whole setup.':
-        'Для Vanilla TypeScript окремий шаблон не потрібен: наведені вище файли містять усе налаштування.',
+        'Для Vanilla TypeScript окремий шаблон не потрібен: наведені нижче файли містять усе налаштування.',
       'The closest template: EVM and Solana with Nova, without a server. The files below add the rest.':
-        'Найближчий шаблон: EVM та Solana з Nova без сервера. Згенеровані вище файли додають решту функцій.',
+        'Найближчий шаблон: EVM та Solana з Nova без сервера. Наведені нижче файли додають решту функцій.',
       'Matches your stack: EVM and Solana with Nova Connect and Nova Transactions.':
         'Повністю відповідає вашому стеку: EVM та Solana з Nova Connect і Nova Transactions.',
       'The full stack: SIWX, Quasar sync and history, webhooks.':
         'Повний стек: вхід SIWX, синхронізація та історія Quasar, вебхуки.',
+      'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
+        'Cosmos Store, магазин на Quasar Payments: рахунок на кожне замовлення, оплата в Nova Payments і вебхуки.',
+      'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
+        'Найближчий шаблон: Cosmos Store, магазин на Quasar Payments з оплатою в Nova Payments. Наведені нижче файли додають решту.',
       'EVM only, with SIWX sign-in.': 'Лише EVM, із входом SIWX.',
       'Solana only, with SIWX sign-in and a Codama program.':
         'Лише Solana, із входом SIWX та клієнтом програми Codama.',
       'The closest template: it uses Nova; the files below replace it with your own UI.':
-        'Найближчий шаблон: він використовує Nova, а наведені вище файли замінюють її на ваш власний UI.',
+        'Найближчий шаблон: він використовує Nova, а наведені нижче файли замінюють її на ваш власний UI.',
       'EVM and Solana with Nova Connect and Nova Transactions.': 'EVM та Solana з Nova Connect і Nova Transactions.',
     },
     commandLabels: {
@@ -802,6 +806,7 @@ export const uk: DocsHubLabels = {
       'Multi-Chain Auth with SIWX': 'Мультичейн-автентифікація з SIWX',
       'Sync Transactions to Quasar': 'Синхронізація транзакцій із Quasar',
       'Quasar Webhooks': 'Вебхуки Quasar',
+      'Quasar Payments': 'Quasar Payments',
       'TUWA_AGENTS.md': 'TUWA_AGENTS.md',
       'Sovereign Account Abstraction (ERC-4337)': 'Некастодіальна абстракція акаунтів (ERC-4337)',
       'Why Web3 Tx State is Broken': 'Чому стан Web3-транзакцій зламаний',
@@ -1061,7 +1066,7 @@ export const uk: DocsHubLabels = {
     meta: {
       steps: '4 кроки',
       parts: '4 частини',
-      pages: '5 сторінок',
+      pages: '6 сторінок',
     },
     steps: {
       invoice: {
@@ -1107,6 +1112,7 @@ export const uk: DocsHubLabels = {
         action: 'Події оплати',
       },
     },
+    configurator: 'Готові файли для магазину',
     quota: 'Квота для Payments',
     countries: 'Країни',
     comparison: 'Порівняння з іншими продуктами',
@@ -1295,10 +1301,14 @@ export const uk: DocsHubLabels = {
       uiHintHeadless: 'Ваші власні компоненти поверх сховищ Satellite та Pulsar.',
       featuresLabel: 'Функції',
       featuresHintQuasar: 'Quasar синхронізує транзакції авторизованого гаманця, тому автоматично вмикає SIWX.',
+      featuresHintPayments:
+        'Payments: ваш сервер виставляє рахунок за замовлення, покупець платить на ваш гаманець, а вебхук повідомляє про оплату.',
+      featuresHintPaymentPage: 'Без Nova UI Kit покупець платить на сторінці оплати Quasar.',
       featuresHintDefault:
-        'SIWX авторизує користувачів їхнім гаманцем (CAIP-122); Quasar додає міжпристроєву історію та вебхуки.',
+        'SIWX авторизує користувачів їхнім гаманцем (CAIP-122). Синхронізація Quasar додає міжпристроєву історію та вебхуки. Payments приймає криптовалюту за ваші замовлення.',
       siwxChoice: 'Вхід SIWX',
       quasarChoice: 'Синхронізація Quasar',
+      paymentsChoice: 'Payments',
       fastestStart: 'Найшвидший старт: готовий шаблон',
       starterTemplate: 'Стартовий шаблон',
       runCommandAndPick: 'Виконайте команду та виберіть ',

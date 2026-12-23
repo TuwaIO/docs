@@ -70,6 +70,8 @@ describe('Playground settings', () => {
       ui: 'nova',
       siwx: true,
       quasar: true,
+      // The stage simulates no payment
+      payments: false,
     });
   });
 

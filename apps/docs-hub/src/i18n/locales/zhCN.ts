@@ -716,17 +716,21 @@ export const zhCN: DocsHubLabels = {
     },
     templateNotes: {
       'No template uses Vanilla TypeScript: the files below are the whole setup.':
-        '暂无独立的 Vanilla TypeScript 模板：上方生成的文件即为您所需的全部代码。',
+        '暂无独立的 Vanilla TypeScript 模板：下方生成的文件即为您所需的全部代码。',
       'The closest template: EVM and Solana with Nova, without a server. The files below add the rest.':
-        '最接近的模板：包含 EVM、Solana 与 Nova（无服务端）。上方生成的文件为您补齐其余模块。',
+        '最接近的模板：包含 EVM、Solana 与 Nova（无服务端）。下方生成的文件为您补齐其余模块。',
       'Matches your stack: EVM and Solana with Nova Connect and Nova Transactions.':
         '完美匹配您的技术栈：EVM 与 Solana，集成 Nova Connect 与 Nova Transactions。',
       'The full stack: SIWX, Quasar sync and history, webhooks.':
         '全栈模板：包含 SIWX 登录、Quasar 交易同步与历史记录、Webhook 处理。',
+      'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
+        'Cosmos Store，基于 Quasar Payments 的商店：每笔订单一张发票、Nova 结账与 Webhook。',
+      'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
+        '最接近的模板：Cosmos Store，基于 Quasar Payments 并使用 Nova 结账的商店。下方生成的文件为您补齐其余部分。',
       'EVM only, with SIWX sign-in.': '纯 EVM 模板，集成 SIWX 签名登录。',
       'Solana only, with SIWX sign-in and a Codama program.': '纯 Solana 模板，集成 SIWX 签名登录与 Codama 程序交互。',
       'The closest template: it uses Nova; the files below replace it with your own UI.':
-        '最接近的模板：该模板默认使用 Nova，上方生成的文件将其替换为您自己的无头 UI。',
+        '最接近的模板：该模板默认使用 Nova，下方生成的文件将其替换为您自己的无头 UI。',
       'EVM and Solana with Nova Connect and Nova Transactions.':
         'EVM 与 Solana，集成 Nova Connect 与 Nova Transactions。',
     },
@@ -743,6 +747,7 @@ export const zhCN: DocsHubLabels = {
       'Multi-Chain Auth with SIWX': '基于 SIWX 的多链身份认证',
       'Sync Transactions to Quasar': '将交易同步至 Quasar',
       'Quasar Webhooks': 'Quasar Webhooks 指南',
+      'Quasar Payments': 'Quasar Payments',
       'TUWA_AGENTS.md': 'TUWA_AGENTS.md',
       'Sovereign Account Abstraction (ERC-4337)': '主权账户抽象指南 (ERC-4337)',
       'Why Web3 Tx State is Broken': '为什么 Web3 交易状态管理如此困难',
@@ -992,7 +997,7 @@ export const zhCN: DocsHubLabels = {
     meta: {
       steps: '4 个步骤',
       parts: '4 个部分',
-      pages: '5 个页面',
+      pages: '6 个页面',
     },
     steps: {
       invoice: { name: '发票', text: '您的服务器通过 API 开具发票，并获得付款链接和结账令牌。' },
@@ -1026,6 +1031,7 @@ export const zhCN: DocsHubLabels = {
         action: '付款事件',
       },
     },
+    configurator: '商店的配置文件',
     quota: 'Payments 的配额',
     countries: '国家和地区',
     comparison: '与其他产品对比',
@@ -1207,9 +1213,13 @@ export const zhCN: DocsHubLabels = {
       uiHintHeadless: '在 Satellite 与 Pulsar 无头状态仓库之上构建您自己的 UI 组件。',
       featuresLabel: '功能模块',
       featuresHintQuasar: 'Quasar 负责同步已登录钱包的交易，因此会自动启用 SIWX。',
-      featuresHintDefault: 'SIWX 让用户通过钱包签名登录 (CAIP-122)；Quasar 提供跨设备历史同步与 Webhook 通知。',
+      featuresHintPayments: 'Payments：您的服务器为订单开具发票，买家付款到您的钱包，付款完成后由 Webhook 通知。',
+      featuresHintPaymentPage: '不使用 Nova UI Kit 时，买家在 Quasar 的付款页面上付款。',
+      featuresHintDefault:
+        'SIWX 让用户通过钱包签名登录 (CAIP-122)。Quasar 交易同步提供跨设备历史记录与 Webhook 通知。Payments 让您的订单接受加密货币付款。',
       siwxChoice: 'SIWX 钱包登录',
       quasarChoice: 'Quasar 交易同步',
+      paymentsChoice: 'Payments',
       fastestStart: '最快起步方式：使用启动模板',
       starterTemplate: '启动模板',
       runCommandAndPick: '在终端运行以下命令并选择 ',

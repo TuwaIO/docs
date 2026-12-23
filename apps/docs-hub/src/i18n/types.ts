@@ -629,7 +629,8 @@ export interface DocsHubLabels {
     /** The ways to start, by who takes part: the buyer, who pays, and the server of the merchant */
     groups: Record<'buyer' | 'server', { name: string; note: string }>;
     entries: Record<'link' | 'component' | 'sdk' | 'webhooks', { name: string; text: string; action: string }>;
-    /** The rows of "Read next" after the two references */
+    /** The rows of "Read next", before and after the two references */
+    configurator: string;
     quota: string;
     countries: string;
     comparison: string;
@@ -745,9 +746,13 @@ export interface DocsHubLabels {
       uiHintHeadless: string;
       featuresLabel: string;
       featuresHintQuasar: string;
+      featuresHintPayments: string;
+      /** Follows `featuresHintPayments` in a stack with a UI of its own */
+      featuresHintPaymentPage: string;
       featuresHintDefault: string;
       siwxChoice: string;
       quasarChoice: string;
+      paymentsChoice: string;
       fastestStart: string;
       starterTemplate: string;
       runCommandAndPick: string;
