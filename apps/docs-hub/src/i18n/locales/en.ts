@@ -10,6 +10,7 @@ import type { DocsHubLabels } from '../types';
 export const en: DocsHubLabels = {
   nav: {
     mainScreen: 'Main Screen',
+    payments: docsLabels.en.siteNav.payments,
     guides: 'Guides',
     quasar: 'Quasar',
     countries: 'Countries',
@@ -1346,6 +1347,7 @@ export const en: DocsHubLabels = {
     ...docsLabels.en.nextra,
     sidebar: {
       main: 'Main Screen',
+      payments: docsLabels.en.siteNav.payments,
       guides: 'Guides',
       quasar: 'Quasar',
       countries: 'Countries',

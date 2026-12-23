@@ -6,8 +6,8 @@ export default {
   index: {
     display: 'hidden',
   },
-  // A link of the sidebar only: without `type: 'page'` it takes no place in the header
   payments: {
+    type: 'page',
     title: 'Payments',
     href: '/payments',
   },

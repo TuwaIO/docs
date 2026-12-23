@@ -1223,6 +1223,16 @@ article a[href^='http']:after {
   text-transform: uppercase;
   color: var(--tuwa-text-secondary);
 }
+/* Below its full width the header has little room beside the search and the switches: the pages stand closer together,
+   so that the seven sections of the hub all show in a window of 1280px */
+.nextra-navbar nav > .nextra-scrollbar {
+  gap: 10px;
+}
+@media (min-width: 90rem) {
+  .nextra-navbar nav > .nextra-scrollbar {
+    gap: 1rem;
+  }
+}
 .nextra-navbar nav :is(a, button)[class*='x:whitespace-nowrap']:hover,
 .nextra-navbar nav a[aria-current='true'],
 .nextra-navbar nav a[aria-current='page'] {

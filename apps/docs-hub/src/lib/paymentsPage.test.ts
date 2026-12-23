@@ -291,10 +291,9 @@ describe('the address of the Payments page', () => {
     expect(start).toMatch(/^- \[Payments\]\(https:\/\/docs\.tuwa\.io\/payments\): .*not live in production/m);
   });
 
-  // Nextra lists every React page in the sidebar of the documentation, at its end and under its title for search
-  // engines; the header has no room for one more section
-  it('stands first in the sidebar of the documentation under its short name, and not in the header', () => {
+  // Nextra lists a React page that its `_meta` does not name at the end of the menu, under its title for search engines
+  it('is the first section of the documentation, under its short name', () => {
     expect(Object.keys(topMeta).slice(0, 3)).toEqual(['main', 'index', 'payments']);
-    expect(topMeta.payments).toEqual({ title: 'Payments', href: '/payments' });
+    expect(topMeta.payments).toEqual({ type: 'page', title: 'Payments', href: '/payments' });
   });
 });
