@@ -16,7 +16,11 @@ interface MenuProps {
   options: { id: string; name: ReactNode }[];
   onChange: (id: string) => void;
 }
-const { menus } = vi.hoisted(() => ({ menus: [] as MenuProps[] }));
+interface ButtonProps {
+  children: ReactNode;
+  onClick?: () => void;
+}
+const { menus, presses } = vi.hoisted(() => ({ menus: [] as MenuProps[], presses: [] as ButtonProps['onClick'][] }));
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',
@@ -31,7 +35,10 @@ vi.mock('nextra-theme-docs', () => ({
 }));
 vi.mock('nextra/components', async (original) => ({
   ...(await original<object>()),
-  Button: ({ children }: { children: ReactNode }) => createElement('button', null, children),
+  Button: ({ children, onClick }: ButtonProps) => {
+    presses.push(onClick);
+    return createElement('button', null, children);
+  },
   Select: (props: MenuProps) => {
     menus.push(props);
     return createElement(
@@ -62,6 +69,7 @@ const textsOf = (html: string) => [...html.matchAll(/>([^<]+)</g)].map(([, text]
 
 afterEach(() => {
   menus.length = 0;
+  presses.length = 0;
   vi.unstubAllGlobals();
 });
 
@@ -102,6 +110,20 @@ describe('the copy button of an article', () => {
 
   it('is not there without a text to copy', () => {
     expect(textsOf(render('uk', { sourceCode: '' }))).toEqual(['text']);
+  });
+
+  it.each([
+    ['the button', () => presses[0]!()],
+    ['its place in the menu', () => menus[0]!.onChange('copy')],
+  ])('copies the text of the page by %s, and opens nothing', (_, press) => {
+    const writeText = vi.fn(async () => undefined);
+    const open = vi.fn();
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    vi.stubGlobal('window', { location: { href: 'https://docs.tuwa.io/quasar/api' }, open });
+    render('uk', { sourceCode: '# Quasar API' });
+    press();
+    expect(writeText).toHaveBeenCalledExactlyOnceWith('# Quasar API');
+    expect(open).not.toHaveBeenCalled();
   });
 
   it.each([
