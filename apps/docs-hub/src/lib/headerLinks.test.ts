@@ -8,11 +8,9 @@ import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { localizePageMap, prefixPageMapRoutes } from '../../../../packages/docs-ui/src/pageMap';
 import { Header } from '../components/Header';
 import meta from '../content/_meta';
 import { en, I18nProvider, uk, zhCN } from '../i18n';
-import { hasLanguageUrl } from './languageUrls';
 
 // The hub has two headers: its own over the React pages and the one of Nextra over the MDX sections. A reader goes from
 // one to the other all the time, so both hold the same sections, by the same names and in the same order
@@ -23,7 +21,7 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: () => undefined, replace: () => undefined }),
 }));
 /** What the hub gives the shared layout of the documentation sites. */
-const layout = vi.hoisted(() => ({ props: {} as { links?: { title: string; href: string }[] } }));
+const layout = vi.hoisted(() => ({ props: {} as { links?: { title: string; href: string }[]; pageMap?: unknown } }));
 vi.mock('@tuwaio/docs-ui/nextra', () => ({
   NextraDocsLayout: (props: object) => {
     layout.props = props;
@@ -42,7 +40,10 @@ const LANGUAGES = [
 
 const SECTIONS = ['/payments', '/guides', '/quasar', '/countries', '/comparisons', '/configurator', '/playground'];
 
-/** The page map Nextra makes of the content of the hub: its `_meta`, the hidden index and the sections written in MDX. */
+/**
+ * The page map Nextra makes of the content of the hub: its `_meta`, the hidden index, the sections written in MDX and the
+ * React pages outside the header, which it names by their titles for search engines.
+ */
 const pageMap = normalizePageMap([
   { data: meta },
   { name: 'index', route: '/', frontMatter: {} },
@@ -51,6 +52,7 @@ const pageMap = normalizePageMap([
     route: `/${name}`,
     children: [{ name: 'index', route: `/${name}`, frontMatter: {} }],
   })),
+  { name: 'policies', route: '/policies', frontMatter: { title: 'TUWA Policies: Terms, Privacy and More' } },
 ] as unknown as PageMapItem[]) as PageMapItem[];
 
 const render = (element: ReactNode, locale: 'en' | 'uk' | 'zh-CN', pathname: string) => {
@@ -66,12 +68,8 @@ const linksOf = (html: string, name: string) => {
 describe.each(LANGUAGES)('the headers of the hub in %s', (locale, labels, prefix) => {
   const html = render(createElement(Header, { logo: null }), locale, prefix || '/');
   const own = linksOf(html, labels.nav.mainNavAria);
-  const pages = prefixPageMapRoutes(
-    localizePageMap(pageMap, {}, { routes: labels.nextra.sidebar }),
-    locale,
-    hasLanguageUrl,
-  );
-  const nextra = normalizePages({ list: pages, route: `${prefix}/guides` });
+  render(createElement(NextraLocalizedShell, { logo: null, pageMap, children: null }), locale, `${prefix}/guides`);
+  const nextra = normalizePages({ list: layout.props.pageMap as PageMapItem[], route: `${prefix}/guides` });
   const linkOf = (item: { title?: ReactNode; href?: string; route?: string }) => ({
     href: item.href || item.route,
     title: item.title,
@@ -83,12 +81,11 @@ describe.each(LANGUAGES)('the headers of the hub in %s', (locale, labels, prefix
     expect(nextra.topLevelNavbarItems.map(linkOf)).toEqual(own);
   });
 
-  it('name each of them once in the menus of phones', () => {
+  // The main page is behind the logo, as on every other page of the hub
+  it('name each of them once in the menus of phones, and that of Nextra the policies after them, in few words', () => {
     expect(linksOf(html, labels.nav.mobileNavAria)).toEqual(own);
-    // The menu of Nextra holds the pages of the header and of the sidebar
     const menu = nextra.directories.filter((item) => item.type !== 'separator').map(linkOf);
-    expect(menu.slice(1)).toEqual(own);
-    expect(menu[0]).toEqual({ href: prefix || '/', title: labels.nav.mainScreen });
+    expect(menu).toEqual([...own, { href: `${prefix}/policies`, title: labels.nextra.sidebar.policies }]);
   });
 });
 

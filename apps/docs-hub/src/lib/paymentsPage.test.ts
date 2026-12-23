@@ -293,7 +293,7 @@ describe('the address of the Payments page', () => {
 
   // Nextra lists a React page that its `_meta` does not name at the end of the menu, under its title for search engines
   it('is the first section of the documentation, under its short name', () => {
-    expect(Object.keys(topMeta).slice(0, 3)).toEqual(['main', 'index', 'payments']);
+    expect(Object.keys(topMeta).slice(0, 2)).toEqual(['index', 'payments']);
     expect(topMeta.payments).toEqual({ type: 'page', title: 'Payments', href: '/payments' });
   });
 });

@@ -219,7 +219,6 @@ export interface NextraSectionLabels {
  */
 export interface DocsHubLabels {
   nav: {
-    mainScreen: string;
     payments: string;
     guides: string;
     quasar: string;

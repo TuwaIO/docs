@@ -9,7 +9,6 @@ import countryTitles from '../uk/countries/_meta';
  */
 export const uk: DocsHubLabels = {
   nav: {
-    mainScreen: 'Головна',
     payments: docsLabels.uk.siteNav.payments,
     guides: 'Посібники',
     quasar: 'Quasar',
@@ -1386,7 +1385,6 @@ export const uk: DocsHubLabels = {
   nextra: {
     ...docsLabels.uk.nextra,
     sidebar: {
-      main: 'Головна',
       payments: docsLabels.uk.siteNav.payments,
       guides: 'Посібники',
       quasar: 'Quasar',
