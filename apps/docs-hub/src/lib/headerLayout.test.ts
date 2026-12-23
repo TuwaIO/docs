@@ -162,6 +162,28 @@ describe('the Nextra header of @tuwaio/docs-ui', () => {
     for (const image of images) expect(image).toContain('width:126px');
   });
 
+  // The attributes give the browser the proportions of an image before its file comes. The height stayed at 40 whatever
+  // the width: a logo of 480px took a quarter of its place first, and the page under it moved down as the file came
+  it('keeps the place of the logo in its proportions at any width, unless an image names its own height', () => {
+    const boxOf = (props: Parameters<typeof SiteLogo>[0]) =>
+      (renderToStaticMarkup(createElement(SiteLogo, props)).match(/<img [^>]*>/g) ?? []).map((image) => [
+        Number(/ width="(\d+)"/.exec(image)?.[1]),
+        Number(/ height="(\d+)"/.exec(image)?.[1]),
+      ]);
+    expect(boxOf({})).toEqual([
+      [126, 41],
+      [126, 41],
+    ]);
+    expect(boxOf({ width: 480 })).toEqual([
+      [480, 156],
+      [480, 156],
+    ]);
+    expect(boxOf({ width: 200, height: 200 })).toEqual([
+      [200, 200],
+      [200, 200],
+    ]);
+  });
+
   // From 1024px the titles of the links took the room of the pages: at 1280px a reader saw four sections of the hub
   it('does not let the logo link shrink, and shows the link titles from 1440px with the title as their name', () => {
     const html = renderToStaticMarkup(
