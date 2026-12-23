@@ -197,7 +197,7 @@ const en: DocsLabels = {
 };
 
 const uk: DocsLabels = {
-  selectLanguage: 'Оберіть мову',
+  selectLanguage: 'Виберіть мову',
   toggleTheme: 'Перемкнути тему',
   themeState: {
     systemDark: 'Тема: як у системі (зараз темна)',
