@@ -44,7 +44,8 @@ function MenuItem({ icon: Icon, title, note, isExternal }: MenuItemProps) {
  *
  * @param props - Component props.
  * @param props.sourceCode - The Markdown to copy.
- * @param props.inEnglish - The Markdown is in English under a translated page, which the menu says.
+ * @param props.inEnglish - The Markdown is in English, whatever the language of the page: the menu of a translated page
+ * says so.
  */
 export function CopyPageButton({ sourceCode, inEnglish }: { sourceCode: string; inEnglish: boolean }) {
   const labels = useI18n().t.nextra.copyPage;
@@ -58,7 +59,7 @@ export function CopyPageButton({ sourceCode, inEnglish }: { sourceCode: string; 
   };
 
   return (
-    <div className="x:border x:inline-flex x:rounded-md x:items-stretch nextra-border x:float-end x:overflow-hidden">
+    <div className="x:border x:inline-flex rounded-[var(--tuwa-rounded-corners)] x:items-stretch nextra-border x:float-end x:overflow-hidden">
       <Button
         className={({ hover }: { hover: boolean }) =>
           cn(
@@ -85,7 +86,7 @@ export function CopyPageButton({ sourceCode, inEnglish }: { sourceCode: string; 
               <MenuItem
                 icon={CopyIcon}
                 title={labels.copy}
-                note={(inEnglish && labels.copyNoteEnglish) || labels.copyNote}
+                note={inEnglish ? labels.copyNoteEnglish : labels.copyNote}
               />
             ),
           },

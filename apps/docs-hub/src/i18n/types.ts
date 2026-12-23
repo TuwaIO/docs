@@ -58,9 +58,10 @@ export interface NextraSectionLabels {
     copied: string;
     /** The name of the arrow that opens the menu. */
     menu: string;
+    /** For a section with Markdown in every language. */
     copyNote: string;
-    /** In place of `copyNote` where the Markdown of a translated page is English; absent in English. */
-    copyNoteEnglish?: string;
+    /** For a section with Markdown in English alone. */
+    copyNoteEnglish: string;
     /** `{name}`: the assistant. */
     openIn: string;
     askNote: string;

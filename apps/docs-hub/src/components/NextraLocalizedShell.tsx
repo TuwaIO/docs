@@ -468,7 +468,7 @@ export function NextraPageWrapper({
 
   return (
     <Wrapper toc={localizedToc} metadata={metadata} sourceCode="">
-      {sourceCode && <CopyPageButton sourceCode={sourceCode} inEnglish={locale !== 'en' && !translated} />}
+      {sourceCode && <CopyPageButton sourceCode={sourceCode} inEnglish={!translated} />}
       <MdxCodeBlocksProvider sourceCode={sourceCode}>
         {translated ? children : <NextraLocalizedPage routeKey={routeKey}>{children}</NextraLocalizedPage>}
       </MdxCodeBlocksProvider>
