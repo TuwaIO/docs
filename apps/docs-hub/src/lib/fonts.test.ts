@@ -2,17 +2,26 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+
+import { openTextFonts, PreferenceExpiry } from '../../../../packages/docs-ui/src/preferences';
 
 // The documentation sites read in Geist and Geist Mono only, in every language, with the generic fonts of the system
 // behind them: Chinese falls to the CJK font of the system, as Geist has none. Nova lists more monospace fonts after
 // Geist Mono and puts JetBrains Mono first for Ukrainian, so docs-ui sets the stacks again over the copy it inlines.
 // Nextra's chrome and code blocks and the `font-mono` class of the hub were in the fonts of the system until docs-ui and
 // the hub pointed them at these stacks.
+//
+// The font of the text comes inside the styles. In a file of its own it came after the first paint: a page broke its lines
+// in the font of the system, then again in Geist, and what stood under them moved by a line of text, on a phone over a
+// slow connection on one page in three.
 
 const docsUi = path.resolve(__dirname, '../../../../packages/docs-ui');
 const globalsFile = path.resolve(__dirname, '../app/globals.css');
 const read = (file: string) => readFileSync(file, 'utf8');
+const base64Of = (file: string) => readFileSync(file).toString('base64');
 
 const stylesheets = [
   ['docs-ui dist/index.css', path.join(docsUi, 'dist/index.css')],
@@ -21,7 +30,18 @@ const stylesheets = [
 ] as const;
 
 /** Nova Core's own stylesheet, the one docs-ui inlines into `dist/index.css`. */
-const novaCss = read(createRequire(path.join(docsUi, 'package.json')).resolve('@tuwaio/nova-core/dist/index.css'));
+const novaFile = createRequire(path.join(docsUi, 'package.json')).resolve('@tuwaio/nova-core/dist/index.css');
+const novaCss = read(novaFile);
+
+/** The files the text of a page is drawn with: the Latin letters of Geist, and its Cyrillic ones. */
+const TEXT_FONTS = ['geist-latin-100-900.woff2', 'geist-cyrillic-100-900.woff2'];
+/** The same files whole, as a stylesheet carries them. */
+const TEXT_SOURCES = TEXT_FONTS.map(
+  (name) => `data:font/woff2;base64,${base64Of(path.join(path.dirname(novaFile), 'fonts', name))}`,
+);
+/** How wide a letter is, in parts of its size: any of Geist Mono, and any of Consolas. */
+const GEIST_MONO_WIDTH = 600 / 1000;
+const CONSOLAS_WIDTH = 1126 / 2048;
 
 const withoutComments = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 const squeeze = (text: string) => text.replace(/\s+/g, ' ').trim();
@@ -36,13 +56,32 @@ function rulesOf(css: string) {
   }));
 }
 
-/** The declarations of a rule body, by property, with their values squeezed to one line. */
+/** The declarations of a rule body, by property, with their values squeezed to one line; a font inside a rule has a
+ * semicolon of its own (`url(data:font/woff2;base64,…)`). */
 function declarationsOf(body: string) {
-  return [...body.matchAll(/(--[\w-]+|[a-z-]+)\s*:\s*([^;]+);?/g)].map((match) => ({
+  return [...body.matchAll(/(--[\w-]+|[a-z-]+)\s*:\s*((?:url\([^)]*\)|[^;])+);?/g)].map((match) => ({
     property: match[1] as string,
     value: squeeze(match[2] as string),
   }));
 }
+
+/** The `@font-face` rules of a stylesheet, each as its declarations by name. */
+const facesOf = (css: string) =>
+  rulesOf(css)
+    .filter((rule) => rule.selector === '@font-face')
+    .map((rule) => Object.fromEntries(declarationsOf(rule.body).map(({ property, value }) => [property, value])));
+
+/** Whether a face with this `unicode-range` draws a letter. */
+const draws = (unicodeRange: string, letter: string) =>
+  unicodeRange.split(',').some((range) => {
+    const [first, last = first] = range
+      .trim()
+      .replace(/^U\+/i, '')
+      .split('-')
+      .map((code) => Number.parseInt(code, 16));
+    const code = letter.codePointAt(0) ?? -1;
+    return code >= (first as number) && code <= (last as number);
+  });
 
 /** The value of a property in the rules of a selector, the last one of the stylesheet. */
 function lastValue(css: string, selector: string, property: string) {
@@ -62,15 +101,92 @@ const geistOnly = (stack: string) => /^'Geist( Mono)?',/.test(stack) && !otherFo
 
 describe('the fonts of the documentation sites', () => {
   it.each(stylesheets)('%s declares only Geist and Geist Mono, from files published next to it', (_, file) => {
-    const faces = rulesOf(read(file)).filter((rule) => rule.selector === '@font-face');
-    for (const face of faces) {
-      const declarations = declarationsOf(face.body);
-      const family = declarations.find((declaration) => declaration.property === 'font-family')?.value;
-      expect(family?.replace(/['"]/g, '')).toMatch(/^Geist( Mono)?$/);
-      const sources = declarations.find((declaration) => declaration.property === 'src')?.value ?? '';
-      const urls = [...sources.matchAll(/url\((['"]?)([^'")]+)\1\)/g)].map((match) => match[2]);
+    for (const face of facesOf(read(file))) {
+      const family = face['font-family']?.replace(/['"]/g, '');
+      if (family === 'Geist Mono Fallback') continue;
+      expect(family).toMatch(/^Geist( Mono)?$/);
+      const urls = [...(face.src ?? '').matchAll(/url\((['"]?)([^'")]+)\1\)/g)].map((match) => match[2] as string);
       expect(urls.length).toBeGreaterThan(0);
-      for (const url of urls) expect(url).toMatch(/^\.\/fonts\/[\w.-]+\.woff2$/);
+      for (const url of urls) {
+        if (url.startsWith('data:')) expect(TEXT_SOURCES).toContain(url);
+        else expect(url).toMatch(/^\.\/fonts\/[\w.-]+\.woff2$/);
+      }
+    }
+  });
+
+  // A page loads `dist/index.css`, or the stylesheet of Nova Core and then `dist/site.css`, whose faces take the place of
+  // those Nova Core reads from files: they do only where they are declared alike
+  it.each([
+    ['docs-ui dist/index.css', path.join(docsUi, 'dist/index.css')],
+    ['docs-ui dist/site.css', path.join(docsUi, 'dist/site.css')],
+  ])('%s brings the font of the text inside it, declared as Nova Core does', (_, file) => {
+    const css = read(file);
+    for (const [index, name] of TEXT_FONTS.entries()) {
+      const nova = facesOf(novaCss).find((face) => face.src?.includes(name));
+      expect(nova, name).toBeDefined();
+      const whole = `url(${TEXT_SOURCES[index]}) format('woff2')`;
+      expect(facesOf(css).filter((face) => face.src?.includes(TEXT_SOURCES[index] as string))).toEqual([
+        { ...nova, src: whole },
+      ]);
+      // Asked for as a file as well, it would come late again
+      expect(css).not.toContain(`fonts/${name}`);
+    }
+  });
+
+  // Inside the styles it still came a frame late: a browser opens a font once it has laid out a text in it
+  it('is asked for before the page is laid out, each file of it, by the head script of every site', async () => {
+    const unhandled = vi.fn();
+    process.on('unhandledRejection', unhandled);
+    // Not a mock: it handles the refusals of its own
+    const asked: { font: string; letter: string }[] = [];
+    openTextFonts({
+      load: (font, letter = '') => {
+        asked.push({ font, letter });
+        return Promise.reject(new Error('Not a font'));
+      },
+    });
+    // A browser without the fonts of a document
+    openTextFonts(undefined);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    process.off('unhandledRejection', unhandled);
+    expect(unhandled).not.toHaveBeenCalled();
+
+    const faces = facesOf(read(path.join(docsUi, 'dist/site.css')));
+    for (const source of TEXT_SOURCES) {
+      const face = faces.find((declared) => declared.src?.includes(source));
+      expect(face).toBeDefined();
+      const { 'font-family': family = '', 'unicode-range': range = '' } = face ?? {};
+      expect(asked.filter(({ font, letter }) => font.endsWith(` ${family}`) && draws(range, letter))).toHaveLength(1);
+    }
+    expect(renderToStaticMarkup(createElement(PreferenceExpiry))).toContain(
+      `(${openTextFonts.toString()})(document.fonts)`,
+    );
+  });
+
+  it('puts the styles of docs-ui after those of Nova Core on the hub, so that its faces win', () => {
+    const imports = [...read(globalsFile).matchAll(/@import '([^']+)'/g)].map((match) => match[1]);
+    expect(imports).toContain('@tuwaio/nova-core/dist/index.css');
+    expect(imports.indexOf('@tuwaio/docs-ui/dist/site.css')).toBeGreaterThan(
+      imports.indexOf('@tuwaio/nova-core/dist/index.css'),
+    );
+  });
+
+  // Geist Mono comes in files of its own, after the first paint: a heading keeps its lines only if the font it stands in
+  // until then is as wide. SF Mono, the `ui-monospace` of Safari, is 3% wider, and headings took other lines in it
+  it('holds the place of Geist Mono with fonts as wide as it', () => {
+    const css = read(path.join(docsUi, 'dist/site.css'));
+    for (const property of ['--tuwa-font-mono', '--tuwa-font-mono-uk']) {
+      const stack = (lastValue(css, ':root', property)?.value ?? '').split(',').map((font) => font.trim());
+      expect(stack.slice(0, 3), property).toEqual(["'Geist Mono'", "'Geist Mono Fallback'", 'Menlo']);
+    }
+    const fallback = facesOf(css).filter((face) => face['font-family'] === "'Geist Mono Fallback'");
+    expect(fallback.map((face) => [face['font-weight'] ?? '400', face.src])).toEqual([
+      ['400', "local('Consolas')"],
+      ['700', "local('Consolas Bold')"],
+    ]);
+    for (const face of fallback) {
+      const scale = Number.parseFloat(face['size-adjust'] ?? '') / 100;
+      expect(CONSOLAS_WIDTH * scale).toBeCloseTo(GEIST_MONO_WIDTH, 4);
     }
   });
 

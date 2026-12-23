@@ -61,14 +61,27 @@ export function quietSkippedPageTransitions(target: Pick<Window, 'addEventListen
 }
 
 /**
- * The inline script of {@link expireStoredPreferences} and {@link quietSkippedPageTransitions}, for the `<head>` of a
- * site's root layout, before the theme script of next-themes.
+ * Asks for the font of the text before the page is laid out. The stylesheets carry that font inside them, but a browser
+ * opens a font only once it has laid out a text in it: the first frame stood in the font of the system, then the lines
+ * were broken again in Geist, and what was under them moved. It runs inline in the page head, after the stylesheets,
+ * which a script waits for. It is serialised with `toString()`, so it uses only its argument.
+ *
+ * @param fonts - `document.fonts`.
+ */
+export function openTextFonts(fonts: Pick<FontFaceSet, 'load'> | undefined): void {
+  // A letter of each file of the font: the Latin one, and the Cyrillic one
+  for (const letter of ['a', '\u044f']) fonts?.load("16px 'Geist'", letter).catch(() => {});
+}
+
+/**
+ * The inline script of {@link expireStoredPreferences}, {@link quietSkippedPageTransitions} and {@link openTextFonts},
+ * for the `<head>` of a site's root layout, before the theme script of next-themes.
  *
  * @param props.keys - The Local Storage keys to keep for {@link PREFERENCE_DAYS} days; `theme` by default.
  */
 export function PreferenceExpiry({ keys = ['theme'] }: { keys?: string[] }) {
   const ms = PREFERENCE_DAYS * 86_400_000;
-  const code = `(${expireStoredPreferences.toString()})(window.localStorage, Storage.prototype, ${JSON.stringify(keys)}, ${ms}, Date.now());(${quietSkippedPageTransitions.toString()})(window)`;
+  const code = `(${expireStoredPreferences.toString()})(window.localStorage, Storage.prototype, ${JSON.stringify(keys)}, ${ms}, Date.now());(${quietSkippedPageTransitions.toString()})(window);(${openTextFonts.toString()})(document.fonts)`;
   // Runs once, when the page loads; a switch to another root layout (`/` → `/uk`) renders no script on the client
   return <InlineScript code={code} />;
 }

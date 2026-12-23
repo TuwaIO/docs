@@ -4,6 +4,20 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/* Consolas, the monospace of Windows, as wide as Geist Mono: its letters are 1126/2048 of their size wide, those of Geist
+   Mono 600/1000 */
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local('Consolas');
+  size-adjust: 109.13%;
+}
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  font-weight: 700;
+  src: local('Consolas Bold');
+  size-adjust: 109.13%;
+}
+
 /*
  * Paper and ink, on the tokens of Nova Core: warm paper, ink, lines of 1px, the TUWA blue and square corners, with no
  * gradients, soft shadows or blur.
@@ -35,10 +49,13 @@
   /* Geist and Geist Mono only, then the generic fonts of the system. Nova lists more monospace fonts after Geist Mono and
      puts JetBrains Mono first for Ukrainian (through --tuwa-font-mono-uk), while a documentation page reads in one face in
      every language. Chinese takes the CJK font of the system: Geist has no CJK glyphs. The Ukrainian stack is written out
-     rather than pointed at --tuwa-font-mono, because Nova sets that one from it and the two would refer to each other */
+     rather than pointed at --tuwa-font-mono, because Nova sets that one from it and the two would refer to each other.
+     Geist comes with the styles (`scripts/fonts.mjs`), and Geist Mono in files of its own, after the first paint: until
+     then the headings and the code stand in a font as wide as it, so that they keep their lines. Menlo is one, and SF
+     Mono, the `ui-monospace` of Safari, is not */
   --tuwa-font-sans: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --tuwa-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --tuwa-font-mono-uk: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --tuwa-font-mono: 'Geist Mono', 'Geist Mono Fallback', Menlo, ui-monospace, SFMono-Regular, Consolas, monospace;
+  --tuwa-font-mono-uk: 'Geist Mono', 'Geist Mono Fallback', Menlo, ui-monospace, SFMono-Regular, Consolas, monospace;
   /* The chrome and the code blocks of Nextra: nothing set these, so they were in the fonts of the system */
   --x-font-sans: var(--tuwa-font-sans);
   --x-font-mono: var(--tuwa-font-mono);
