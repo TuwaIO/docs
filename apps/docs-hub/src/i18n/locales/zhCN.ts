@@ -727,6 +727,8 @@ export const zhCN: DocsHubLabels = {
         'Cosmos Store，基于 Quasar Payments 的商店：每笔订单一张发票、Nova 结账与 Webhook。',
       'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
         '最接近的模板：Cosmos Store，基于 Quasar Payments 并使用 Nova 结账的商店。下方生成的文件为您补齐其余部分。',
+      'The closest template: Cosmos Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
+        '最接近的模板：Cosmos Store，基于 Quasar Payments 的商店。该模板使用 Nova 结账；下方生成的文件改为将买方引导至 Quasar 收银页。',
       'EVM only, with SIWX sign-in.': '纯 EVM 模板，集成 SIWX 签名登录。',
       'Solana only, with SIWX sign-in and a Codama program.': '纯 Solana 模板，集成 SIWX 签名登录与 Codama 程序交互。',
       'The closest template: it uses Nova; the files below replace it with your own UI.':
@@ -1213,10 +1215,11 @@ export const zhCN: DocsHubLabels = {
       uiHintHeadless: '在 Satellite 与 Pulsar 无头状态仓库之上构建您自己的 UI 组件。',
       featuresLabel: '功能模块',
       featuresHintQuasar: 'Quasar 负责同步已登录钱包的交易，因此会自动启用 SIWX。',
-      featuresHintPayments: 'Payments：您的服务器为订单开具发票，买家付款到您的钱包，付款完成后由 Webhook 通知。',
-      featuresHintPaymentPage: '不使用 Nova UI Kit 时，买家在 Quasar 的付款页面上付款。',
+      featuresHintPayments:
+        'Payments：您的服务器为订单开具发票，买方直接付款到您的钱包，付款完成后由 Webhook 通知您的服务器。',
+      featuresHintPaymentPage: '不使用 Nova UI Kit 时，买方在 Quasar 收银页付款。',
       featuresHintDefault:
-        'SIWX 让用户通过钱包签名登录 (CAIP-122)。Quasar 交易同步提供跨设备历史记录与 Webhook 通知。Payments 让您的订单接受加密货币付款。',
+        'SIWX 让用户通过钱包签名登录 (CAIP-122)。Quasar 交易同步提供跨设备历史记录与 Webhook 通知。Payments 提供发票，买方以加密货币付款，款项直达您的钱包。',
       siwxChoice: 'SIWX 钱包登录',
       quasarChoice: 'Quasar 交易同步',
       paymentsChoice: 'Payments',

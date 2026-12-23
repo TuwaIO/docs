@@ -775,7 +775,7 @@ export const uk: DocsHubLabels = {
     },
     templateNotes: {
       'No template uses Vanilla TypeScript: the files below are the whole setup.':
-        'Для Vanilla TypeScript окремий шаблон не потрібен: наведені нижче файли містять усе налаштування.',
+        'Шаблону на Vanilla TypeScript немає: наведені нижче файли містять усе налаштування.',
       'The closest template: EVM and Solana with Nova, without a server. The files below add the rest.':
         'Найближчий шаблон: EVM та Solana з Nova без сервера. Наведені нижче файли додають решту функцій.',
       'Matches your stack: EVM and Solana with Nova Connect and Nova Transactions.':
@@ -786,6 +786,8 @@ export const uk: DocsHubLabels = {
         'Cosmos Store, магазин на Quasar Payments: рахунок на кожне замовлення, оплата в Nova Payments і вебхуки.',
       'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
         'Найближчий шаблон: Cosmos Store, магазин на Quasar Payments з оплатою в Nova Payments. Наведені нижче файли додають решту.',
+      'The closest template: Cosmos Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
+        'Найближчий шаблон: Cosmos Store, магазин на Quasar Payments. У ньому оплата в Nova Payments, а наведені нижче файли натомість ведуть покупця на сторінку оплати Quasar.',
       'EVM only, with SIWX sign-in.': 'Лише EVM, із входом SIWX.',
       'Solana only, with SIWX sign-in and a Codama program.':
         'Лише Solana, із входом SIWX та клієнтом програми Codama.',
@@ -1302,10 +1304,10 @@ export const uk: DocsHubLabels = {
       featuresLabel: 'Функції',
       featuresHintQuasar: 'Quasar синхронізує транзакції авторизованого гаманця, тому автоматично вмикає SIWX.',
       featuresHintPayments:
-        'Payments: ваш сервер виставляє рахунок за замовлення, покупець платить на ваш гаманець, а вебхук повідомляє про оплату.',
+        'Payments: ваш сервер виставляє рахунок за замовлення, покупець платить прямо на ваш гаманець, а вебхук повідомляє сервер про оплату.',
       featuresHintPaymentPage: 'Без Nova UI Kit покупець платить на сторінці оплати Quasar.',
       featuresHintDefault:
-        'SIWX авторизує користувачів їхнім гаманцем (CAIP-122). Синхронізація Quasar додає міжпристроєву історію та вебхуки. Payments приймає криптовалюту за ваші замовлення.',
+        'З SIWX користувачі входять зі свого гаманця (CAIP-122). Синхронізація Quasar додає вебхуки й історію, спільну для всіх пристроїв. Payments додає рахунки, які покупці оплачують криптовалютою прямо на ваш гаманець.',
       siwxChoice: 'Вхід SIWX',
       quasarChoice: 'Синхронізація Quasar',
       paymentsChoice: 'Payments',

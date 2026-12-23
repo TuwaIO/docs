@@ -2100,7 +2100,7 @@ function envFile(o: StackOptions): GeneratedFile | null {
         lines(
           '',
           `# Quasar: the secret key of the ${o.payments ? 'Payments app' : 'app'} (dashboard → Apps & Keys), server only`,
-          o.payments && '# A test key (sk_test_…) takes payments on test networks only',
+          o.payments && '# A test key (sk_test_…) works on test networks only',
           'QUASAR_SECRET_KEY=sk_test_your_key',
           '# The webhook signing secret of the endpoint (whsec_…)',
           'QUASAR_WEBHOOK_SECRET=',
@@ -2187,9 +2187,11 @@ function templateFor(o: StackOptions): StackTemplate {
     return {
       name: 'nextjs-tuwa-payments',
       note:
-        o.siwx || o.ui === 'headless'
-          ? 'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.'
-          : 'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.',
+        o.ui === 'headless'
+          ? 'The closest template: Cosmos Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.'
+          : o.siwx
+            ? 'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.'
+            : 'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.',
     };
   }
   if (o.quasar) {

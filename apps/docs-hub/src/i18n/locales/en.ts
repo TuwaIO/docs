@@ -754,6 +754,8 @@ export const en: DocsHubLabels = {
         'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.',
       'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
         'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.',
+      'The closest template: Cosmos Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
+        'The closest template: Cosmos Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.',
       'EVM only, with SIWX sign-in.': 'EVM only, with SIWX sign-in.',
       'Solana only, with SIWX sign-in and a Codama program.': 'Solana only, with SIWX sign-in and a Codama program.',
       'The closest template: it uses Nova; the files below replace it with your own UI.':
@@ -1260,10 +1262,10 @@ export const en: DocsHubLabels = {
       featuresLabel: 'Features',
       featuresHintQuasar: 'Quasar syncs the transactions of a signed-in wallet, so it turns on SIWX.',
       featuresHintPayments:
-        'Payments: your server issues an invoice for an order, the buyer pays to your wallet, and a webhook says that it is paid.',
+        'Payments: your server issues an invoice for an order, the buyer pays it straight to your wallet, and a webhook tells your server when it is paid.',
       featuresHintPaymentPage: 'Without Nova UI Kit the buyer pays on the payment page of Quasar.',
       featuresHintDefault:
-        'SIWX signs users in with their wallet (CAIP-122). Quasar sync adds history across devices and webhooks. Payments takes crypto for your orders.',
+        'SIWX signs users in with their wallet (CAIP-122). Quasar sync adds history across devices and webhooks. Payments adds invoices that buyers pay in crypto, straight to your wallet.',
       siwxChoice: 'SIWX sign-in',
       quasarChoice: 'Quasar sync',
       paymentsChoice: 'Payments',
