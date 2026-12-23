@@ -315,7 +315,21 @@ components:
                   description: "`unverified_arrival`: the addresses its transaction shows, each with its roles and what its screening
                     found when the coin was held; absent when Quasar found no transaction of the coin."
                 screeningIncomplete:
-                  $ref: "#/components/schemas/ArrivalScreeningIncomplete"
+                  type: object
+                  properties:
+                    accounts:
+                      type: integer
+                      description: How many wallets or smart accounts there were.
+                    limit:
+                      type: integer
+                      description: How many of them Quasar screens.
+                  required:
+                    - accounts
+                    - limit
+                  description: "`aml`: set when the payment came from more wallets than Quasar screens: the others were not screened, so
+                    check them yourself (`senders` of `payments`) before you accept the payment. `unverified_arrival`:
+                    set when the transaction holds user operations of more smart accounts than Quasar screens, so the
+                    coin is not accepted in an AML mode that screens (`arrival_screening_incomplete`)."
               required:
                 - reason
                 - txHash
@@ -777,6 +791,21 @@ components:
               type:
                 - string
                 - "null"
+            screeningIncomplete:
+              type: object
+              properties:
+                accounts:
+                  type: integer
+                  description: How many wallets the payment came from.
+                limit:
+                  type: integer
+                  description: How many of them Quasar screens.
+              required:
+                - accounts
+                - limit
+              description: "Set when a payment came from more wallets than Quasar screens, with or without `reasons`: the others were
+                not screened, so the `status` is never `passed`. In the AML mode that blocks, the payment waits for your
+                review: check the wallets yourself (`senders` of `payments`). Absent when every wallet was screened."
           required:
             - status
             - reasons
