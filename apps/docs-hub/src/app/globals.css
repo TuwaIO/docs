@@ -82,19 +82,6 @@ html.dark svg[aria-roledescription='sequence'] line.messageLine1 {
   stroke: #94a3b8 !important;
 }
 
-/* The 404 comes in English for every address: at one that names another language its texts are not drawn until they are
-   in it (`lib/addressLanguage`). The page under the header waits with them: texts of another length take other lines,
-   and everything below would move. The header keeps its place and its icons: an icon is drawn in the color of its text,
-   not in the fill of its letters. */
-:root[data-texts-pending] :is(main, footer) {
-  visibility: hidden;
-}
-
-:root[data-texts-pending] body * {
-  -webkit-text-fill-color: transparent !important;
-  text-decoration-color: transparent !important;
-}
-
 /* Code of the Stack Configurator and of the Playground, in paper and ink: Geist Mono on the paper of its frame (the
    code has no fill of its own), highlighted by Shiki with the token colours of the GitHub light and dark themes
    (defaultColor: false) */

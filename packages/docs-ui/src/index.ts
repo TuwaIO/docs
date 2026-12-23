@@ -13,6 +13,7 @@ export * from './components/SmoothAnchors';
 export { default as StarryBackground } from './components/StarryBackground';
 export * from './components/ThemeSwitcher';
 export * from './docsLabels';
+export * from './heldTexts';
 export * from './i18n';
 export * from './locale';
 export * from './logoMotion';

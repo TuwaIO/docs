@@ -1265,6 +1265,18 @@ body {
   isolation: isolate;
 }
 
+/* A 404 comes in English for every address: for a reader of another language its texts are not drawn until they are in
+   it (`heldTexts.ts`). The page under the header waits with them, and so do the links of the header: texts of another
+   length take other lines, or push the next link along. The rest of the header keeps its place and its icons: an icon is
+   drawn in the color of its text, not in the fill of its letters */
+:root[data-texts-pending] :is(main, footer, header nav) {
+  visibility: hidden;
+}
+:root[data-texts-pending] body * {
+  -webkit-text-fill-color: transparent !important;
+  text-decoration-color: transparent !important;
+}
+
 article:focus {
   outline: 2px solid var(--tuwa-primary);
   outline-offset: 2px;

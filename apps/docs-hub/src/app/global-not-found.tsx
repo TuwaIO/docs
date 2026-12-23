@@ -1,9 +1,9 @@
+import { HOLD_TEXTS } from '@tuwaio/docs-ui';
 import type { Metadata } from 'next';
 
 import { HubShell } from '../components/HubShell';
 import { NotFoundContent } from '../components/NotFoundContent';
 import { PageBackground } from '../components/PageBackground';
-import { HOLD_TEXTS } from '../lib/addressLanguage';
 import { RootDocument } from './rootDocument';
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 /**
  * The 404 of every address with no page, such as `/de/quasar`, `/uk/nowhere` or `/guides/nowhere`. It is prerendered once,
  * in English; the browser puts it in the language its address names, else in that of the reader (`detectLocale` of
- * docs-ui). Where the address names a language, the English texts are not drawn on the way ({@link HOLD_TEXTS}).
+ * docs-ui). Where that is not English, the English texts are not drawn on the way ({@link HOLD_TEXTS}).
  *
  * @returns The page.
  */

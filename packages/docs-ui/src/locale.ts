@@ -90,6 +90,13 @@ const CHINA_TIMEZONES = new Set([
   'prc',
 ]);
 
+/**
+ * The time zones that name a reader of another language than English ({@link detectLocale}), in lower case.
+ *
+ * @internal
+ */
+export const LOCALE_TIMEZONES: readonly string[] = [...UKRAINE_TIMEZONES, ...CHINA_TIMEZONES];
+
 const MASKED_TIMEZONES = new Set(['', 'utc', 'gmt', 'etc/utc', 'etc/gmt']);
 
 /** Whether a tag names Ukraine as its region (`ru-UA`, `en-UA`). */
