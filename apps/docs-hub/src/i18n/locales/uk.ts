@@ -1583,7 +1583,7 @@ export const uk: DocsHubLabels = {
       'quasar/self-hosting':
         'Розгортання Quasar Community Edition (Apache-2.0) на власному сервері через Docker Compose.',
       'quasar/migrate-to-community':
-        'Експорт організації з Quasar Cloud у зашифрований архів .qex та імпорт у власний вузол Quasar Community Edition.',
+        'Експорт організації з Quasar Cloud у зашифрований архів .qex та імпорт у власну ноду Quasar Community Edition.',
     },
     headings: {
       'where-to-start': '🧭 З чого почати',
@@ -1633,8 +1633,10 @@ export const uk: DocsHubLabels = {
       'point-the-sdk-at-your-node': '🔌 Підключення SDK до власної ноди',
       'who-is-responsible': '⚖️ Хто за що відповідає',
       'export-the-organization': '📦 Експорт організації',
-      'import-it-into-your-node': '📥 Імпорт у власну ноду',
+      'import-it-into-your-node': '📥 Імпорт у вашу ноду',
       'switch-over': '🔁 Перемикання',
+      'apps-that-track-transactions': 'Застосунки, які відстежують транзакції',
+      'payments-apps': 'Застосунки Payments',
       'when-the-import-stops': '🧯 Якщо імпорт зупинився',
 
       // Guides Index

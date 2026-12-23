@@ -1538,10 +1538,12 @@ export const zhCN: DocsHubLabels = {
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 将 SDK 指向自建节点',
       'who-is-responsible': '⚖️ 责任归属',
-      'export-the-organization': '📦 导出组织数据',
-      'import-it-into-your-node': '📥 导入自建的 Community Edition 节点',
-      'switch-over': '🔁 生产流量平滑割接',
-      'when-the-import-stops': '🧯 导入异常故障排查',
+      'export-the-organization': '📦 导出组织',
+      'import-it-into-your-node': '📥 导入到您的节点',
+      'switch-over': '🔁 切换',
+      'apps-that-track-transactions': '跟踪交易的应用',
+      'payments-apps': 'Payments 应用',
+      'when-the-import-stops': '🧯 导入停止时',
 
       // Guides Index
       'deep-dive-guides': '核心架构深度剖析',

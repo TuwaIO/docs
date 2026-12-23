@@ -56,6 +56,16 @@ describe('Quasar organization export and self-hosting docs', () => {
     expect(migrateLocalized).toContain('每天最多 3 次');
   });
 
+  // Switched on in both places, a Payments App gives two invoices one number, and both services work on the open ones
+  it.each([
+    ['en', migrateMdx, 'Switch the app off in Quasar Cloud.', 'Export the organization and import it into your node.'],
+    ['uk', migrateLocalized, 'Вимкніть застосунок у Quasar Cloud.', 'Експортуйте організацію та імпортуйте її у вашу'],
+    ['zh-CN', migrateLocalized, '在 Quasar Cloud 中关闭该应用。', '导出组织并导入您的节点。'],
+  ])('tells to switch a Payments App off there before its export (%s)', (_locale, page, off, exported) => {
+    expect(page).toContain(off);
+    expect(page.indexOf(exported)).toBeGreaterThan(page.indexOf(off));
+  });
+
   // The sentence is the same in every language: what TUWA has to do with a node somebody runs, and the one exception
   it('says that TUWA neither runs a node of somebody else nor reaches it, but under a contract', () => {
     expect(normalizeWhitespace(selfHostingMdx)).toContain(

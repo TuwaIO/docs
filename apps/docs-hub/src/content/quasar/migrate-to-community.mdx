@@ -7,15 +7,18 @@ description: Move an organization from Quasar Cloud to your Quasar Community Edi
 
 An organization moves from Quasar Cloud to your [Community Edition node](/quasar/self-hosting) in one encrypted file. Its apps keep their API keys and its webhook endpoints keep their signing secrets, so your apps change only the Quasar URL and your webhook receivers change nothing.
 
-| Moves to your node                                                                           | Stays in Quasar Cloud                                    |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| The organization (with your node's limits; the node admin becomes its owner)                 | Members and their sign-in methods (a node has one admin) |
-| Apps: API keys, IP and domain allow-lists, RPC overrides, Alchemy/QuickNode/Pimlico keys     | Billing, quota balance and usage history                 |
-| Webhook endpoints with their signing secrets                                                 | System webhooks of Quasar Cloud                          |
-| All transactions, with their AML results                                                     |                                                          |
-| Webhook deliveries of the last 30 days                                                       |                                                          |
-| Payments App records: accepted payments and invoices                                         |                                                          |
-| Keys of invoice addresses, turned off: turn them on again in the `/admin` panel of your node |                                                          |
+An app that only tracks transactions moves while it works. A Payments App is switched off in Quasar Cloud first, because two services must not issue its invoices at once: see [Switch Over](#switch-over).
+
+| Moves to your node                                                                                         | Stays in Quasar Cloud                                    |
+| ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| The organization (with your node's limits; the node admin becomes its owner)                               | Members and their sign-in methods (a node has one admin) |
+| Apps: API keys, IP and domain allow-lists, RPC overrides, Alchemy/QuickNode/Pimlico keys                   | Billing, quota balance and usage history                 |
+| Webhook endpoints with their signing secrets                                                               | System webhooks of Quasar Cloud                          |
+| All transactions, with their AML results                                                                   | Records of requests to export or erase an address        |
+| Webhook deliveries of the last 30 days                                                                     | Payment links: the node makes new ones                   |
+| Payments Apps: payment methods, invoices with their ledger, refunds and documents, and the invoice numbers |                                                          |
+| Addresses an app blocks and its own list of denied addresses                                               |                                                          |
+| Keys of invoice addresses, turned off: turn them on again in the `/admin` panel of your node               |                                                          |
 
 ---
 
@@ -31,7 +34,7 @@ The `.qex` file is encrypted with the key (AES-256-GCM), because it holds every 
 
 ## 📥 Import It into Your Node [#import-it-into-your-node]
 
-You need Community Edition **0.2** or later. In the `/admin` panel of your node, choose **Import data from Quasar Cloud** on the dashboard:
+Update your node to the newest Community Edition first: an older one may not read the export. In the `/admin` panel of your node, choose **Import data from Quasar Cloud** on the dashboard:
 
 1. Select the `.qex` file and enter the import key. Letter case and spaces do not matter.
 2. **Analyze.** The node reads the whole file and lists what it will create, what is already there, and what it leaves out, before it writes anything.
@@ -43,24 +46,42 @@ What the node leaves out, and lists:
 
 - **RPC URLs your node's outbound policy refuses**, such as private addresses.
 - **Webhook endpoints your node does not accept:** plain HTTP in production, or a second `localhost` endpoint in the organization. Deliveries of these endpoints are left out too.
+- **Invoices that went on in both places** since the last import, and invoices whose number, `Idempotency-Key` or address another invoice of your node has. An invoice your node already has stays as it is there.
 
 ---
 
 ## 🔁 Switch Over [#switch-over]
 
+Analyze an export days before you move: that step writes nothing, and the node says what it would leave out.
+
+### Apps That Track Transactions [#apps-that-track-transactions]
+
 1. Import the organization into your node.
 2. Point your apps at the node: set `baseUrl` of `@tuwaio/quasar-sdk`, the URL of `preFlightTxCheck`, and `--api-url` of the webhook relay (see [Self-Hosting](/quasar/self-hosting)). The secret keys stay the same.
 3. **Export and import again.** The second import adds the transactions created since the first one and updates those whose status changed in Quasar Cloud. It leaves alone the settings you changed on your node. Importing the same file twice changes nothing, and an import that stopped half way finishes when you run it again.
-4. Deactivate the apps in Quasar Cloud, or delete the organization there. Until then both sides may deliver a webhook for the same transaction: make receivers idempotent on `txKey` and `action`.
+4. Switch the apps off in Quasar Cloud, or delete the organization there. Until then both sides may deliver a webhook for the same transaction: make receivers idempotent on `txKey` and `action`.
+
+### Payments Apps [#payments-apps]
+
+Switched on in both places, a Payments App would give two invoices one number, and both services would work on the same open invoices.
+
+1. Switch the app off in Quasar Cloud. It takes no new invoices and starts no new payments; payments already on their way are still tracked, and webhooks wait.
+2. Export the organization and import it into your node. The app arrives switched off, with its open invoices.
+3. Check its payment methods and documents, and turn invoice addresses on again if you use them. Point your shop at the node, then switch the app on there. The webhooks that waited go out, up to 30 days after their event.
+4. Send the buyers of open invoices new payment links from the node.
+5. Keep the app switched off in Quasar Cloud, or delete the organization there.
+
+If the organization has both kinds of apps, switch its Payments Apps off before the first export.
 
 ---
 
 ## 🧯 When the Import Stops [#when-the-import-stops]
 
-| Message                                                         | What to do                                                                                              |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| The import key does not match this export                       | Use the key shown with this export. A key works only for its own file.                                  |
-| The export is damaged or incomplete                             | Download a new export: the file changed or did not download fully.                                      |
-| This export uses a newer format version                         | Update your Community Edition, then import again.                                                       |
-| The export collides with data on this node                      | An app, key or endpoint of the export belongs to another organization of the node. Nothing was written. |
-| The file is larger than the proxy in front of this node accepts | Raise the request body limit of your reverse proxy (Cloudflare's free plan allows 100 MB).              |
+| Message                                                               | What to do                                                                                                     |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| The import key does not match this export                             | Use the key shown with this export. A key works only for its own file.                                         |
+| The export is damaged or incomplete                                   | Download a new export: the file changed or did not download fully.                                             |
+| This export uses a newer format version                               | Update your Community Edition, then import again.                                                              |
+| An app is still switched on where it was exported, with open invoices | Switch it off in Quasar Cloud, or wait until those invoices are paid, expired or cancelled. Then export again. |
+| A row of the export belongs to another organization of this node      | An app, key or endpoint of the export is already on the node, in another organization. Nothing was written.    |
+| The file is larger than the proxy in front of this node accepts       | Raise the request body limit of your reverse proxy (Cloudflare's free plan allows 100 MB).                     |

@@ -1595,6 +1595,8 @@ export const en: DocsHubLabels = {
       'export-the-organization': '📦 Export the Organization',
       'import-it-into-your-node': '📥 Import It into Your Node',
       'switch-over': '🔁 Switch Over',
+      'apps-that-track-transactions': 'Apps That Track Transactions',
+      'payments-apps': 'Payments Apps',
       'when-the-import-stops': '🧯 When the Import Stops',
 
       // Guides Index
