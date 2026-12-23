@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 import { Head } from 'nextra/components';
 import type { ReactNode } from 'react';
 
-import { SITE_NAME, SITE_URL, X_HANDLE } from '../lib/site';
+import { OG_IMAGE, SITE_NAME, SITE_URL, X_HANDLE } from '../lib/site';
 import { STORED_PREFERENCES } from '../lib/storedPreferences';
 import { Providers } from './providers';
 
@@ -56,13 +56,7 @@ export const rootMetadata: Metadata = {
     description: DESCRIPTION,
     url: 'https://docs.tuwa.io/',
     siteName: SITE_NAME,
-    images: [
-      {
-        url: 'https://tuwa.io/brand/preview-logo.png',
-        width: 1200,
-        height: 630,
-      },
-    ],
+    images: [OG_IMAGE],
     locale: 'en_US',
     type: 'website',
   },
@@ -71,7 +65,7 @@ export const rootMetadata: Metadata = {
     site: X_HANDLE,
     title: TITLE,
     description: DESCRIPTION,
-    images: ['https://tuwa.io/brand/preview-logo.png'],
+    images: [OG_IMAGE.url],
   },
 };
 
