@@ -52,7 +52,7 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
 
         <H2 id="step-2-add-the-server-actions">Крок 2: Додавання Server Actions</H2>
         <P>
-          Server Actions перевіряють сесію SIWX із куки перед зверненням до Quasar API, захищаючи квоту додатку та
+          Server Actions перевіряють сесію SIWX із куки перед зверненням до Quasar API, захищаючи квоту застосунку та
           приватність історії користувача:
         </P>
         <CodeSnippet index={1} />
@@ -109,8 +109,8 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
           </Tabs.Tab>
         </Tabs>
         <P>
-          Надішліть транзакцію, відкрийте додаток у іншому браузері з тим самим гаманцем та увійдіть: транзакція миттєво
-          з&apos;явиться в історії та на панелі Quasar.
+          Надішліть транзакцію, відкрийте застосунок у іншому браузері з тим самим гаманцем та увійдіть: транзакція
+          миттєво з&apos;явиться в історії та на панелі Quasar.
         </P>
 
         <Hr />

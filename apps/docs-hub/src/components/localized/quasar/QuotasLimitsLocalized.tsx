@@ -251,11 +251,11 @@ export function QuotasLimitsLocalized({ locale }: { locale: Locale }) {
               </Td>
             </Tr>
             <Tr>
-              <Td>Додатків (Apps) в організації</Td>
-              <Td>До 10 додатків</Td>
+              <Td>Застосунків (Apps) в організації</Td>
+              <Td>До 10 застосунків</Td>
             </Tr>
             <Tr>
-              <Td>Кінцевих точок вебхуків на додаток</Td>
+              <Td>Кінцевих точок вебхуків на застосунок</Td>
               <Td>До 20 ендпоінтів</Td>
             </Tr>
             <Tr>

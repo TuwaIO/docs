@@ -60,11 +60,12 @@ export function SiwxJwtLocalized({ locale }: { locale: Locale }) {
         <H2 id="before-you-start">Перед початком</H2>
         <Ul>
           <Li>
-            <strong>Додаток з посібника Full-stack React</strong>, з маршрутами SIWX та файлом{' '}
+            <strong>Застосунок з посібника Full-stack React</strong>, з маршрутами SIWX та файлом{' '}
             <Code>src/lib/authStores.ts</Code>.
           </Li>
           <Li>
-            <strong>Публічний HTTPS URL</strong> для додатку: зовнішній провайдер завантажує ваш JWKS за цією адресою.
+            <strong>Публічний HTTPS URL</strong> для застосунку: зовнішній провайдер завантажує ваш JWKS за цією
+            адресою.
           </Li>
         </Ul>
 
@@ -130,7 +131,7 @@ export function SiwxJwtLocalized({ locale }: { locale: Locale }) {
             <Tr>
               <Td>Issuer (iss)</Td>
               <Td>
-                URL вашого додатку, наприклад <Code>https://&lt;ваш-домен&gt;</Code>
+                URL вашого застосунку, наприклад <Code>https://&lt;ваш-домен&gt;</Code>
               </Td>
             </Tr>
             <Tr>
@@ -149,7 +150,7 @@ export function SiwxJwtLocalized({ locale }: { locale: Locale }) {
         </Table>
         <P>Створіть клієнтський хелпер для отримання актуального токена:</P>
         <CodeSnippet index={5} />
-        <P>Огорніть додаток у провайдер Coinbase CDP:</P>
+        <P>Огорніть застосунок у провайдер Coinbase CDP:</P>
         <CodeSnippet index={6} />
 
         <Hr />
@@ -173,7 +174,7 @@ export function SiwxJwtLocalized({ locale }: { locale: Locale }) {
               <Td>
                 <Code>iss</Code>
               </Td>
-              <Td>Видавець токена (URL вашого додатку)</Td>
+              <Td>Видавець токена (URL вашого застосунку)</Td>
             </Tr>
             <Tr>
               <Td>

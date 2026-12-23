@@ -29,10 +29,11 @@ export function StarterTemplatesLocalized({ locale }: { locale: Locale }) {
         <H1>Стартові шаблони (Starter Templates)</H1>
         <P>
           Найшвидший спосіб спробувати екосистему TUWA — це розгорнути готовий шаблон із репозиторію{' '}
-          <A href="https://github.com/TuwaIO/cosmos-playground">Cosmos Playground</A>: це повнофункціональний додаток із
-          підключенням гаманців (Nova Connect на базі Satellite Connect), відстеженням транзакцій (Pulsar) та модальними
-          вікнами й тостами (Nova Transactions). Більшість шаблонів використовують пакет <Code>@tuwaio/sdk</Code>;
-          шаблон <Code>nextjs-tuwa-not-sdk</Code> демонструє встановлення окремих модулів безпосередньо, як у нашому{' '}
+          <A href="https://github.com/TuwaIO/cosmos-playground">Cosmos Playground</A>: це повнофункціональний застосунок
+          із підключенням гаманців (Nova Connect на базі Satellite Connect), відстеженням транзакцій (Pulsar) та
+          модальними вікнами й тостами (Nova Transactions). Більшість шаблонів використовують пакет{' '}
+          <Code>@tuwaio/sdk</Code>; шаблон <Code>nextjs-tuwa-not-sdk</Code> демонструє встановлення окремих модулів
+          безпосередньо, як у нашому{' '}
           <A href="/guides/react-transaction-tracking">посібнику з відстеження транзакцій у React</A>.
         </P>
         <Hr />

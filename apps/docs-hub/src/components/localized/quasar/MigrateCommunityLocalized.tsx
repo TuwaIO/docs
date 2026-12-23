@@ -26,9 +26,9 @@ export function MigrateCommunityLocalized({ locale }: { locale: Locale }) {
         <H1>Перенесення з Quasar Cloud у Community Edition</H1>
         <P>
           Організація переноситься з хмари Quasar Cloud на вашу власну{' '}
-          <A href="/quasar/self-hosting">ноду Community Edition</A> у вигляді одного зашифрованого архіву. Усі додатки
-          зберігають свої API-ключі, а ендпоінти вебхуків — секрети підпису HMAC, тому вам знадобиться лише змінити
-          базовий URL у додатках, а приймачі вебхуків працюватимуть взагалі без змін.
+          <A href="/quasar/self-hosting">ноду Community Edition</A> у вигляді одного зашифрованого архіву. Усі
+          застосунки зберігають свої API-ключі, а ендпоінти вебхуків — секрети підпису HMAC, тому вам знадобиться лише
+          змінити базовий URL у застосунках, а приймачі вебхуків працюватимуть взагалі без змін.
         </P>
         <Table>
           <thead>
@@ -43,7 +43,7 @@ export function MigrateCommunityLocalized({ locale }: { locale: Locale }) {
               <Td>Облікові записи учасників та способи входу (нода має одного адміністратора)</Td>
             </Tr>
             <Tr>
-              <Td>Додатки: API-ключі, IP/доменні білі списки, RPC-налаштування, ключі Alchemy/QuickNode/Pimlico</Td>
+              <Td>Застосунки: API-ключі, IP/доменні білі списки, RPC-налаштування, ключі Alchemy/QuickNode/Pimlico</Td>
               <Td>Історія білінгу, витрати квот та баланси</Td>
             </Tr>
             <Tr>
@@ -59,7 +59,7 @@ export function MigrateCommunityLocalized({ locale }: { locale: Locale }) {
               <Td />
             </Tr>
             <Tr>
-              <Td>Записи додатку Payments: налаштування прийому платежів та інвойси</Td>
+              <Td>Записи застосунку Payments: налаштування прийому платежів та інвойси</Td>
               <Td />
             </Tr>
             <Tr>
@@ -74,7 +74,7 @@ export function MigrateCommunityLocalized({ locale }: { locale: Locale }) {
         <H2 id="export-the-organization">📦 Експорт організації</H2>
         <P>
           Виконувати експорт може лише <strong>власник (Owner)</strong> організації. У{' '}
-          <A href="https://quasar.tuwa.io">панелі керування Quasar</A> перейдіть на сторінку організації, оберіть{' '}
+          <A href="https://quasar.tuwa.io">панелі керування Quasar</A> перейдіть на сторінку організації, виберіть{' '}
           <strong>Export Organization</strong> і підтвердіть дію введенням пароля (та коду 2FA, якщо він активний).
         </P>
         <P>
@@ -91,7 +91,7 @@ export function MigrateCommunityLocalized({ locale }: { locale: Locale }) {
         <H2 id="import-it-into-your-node">📥 Імпорт у вашу власну ноду</H2>
         <P>
           Потрібна версія Community Edition <strong>0.2</strong> або новіша. Увійдіть у панель <Code>/admin</Code> вашої
-          ноди та оберіть <strong>Import data from Quasar Cloud</strong>:
+          ноди та виберіть <strong>Import data from Quasar Cloud</strong>:
         </P>
         <Ol>
           <Li>
@@ -124,16 +124,16 @@ export function MigrateCommunityLocalized({ locale }: { locale: Locale }) {
         <Ol>
           <Li>Виконайте перший імпорт організації у вашу ноду.</Li>
           <Li>
-            Спрямуйте клієнтські та бекенд-додатки на нову ноду: оновіть <Code>baseUrl</Code> у{' '}
+            Спрямуйте клієнтські та бекенд-застосунки на нову ноду: оновіть <Code>baseUrl</Code> у{' '}
             <Code>@tuwaio/quasar-sdk</Code>, адресу в <Code>preFlightTxCheck</Code> та прапорець <Code>--api-url</Code>{' '}
-            у релеї вебхуків. Секретні ключі додатків залишаються тими самими.
+            у релеї вебхуків. Секретні ключі застосунків залишаються тими самими.
           </Li>
           <Li>
             <strong>Повторний дельта-експорт:</strong> виконайте ще один експорт та імпорт. Він перенесе транзакції, що
             були створені між першим імпортом і перемиканням. Імпорт є цілком ідемпотентним і не затирає налаштування,
             змінені на вашій ноді.
           </Li>
-          <Li>Деактивуйте або видаліть додатки в Quasar Cloud після повної стабілізації.</Li>
+          <Li>Деактивуйте або видаліть застосунки в Quasar Cloud після повної стабілізації.</Li>
         </Ol>
         <Hr />
         <H2 id="when-the-import-stops">🧯 Діагностика помилок імпорту</H2>
@@ -159,7 +159,7 @@ export function MigrateCommunityLocalized({ locale }: { locale: Locale }) {
             </Tr>
             <Tr>
               <Td>Конфлікт даних із наявними записами на ноді</Td>
-              <Td>Ключ або вебхук належить іншому додатку вашої ноди. Жодних змін у базу внесено не було.</Td>
+              <Td>Ключ або вебхук належить іншому застосунку вашої ноди. Жодних змін у базу внесено не було.</Td>
             </Tr>
             <Tr>
               <Td>Розмір файлу перевищує ліміт проксі</Td>

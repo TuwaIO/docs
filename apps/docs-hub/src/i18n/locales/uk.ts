@@ -102,7 +102,7 @@ export const uk: DocsHubLabels = {
       titlePrefix: 'Архітектура',
       titleHighlight: 'екосистеми',
       subtitle:
-        'Кожен етап спирається на попередній. Встановіть увесь стек через @tuwaio/sdk або оберіть окремий пакет.',
+        'Кожен етап спирається на попередній. Встановіть увесь стек через @tuwaio/sdk або виберіть окремий пакет.',
       stages: {
         1: {
           label: 'Етап 1 — Базова автентифікація та примітиви',
@@ -278,7 +278,7 @@ export const uk: DocsHubLabels = {
       sectionDescription:
         'Оберіть до трьох продуктів для порівняння з TUWA за шістьма осями. Оцінка на кожній осі — це частка виконаних критеріїв у таблиці нижче (часткове виконання дає половину бала).',
       compareLabel: 'Порівняти з TUWA (до {max})',
-      chartLabel: 'Радарне порівняння TUWA та обраних продуктів за шістьма осями',
+      chartLabel: 'Радарне порівняння TUWA та вибраних продуктів за шістьма осями',
       axisColumn: 'Вісь',
       favorsHostedNote:
         '* Керовані платформи гаманців та RPC отримують вищі бали за Онбординг і Покриття мереж за задумом: TUWA підключає гаманці, які вже є у користувачів, і фокусується на EVM та Solana.',
@@ -294,7 +294,7 @@ export const uk: DocsHubLabels = {
       sourceLabel: 'джерело',
     },
     chooseInstead: {
-      sectionTitle: 'Коли варто обрати інший інструмент',
+      sectionTitle: 'Коли варто вибрати інший інструмент',
       sectionDescription:
         'Кожен конкурент вирішує реальну задачу. Ось випадки, коли він підійде краще за TUWA, і чим саме відрізняється підхід TUWA.',
       vsTuwa: 'проти TUWA:',
@@ -822,7 +822,7 @@ export const uk: DocsHubLabels = {
       txOutcome: 'Результат транзакції',
       outcomeInfoLabel: 'Про результати транзакцій',
       outcomeInfo:
-        'Визначає, як симульований блокчейн завершить наступну транзакцію на сцені. Оберіть результат і натисніть Mint NFT, Swap або Stake.',
+        'Визначає, як симульований блокчейн завершить наступну транзакцію на сцені. Виберіть результат і натисніть Mint NFT, Swap або Stake.',
       outcomes: {
         succeed: { label: 'Успіх', hint: '3 підтвердження → Success' },
         fail: { label: 'Реверт', hint: 'Помилка ончейн → Failed' },
@@ -1288,7 +1288,7 @@ export const uk: DocsHubLabels = {
       quasarChoice: 'Синхронізація Quasar',
       fastestStart: 'Найшвидший старт: готовий шаблон',
       starterTemplate: 'Стартовий шаблон',
-      runCommandAndPick: 'Виконайте команду та оберіть ',
+      runCommandAndPick: 'Виконайте команду та виберіть ',
       orAddToExisting: 'Або додайте TUWA до нового чи існуючого застосунку на {framework}:',
       peersIncluded: 'Обов’язкові peer-залежності вже включено',
       sdkBringsProjects: '; пакет SDK сам підтягує проєкти TUWA',
@@ -1550,7 +1550,7 @@ export const uk: DocsHubLabels = {
     },
     pageDescriptions: {
       'guides/choose-packages':
-        'Як обрати між єдиним пакетом @tuwaio/sdk та окремими модулями для підключення гаманців, SIWX, Pulsar і Nova UI.',
+        'Як вибрати між єдиним пакетом @tuwaio/sdk та окремими модулями для підключення гаманців, SIWX, Pulsar і Nova UI.',
       'guides/full-stack-react':
         'Повна інтеграція підключення гаманців, входу SIWX, відстеження Pulsar та синхронізації Quasar у Next.js для EVM та Solana.',
       'guides/react-transaction-tracking':
@@ -1595,10 +1595,10 @@ export const uk: DocsHubLabels = {
       'next-steps': '📚 Наступні кроки',
 
       // Quasar: Apps & Keys
-      'create-an-app': '🛠️ Створення додатка',
+      'create-an-app': '🛠️ Створення застосунку',
       'secret-key-and-public-key': '🔑 Секретний та публічний ключі',
       'app-settings-that-restrict-requests': '🛡️ Налаштування безпеки та фільтрації',
-      'isolation-between-apps': '🏢 Сувора ізоляція між додатками',
+      'isolation-between-apps': '🏢 Сувора ізоляція між застосунками',
 
       // Quasar: Quotas & Limits
       'free-units': '🎁 Безкоштовні одиниці та як отримати більше',
