@@ -62,8 +62,11 @@ describe('the texts of a 404 at an address that names a language', () => {
     expect(read('components/NotFoundContent.tsx')).toMatch(
       /useLayoutEffect\(\(\) => \{\s*if \(resolved\) drawTexts\(\);\s*\}, \[resolved\]\);/,
     );
-    // The letters only: an icon is drawn in the color of its text, not in the fill of its letters
-    expect(read('app/globals.css')).toMatch(
+    const css = read('app/globals.css');
+    // Texts of another length take other lines: the page under the header would move as it gets its language
+    expect(css).toMatch(new RegExp(`:root\\[${TEXTS_PENDING}\\] :is\\(main, footer\\) \\{\\s*visibility: hidden;`));
+    // Of the header the letters only: an icon is drawn in the color of its text, not in the fill of its letters
+    expect(css).toMatch(
       new RegExp(`:root\\[${TEXTS_PENDING}\\] body \\* \\{\\s*-webkit-text-fill-color: transparent !important;`),
     );
   });
