@@ -3834,8 +3834,8 @@ components:
                 seller returns what arrived."
             restPayable:
               type: boolean
-              description: "Whether the rest of an underpaid invoice can be quoted now: its method is on, something is left and it is
-                not past the due date."
+              description: "Whether the rest of an underpaid invoice can be quoted now: something is left, it is not past the due
+                date, and its method is offered. While it is not, `methods` is empty, and the seller can change that."
             originWallet:
               type:
                 - string
