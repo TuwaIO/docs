@@ -58,6 +58,15 @@ describe.each(routes)('the translated page of %s', (route) => {
       expect([...new Set([...contents, ...links])].filter((id) => !ids.has(id))).toEqual([]);
     },
   );
+
+  // Left out of a translation, Payments read there as a product to use today
+  it.each([
+    ['uk', 'Лише документація, у продакшні ще не працює.'],
+    ['zh-CN', '仅为文档，尚未在生产环境上线。'],
+  ] as const)('says that Payments is not live yet as often as the English page, in %s', (locale, words) => {
+    const told = (page: string, mark: string) => page.split(mark).length - 1;
+    expect(told(translated(route, locale), words)).toBe(told(read(route), '<PaymentsNotLive />'));
+  });
 });
 
 describe('the first page of the Quasar docs', () => {
@@ -124,6 +133,8 @@ describe('the networks a payment method needs', () => {
 
   it('are the same in English', () => {
     const text = read('quasar/apps-and-keys').split(`[#${section}]`)[1]!.split('\n---\n')[0]!;
+    // The one part of its page about Payments, which is not live yet
+    expect(text).toContain('<PaymentsNotLive />');
     const rows = text.split('\n').filter((line) => line.startsWith('| '));
     expect(named(rows.slice(2).map((row) => row.split('|').slice(1, -1)))).toEqual(NEEDS);
   });
