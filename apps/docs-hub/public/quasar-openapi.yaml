@@ -3584,6 +3584,38 @@ components:
         featured:
           type: boolean
           description: Marked "Popular" in the checkout.
+        notOffered:
+          type:
+            - object
+            - "null"
+          properties:
+            code:
+              type: string
+              description: "Stable code of the refusal: `no_rpc` (the app has no RPC endpoint of the network of the method),
+                `price_no_rpc` (none of the network its price is read on, often another one), `method_not_priced`
+                (nothing prices it), `payee_unsigned` (its receiving wallet has not signed its payout record),
+                `testnet_required` or `mainnet_required` (a test app takes test networks only, a live one main networks
+                only), `mainnet_disabled_on_node` (the node takes test networks only)."
+            message:
+              type: string
+              description: The refusal in words, in English and for you, not for the buyer. Where an RPC endpoint is missing it names
+                the network and where to add one.
+            currency:
+              type:
+                - string
+                - "null"
+              enum:
+                - EUR
+                - null
+              description: "`EUR` when only invoices in EUR are refused, whose price also reads the EUR/USD rate; `null` when every
+                invoice is."
+          required:
+            - code
+            - message
+            - currency
+          description: "Why the checkout does not offer the method to a new invoice, whatever its total: a price in it is refused
+            now, for every invoice or for those in EUR alone (`currency`). `null` while it offers it. A checkout of your
+            own leaves the method out of the same invoices."
       required:
         - id
         - object
@@ -3599,6 +3631,7 @@ components:
         - discount
         - gasless
         - featured
+        - notOffered
     CheckoutView:
       type: object
       properties:
@@ -3801,8 +3834,8 @@ components:
                 seller returns what arrived."
             restPayable:
               type: boolean
-              description: "Whether the rest of an underpaid invoice can be quoted now: its method is on, something is left and it is
-                not past the due date."
+              description: "Whether the rest of an underpaid invoice can be quoted now: something is left, it is not past the due
+                date, and its method is offered. While it is not, `methods` is empty, and the seller can change that."
             originWallet:
               type:
                 - string
@@ -7307,7 +7340,8 @@ paths:
       tags:
         - Invoices
       summary: List payment methods
-      description: The active methods of the app, in their order.
+      description: The active methods of the app, in their order, each with why the checkout does not offer it, if it does not
+        (`notOffered`).
       security: *a1
       responses:
         "200":
@@ -7474,19 +7508,19 @@ paths:
             `error.originWallet`), `rest_method_mismatch` (and with the method that paid first, `error.methodId`),
             `buyer_required`, `consent_required` (a required consent without `consentGiven: true`),
             `payer_proof_required` (the EVM wallet, `error.payer`, has not confirmed the invoice: `payer-proof` first),
-            `invoice_expired`, `invoice_processing`, `invoice_not_payable`, `amount_out_of_range`, `method_not_priced`,
-            `price_no_rpc` (the price is read on a network the app has no RPC endpoint for), `no_rpc` (the app has no
-            RPC endpoint for the network of the method, so Quasar would not see the payment; the checkout offers no such
-            method), `testnet_required` (an invoice of a test app is paid on a test network only), `mainnet_required`
-            (one of a live app on a main network only), `receiving_keys_changed` (the seller turned invoice addresses
-            off meanwhile: ask for the quote again), `payment_on_its_way` (a payment of the invoice is being followed:
-            wait for it, the quote it pays stays), `native_from_contract` (a smart wallet cannot pay in this coin:
-            choose a token), `payer_is_recipient` (the payer is the wallet the method is paid to: its transfer would pay
-            nothing), `too_many_payments` (the invoice was handed 50 transactions already: the buyer contacts the
-            seller, before any money moves), `payee_unsigned` (the wallet of the receiving address has not signed its
-            payout record yet: the merchant signs it in the dashboard, or in the admin panel of a self-hosted node),
-            `too_many_quotes` (the link was priced 50 times, before the wallet is screened or the invoice priced: the
-            seller gives a new link, `POST /invoices/{id}/checkout`, which quotes again)."
+            `invoice_expired`, `invoice_processing`, `invoice_not_payable`, `amount_out_of_range`, `method_not_priced`
+            (nothing prices the method), `price_no_rpc` (its price is read on a network the app has no RPC endpoint for)
+            or `no_rpc` (the app has no RPC endpoint for the network of the method, so Quasar would not see the
+            payment): the checkout offers no such method; `testnet_required` (an invoice of a test app is paid on a test
+            network only), `mainnet_required` (one of a live app on a main network only), `receiving_keys_changed` (the
+            seller turned invoice addresses off meanwhile: ask for the quote again), `payment_on_its_way` (a payment of
+            the invoice is being followed: wait for it, the quote it pays stays), `native_from_contract` (a smart wallet
+            cannot pay in this coin: choose a token), `payer_is_recipient` (the payer is the wallet the method is paid
+            to: its transfer would pay nothing), `too_many_payments` (the invoice was handed 50 transactions already:
+            the buyer contacts the seller, before any money moves), `payee_unsigned` (the wallet of the receiving
+            address has not signed its payout record yet: the merchant signs it in the dashboard, or in the admin panel
+            of a self-hosted node), `too_many_quotes` (the link was priced 50 times, before the wallet is screened or
+            the invoice priced: the seller gives a new link, `POST /invoices/{id}/checkout`, which quotes again)."
           content:
             application/json:
               schema:

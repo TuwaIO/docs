@@ -1599,6 +1599,7 @@ export const en: DocsHubLabels = {
       'create-an-app': '🛠️ Create an App',
       'secret-key-and-public-key': '🔑 Secret Key and Public Key',
       'app-settings-that-restrict-requests': '🛡️ App Settings That Restrict Requests',
+      'networks-a-payment-method-needs': '🌐 Networks a Payment Method Needs',
       'isolation-between-apps': '🏢 Isolation Between Apps',
 
       // Quasar: Quotas & Limits

@@ -2,6 +2,7 @@
 
 import { Callout } from 'nextra/components';
 
+import { PaymentsNotLive } from '@/components/PaymentsNotLive';
 import type { Locale } from '@/i18n';
 import { useMDXComponents } from '@/mdx-components';
 
@@ -170,6 +171,73 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
           версія (Community Edition) додатково підтримує глобальні резервні RPC оператора та відстеження операцій Safe.
         </Callout>
         <Hr />
+        <H2 id="networks-a-payment-method-needs">🌐 Мережі, потрібні способу оплати</H2>
+        <PaymentsNotLive locale="uk" />
+        <P>
+          Quasar читає платіж у мережі способу оплати, а ціну активу — з{' '}
+          <A href="https://docs.chain.link/data-feeds">фіда Chainlink</A>, який може бути в іншій мережі. Для рахунку в
+          EUR потрібен ще й курс EUR/USD, а його фід може бути в третій мережі. Для кожної з цих мереж застосунку
+          потрібен RPC-провайдер:
+        </P>
+        <Table>
+          <thead>
+            <Tr>
+              <Th>Спосіб оплати</Th>
+              <Th>Де читається ціна</Th>
+              <Th>Що ще потрібно для рахунку в EUR</Th>
+            </Tr>
+          </thead>
+          <tbody>
+            <Tr>
+              <Td>Усі в Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain і Sepolia</Td>
+              <Td>У тій самій мережі</Td>
+              <Td>Нічого</Td>
+            </Tr>
+            <Tr>
+              <Td>USDC, USDT, EURC і PYUSD у Solana</Td>
+              <Td>Ethereum</Td>
+              <Td>Нічого</Td>
+            </Tr>
+            <Tr>
+              <Td>SOL у Solana</Td>
+              <Td>Polygon</Td>
+              <Td>Ethereum</Td>
+            </Tr>
+            <Tr>
+              <Td>USDC і ETH у Base Sepolia</Td>
+              <Td>У тій самій мережі</Td>
+              <Td>Sepolia</Td>
+            </Tr>
+            <Tr>
+              <Td>USDC у Solana Devnet</Td>
+              <Td>Sepolia</Td>
+              <Td>Нічого</Td>
+            </Tr>
+            <Tr>
+              <Td>SOL у Solana Devnet</Td>
+              <Td>Polygon</Td>
+              <Td>Sepolia</Td>
+            </Tr>
+          </tbody>
+        </Table>
+        <P>
+          Ціну токена, який ви додали самі, Quasar бере з указаного вами фіда. Фід токена EVM міститься в мережі самого
+          токена, а для токена в Solana мережу фіда вибираєте ви.
+        </P>
+        <P>
+          Ключ Alchemy читає всі ці мережі, якщо їх{' '}
+          <A href="https://www.alchemy.com/docs/create-an-api-key">увімкнено для нього в Alchemy</A>. Якщо у вас власні
+          RPC-ендпоінти, додайте окремий для кожної мережі.
+        </P>
+        <P>
+          Поки застосунок не має провайдера для мережі платежу або мережі ціни, цей спосіб не пропонується під час
+          оформлення оплати. Якщо бракує лише мережі курсу EUR/USD, його не буде тільки в рахунках у EUR. Яку мережу
+          додати, видно на сторінці <strong>Способи оплати</strong> застосунку. Ваш сервер отримує ту саму причину в
+          полі <Code>notOffered</Code> кожного способу, тож ваша власна сторінка оплати теж може не показувати такі
+          способи:
+        </P>
+        <CodeSnippet index={1} />
+        <Hr />
         <H2 id="isolation-between-apps">🏢 Сувора ізоляція між застосунками</H2>
         <P>
           Quasar ідентифікує застосунок за ключем у кожному запиті та взаємодіє виключно з транзакціями цього
@@ -319,6 +387,71 @@ export function AppsKeysLocalized({ locale }: { locale: Locale }) {
         需要 Pimlico Bundler 凭证。如未配置链端提供商，API 将以 <Code>422 Unprocessable Entity</Code>{' '}
         拒绝同步且不存库。自建的 Community Edition 支持运营商全局兜底 RPC 及 Safe 多签同步。
       </Callout>
+      <Hr />
+      <H2 id="networks-a-payment-method-needs">🌐 付款方式所需的网络</H2>
+      <PaymentsNotLive locale="zh-CN" />
+      <P>
+        Quasar 在付款方式所在的网络上读取付款，并从 <A href="https://docs.chain.link/data-feeds">Chainlink 价格源</A>
+        读取资产的价格，价格源可能位于另一个网络。EUR 发票还需要 EUR/USD
+        汇率，其价格源可能又在第三个网络上。应用需要为其中每个网络配置 RPC 提供商：
+      </P>
+      <Table>
+        <thead>
+          <Tr>
+            <Th>付款方式</Th>
+            <Th>读取价格的网络</Th>
+            <Th>EUR 发票还需要</Th>
+          </Tr>
+        </thead>
+        <tbody>
+          <Tr>
+            <Td>Ethereum、Base、Arbitrum One、OP Mainnet、Polygon、BNB Smart Chain 和 Sepolia 上的所有付款方式</Td>
+            <Td>同一网络</Td>
+            <Td>无</Td>
+          </Tr>
+          <Tr>
+            <Td>Solana 上的 USDC、USDT、EURC 和 PYUSD</Td>
+            <Td>Ethereum</Td>
+            <Td>无</Td>
+          </Tr>
+          <Tr>
+            <Td>Solana 上的 SOL</Td>
+            <Td>Polygon</Td>
+            <Td>Ethereum</Td>
+          </Tr>
+          <Tr>
+            <Td>Base Sepolia 上的 USDC 和 ETH</Td>
+            <Td>同一网络</Td>
+            <Td>Sepolia</Td>
+          </Tr>
+          <Tr>
+            <Td>Solana Devnet 上的 USDC</Td>
+            <Td>Sepolia</Td>
+            <Td>无</Td>
+          </Tr>
+          <Tr>
+            <Td>Solana Devnet 上的 SOL</Td>
+            <Td>Polygon</Td>
+            <Td>Sepolia</Td>
+          </Tr>
+        </tbody>
+      </Table>
+      <P>
+        您自行添加的代币按您为其指定的价格源定价。EVM 代币的价格源位于代币所在的网络；对于 Solana
+        代币，价格源所在的网络由您选择。
+      </P>
+      <P>
+        一个 Alchemy 密钥即可读取所有这些网络，前提是这些网络
+        <A href="https://www.alchemy.com/docs/create-an-api-key">已在 Alchemy 中为该密钥启用</A>。如果使用自己的 RPC
+        端点，请为每个网络各添加一个。
+      </P>
+      <P>
+        只要应用缺少付款所在网络或价格所在网络的提供商，结账时就不会提供该付款方式。如果只缺少 EUR/USD
+        汇率所在的网络，则仅 EUR 发票不提供该方式。应用的<strong>付款方式</strong>
+        页面会指出需要添加的网络。您的服务器可以从每种付款方式的 <Code>notOffered</Code>{' '}
+        中读到同样的原因，因此您自建的收银页也可以不显示这些付款方式：
+      </P>
+      <CodeSnippet index={1} />
       <Hr />
       <H2 id="isolation-between-apps">🏢 应用间多租户严格隔离</H2>
       <P>

@@ -58,6 +58,15 @@ describe.each(routes)('the translated page of %s', (route) => {
       expect([...new Set([...contents, ...links])].filter((id) => !ids.has(id))).toEqual([]);
     },
   );
+
+  // Left out of a translation, Payments read there as a product to use today
+  it.each([
+    ['uk', 'Лише документація, у продакшні ще не працює.'],
+    ['zh-CN', '仅为文档，尚未在生产环境上线。'],
+  ] as const)('says that Payments is not live yet as often as the English page, in %s', (locale, words) => {
+    const told = (page: string, mark: string) => page.split(mark).length - 1;
+    expect(told(translated(route, locale), words)).toBe(told(read(route), '<PaymentsNotLive />'));
+  });
 });
 
 describe('the first page of the Quasar docs', () => {
@@ -101,6 +110,45 @@ describe('the quotas page', () => {
     );
     expect(units(translated('quasar/quotas-and-limits', 'zh-CN'), 'id="free-units"', '<hr/>')).toContain(
       '在此之前，Quasar Cloud 免费。如果您在此之前需要更多单位，请用您账户的邮箱写信至 <a href="mailto:admin@tuwa.io">admin@tuwa.io</a> 申请，TUWA 会逐一审核。</li>',
+    );
+  });
+});
+
+// The price of a method is read from a feed of Chainlink, on Solana always on another network. A shop that adds the
+// network of the payment alone has a checkout that does not offer the method
+describe('the networks a payment method needs', () => {
+  const NETWORK =
+    /Base Sepolia|Solana Devnet|Ethereum|Base|Arbitrum One|OP Mainnet|Polygon|BNB Smart Chain|Solana|Sepolia/g;
+  /** Of each row: the networks of the methods, that of their price where it is another one, and that of the euro. */
+  const NEEDS = [
+    [['Ethereum', 'Base', 'Arbitrum One', 'OP Mainnet', 'Polygon', 'BNB Smart Chain', 'Sepolia'], [], []],
+    [['Solana'], ['Ethereum'], []],
+    [['Solana'], ['Polygon'], ['Ethereum']],
+    [['Base Sepolia'], [], ['Sepolia']],
+    [['Solana Devnet'], ['Sepolia'], []],
+    [['Solana Devnet'], ['Polygon'], ['Sepolia']],
+  ];
+  const section = 'networks-a-payment-method-needs';
+  const named = (rows: string[][]) => rows.map((cells) => cells.map((cell) => cell.match(NETWORK) ?? []));
+
+  it('are the same in English', () => {
+    const text = read('quasar/apps-and-keys').split(`[#${section}]`)[1]!.split('\n---\n')[0]!;
+    // The one part of its page about Payments, which is not live yet
+    expect(text).toContain('<PaymentsNotLive />');
+    const rows = text.split('\n').filter((line) => line.startsWith('| '));
+    expect(named(rows.slice(2).map((row) => row.split('|').slice(1, -1)))).toEqual(NEEDS);
+  });
+
+  it.each(['uk', 'zh-CN'] as const)('are the same in %s', (locale) => {
+    const html = translated('quasar/apps-and-keys', locale).split(`id="${section}"`)[1]!.split('<hr/>')[0]!;
+    const rows = [
+      ...html
+        .split('<tbody>')[1]!
+        .split('</tbody>')[0]!
+        .matchAll(/<tr>([^]*?)<\/tr>/g),
+    ];
+    expect(named(rows.map(([, row]) => [...row!.matchAll(/<td>([^]*?)<\/td>/g)].map(([, cell]) => cell!)))).toEqual(
+      NEEDS,
     );
   });
 });

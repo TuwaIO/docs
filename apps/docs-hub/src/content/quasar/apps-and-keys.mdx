@@ -3,6 +3,8 @@ title: Apps & Keys
 description: Quasar apps, their live and test environments, the secret and public keys, and the app settings that restrict who may call the API.
 ---
 
+import { PaymentsNotLive } from '@/components/PaymentsNotLive';
+
 # Apps & Keys
 
 Every integration with Quasar starts with an **app**: it owns the synced transactions, the webhook endpoints and the keys. In Quasar Cloud, an app belongs to an organization (up to 10 apps each); the Community Edition has one workspace.
@@ -52,6 +54,45 @@ Both environments track transactions the same way.
 The app settings also hold your own RPC endpoints and provider keys (Alchemy, QuickNode, Pimlico) for the trackers; Quasar stores them encrypted and refuses private and loopback RPC hosts.
 
 **In Quasar Cloud, add your RPC provider before you sync transactions**: an RPC endpoint for each chain, an Alchemy key or a QuickNode key. Quasar Cloud reads transactions only through the providers of the app, and it tracks ERC-4337 user operations with your Pimlico key or bundler URL. A transaction the app has no provider for is refused with `422 Unprocessable Entity` and an explanation, and nothing is stored; so are Safe multisig transactions, which Quasar Cloud does not track for now. A Community Edition node can also fall back to keys and public endpoints set by its operator, and tracks Safe transactions through the public Safe Transaction Service.
+
+---
+
+## 🌐 Networks a Payment Method Needs [#networks-a-payment-method-needs]
+
+<PaymentsNotLive />
+
+Quasar reads a payment on the network of its payment method, and the price of the asset from a [Chainlink feed](https://docs.chain.link/data-feeds), which can be on another network. An invoice in EUR also needs the EUR/USD rate, and its feed can be on a third one. The app needs an RPC provider for each of these networks:
+
+| Payment method                                                                        | The price is read on | An invoice in EUR also needs |
+| ------------------------------------------------------------------------------------- | -------------------- | ---------------------------- |
+| All on Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Sepolia | The same network     | Nothing else                 |
+| USDC, USDT, EURC and PYUSD on Solana                                                  | Ethereum             | Nothing else                 |
+| SOL on Solana                                                                         | Polygon              | Ethereum                     |
+| USDC and ETH on Base Sepolia                                                          | The same network     | Sepolia                      |
+| USDC on Solana Devnet                                                                 | Sepolia              | Nothing else                 |
+| SOL on Solana Devnet                                                                  | Polygon              | Sepolia                      |
+
+A token you add yourself is priced by the feed you give it. The feed of an EVM token is on the network of the token; for a token on Solana, you choose the network of the feed.
+
+An Alchemy key reads all these networks, as long as they are [enabled for it in Alchemy](https://www.alchemy.com/docs/create-an-api-key). With RPC endpoints of your own, add one for each network.
+
+While the app has no provider for the network of the payment or of the price, the checkout does not offer the method. Without one for the network of the EUR/USD rate, the method is missing from invoices in EUR only. The **Payment methods** page of the app names the network to add. Your server reads the same reason in `notOffered` of each method, so a checkout of your own can leave out the same methods:
+
+```ts filename="src/lib/paymentMethods.ts"
+import { quasar } from './quasar';
+
+/**
+ * The methods an invoice can be paid with.
+ * A method left out of invoices in EUR only can still pay one in USD.
+ */
+export async function offeredMethods(currency: 'USD' | 'EUR') {
+  const { data } = await quasar.payments.listMethods();
+  return data.filter(({ notOffered }) => {
+    if (!notOffered) return true;
+    return notOffered.currency === 'EUR' && currency !== 'EUR';
+  });
+}
+```
 
 ---
 

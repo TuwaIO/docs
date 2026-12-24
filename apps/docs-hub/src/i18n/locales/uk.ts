@@ -1642,6 +1642,7 @@ export const uk: DocsHubLabels = {
       'create-an-app': '🛠️ Створення застосунку',
       'secret-key-and-public-key': '🔑 Секретний та публічний ключі',
       'app-settings-that-restrict-requests': '🛡️ Налаштування безпеки та фільтрації',
+      'networks-a-payment-method-needs': '🌐 Мережі, потрібні способу оплати',
       'isolation-between-apps': '🏢 Сувора ізоляція між застосунками',
 
       // Quasar: Quotas & Limits
