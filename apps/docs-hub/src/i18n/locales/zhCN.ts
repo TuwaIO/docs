@@ -1537,6 +1537,7 @@ export const zhCN: DocsHubLabels = {
       'create-an-app': '🛠️ 创建与配置应用',
       'secret-key-and-public-key': '🔑 Secret Key 与 Public Key 的职责边界',
       'app-settings-that-restrict-requests': '🛡️ 应用访问策略与安全防御',
+      'networks-a-payment-method-needs': '🌐 付款方式所需的网络',
       'isolation-between-apps': '🏢 应用间多租户严格隔离',
 
       // Quasar: Quotas & Limits
