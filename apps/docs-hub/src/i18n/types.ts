@@ -616,6 +616,8 @@ export interface DocsHubLabels {
     lead: string;
     /** What Quasar does not do: the comparison names it as the source of three marks of TUWA */
     limits: string;
+    /** Who can use Payments, under the notice that it is not live yet: the sentence around the link to the Terms */
+    access: { before: string; terms: string; after: string };
     /** The reference of the checkout and the SDK: a button under the title and the first row of "Read next" */
     reference: string;
     /** The reference of the API of Quasar: the second button and the second row */

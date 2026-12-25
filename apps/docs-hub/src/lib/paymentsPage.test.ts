@@ -66,6 +66,8 @@ const partOf = (html: string, id: string) => {
 const REFERENCE = 'https://payments.docs.tuwa.io/';
 /** What the notice of the page says in every language, and what goes with it on the day Payments is live. */
 const NOT_LIVE = { en: 'not live in production', uk: 'у продакшні ще не працює', 'zh-CN': '尚未在生产环境上线' };
+/** The Terms have a Ukrainian text; the Chinese page links the English one. */
+const TERMS = { en: 'https://tuwa.io/terms', uk: 'https://tuwa.io/terms?lang=uk', 'zh-CN': 'https://tuwa.io/terms' };
 
 describe('the Payments page', () => {
   it('stands on the frame of the main page, and the footer takes the sides of that frame', () => {
@@ -108,6 +110,15 @@ describe('the Payments page', () => {
     expect(header.slice(header.indexOf('<aside>'))).toContain(NOT_LIVE[locale]);
   });
 
+  // A developer learns it here, before the setup, and it stays when the notice goes
+  it.each(LANGUAGES)('says under the notice that Quasar Cloud needs an approved request: %s', (locale, labels) => {
+    const { before, terms, after } = labels.payments.access;
+    const header = render(locale).split('</header>')[0]!;
+    const access = words(header.slice(header.indexOf('</aside>')));
+    expect(access.replace(/ /g, '')).toBe(`${before}${terms}${after}`.replace(/ /g, ''));
+    expect(hrefsOf(header).at(-1)).toBe(TERMS[locale]);
+  });
+
   // The comparison names this page as the source of what TUWA does not do
   it.each(LANGUAGES)('says under its lead what Quasar does not do: %s', (locale, labels) => {
     const { lead, limits } = labels.payments;
@@ -118,7 +129,7 @@ describe('the Payments page', () => {
 
   it.each(LANGUAGES)('leads from its title to the reference and to the API: %s', (locale, labels, prefix) => {
     const header = render(locale).split('</header>')[0]!;
-    expect(hrefsOf(header)).toEqual([REFERENCE, `${prefix}/quasar/api`]);
+    expect(hrefsOf(header).slice(0, 2)).toEqual([REFERENCE, `${prefix}/quasar/api`]);
     expect(words(header)).toContain(`${labels.payments.reference} ${labels.payments.api}`);
   });
 
@@ -212,7 +223,7 @@ describe('the Payments page', () => {
 
   it('opens another site in a new tab and a page of the hub in this one', () => {
     const anchors = [...render('uk').matchAll(/<a [^>]*>/g)].map(([anchor]) => anchor);
-    expect(anchors).toHaveLength(12);
+    expect(anchors).toHaveLength(13);
     for (const anchor of anchors) {
       const leaves = anchor.includes(' href="https://');
       expect(anchor.includes('target="_blank" rel="noopener noreferrer"'), anchor).toBe(leaves);
