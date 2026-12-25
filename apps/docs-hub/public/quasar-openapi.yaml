@@ -8260,8 +8260,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/CheckoutRpcResponse"
         "429":
-          description: "`rate_limited`: 300 reads a minute per payment link, 600 a minute per client address, or 5,000 a minute
-            per app by default."
+          description: "`rate_limited`: by default 300 reads a minute per payment link, 3,000 per client address over the payment
+            pages of all apps, or 5,000 per app."
           content:
             application/json:
               schema:
