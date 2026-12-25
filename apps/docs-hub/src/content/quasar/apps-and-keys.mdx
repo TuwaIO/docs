@@ -76,6 +76,8 @@ A token you add yourself is priced by the feed you give it. The feed of an EVM t
 
 An Alchemy key reads all these networks, as long as they are [enabled for it in Alchemy](https://www.alchemy.com/docs/create-an-api-key). With RPC endpoints of your own, add one for each network.
 
+The choice of provider also decides how soon a payment is found when the page can't report it. If a buyer pays in a token on an EVM network and closes the page before the wallet answers, Quasar looks for the payment on the network itself once the price has expired, for up to a day. With a paid QuickNode plan or an Alchemy key, it usually finds the payment within minutes. On a network with fast blocks it can take several hours if the provider reads event logs only a few blocks at a time and has no index of transfers, as on the [QuickNode free trial](https://www.quicknode.com/docs/ethereum/eth_getLogs).
+
 While the app has no provider for the network of the payment or of the price, the checkout does not offer the method. Without one for the network of the EUR/USD rate, the method is missing from invoices in EUR only. The **Payment methods** page of the app names the network to add. Your server reads the same reason in `notOffered` of each method, so a checkout of your own can leave out the same methods:
 
 ```ts filename="src/lib/paymentMethods.ts"
