@@ -57,6 +57,11 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
           приватність історії користувача:
         </P>
         <CodeSnippet index={1} />
+        <P>
+          Транзакція зі статусом <Code>Failed</Code> і <Code>mightHaveLanded: true</Code> могла все-таки пройти: Quasar
+          перестав стежити за нею, не отримавши відповіді мережі. Nova не пропонує для неї кнопку повтору. У власному
+          інтерфейсі попросіть користувача знайти її в оглядачі блоків, перш ніж надсилати знову.
+        </P>
 
         <Hr />
 
@@ -176,6 +181,11 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
 
       <H2 id="step-2-add-the-server-actions">步骤 2：添加安全 Server Actions</H2>
       <CodeSnippet index={1} />
+      <P>
+        带有 <Code>mightHaveLanded: true</Code> 的 <Code>Failed</Code> 交易仍可能已经成功：Quasar
+        在没有得到网络答复的情况下停止了追踪。Nova
+        不会为其提供重试按钮。在您自己的界面中，请让用户先在区块浏览器中查询该交易，然后再决定是否重新发送。
+      </P>
 
       <Hr />
 

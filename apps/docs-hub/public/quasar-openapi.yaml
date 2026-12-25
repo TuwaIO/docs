@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: Quasar API
+  title: TUWA Quasar API
   version: 1.0.0
   description: "The endpoints of the Quasar API that `@tuwaio/quasar-sdk` calls: syncing Pulsar transactions (EVM and
     Solana), which Quasar then tracks on the server, and reading their history; and, for a Payments app, invoices and
@@ -243,9 +243,9 @@ components:
               type: boolean
               enum:
                 - true
-              description: "Nothing proves that the money stayed: `invoice.expired` of an invoice whose gasless or sponsored payment
-                was still on its way, `refund.failed` of a refund whose transaction may still land. A system that sells
-                the goods on or pays again on this event should check first."
+              description: "Nothing proves that the money stayed: `invoice.expired` of an invoice whose payment was still on its way
+                or lost sight of, or whose network could not be read; `refund.failed` of a refund whose transaction may
+                still land. A system that sells the goods on or pays again on this event should check first."
             checkoutPaused:
               type: boolean
               enum:
@@ -1501,6 +1501,12 @@ components:
         isError:
           type: boolean
           description: Whether the transaction is in a failed state.
+        mightHaveLanded:
+          type: boolean
+          description: "`true` on a `Failed` transaction when the network has not said that it failed: Quasar stopped following it
+            without an answer. It may have gone through, or still may, so look it up in a block explorer before it is
+            sent again. `null` in the history on any other transaction. Quasar sets it: sent with a sync, it is not
+            taken."
         isTrackedModalOpen:
           type: boolean
         localTimestamp:
@@ -1722,6 +1728,12 @@ components:
         isError:
           type: boolean
           description: Whether the transaction is in a failed state.
+        mightHaveLanded:
+          type: boolean
+          description: "`true` on a `Failed` transaction when the network has not said that it failed: Quasar stopped following it
+            without an answer. It may have gone through, or still may, so look it up in a block explorer before it is
+            sent again. `null` in the history on any other transaction. Quasar sets it: sent with a sync, it is not
+            taken."
         isTrackedModalOpen:
           type: boolean
         localTimestamp:
@@ -1872,6 +1884,12 @@ components:
         isError:
           type: boolean
           description: Whether the transaction is in a failed state.
+        mightHaveLanded:
+          type: boolean
+          description: "`true` on a `Failed` transaction when the network has not said that it failed: Quasar stopped following it
+            without an answer. It may have gone through, or still may, so look it up in a block explorer before it is
+            sent again. `null` in the history on any other transaction. Quasar sets it: sent with a sync, it is not
+            taken."
         isTrackedModalOpen:
           type: boolean
         localTimestamp:
@@ -6001,7 +6019,9 @@ paths:
         of its result, 20 steps a link at most) and of the wallets a payment came from (`payment`). Its `data` names the
         wallet (`account`), the result (`status`: `passed`, `flagged`, `blocked` or `failed`, when a source did not
         answer) and why (`reasons`, such as `ofac:sanctioned`, `fincen:<measure>`, `merchant:listed` or
-        `goplus:<signal>`); it is sent as no webhook."
+        `goplus:<signal>`); it is sent as no webhook. The steps `refund.wallet_asked`, `refund.wallet_answered` and
+        `refund.sent_twice` say that a wallet of the merchant was asked for a refund in the dashboard, what became of
+        it, and that the buyer got a refund twice; no webhook tells them."
       security: *a1
       parameters:
         - schema:
