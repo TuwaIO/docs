@@ -50,7 +50,7 @@ export const uk: DocsHubLabels = {
       titlePrefix: 'Довідник',
       titleHighlight: 'TUWA',
       description:
-        'TypeScript-пакети з відкритим кодом і бекенд Quasar для криптоплатежів прямо на ваш гаманець, підключення гаманців, входу за стандартом CAIP-122 і відстеження транзакцій у мережах EVM та Solana.',
+        'TypeScript-пакети з відкритим кодом і бекенд TUWA Quasar для криптоплатежів прямо на ваш гаманець, підключення гаманців, входу за стандартом CAIP-122 і відстеження транзакцій у мережах EVM та Solana.',
       license: 'Усі пакети TUWA і Quasar Community Edition мають ліцензію Apache-2.0, і так залишиться.',
       searchAria: 'Пошук по всій документації TUWA',
       searchButton: 'Пошук по всій документації…',
@@ -403,7 +403,7 @@ export const uk: DocsHubLabels = {
     products: {
       tuwa: {
         summary:
-          'Headless open-source пакети для входу, підключення гаманців і відстеження транзакцій, плюс бекенд Quasar.',
+          'Headless open-source пакети для входу, підключення гаманців і відстеження транзакцій, плюс бекенд TUWA Quasar.',
         license: 'Apache-2.0',
         pricingText:
           'Клієнтські пакети безкоштовні. Quasar Cloud: 1 000 безкоштовних одиниць квоти для кожної нової організації, додаткові одиниці платні, коли їх пропонує розділ «Оплата». Community Edition: безкоштовно.',
@@ -751,7 +751,7 @@ export const uk: DocsHubLabels = {
       quasarLabel: 'Синхронізація та вебхуки Quasar',
       quasarTooltipLabel: 'Про синхронізацію та вебхуки Quasar',
       quasarTooltip:
-        'Синхронізує кожну транзакцію Pulsar із Quasar (Cloud або self-hosted Community Edition), щоб відстеження тривало на сервері, історія синхронізувалася між пристроями, а ваш бекенд отримував вебхуки з підписом HMAC-SHA256.',
+        'Синхронізує кожну транзакцію Pulsar із TUWA Quasar (Cloud або self-hosted Community Edition), щоб відстеження тривало на сервері, історія синхронізувалася між пристроями, а ваш бекенд отримував вебхуки з підписом HMAC-SHA256.',
       quasarHint: 'Автоматично вмикає SIWX: Quasar синхронізує транзакції авторизованих гаманців',
     },
     steps: {
@@ -782,12 +782,12 @@ export const uk: DocsHubLabels = {
         'Повністю відповідає вашому стеку: EVM та Solana з Nova Connect і Nova Transactions.',
       'The full stack: SIWX, Quasar sync and history, webhooks.':
         'Повний стек: вхід SIWX, синхронізація та історія Quasar, вебхуки.',
-      'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
-        'Cosmos Store, магазин на Quasar Payments: рахунок на кожне замовлення, оплата в Nova Payments і вебхуки.',
-      'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
-        'Найближчий шаблон: Cosmos Store, магазин на Quasar Payments з оплатою в Nova Payments. Наведені нижче файли додають решту.',
-      'The closest template: Cosmos Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
-        'Найближчий шаблон: Cosmos Store, магазин на Quasar Payments. У ньому оплата в Nova Payments, а наведені нижче файли натомість ведуть покупця на сторінку оплати Quasar.',
+      'TUWA Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
+        'TUWA Store, магазин на Quasar Payments: рахунок на кожне замовлення, оплата в Nova Payments і вебхуки.',
+      'The closest template: TUWA Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
+        'Найближчий шаблон: TUWA Store, магазин на Quasar Payments з оплатою в Nova Payments. Наведені нижче файли додають решту.',
+      'The closest template: TUWA Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
+        'Найближчий шаблон: TUWA Store, магазин на Quasar Payments. У ньому оплата в Nova Payments, а наведені нижче файли натомість ведуть покупця на сторінку оплати Quasar.',
       'EVM only, with SIWX sign-in.': 'Лише EVM, із входом SIWX.',
       'Solana only, with SIWX sign-in and a Codama program.':
         'Лише Solana, із входом SIWX та клієнтом програми Codama.',
@@ -822,7 +822,7 @@ export const uk: DocsHubLabels = {
     titlePrefix: 'Пісочниця',
     titleHighlight: 'TUWA',
     description:
-      'Запустіть Satellite Connect, SIWX, Pulsar, Nova UI Kit та Quasar прямо в браузері з симульованим гаманцем і блокчейном. Тестуйте підтвердження, реверти, пришвидшення, перезавантаження сторінки та перехід між пристроями, спостерігаючи за станом сховищ і подіями.',
+      'Запустіть Satellite Connect, SIWX, Pulsar, Nova UI Kit та TUWA Quasar прямо в браузері з симульованим гаманцем і блокчейном. Тестуйте підтвердження, реверти, пришвидшення, перезавантаження сторінки та перехід між пристроями, спостерігаючи за станом сховищ і подіями.',
     controls: {
       stackHeading: '1. Стек',
       chains: 'Блокчейни',
@@ -1053,7 +1053,7 @@ export const uk: DocsHubLabels = {
     },
   },
   payments: {
-    kicker: 'Quasar Payments · EVM і Solana',
+    kicker: 'TUWA Quasar Payments · EVM і Solana',
     title: 'Payments',
     lead: 'Ви виставляєте рахунок, покупець оплачує його зі свого гаманця, а Quasar перевіряє платіж у мережі. Гроші йдуть із гаманця покупця прямо у ваш.',
     limits:
@@ -1123,7 +1123,7 @@ export const uk: DocsHubLabels = {
     badge: 'Правова інформація та безпека',
     title: 'Політики',
     description:
-      'Умови надання послуг, Політика конфіденційності, Додаток про обробку даних і Політика безпеки для tuwa.io та Quasar Cloud. Кожен документ опубліковано на tuwa.io у форматах HTML, PDF та Markdown.',
+      'Умови надання послуг, Політика конфіденційності, Додаток про обробку даних і Політика безпеки для tuwa.io та TUWA Quasar Cloud. Кожен документ опубліковано на tuwa.io у форматах HTML, PDF та Markdown.',
     listAria: 'Документи політик',
     read: 'Читати',
     pdf: 'PDF',
@@ -1168,7 +1168,7 @@ export const uk: DocsHubLabels = {
         description: 'Покрокові інструкції для React-застосунків, автентифікації SIWX та синхронізації з Quasar.',
       },
       '/quasar': {
-        title: 'Quasar',
+        title: 'TUWA Quasar',
         description: 'Серверне відстеження транзакцій, вебхуки, довідник API та self-hosting.',
       },
       '/countries': {
@@ -1488,7 +1488,7 @@ export const uk: DocsHubLabels = {
           emoji: '🛡️',
           title: 'Деконструкція ERC-4337: некастодіальна абстракція акаунтів без пропрієтарних WaaS',
           description:
-            'Чому Account Abstraction не потребує закритої WaaS-платформи, як працює альтернативний мемпул і двофазний життєвий цикл userOpHash → txHash, та як будувати оптимізовані за газом некастодіальні смарт-акаунти із Solady, Orbit EVM, Pulsar і Quasar.',
+            'Чому Account Abstraction не потребує закритої WaaS-платформи, як працює альтернативний мемпул і двофазний життєвий цикл userOpHash → txHash, та як будувати оптимізовані за газом некастодіальні смарт-акаунти із Solady, Orbit EVM, Pulsar і TUWA Quasar.',
           meta1Label: 'Фокус:',
           meta1Text:
             'Канонічний EntryPoint v0.7, контрфактичні акаунти Solady, бандлери/пеймастери Pimlico, двофазне відстеження UserOp.',
@@ -1587,7 +1587,7 @@ export const uk: DocsHubLabels = {
       'guides/choose-packages':
         'Як вибрати між єдиним пакетом @tuwaio/sdk та окремими модулями для підключення гаманців, SIWX, Pulsar і Nova UI.',
       'guides/full-stack-react':
-        'Повна інтеграція підключення гаманців, входу SIWX, відстеження Pulsar та синхронізації Quasar у Next.js для EVM та Solana.',
+        'Повна інтеграція підключення гаманців, входу SIWX, відстеження Pulsar та синхронізації TUWA Quasar у Next.js для EVM та Solana.',
       'guides/react-transaction-tracking':
         'Як відстежувати транзакції EVM і Solana у React-застосунку за допомогою Pulsar та Nova UI Kit.',
       'guides/multi-chain-auth-siwx-caip122':
@@ -1595,9 +1595,9 @@ export const uk: DocsHubLabels = {
       'guides/why-web3-transaction-state-is-broken':
         'Чому моделювання блокчейн-записів через React useState ламається при розмонтуванні та заміні транзакцій, і як безголові машини станів вирішують цю проблему.',
       'guides/erc-4337-sovereign-account-abstraction':
-        'Некастодіальні смарт-акаунти ERC-4337 із Solady, EntryPoint v0.7, бандлерами/пеймастерами Pimlico, Orbit EVM, Pulsar та Quasar.',
+        'Некастодіальні смарт-акаунти ERC-4337 із Solady, EntryPoint v0.7, бандлерами/пеймастерами Pimlico, Orbit EVM, Pulsar та TUWA Quasar.',
       'guides/quasar-transaction-sync':
-        'Як синхронізувати клієнтські та серверні транзакції з Quasar через @tuwaio/quasar-sdk та перевіряти HMAC-вебхуки.',
+        'Як синхронізувати клієнтські та серверні транзакції з TUWA Quasar через @tuwaio/quasar-sdk та перевіряти HMAC-вебхуки.',
       'guides/siwx-jwt-external-auth':
         'Випуск короткоживучих JWT та ендпоінта JWKS із сесії SIWX для зовнішніх провайдерів автентифікації та мікросервісів.',
       'guides/siwx-supabase':
@@ -1605,20 +1605,20 @@ export const uk: DocsHubLabels = {
       'guides/starter-templates':
         'Готові стартові шаблони Next.js та Vite із Cosmos Playground та CLI для швидкого створення проєкту.',
       'quasar/apps-and-keys':
-        'Організації, застосунки, секретні ключі (sk_live_...), ротація ключів і безпеки в Quasar Cloud та Community Edition.',
+        'Організації, застосунки, секретні ключі (sk_live_...), ротація ключів і безпеки в TUWA Quasar Cloud та Community Edition.',
       'quasar/webhooks':
-        'Підписані HMAC-SHA256 вебхуки Quasar, перевірка підпису x-quasar-signature, повторні спроби та локальне налагодження через CLI.',
+        'Підписані HMAC-SHA256 вебхуки TUWA Quasar, перевірка підпису x-quasar-signature, повторні спроби та локальне налагодження через CLI.',
       'quasar/fincen-special-measures':
-        'Які адреси, за даними TUWA, належать установам, щодо яких діють спеціальні заходи FinCEN, що з ними робить Quasar Payments і як повідомити про помилкову адресу.',
+        'Які адреси, за даними TUWA, належать установам, щодо яких діють спеціальні заходи FinCEN, що з ними робить TUWA Quasar Payments і як повідомити про помилкову адресу.',
       'quasar/rpc-and-chains':
-        'Підтримувані мережі EVM та Solana (CAIP-2), власні RPC-ендпоінти та ключі Alchemy/QuickNode у Quasar.',
+        'Підтримувані мережі EVM та Solana (CAIP-2), власні RPC-ендпоінти та ключі Alchemy/QuickNode у TUWA Quasar.',
       'quasar/quotas-and-limits':
-        'Що в Quasar коштує одиниць квоти, скільки безкоштовних одиниць отримує нова організація, що буде, коли вони закінчаться, та інші ліміти API.',
+        'Що в TUWA Quasar коштує одиниць квоти, скільки безкоштовних одиниць отримує нова організація, що буде, коли вони закінчаться, та інші ліміти API.',
       'quasar/api': 'Повний довідник HTTP-ендпоінтів Quasar Engine API для синхронізації, історії та моніторингу.',
       'quasar/self-hosting':
-        'Розгортання Quasar Community Edition (Apache-2.0) на власному сервері через Docker Compose.',
+        'Розгортання TUWA Quasar Community Edition (Apache-2.0) на власному сервері через Docker Compose.',
       'quasar/migrate-to-community':
-        'Експорт організації з Quasar Cloud у зашифрований архів .qex та імпорт у власну ноду Quasar Community Edition.',
+        'Експорт організації з TUWA Quasar Cloud у зашифрований архів .qex та імпорт у власну ноду Quasar Community Edition.',
     },
     headings: {
       'where-to-start': '🧭 З чого почати',
@@ -1903,7 +1903,7 @@ export const uk: DocsHubLabels = {
       },
     },
     quasarIndex: {
-      title: 'Quasar',
+      title: 'TUWA Quasar',
       introPart1:
         ' — це серверний бекенд екосистеми TUWA (Етап 3, «Бекенд та синхронізація»). Pulsar відстежує транзакцію в браузері, поки відкрита вкладка; Quasar продовжує відстежувати ту саму транзакцію на сервері до фінального статусу, зберігає історію вашого застосунку для всіх пристроїв і сповіщає ваш бекенд підписаними вебхуками. Ваш сервер взаємодіє з ним через ',
       introPart2: '.',

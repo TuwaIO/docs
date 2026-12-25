@@ -160,7 +160,7 @@ const TUWA: Product = {
   name: 'TUWA',
   segment: null,
   url: 'https://tuwa.io',
-  summary: 'Headless, open-source packages for sign-in, wallet connection and transaction tracking, plus Quasar.',
+  summary: 'Headless, open-source packages for sign-in, wallet connection and transaction tracking, plus TUWA Quasar.',
   license: 'Apache-2.0',
   pricing: {
     text: 'Client packages: free. Quasar Cloud: 1,000 free quota units for every new organization, more units are paid once Billing offers them. Community Edition: free.',

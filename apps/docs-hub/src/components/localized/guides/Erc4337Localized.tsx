@@ -233,8 +233,9 @@ export function Erc4337Localized({ locale }: { locale: Locale }) {
           Варіант B: Некастодіальна синхронізація з Quasar
         </H3>
         <P>
-          Для команд, які віддають перевагу готовому рішенню, Quasar пропонує некастодіальний движок синхронізації та
-          вебхуків. Дві редакції (Quasar Cloud та self-hosted Quasar Community Edition) працюють на базі однакового API:
+          Для команд, які віддають перевагу готовому рішенню, TUWA Quasar пропонує некастодіальний движок синхронізації
+          та вебхуків. Дві редакції (Quasar Cloud та self-hosted Quasar Community Edition) працюють на базі однакового
+          API:
         </P>
         <CodeSnippet index={9} />
 
@@ -536,7 +537,7 @@ export function Erc4337Localized({ locale }: { locale: Locale }) {
         方案 B：采用 Quasar 非托管云端/自部署同步
       </H3>
       <P>
-        对于不愿自建事件索引器的团队，Quasar 提供了开箱即用的非托管同步与 Webhook 引擎。两种发行版（Quasar Cloud
+        对于不愿自建事件索引器的团队，TUWA Quasar 提供了开箱即用的非托管同步与 Webhook 引擎。两种发行版（Quasar Cloud
         与开源自部署 Quasar Community Edition）提供完全一致的 API：
       </P>
       <CodeSnippet index={9} />

@@ -1,13 +1,13 @@
 ---
 title: Sync Transactions to Quasar
-description: Sync Pulsar transactions to Quasar through your server, check the SIWX session on every call, and show the history of every device in Nova Connect.
+description: Sync Pulsar transactions to TUWA Quasar through your server, check the SIWX session on every call, and show the history of every device in Nova Connect.
 ---
 
 import { Tabs } from 'nextra/components';
 
 # Sync Transactions to Quasar
 
-This guide continues the [Full-Stack React guide](/guides/full-stack-react): every transaction a user sends is also sent to [Quasar](/quasar) through your server. Quasar tracks it on the server until its final status (so the result is known even when the tab is closed), sends your [webhooks](/quasar/webhooks), and returns the history of the wallet on any device. At the end you have:
+This guide continues the [Full-Stack React guide](/guides/full-stack-react): every transaction a user sends is also sent to [TUWA Quasar](/quasar) through your server. Quasar tracks it on the server until its final status (so the result is known even when the tab is closed), sends your [webhooks](/quasar/webhooks), and returns the history of the wallet on any device. At the end you have:
 
 - two Server Actions that call Quasar with the secret key, after checking that the signed-in wallet is the one the request is about;
 - a Pulsar store that checks the sign-in before each transaction and syncs each new transaction;

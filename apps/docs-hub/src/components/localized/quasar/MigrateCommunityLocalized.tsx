@@ -25,9 +25,9 @@ export function MigrateCommunityLocalized({ locale }: { locale: Locale }) {
       <>
         <H1>Перенесення з Quasar Cloud у Community Edition</H1>
         <P>
-          Організація переходить із Quasar Cloud на вашу <A href="/quasar/self-hosting">ноду Community Edition</A> одним
-          зашифрованим файлом. Її застосунки зберігають свої API-ключі, а ендпоінти вебхуків — свої секрети підпису.
-          Тому у застосунках змінюється лише адреса Quasar, а у приймачах вебхуків не змінюється нічого.
+          Організація переходить із TUWA Quasar Cloud на вашу <A href="/quasar/self-hosting">ноду Community Edition</A>{' '}
+          одним зашифрованим файлом. Її застосунки зберігають свої API-ключі, а ендпоінти вебхуків — свої секрети
+          підпису. Тому у застосунках змінюється лише адреса Quasar, а у приймачах вебхуків не змінюється нічого.
         </P>
         <P>
           Застосунок, який лише відстежує транзакції, переноситься під час роботи. Застосунок Payments спершу вимикають
@@ -235,7 +235,7 @@ export function MigrateCommunityLocalized({ locale }: { locale: Locale }) {
     <>
       <H1>从 Quasar Cloud 迁移至 Community Edition</H1>
       <P>
-        组织通过一个加密文件从 Quasar Cloud 迁移到您的 <A href="/quasar/self-hosting">Community Edition 节点</A>
+        组织通过一个加密文件从 TUWA Quasar Cloud 迁移到您的 <A href="/quasar/self-hosting">Community Edition 节点</A>
         。应用保留原有的 API 密钥，Webhook 端点保留原有的签名密钥，因此应用只需更改 Quasar 的地址，Webhook
         接收端无需任何更改。
       </P>

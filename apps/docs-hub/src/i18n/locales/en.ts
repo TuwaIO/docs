@@ -49,7 +49,7 @@ export const en: DocsHubLabels = {
       titlePrefix: 'TUWA',
       titleHighlight: 'Docs',
       description:
-        'Open-source TypeScript packages and the Quasar backend for crypto payments straight to your wallet, wallet connection, CAIP-122 sign-in and transaction tracking on EVM and Solana.',
+        'Open-source TypeScript packages and the TUWA Quasar backend for crypto payments straight to your wallet, wallet connection, CAIP-122 sign-in and transaction tracking on EVM and Solana.',
       license: 'Every TUWA package and Quasar Community Edition is Apache-2.0, and it will stay Apache-2.0.',
       searchAria: 'Search all TUWA documentation',
       searchButton: 'Search all documentation…',
@@ -388,7 +388,8 @@ export const en: DocsHubLabels = {
     },
     products: {
       tuwa: {
-        summary: 'Headless, open-source packages for sign-in, wallet connection and transaction tracking, plus Quasar.',
+        summary:
+          'Headless, open-source packages for sign-in, wallet connection and transaction tracking, plus TUWA Quasar.',
         license: 'Apache-2.0',
         pricingText:
           'Client packages: free. Quasar Cloud: 1,000 free quota units for every new organization, more units are paid once Billing offers them. Community Edition: free.',
@@ -719,7 +720,7 @@ export const en: DocsHubLabels = {
       quasarLabel: 'Quasar sync & webhooks',
       quasarTooltipLabel: 'About Quasar sync & webhooks',
       quasarTooltip:
-        'Syncs every Pulsar transaction to Quasar (Cloud or self-hosted Community Edition) so tracking continues on the server, history follows the wallet across devices, and your backend receives HMAC-SHA256 webhooks.',
+        'Syncs every Pulsar transaction to TUWA Quasar (Cloud or self-hosted Community Edition) so tracking continues on the server, history follows the wallet across devices, and your backend receives HMAC-SHA256 webhooks.',
       quasarHint: 'Turns on SIWX: Quasar syncs transactions of signed-in wallets',
     },
     steps: {
@@ -750,12 +751,12 @@ export const en: DocsHubLabels = {
         'Matches your stack: EVM and Solana with Nova Connect and Nova Transactions.',
       'The full stack: SIWX, Quasar sync and history, webhooks.':
         'The full stack: SIWX, Quasar sync and history, webhooks.',
-      'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
-        'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.',
-      'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
-        'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.',
-      'The closest template: Cosmos Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
-        'The closest template: Cosmos Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.',
+      'TUWA Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
+        'TUWA Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.',
+      'The closest template: TUWA Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
+        'The closest template: TUWA Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.',
+      'The closest template: TUWA Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
+        'The closest template: TUWA Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.',
       'EVM only, with SIWX sign-in.': 'EVM only, with SIWX sign-in.',
       'Solana only, with SIWX sign-in and a Codama program.': 'Solana only, with SIWX sign-in and a Codama program.',
       'The closest template: it uses Nova; the files below replace it with your own UI.':
@@ -790,7 +791,7 @@ export const en: DocsHubLabels = {
     titlePrefix: 'TUWA',
     titleHighlight: 'Playground',
     description:
-      'Run Satellite Connect, SIWX, Pulsar, Nova UI Kit and Quasar in your browser against a simulated wallet and chain. Trigger confirmations, failures, replacements, reloads and device handoffs, and watch the stores and events.',
+      'Run Satellite Connect, SIWX, Pulsar, Nova UI Kit and TUWA Quasar in your browser against a simulated wallet and chain. Trigger confirmations, failures, replacements, reloads and device handoffs, and watch the stores and events.',
     controls: {
       stackHeading: '1. Stack',
       chains: 'Chains',
@@ -1017,7 +1018,7 @@ export const en: DocsHubLabels = {
     },
   },
   payments: {
-    kicker: 'Quasar Payments · EVM & Solana',
+    kicker: 'TUWA Quasar Payments · EVM & Solana',
     title: 'Payments',
     lead: 'You issue an invoice, the buyer pays it from their own wallet, and Quasar checks the payment on-chain. The money goes straight from the buyer’s wallet to yours.',
     limits:
@@ -1084,7 +1085,7 @@ export const en: DocsHubLabels = {
     badge: 'Legal & Security',
     title: 'Policies',
     description:
-      'The terms, privacy notices, data processing agreements and security policy for tuwa.io and Quasar Cloud. Every document is published on tuwa.io in HTML, PDF and Markdown.',
+      'The terms, privacy notices, data processing agreements and security policy for tuwa.io and TUWA Quasar Cloud. Every document is published on tuwa.io in HTML, PDF and Markdown.',
     listAria: 'Policy documents',
     read: 'Read',
     pdf: 'PDF',
@@ -1127,7 +1128,7 @@ export const en: DocsHubLabels = {
         description: 'End-to-end tutorials for React apps, SIWX authentication, and Quasar sync.',
       },
       '/quasar': {
-        title: 'Quasar',
+        title: 'TUWA Quasar',
         description: 'Server-side transaction tracking, webhooks, API reference, and self-hosting.',
       },
       '/countries': {
@@ -1447,7 +1448,7 @@ export const en: DocsHubLabels = {
           emoji: '🛡️',
           title: 'Demystifying ERC-4337: Sovereign Account Abstraction Without Proprietary WaaS',
           description:
-            'Why Account Abstraction does not require a proprietary WaaS platform, how the alternative mempool and userOpHash vs txHash lifecycle works, and how to build gas-optimized, sovereign smart accounts with Solady, Orbit EVM, Pulsar, and Quasar.',
+            'Why Account Abstraction does not require a proprietary WaaS platform, how the alternative mempool and userOpHash vs txHash lifecycle works, and how to build gas-optimized, sovereign smart accounts with Solady, Orbit EVM, Pulsar, and TUWA Quasar.',
           meta1Label: 'Focus:',
           meta1Text:
             'Canonical EntryPoint v0.7, Solady counterfactual accounts, Pimlico bundler/paymaster RPCs, Two-Stage UserOp tracking.',
@@ -1546,7 +1547,7 @@ export const en: DocsHubLabels = {
       'guides/choose-packages':
         'How to decide between @tuwaio/sdk and individual packages for wallet connection, SIWX sign-in, Pulsar tracking, and Nova UI.',
       'guides/full-stack-react':
-        'Complete integration of wallet connection, SIWX sign-in, Pulsar tracking, and Quasar sync in Next.js for EVM and Solana.',
+        'Complete integration of wallet connection, SIWX sign-in, Pulsar tracking, and TUWA Quasar sync in Next.js for EVM and Solana.',
       'guides/react-transaction-tracking':
         'How to track EVM and Solana transactions in a React application using Pulsar and Nova UI Kit.',
       'guides/multi-chain-auth-siwx-caip122':
@@ -1554,28 +1555,29 @@ export const en: DocsHubLabels = {
       'guides/why-web3-transaction-state-is-broken':
         'Why modeling blockchain writes with React useState breaks on unmounts and replacements, and how headless state machines solve it.',
       'guides/erc-4337-sovereign-account-abstraction':
-        'Sovereign ERC-4337 smart accounts with Solady, EntryPoint v0.7, Pimlico bundlers/paymasters, Orbit EVM, Pulsar, and Quasar.',
+        'Sovereign ERC-4337 smart accounts with Solady, EntryPoint v0.7, Pimlico bundlers/paymasters, Orbit EVM, Pulsar, and TUWA Quasar.',
       'guides/quasar-transaction-sync':
-        'How to sync client and server-signed transactions to Quasar with @tuwaio/quasar-sdk and verify HMAC webhooks.',
+        'How to sync client and server-signed transactions to TUWA Quasar with @tuwaio/quasar-sdk and verify HMAC webhooks.',
       'guides/siwx-jwt-external-auth':
         'Issue short-lived JWTs and a JWKS endpoint from a SIWX session for external auth providers and microservices.',
       'guides/siwx-supabase': 'Use a SIWX wallet sign-in with Supabase Row Level Security policies and supabase-js.',
       'guides/starter-templates':
         'Ready-to-run Next.js and Vite starter templates from Cosmos Playground and the CLI to scaffold them.',
       'quasar/apps-and-keys':
-        'Organizations, applications, secret keys (sk_live_...), key rotation, and security in Quasar Cloud and Community Edition.',
+        'Organizations, applications, secret keys (sk_live_...), key rotation, and security in TUWA Quasar Cloud and Community Edition.',
       'quasar/webhooks':
-        'HMAC-SHA256 signed Quasar webhooks, x-quasar-signature verification, retries, and local CLI forwarding.',
+        'HMAC-SHA256 signed TUWA Quasar webhooks, x-quasar-signature verification, retries, and local CLI forwarding.',
       'quasar/fincen-special-measures':
-        'Which addresses TUWA attributes to institutions under FinCEN special measures, what Quasar Payments does with them, and how to report an address listed in error.',
+        'Which addresses TUWA attributes to institutions under FinCEN special measures, what TUWA Quasar Payments does with them, and how to report an address listed in error.',
       'quasar/rpc-and-chains':
-        'Supported EVM and Solana networks (CAIP-2), custom RPC endpoints, and Alchemy/QuickNode keys in Quasar.',
+        'Supported EVM and Solana networks (CAIP-2), custom RPC endpoints, and Alchemy/QuickNode keys in TUWA Quasar.',
       'quasar/quotas-and-limits':
-        'What costs quota units in Quasar, the free units of a new organization, what happens when they run out, and the other limits of the API.',
+        'What costs quota units in TUWA Quasar, the free units of a new organization, what happens when they run out, and the other limits of the API.',
       'quasar/api': 'Complete HTTP endpoint reference for the Quasar Engine API (sync, history, and health).',
-      'quasar/self-hosting': 'Deploy Quasar Community Edition (Apache-2.0) on your own server with Docker Compose.',
+      'quasar/self-hosting':
+        'Deploy TUWA Quasar Community Edition (Apache-2.0) on your own server with Docker Compose.',
       'quasar/migrate-to-community':
-        'Export an organization from Quasar Cloud to an encrypted .qex archive and import it into a self-hosted Quasar Community Edition node.',
+        'Export an organization from TUWA Quasar Cloud to an encrypted .qex archive and import it into a self-hosted Quasar Community Edition node.',
     },
     headings: {
       'where-to-start': '🧭 Where to Start',
@@ -1859,9 +1861,9 @@ export const en: DocsHubLabels = {
       },
     },
     quasarIndex: {
-      title: 'Quasar',
+      title: 'TUWA Quasar',
       introPart1:
-        'Quasar is the backend of TUWA (Stage 3, "Backend & Sync"). Pulsar tracks a transaction in the browser while the tab is open; Quasar tracks the same transaction on a server until it reaches a final status, keeps the history of your app for every device, and notifies your backend with signed webhooks. Your server talks to it with ',
+        'TUWA Quasar is the backend of the stack (Stage 3, "Backend & Sync"). Pulsar tracks a transaction in the browser while the tab is open; Quasar tracks the same transaction on a server until it reaches a final status, keeps the history of your app for every device, and notifies your backend with signed webhooks. Your server talks to it with ',
       introPart2: '.',
       paymentsPart1: 'The docs for Quasar Payments (invoices, checkout, refunds) start on the ',
       paymentsPart2: ' page.',

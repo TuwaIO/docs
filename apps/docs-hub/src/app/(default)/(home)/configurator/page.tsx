@@ -12,7 +12,7 @@ import { ORGANIZATION, SITE_URL, WEBSITE_ID, withPageMetadata } from '../../../.
 const ROUTE = '/configurator';
 const TITLE = 'Stack Configurator: Set Up TUWA in Your App';
 const DESCRIPTION =
-  'Pick Next.js, Vite or Vanilla TS, EVM or Solana, Nova UI or headless, SIWX and Quasar: get the install command, the setup files and a starter template.';
+  'Pick Next.js, Vite or Vanilla TS, EVM or Solana, Nova UI or headless, SIWX and TUWA Quasar: get the install command, the setup files and a starter template.';
 
 export const metadata: Metadata = withPageMetadata({ title: TITLE, description: DESCRIPTION }, ROUTE);
 

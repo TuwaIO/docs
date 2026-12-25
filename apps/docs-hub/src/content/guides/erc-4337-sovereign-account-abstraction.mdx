@@ -1,6 +1,6 @@
 ---
 title: 'Demystifying ERC-4337: Sovereign Account Abstraction with Viem, Solady, and Pimlico'
-description: 'ERC-4337 v0.7 in depth: alternative mempools, userOpHash vs txHash, Solady vs ERC-7579, and sovereign account abstraction with Viem, TUWA and Quasar.'
+description: 'ERC-4337 v0.7 in depth: alternative mempools, userOpHash vs txHash, Solady vs ERC-7579, and sovereign account abstraction with Viem, the TUWA packages and TUWA Quasar.'
 ---
 
 # Demystifying ERC-4337: Sovereign Account Abstraction with Viem, Solady, and Pimlico
@@ -9,7 +9,7 @@ Account Abstraction (ERC-4337) fundamentally transforms how users interact with 
 
 However, the ecosystem's initial rush toward adoption introduced widespread confusion between **convenience** and **sovereignty**. Many teams adopted monolithic Wallet-as-a-Service (WaaS) suites under the assumption that Account Abstraction requires proprietary relayer networks and vendor-hosted wallet infrastructure.
 
-This guide provides an exhaustive architectural audit of ERC-4337 v0.7. It deconstructs the alternative mempool mechanics, details the dual-identifier lifecycle (`userOpHash` vs `txHash`), analyzes the trade-offs between assembly-optimized accounts (Solady) and modular architectures (ERC-7579), and contrasts **canonical, framework-neutral Viem implementations** with **TUWA's modular open-source toolkit (`@tuwaio/orbit-evm`, `@tuwaio/pulsar-evm`)** and optional Quasar indexing — managed cloud or self-hosted.
+This guide provides an exhaustive architectural audit of ERC-4337 v0.7. It deconstructs the alternative mempool mechanics, details the dual-identifier lifecycle (`userOpHash` vs `txHash`), analyzes the trade-offs between assembly-optimized accounts (Solady) and modular architectures (ERC-7579), and contrasts **canonical, framework-neutral Viem implementations** with **TUWA's modular open-source toolkit (`@tuwaio/orbit-evm`, `@tuwaio/pulsar-evm`)** and optional TUWA Quasar indexing — managed cloud or self-hosted.
 
 ---
 

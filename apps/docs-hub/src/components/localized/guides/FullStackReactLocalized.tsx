@@ -46,7 +46,7 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
         </Ul>
         <P>
           Усе імпортується з єдиного пакету <Code>@tuwaio/sdk</Code> та плагіна потрібної мережі. Продовженням цього
-          посібника є <A href="/guides/quasar-transaction-sync">синхронізація транзакцій із Quasar</A>. Готовими
+          посібника є <A href="/guides/quasar-transaction-sync">синхронізація транзакцій із TUWA Quasar</A>. Готовими
           прикладами архітектури є стартові шаблони <strong>nextjs-evm</strong> та <strong>nextjs-tuwa-quasar</strong> (
           <A href="/guides/starter-templates">Starter Templates</A>).
         </P>
@@ -543,7 +543,8 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
       <H2 id="next-steps">📚 后续指引</H2>
       <Ul>
         <Li>
-          将交易同步至 Quasar Cloud 实现多设备持久化：<A href="/guides/quasar-transaction-sync">Quasar 同步指南</A>。
+          将交易同步至 TUWA Quasar Cloud 实现多设备持久化：<A href="/guides/quasar-transaction-sync">Quasar 同步指南</A>
+          。
         </Li>
         <Li>
           使用 JWT 与 JWKS 接入外部认证系统：<A href="/guides/siwx-jwt-external-auth">SIWX JWT 外部认证</A>。

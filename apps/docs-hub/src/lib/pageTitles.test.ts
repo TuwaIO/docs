@@ -31,7 +31,7 @@ vi.mock('../app/providers', () => ({ Providers: () => null }));
 const { rootMetadata } = await import('../app/rootDocument');
 const { createSectionPage } = await import('./nextraSection');
 const sections = {
-  quasar: { name: 'Quasar', layout: await import('../app/(default)/quasar/layout') },
+  quasar: { name: 'TUWA Quasar', layout: await import('../app/(default)/quasar/layout') },
   countries: { name: 'Countries', layout: await import('../app/(default)/countries/layout') },
   guides: { name: 'Guides', layout: await import('../app/(default)/guides/layout') },
 };
@@ -46,19 +46,19 @@ async function tabOf(section: keyof typeof sections, lang?: string, ...mdxPath: 
 }
 
 describe('the title of a page in the tab', () => {
-  // The first page of a section has its name, and the section adds its name to every page: "Quasar – Quasar"
+  // The first page of a section has its name, and the section adds its name to every page: "TUWA Quasar – TUWA Quasar"
   it('does not say the name of the section twice', async () => {
-    expect(await tabOf('quasar')).toBe('Quasar – TUWA Docs Hub');
-    expect(await tabOf('quasar', 'uk')).toBe('Quasar – TUWA Docs Hub');
-    expect(await tabOf('quasar', 'zh-CN')).toBe('Quasar – TUWA Docs Hub');
+    expect(await tabOf('quasar')).toBe('TUWA Quasar – TUWA Docs Hub');
+    expect(await tabOf('quasar', 'uk')).toBe('TUWA Quasar – TUWA Docs Hub');
+    expect(await tabOf('quasar', 'zh-CN')).toBe('TUWA Quasar – TUWA Docs Hub');
     expect(await tabOf('countries')).toBe('Countries – TUWA Docs Hub');
     expect(await tabOf('countries', 'uk')).toBe('Країни – TUWA Docs Hub');
     expect(await tabOf('countries', 'zh-CN')).toBe('国家和地区 – TUWA Docs Hub');
   });
 
   it('names the section after a page with a name of its own', async () => {
-    expect(await tabOf('quasar', undefined, 'webhooks')).toBe('Webhooks – Quasar');
-    expect(await tabOf('quasar', 'uk', 'webhooks')).toBe('Вебхуки – Quasar');
+    expect(await tabOf('quasar', undefined, 'webhooks')).toBe('Webhooks – TUWA Quasar');
+    expect(await tabOf('quasar', 'uk', 'webhooks')).toBe('Вебхуки – TUWA Quasar');
     expect(await tabOf('guides')).toMatch(/ – TUWA Guides$/);
     expect(await tabOf('guides', 'uk')).toMatch(/ – TUWA Guides$/);
   });

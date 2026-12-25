@@ -49,7 +49,7 @@ export const zhCN: DocsHubLabels = {
       titlePrefix: 'TUWA',
       titleHighlight: '文档',
       description:
-        '面向 EVM 与 Solana 的开源 TypeScript 软件包与 Quasar 后端，用于直接付到您钱包的加密货币付款、钱包连接、CAIP-122 签名登录与交易追踪。',
+        '面向 EVM 与 Solana 的开源 TypeScript 软件包与 TUWA Quasar 后端，用于直接付到您钱包的加密货币付款、钱包连接、CAIP-122 签名登录与交易追踪。',
       license: '所有 TUWA 软件包及 Quasar Community Edition 均采用 Apache-2.0 许可证，并将始终保持 Apache-2.0。',
       searchAria: '搜索全部 TUWA 文档',
       searchButton: '搜索全部文档…',
@@ -382,7 +382,7 @@ export const zhCN: DocsHubLabels = {
     },
     products: {
       tuwa: {
-        summary: '用于签名登录、钱包连接和交易追踪的无头开源工具包，以及 Quasar 后端。',
+        summary: '用于签名登录、钱包连接和交易追踪的无头开源工具包，以及 TUWA Quasar 后端。',
         license: 'Apache-2.0',
         pricingText:
           '客户端包免费。Quasar Cloud：每个新组织可获得 1,000 个免费配额单位，账单页面开放购买后，更多单位需付费。Community Edition：免费。',
@@ -692,7 +692,7 @@ export const zhCN: DocsHubLabels = {
       quasarLabel: 'Quasar 交易同步与 Webhook',
       quasarTooltipLabel: '关于 Quasar 同步与 Webhook',
       quasarTooltip:
-        '将每一笔 Pulsar 交易同步至 Quasar（托管云或自部署的 Community Edition），使交易追踪在服务端持续运行、跨设备同步历史记录，并向您的后端推送 HMAC-SHA256 签名 Webhook。',
+        '将每一笔 Pulsar 交易同步至 TUWA Quasar（托管云或自部署的 Community Edition），使交易追踪在服务端持续运行、跨设备同步历史记录，并向您的后端推送 HMAC-SHA256 签名 Webhook。',
       quasarHint: '自动启用 SIWX：Quasar 仅同步已登录验证钱包的交易',
     },
     steps: {
@@ -723,12 +723,12 @@ export const zhCN: DocsHubLabels = {
         '完美匹配您的技术栈：EVM 与 Solana，集成 Nova Connect 与 Nova Transactions。',
       'The full stack: SIWX, Quasar sync and history, webhooks.':
         '全栈模板：包含 SIWX 登录、Quasar 交易同步与历史记录、Webhook 处理。',
-      'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
-        'Cosmos Store，基于 Quasar Payments 的商店：每笔订单一张发票、Nova 结账与 Webhook。',
-      'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
-        '最接近的模板：Cosmos Store，基于 Quasar Payments 并使用 Nova 结账的商店。下方生成的文件为您补齐其余部分。',
-      'The closest template: Cosmos Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
-        '最接近的模板：Cosmos Store，基于 Quasar Payments 的商店。该模板使用 Nova 结账；下方生成的文件改为将买方引导至 Quasar 收银页。',
+      'TUWA Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
+        'TUWA Store，基于 Quasar Payments 的商店：每笔订单一张发票、Nova 结账与 Webhook。',
+      'The closest template: TUWA Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
+        '最接近的模板：TUWA Store，基于 Quasar Payments 并使用 Nova 结账的商店。下方生成的文件为您补齐其余部分。',
+      'The closest template: TUWA Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
+        '最接近的模板：TUWA Store，基于 Quasar Payments 的商店。该模板使用 Nova 结账；下方生成的文件改为将买方引导至 Quasar 收银页。',
       'EVM only, with SIWX sign-in.': '纯 EVM 模板，集成 SIWX 签名登录。',
       'Solana only, with SIWX sign-in and a Codama program.': '纯 Solana 模板，集成 SIWX 签名登录与 Codama 程序交互。',
       'The closest template: it uses Nova; the files below replace it with your own UI.':
@@ -763,7 +763,7 @@ export const zhCN: DocsHubLabels = {
     titlePrefix: 'TUWA',
     titleHighlight: '演练场',
     description:
-      '在浏览器中直接运行 Satellite Connect、SIWX、Pulsar、Nova UI Kit 与 Quasar，配合全真模拟钱包与区块链。自由触发确认、链上回滚、加速替换、页面重载与跨设备接力，并实时检视状态库与事件流。',
+      '在浏览器中直接运行 Satellite Connect、SIWX、Pulsar、Nova UI Kit 与 TUWA Quasar，配合全真模拟钱包与区块链。自由触发确认、链上回滚、加速替换、页面重载与跨设备接力，并实时检视状态库与事件流。',
     controls: {
       stackHeading: '1. 技术栈选项',
       chains: '区块链网络',
@@ -985,7 +985,7 @@ export const zhCN: DocsHubLabels = {
     },
   },
   payments: {
-    kicker: 'Quasar Payments · EVM 与 Solana',
+    kicker: 'TUWA Quasar Payments · EVM 与 Solana',
     title: 'Payments',
     lead: '您开具发票，买方用自己的钱包付款，Quasar 在链上核验这笔付款。资金从买方的钱包直达您的钱包。',
     limits: 'Quasar 不收取银行卡付款，不做兑换，也不向银行打款。付款就是原生币或代币本身的转账，途中没有 TUWA 的合约。',
@@ -1042,7 +1042,7 @@ export const zhCN: DocsHubLabels = {
     badge: '法律与安全合规',
     title: '法律与安全政策',
     description:
-      '适用于 tuwa.io 与 Quasar Cloud 的服务条款、隐私政策、数据处理协议及安全政策。每份文档均在 tuwa.io 上同步提供 HTML、PDF 与 Markdown 版本。',
+      '适用于 tuwa.io 与 TUWA Quasar Cloud 的服务条款、隐私政策、数据处理协议及安全政策。每份文档均在 tuwa.io 上同步提供 HTML、PDF 与 Markdown 版本。',
     listAria: '政策文档列表',
     read: '在线阅读',
     pdf: '下载 PDF',
@@ -1084,7 +1084,7 @@ export const zhCN: DocsHubLabels = {
         description: '涵盖 React 全栈应用、SIWX 认证与 Quasar 同步的端到端实战教程。',
       },
       '/quasar': {
-        title: 'Quasar',
+        title: 'TUWA Quasar',
         description: '服务端交易追踪、Webhook、API 参考手册与私有化自部署指南。',
       },
       '/countries': {
@@ -1392,7 +1392,7 @@ export const zhCN: DocsHubLabels = {
           emoji: '🛡️',
           title: '解密 ERC-4337：无需闭源 WaaS 的主权账户抽象',
           description:
-            '为什么账户抽象不需要依赖专有 WaaS 平台、替代内存池与 userOpHash → txHash 双阶段生命周期如何运作，以及如何结合 Solady、Orbit EVM、Pulsar 与 Quasar 构建 Gas 优化的自主权智能账户。',
+            '为什么账户抽象不需要依赖专有 WaaS 平台、替代内存池与 userOpHash → txHash 双阶段生命周期如何运作，以及如何结合 Solady、Orbit EVM、Pulsar 与 TUWA Quasar 构建 Gas 优化的自主权智能账户。',
           meta1Label: '核心议题：',
           meta1Text: '标准 EntryPoint v0.7、Solady 反事实智能账户、Pimlico Bundler/Paymaster RPC、两阶段 UserOp 追踪。',
           meta2Label: '核心方案：',
@@ -1487,33 +1487,33 @@ export const zhCN: DocsHubLabels = {
       'guides/choose-packages':
         '如何在统一的 @tuwaio/sdk 与用于钱包连接、SIWX 登录、Pulsar 追踪及 Nova UI 的独立包之间做出选择。',
       'guides/full-stack-react':
-        '在单个 Next.js 应用中为 EVM 或 Solana 完整集成钱包连接、SIWX 登录、Pulsar 追踪与 Quasar 同步。',
+        '在单个 Next.js 应用中为 EVM 或 Solana 完整集成钱包连接、SIWX 登录、Pulsar 追踪与 TUWA Quasar 同步。',
       'guides/react-transaction-tracking': '如何使用 Pulsar 与 Nova UI Kit 在 React 应用中追踪 EVM 与 Solana 交易。',
       'guides/multi-chain-auth-siwx-caip122':
         '面向 EVM 与 Solana 钱包的 Sign-In With X (CAIP-122) 身份认证与自有服务端会话验证。',
       'guides/why-web3-transaction-state-is-broken':
         '剖析为何用 React useState 管理链上写操作会在组件卸载和交易替换时崩溃，以及无头状态机如何根治该问题。',
       'guides/erc-4337-sovereign-account-abstraction':
-        '结合 Solady、EntryPoint v0.7、Pimlico Bundler/Paymaster、Orbit EVM、Pulsar 与 Quasar 构建自主权 ERC-4337 智能账户。',
+        '结合 Solady、EntryPoint v0.7、Pimlico Bundler/Paymaster、Orbit EVM、Pulsar 与 TUWA Quasar 构建自主权 ERC-4337 智能账户。',
       'guides/quasar-transaction-sync':
-        '如何使用 @tuwaio/quasar-sdk 将客户端与服务端签名的交易同步至 Quasar 并校验 HMAC Webhook。',
+        '如何使用 @tuwaio/quasar-sdk 将客户端与服务端签名的交易同步至 TUWA Quasar 并校验 HMAC Webhook。',
       'guides/siwx-jwt-external-auth':
         '基于 SIWX 登录会话签发短期 JWT 并暴露 JWKS 端点，供外部认证提供商与微服务共享信任链。',
       'guides/siwx-supabase': '将 SIWX 钱包签名登录与 Supabase 行级安全策略 (RLS) 及 supabase-js 结合使用。',
       'guides/starter-templates':
         '来自 Cosmos Playground 的即用型 Next.js 与 Vite 启动模板，以及用于快速创建项目的 CLI。',
       'quasar/apps-and-keys':
-        'Quasar Cloud 与 Community Edition 中的组织、应用、服务端密钥 (sk_live_...) 及密钥轮换规范。',
+        'TUWA Quasar Cloud 与 Community Edition 中的组织、应用、服务端密钥 (sk_live_...) 及密钥轮换规范。',
       'quasar/webhooks': 'HMAC-SHA256 签名 Webhook、x-quasar-signature 验签、自动重试策略与本地 CLI 转发调试。',
       'quasar/fincen-special-measures':
-        '哪些地址据 TUWA 判断属于 FinCEN 特别措施所针对的机构、Quasar Payments 如何处理它们，以及如何报告误列的地址。',
+        '哪些地址据 TUWA 判断属于 FinCEN 特别措施所针对的机构、TUWA Quasar Payments 如何处理它们，以及如何报告误列的地址。',
       'quasar/rpc-and-chains': '支持的 EVM 与 Solana 网络 (CAIP-2)、自定义 RPC 节点以及 Alchemy/QuickNode 密钥配置。',
       'quasar/quotas-and-limits':
-        'Quasar 中哪些操作消耗配额单位、新组织的免费单位、配额用完后的情况，以及 API 的其他限制。',
+        'TUWA Quasar 中哪些操作消耗配额单位、新组织的免费单位、配额用完后的情况，以及 API 的其他限制。',
       'quasar/api': 'Quasar Engine API 的完整 HTTP 端点参考手册（交易同步、历史记录与健康检查）。',
-      'quasar/self-hosting': '使用 Docker Compose 在您自己的服务器上部署 Quasar Community Edition (Apache-2.0)。',
+      'quasar/self-hosting': '使用 Docker Compose 在您自己的服务器上部署 TUWA Quasar Community Edition (Apache-2.0)。',
       'quasar/migrate-to-community':
-        '将组织数据从 Quasar Cloud 导出为加密的 .qex 归档文件并导入自部署的 Quasar Community Edition 节点。',
+        '将组织数据从 TUWA Quasar Cloud 导出为加密的 .qex 归档文件并导入自部署的 Quasar Community Edition 节点。',
     },
     headings: {
       'where-to-start': '🧭 从哪里开始',
@@ -1781,7 +1781,7 @@ export const zhCN: DocsHubLabels = {
       },
     },
     quasarIndex: {
-      title: 'Quasar',
+      title: 'TUWA Quasar',
       introPart1:
         ' 是 TUWA 生态的服务端引擎（第 3 阶段，“服务端与状态同步”）。Pulsar 在浏览器标签页打开期间追踪交易；Quasar 则在服务器上持续追踪同一笔交易直至到达最终状态，为每个设备维护应用历史记录，并通过签名 Webhook 通知您的后端。您的服务器通过 ',
       introPart2: ' 与其通信。',

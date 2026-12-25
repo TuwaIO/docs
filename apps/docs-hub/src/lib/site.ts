@@ -13,7 +13,7 @@ export const X_HANDLE = '@tuwa_io';
 
 /** One-paragraph summary of TUWA, shared by the structured data and llms.txt */
 export const TUWA_SUMMARY =
-  'TUWA is an open-source (Apache-2.0), headless TypeScript toolkit for self-custodial Web3 apps on EVM and Solana: multi-chain sign-in (SIWX, CAIP-122), wallet connection state (Satellite Connect), transaction tracking (Pulsar), React components (Nova UI Kit) and server-side transaction tracking with history and webhooks (Quasar, managed or self-hosted).';
+  'TUWA is an open-source (Apache-2.0), headless TypeScript toolkit for self-custodial Web3 apps on EVM and Solana: multi-chain sign-in (SIWX, CAIP-122), wallet connection state (Satellite Connect), transaction tracking (Pulsar), React components (Nova UI Kit) and server-side transaction tracking with history and webhooks (TUWA Quasar, managed or self-hosted).';
 
 /** The guide for AI coding agents, as plain Markdown */
 export const TUWA_AGENTS_URL = 'https://raw.githubusercontent.com/TuwaIO/workflows/main/TUWA_AGENTS.md';
@@ -43,7 +43,7 @@ export const PAGE_IMAGES: Readonly<Record<string, LinkPicture & { alts?: Partial
     url: 'https://tuwa.io/brand/og-payments.png',
     width: 1200,
     height: 630,
-    alt: 'Crypto paid straight to your wallet: the checkout page of Quasar Payments',
+    alt: 'Crypto paid straight to your wallet: the checkout page of TUWA Quasar Payments',
   },
   // Drawn from the facts of the page, in `comparisons/og-comparison.json` as they were that day
   '/comparisons/payments': {
@@ -60,7 +60,7 @@ export const PAGE_IMAGES: Readonly<Record<string, LinkPicture & { alts?: Partial
     url: 'https://tuwa.io/brand/og-quasar.png',
     width: 1200,
     height: 630,
-    alt: 'Tracks transactions, checks payments: the invoices in the panel of Quasar',
+    alt: 'Tracks transactions, checks payments: the invoices in the panel of TUWA Quasar',
   },
 };
 
