@@ -989,6 +989,12 @@ export const zhCN: DocsHubLabels = {
     title: 'Payments',
     lead: '您开具发票，买方用自己的钱包付款，Quasar 在链上核验这笔付款。资金从买方的钱包直达您的钱包。',
     limits: 'Quasar 不收取银行卡付款，不做兑换，也不向银行打款。付款就是原生币或代币本身的转账，途中没有 TUWA 的合约。',
+    access: {
+      before:
+        '在 Quasar Cloud 中，组织的申请获得 TUWA 批准后，才能在正式环境中使用 Payments。在大多数国家和地区，测试环境可立即使用，例外情况见',
+      terms: '服务条款第 1 条',
+      after: '（英文）。您在自己的服务器上运行的 Community Edition 无需批准。',
+    },
     reference: '结账与 SDK 参考',
     api: 'API 参考',
     bars: {

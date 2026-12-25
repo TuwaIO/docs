@@ -1,13 +1,13 @@
 'use client';
 
-import { ARROW_RIGHT, PixelArt } from '@tuwaio/docs-ui';
+import { ARROW_RIGHT, getPolicyPageUrl, PixelArt } from '@tuwaio/docs-ui';
 import { ExternalLinkIcon } from '@tuwaio/nova-core';
 import { CommandLineIcon, LinkIcon } from '@tuwaio/sdk/nova-icons/24/outline';
 import { CheckoutIcon, WebhooksIcon } from '@tuwaio/sdk/nova-icons/tuwa';
 import type { ReactNode } from 'react';
 
 import Link from '@/components/LocaleNextLink';
-import { useI18n } from '@/i18n';
+import { policyLanguageOf, useI18n } from '@/i18n';
 
 import {
   buttonArrowClassName,
@@ -136,9 +136,10 @@ function Part({
 
 /**
  * The content of `/payments`, in paper and ink, on the frame of the main page: what Quasar Payments does, with the ways
- * to its two references and the notice that it is not live yet ({@link PaymentsNotLive}); then three parts under their
- * bars, on shared lines of 1px: how a payment goes, in four steps; where to start, by who takes part (where the buyer
- * pays, what the server does), each way with the name it has in code; and what to read next, a row for each page.
+ * to its two references, the notice that it is not live yet ({@link PaymentsNotLive}) and who can use it; then three
+ * parts under their bars, on shared lines of 1px: how a payment goes, in four steps; where to start, by who takes part
+ * (where the buyer pays, what the server does), each way with the name it has in code; and what to read next, a row for
+ * each page.
  *
  * @returns The page.
  */
@@ -178,6 +179,16 @@ export function PaymentsContent() {
           </div>
           <div className="mt-8 max-w-[680px]">
             <PaymentsNotLive locale={locale} />
+            <p className="mt-4 text-[15px] leading-[1.6] text-[var(--tuwa-text-secondary)]">
+              {texts.access.before}
+              <PageLink
+                href={getPolicyPageUrl('terms', undefined, policyLanguageOf(locale))}
+                className="text-[var(--tuwa-text-accent)] underline decoration-1 underline-offset-[3px]"
+              >
+                {texts.access.terms}
+              </PageLink>
+              {texts.access.after}
+            </p>
           </div>
         </header>
 

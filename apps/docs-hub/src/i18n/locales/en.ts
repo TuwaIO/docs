@@ -1023,6 +1023,12 @@ export const en: DocsHubLabels = {
     lead: 'You issue an invoice, the buyer pays it from their own wallet, and Quasar checks the payment on-chain. The money goes straight from the buyer’s wallet to yours.',
     limits:
       'Quasar takes no cards, converts nothing and pays nothing out to a bank. A payment is a transfer of the coin or token itself, with no contract of TUWA on the way.',
+    access: {
+      before:
+        'In Quasar Cloud, an organization can use Payments in the live environment only after TUWA approves its request. In most countries, the test environment is open at once: Section 1 of the ',
+      terms: 'Terms of Service',
+      after: ' names the exceptions. The Community Edition, which you run on your own server, needs no approval.',
+    },
     reference: 'Checkout & SDK reference',
     api: 'API reference',
     bars: {
