@@ -30,17 +30,28 @@ vi.mock('../app/providers', () => ({ Providers: () => null }));
 
 const { rootMetadata } = await import('../app/rootDocument');
 const { createSectionPage } = await import('./nextraSection');
+// The pages of the routes themselves, the English one and the one of the language addresses: each names its section. The
+// translations of the countries are MDX files, which only Next.js compiles
+const countries = createSectionPage('countries', 'Countries');
 const sections = {
-  quasar: { name: 'TUWA Quasar', layout: await import('../app/(default)/quasar/layout') },
-  countries: { name: 'Countries', layout: await import('../app/(default)/countries/layout') },
-  guides: { name: 'Guides', layout: await import('../app/(default)/guides/layout') },
+  quasar: {
+    english: await import('../app/(default)/quasar/[[...mdxPath]]/page'),
+    translated: await import('../app/[lang]/quasar/[[...mdxPath]]/page'),
+    layout: await import('../app/(default)/quasar/layout'),
+  },
+  countries: { english: countries, translated: countries, layout: await import('../app/(default)/countries/layout') },
+  guides: {
+    english: await import('../app/(default)/guides/[[...mdxPath]]/page'),
+    translated: await import('../app/[lang]/guides/[[...mdxPath]]/page'),
+    layout: await import('../app/(default)/guides/layout'),
+  },
 };
 
 /** The text of the tab, as Next.js puts it together from the title of a page and the template of its section. */
 async function tabOf(section: keyof typeof sections, lang?: string, ...mdxPath: string[]) {
-  const { name, layout } = sections[section];
+  const { english, translated, layout } = sections[section];
   const params = Promise.resolve({ lang, mdxPath });
-  const { title } = await createSectionPage(section, name).generateMetadata({ params });
+  const { title } = await (lang ? translated : english).generateMetadata({ params });
   if (typeof title === 'object') return (title as { absolute?: string } | null)?.absolute;
   return (layout.metadata as Metadata & { title: { template: string } }).title.template.replace('%s', String(title));
 }
