@@ -339,6 +339,23 @@ hr.nextra-border,
   font-family: var(--tuwa-font-mono) !important;
 }
 
+/* The last step of the path is the page itself. Where the edge of a phone cuts it, it ends with an ellipsis, as the
+   steps before it do */
+.nextra-breadcrumb > :last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* On a phone the button that copies a page has a line of its own. The theme floats it beside the heading, and the first
+   word of a heading, when it is too long for the rest of that line, was broken in two */
+@media (max-width: 639.98px) {
+  main > .x\:float-end {
+    float: none;
+    margin-block-start: 0.75rem;
+  }
+}
+
 /* The headings of an article in Geist Mono, as every heading of TUWA: the body reads in Geist, the headings and the
    small caps labels in mono */
 article h1,
