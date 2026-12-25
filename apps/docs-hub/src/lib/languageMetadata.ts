@@ -29,10 +29,9 @@ export function languageTexts<T extends { title?: unknown; description?: unknown
   if (page) return { ...metadata, ...page };
   const texts = NEXTRA_TEXTS[locale];
   const key = route.slice(1);
-  const title =
-    key === 'guides'
-      ? texts?.guidesOverview.title
-      : (texts?.sidebar[key] ?? texts?.sidebar[route.split('/').at(-1) ?? '']);
+  // The menu calls the section of Quasar by its short name; its first page keeps the full one of the English page
+  const inMenu = key === 'quasar' ? undefined : (texts?.sidebar[key] ?? texts?.sidebar[route.split('/').at(-1) ?? '']);
+  const title = key === 'guides' ? texts?.guidesOverview.title : inMenu;
   const description = texts?.pageDescriptions[key] ?? texts?.pageDescriptions[`${key}/index`];
   return { ...metadata, ...(title && { title }), ...(description && { description }) };
 }

@@ -12,9 +12,9 @@ import { PAYMENTS } from '../../../../../lib/comparisons/payments';
 import { ORGANIZATION, SITE_URL, WEBSITE_ID, withPageMetadata } from '../../../../../lib/site';
 
 const ROUTE = '/comparisons/payments';
-const TITLE = 'Quasar Payments Compared with BTCPay Server, BitPay, Stripe';
+const TITLE = 'TUWA Quasar Payments Compared with BTCPay Server, BitPay, Stripe';
 const DESCRIPTION =
-  'Quasar Payments, not live in production yet, beside BTCPay Server, BitPay, CoinGate, Stripe and six others: price, documents and networks, with sources.';
+  'TUWA Quasar Payments, not live in production yet, beside BTCPay Server, BitPay, CoinGate, Stripe and six others: price, documents and networks, with sources.';
 
 export const metadata: Metadata = withPageMetadata({ title: TITLE, description: DESCRIPTION }, ROUTE);
 

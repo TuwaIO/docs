@@ -1,13 +1,13 @@
 ---
 title: Webhooks
-description: Receive a signed HTTP request from Quasar when a tracked transaction succeeds, fails or is replaced, verify it, and test it on localhost with the quasar-sdk CLI.
+description: Receive a signed HTTP request from TUWA Quasar when a tracked transaction succeeds, fails or is replaced, verify it, and test it on localhost with the quasar-sdk CLI.
 ---
 
 import { PaymentsNotLive } from '@/components/PaymentsNotLive';
 
 # Webhooks
 
-When a transaction synced to Quasar reaches a final status, Quasar sends an HTTP `POST` to the webhook endpoints of the app, signed with the secret of each endpoint. Your backend can then update orders, balances or notifications without polling.
+When a transaction synced to TUWA Quasar reaches a final status, Quasar sends an HTTP `POST` to the webhook endpoints of the app, signed with the secret of each endpoint. Your backend can then update orders, balances or notifications without polling.
 
 Apps of Quasar Payments, which is not live yet, also get [payment events](#payment-events).
 

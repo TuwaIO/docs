@@ -378,7 +378,7 @@ export function WhyWeb3StateBrokenLocalized({ locale }: { locale: Locale }) {
             посібник.
           </Li>
           <Li>
-            <A href="/guides/quasar-transaction-sync">Синхронізація транзакцій із Quasar</A>: хмарний індексатор.
+            <A href="/guides/quasar-transaction-sync">Синхронізація транзакцій із TUWA Quasar</A>: хмарний індексатор.
           </Li>
         </Ul>
       </>

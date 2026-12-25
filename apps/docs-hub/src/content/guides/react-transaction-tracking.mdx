@@ -520,7 +520,7 @@ export const Increment = () => {
 
 ## Step 7: React to Finished Transactions [#step-7-react-to-finished-transactions]
 
-Functions cannot be saved to `localStorage`, so a transaction still pending at a reload finishes without the callbacks of its `executeTxAction`. Refresh the data a transaction changes (a balance, a list, the counter) in the "transaction finished" event of the store instead. It fires once for every transaction that reaches `Success`, `Failed` or `Replaced`, whatever finished it: the tracker started by `executeTxAction`, one restarted by `useInitializeTransactionsPool` after a reload, or the history of [Quasar](/guides/quasar-transaction-sync).
+Functions cannot be saved to `localStorage`, so a transaction still pending at a reload finishes without the callbacks of its `executeTxAction`. Refresh the data a transaction changes (a balance, a list, the counter) in the "transaction finished" event of the store instead. It fires once for every transaction that reaches `Success`, `Failed` or `Replaced`, whatever finished it: the tracker started by `executeTxAction`, one restarted by `useInitializeTransactionsPool` after a reload, or the history of [TUWA Quasar](/guides/quasar-transaction-sync).
 
 `useTxFinished` from `@tuwaio/pulsar-react` listens to it while a component is mounted. Use it in the component that owns the data, and decide what to do from the transaction itself: one listener serves every transaction of the app, so check its `type` and read what you need from its `payload`.
 

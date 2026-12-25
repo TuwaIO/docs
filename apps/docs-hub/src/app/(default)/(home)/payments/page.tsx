@@ -8,9 +8,9 @@ import { PaymentsContent } from '../../../../components/PaymentsContent';
 import { ORGANIZATION, SITE_URL, WEBSITE_ID, withPageMetadata } from '../../../../lib/site';
 
 const ROUTE = '/payments';
-const TITLE = 'Quasar Payments Docs: Invoices, Checkout, SDK and Webhooks';
+const TITLE = 'TUWA Quasar Payments Docs: Invoices, Checkout, SDK and Webhooks';
 const DESCRIPTION =
-  'How a payment works in Quasar Payments and where to start: payment link, Nova Payments component, server SDK and webhooks. Docs only, not live in production.';
+  'How a payment works in TUWA Quasar Payments and where to start: payment link, Nova Payments component, server SDK and webhooks. Docs only, not live in production.';
 
 export const metadata: Metadata = withPageMetadata({ title: TITLE, description: DESCRIPTION }, ROUTE);
 

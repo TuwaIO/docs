@@ -167,7 +167,7 @@ function QuasarIndexLocalized({ labels }: { labels: DocsHubLabels['nextra']['qua
     <>
       <H1>{labels.title}</H1>
       <P>
-        <strong>Quasar</strong> {labels.introPart1}
+        <strong>TUWA Quasar</strong> {labels.introPart1}
         <A href="https://payments.docs.tuwa.io/?path=/docs/packages-quasar-sdk-overview--docs">
           <Code>@tuwaio/quasar-sdk</Code>
         </A>

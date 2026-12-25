@@ -11,7 +11,7 @@ import { ORGANIZATION, SITE_URL, WEBSITE_ID, withPageMetadata } from '../../../.
 const ROUTE = '/policies';
 const TITLE = 'TUWA Policies: Terms, Privacy and More';
 const DESCRIPTION =
-  'The terms and policies of the TUWA ecosystem — the websites and documentation, Quasar Cloud, Quasar Community Edition and the open-source packages — with the official PDFs.';
+  'The terms and policies of the TUWA ecosystem — the websites and documentation, TUWA Quasar Cloud, Quasar Community Edition and the open-source packages — with the official PDFs.';
 
 export const metadata: Metadata = withPageMetadata({ title: TITLE, description: DESCRIPTION }, ROUTE);
 

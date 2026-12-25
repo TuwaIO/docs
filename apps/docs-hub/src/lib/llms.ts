@@ -31,7 +31,7 @@ const OPENAPI_URL = `${SITE_URL}/quasar-openapi.yaml`;
 
 /** What the component `PaymentsNotLive` says on a page, as Markdown: an agent must not offer Payments as a product to use yet */
 const PAYMENTS_NOT_LIVE =
-  '> **Docs only, not live in production.** Quasar Payments is still being built: what these pages describe is not available yet and may change.';
+  '> **Docs only, not live in production.** TUWA Quasar Payments is still being built: what these pages describe is not available yet and may change.';
 
 const absolute = (url: string) => (url.startsWith('/') ? `${SITE_URL}${url}` : url);
 
@@ -168,7 +168,7 @@ const paymentsMarkdown = () => {
   const { title, description, radar } = paymentsComparisonTexts.en;
   const count = perAxis(PAYMENTS);
   return comparisonMarkdown(PAYMENTS, title, [
-    '> **Docs only, not live in production:** Quasar Payments is still being built, and what this page says of it is not available yet and may change.',
+    '> **Docs only, not live in production:** TUWA Quasar Payments is still being built, and what this page says of it is not available yet and may change.',
     description,
     radar.lead,
     `Each axis has ${count} criteria; a score is (met + 0.5 × partial) ÷ ${count} × 100. "Not documented" counts as 0. Networks and Ordinary Money favor other products.`,

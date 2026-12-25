@@ -78,7 +78,7 @@ describe('a stack with Payments', () => {
     expect(payments.some(({ options }) => !options.siwx)).toBe(true);
   });
 
-  it('starts from Cosmos Store in Next.js', () => {
+  it('starts from TUWA Store in Next.js', () => {
     for (const { key, options, stack } of payments)
       if (options.framework === 'next') expect(stack.template.name, key).toBe('nextjs-tuwa-payments');
     for (const { key, options, stack } of stacks)

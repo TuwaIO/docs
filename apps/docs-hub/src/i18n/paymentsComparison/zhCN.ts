@@ -10,7 +10,7 @@ export const zhCN: ComparisonTexts = {
     method: '评估方法',
     next: '开始',
   },
-  title: 'Quasar Payments 与同类方案对比',
+  title: 'TUWA Quasar Payments 与同类方案对比',
   description:
     '将 Quasar Payments 与自部署软件、直接付到您钱包的结账产品、加密支付服务以及支持稳定币的支付平台进行对比。每个标记都有来源，其他产品更强的维度也在其中。',
   radar: {

@@ -10,7 +10,7 @@ export const en: ComparisonTexts = {
     method: 'Method',
     next: 'Start',
   },
-  title: 'Quasar Payments and the Alternatives',
+  title: 'TUWA Quasar Payments and the Alternatives',
   description:
     'Software for your own server, checkouts that pay to your wallet, crypto payment services and payment platforms with stablecoins, compared with Quasar Payments. Every mark has a source, and the axes where the others are stronger are here too.',
   radar: {

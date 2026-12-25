@@ -93,7 +93,7 @@ export function StarterTemplatesLocalized({ locale }: { locale: Locale }) {
                 <Code>nextjs-tuwa-quasar</Code>
               </Td>
               <Td>
-                Повний стек: SIWX, синхронізація транзакцій із Quasar Cloud, історія гаманця та вебхуки (
+                Повний стек: SIWX, синхронізація транзакцій із TUWA Quasar Cloud, історія гаманця та вебхуки (
                 <A href="https://demo.tuwa.io/">демо</A>)
               </Td>
               <Td>Next.js 16, @tuwaio/sdk, @tuwaio/quasar-sdk</Td>
@@ -104,8 +104,8 @@ export function StarterTemplatesLocalized({ locale }: { locale: Locale }) {
                 <Code>nextjs-tuwa-payments</Code>
               </Td>
               <Td>
-                Cosmos Store, магазин на Quasar Payments: рахунок на кожне замовлення, оформлення оплати Nova Payments,
-                власні замовлення відвідувача та вебхуки (<A href="https://cosmos-shop.tuwa.io/">демо</A>, лише тестові
+                TUWA Store, магазин на Quasar Payments: рахунок на кожне замовлення, оформлення оплати Nova Payments,
+                власні замовлення відвідувача та вебхуки (<A href="https://store.tuwa.io/">демо</A>, лише тестові
                 мережі)
               </Td>
               <Td>Next.js 16, @tuwaio/nova-payments, @tuwaio/quasar-sdk</Td>
@@ -244,8 +244,8 @@ export function StarterTemplatesLocalized({ locale }: { locale: Locale }) {
               <Code>nextjs-tuwa-payments</Code>
             </Td>
             <Td>
-              Cosmos Store：基于 Quasar Payments 的商店：每笔订单一张发票、Nova Payments 结账、访客自己的订单与 Webhook
-              (<A href="https://cosmos-shop.tuwa.io/">在线 Demo</A>，仅测试网络)
+              TUWA Store：基于 TUWA Quasar Payments 的商店：每笔订单一张发票、Nova Payments 结账、访客自己的订单与
+              Webhook (<A href="https://store.tuwa.io/">在线 Demo</A>，仅测试网络)
             </Td>
             <Td>Next.js 16, @tuwaio/nova-payments, @tuwaio/quasar-sdk</Td>
             <Td>高级 (Advanced)</Td>

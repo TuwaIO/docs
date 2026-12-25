@@ -131,7 +131,7 @@ describe('the policies page', () => {
       /^Умови надання послуг, Політика конфіденційності, Додаток про обробку даних і Політика безпеки для /,
     );
     expect(zhCN.policies.description).toMatch(
-      /^适用于 tuwa\.io 与 Quasar Cloud 的服务条款、隐私政策、数据处理协议及安全政策。/,
+      /^适用于 tuwa\.io 与 TUWA Quasar Cloud 的服务条款、隐私政策、数据处理协议及安全政策。/,
     );
     const texts = JSON.stringify([uk, zhCN]);
     for (const name of [

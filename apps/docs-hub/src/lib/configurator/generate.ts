@@ -2188,10 +2188,10 @@ function templateFor(o: StackOptions): StackTemplate {
       name: 'nextjs-tuwa-payments',
       note:
         o.ui === 'headless'
-          ? 'The closest template: Cosmos Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.'
+          ? 'The closest template: TUWA Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.'
           : o.siwx
-            ? 'The closest template: Cosmos Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.'
-            : 'Cosmos Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.',
+            ? 'The closest template: TUWA Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.'
+            : 'TUWA Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.',
     };
   }
   if (o.quasar) {
