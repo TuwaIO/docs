@@ -163,8 +163,7 @@ export const zhCN: ComparisonTexts = {
       facts: {
         'own-wallet': '直接到您的收款地址。在 Community Edition 中，发票可以有自己的地址，其密钥只有您持有。',
         'no-provider-contract': '代币本身的转账。途中没有 TUWA 自己的合约。',
-        'no-review':
-          'Community Edition 无需批准。Quasar Cloud 在部分国家须申请才能开通 Payments，还有一些国家不提供服务。',
+        'no-review': 'Community Edition 无需批准。Quasar Cloud 仅在申请获批后开通 Payments，部分国家和地区不提供。',
         'oss-server': '整个 Community Edition 采用 Apache-2.0。Quasar Cloud 另有自己的计费和邮件功能，其代码未公开。',
         'oss-checkout': 'nova-payments 与 quasar-sdk：Apache-2.0。',
         'self-host': 'Community Edition 通过 Docker Compose 运行，包括其收银页。',
