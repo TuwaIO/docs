@@ -125,6 +125,19 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
             </Tr>
             <Tr>
               <Td>
+                <Code>mightHaveLanded</Code>
+              </Td>
+              <Td>
+                Для <Code>Failed</Code>: <Code>true</Code>, якщо мережа не повідомила, що транзакція не вдалася. Quasar
+                перестав стежити за нею, не отримавши відповіді: наприклад, RPC-провайдер вашого застосунку не дав
+                прочитати мережу або жоден вузол протягом доби не показував транзакцію. Вона могла пройти або ще може,
+                тож знайдіть її в оглядачі блоків, перш ніж надсилати знову. Поля немає, якщо транзакція точно не
+                пройшла: її відкочено або термін дії її blockhash у Solana минув. Старіші вузли на власному сервері
+                цього поля не надсилають.
+              </Td>
+            </Tr>
+            <Tr>
+              <Td>
                 <Code>txType</Code>
               </Td>
               <Td>Тип операції згідно з вашою бізнес-логікою в Pulsar.</Td>
@@ -290,7 +303,9 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           <Li>
             Трекер може втратити транзакцію з поля зору, а вузол забуває замінений хеш. Коли Quasar згодом знаходить, що
             її включено в блок або замінено, запис виправляється, і ендпоінт отримує ще один вебхук із новим{' '}
-            <Code>status</Code>: вважайте результатом останній.
+            <Code>status</Code>: вважайте результатом останній. Якщо з’ясується, що транзакцію з{' '}
+            <Code>mightHaveLanded</Code> відкочено, вона лишається <Code>Failed</Code>: другого вебхука немає, а
+            позначка зникає з <A href="/quasar/api#api-1/tag/pulsar">історії</A>.
           </Li>
           <Li>
             Журнали доставок зберігаються до 3 місяців. Для довшого аудиту зберігайте події, які отримує ваш ендпоінт.
@@ -523,7 +538,18 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
             </Td>
             <Td>
               最终状态：<Code>Success</Code>, <Code>Failed</Code> 或 <Code>Replaced</Code>；同时同步在{' '}
-              <Code>x-quasar-event</Code> 响应头中。
+              <Code>x-quasar-event</Code> 请求头中。
+            </Td>
+          </Tr>
+          <Tr>
+            <Td>
+              <Code>mightHaveLanded</Code>
+            </Td>
+            <Td>
+              <Code>Failed</Code> 时：值为 <Code>true</Code> 表示网络并未确认该交易失败。Quasar
+              在没有得到网络答复的情况下停止了追踪，例如您应用的 RPC
+              提供商不允许读取该网络，或一整天内没有任何节点显示该交易。该交易可能已经成功，也可能仍会成功，因此重新发送前请先在区块浏览器中查询。如果交易不可能成功（已回滚，或其
+              Solana blockhash 已过期），则没有此字段。较旧的自部署节点不会发送此字段。
             </Td>
           </Tr>
           <Tr>
@@ -676,7 +702,8 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
         <Li>
           追踪器可能跟丢交易，节点也会忘记被替换的哈希。当 Quasar
           之后发现它已被打包或被替换时，记录会被更正，端点会再收到一个带有新 <Code>status</Code> 的
-          webhook：请以最后一个为准。
+          webhook：请以最后一个为准。如果带有 <Code>mightHaveLanded</Code> 标记的交易后来被发现已回滚，其状态仍为{' '}
+          <Code>Failed</Code>：不会再发送 webhook，该标记会从<A href="/quasar/api#api-1/tag/pulsar">交易历史</A>中消失。
         </Li>
         <Li>投递日志最多保留 3 个月。如需更长的审计记录，请保存您的端点收到的事件。</Li>
         <Li>

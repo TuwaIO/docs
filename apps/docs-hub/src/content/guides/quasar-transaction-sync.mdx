@@ -93,6 +93,8 @@ export async function getHistory(params: { walletAddress: string; page?: number 
 
 `isSessionMatchingTarget` compares EVM addresses case-insensitively and Solana addresses exactly. `appName` keeps the history of this app apart when several apps share one Quasar app.
 
+A `Failed` transaction with `mightHaveLanded: true` may still have gone through: Quasar stopped following it without an answer from the network. Nova offers no Retry for it. In an interface of your own, have the user look it up in a block explorer before it is sent again.
+
 ---
 
 ## Step 3: Sync From the Transaction Store [#step-3-sync-from-the-transaction-store]
