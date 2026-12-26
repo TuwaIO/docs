@@ -993,7 +993,8 @@ export const zhCN: DocsHubLabels = {
       before:
         '在 Quasar Cloud 中，组织的申请获得 TUWA 批准后，才能在正式环境中使用 Payments。在大多数国家和地区，测试环境可立即使用，例外情况见',
       terms: '服务条款第 1 条',
-      after: '（英文）。您在自己的服务器上运行的 Community Edition 无需批准。',
+      after:
+        '（英文）。TUWA 暂不在欧盟、欧洲经济区和英国提供 Quasar Cloud。您在自己的服务器上运行的 Community Edition 无需批准。',
     },
     reference: '结账与 SDK 参考',
     api: 'API 参考',
@@ -1896,7 +1897,7 @@ export const zhCN: DocsHubLabels = {
       ],
       editionsBusinessPart1: 'Quasar Cloud 仅面向企业：公司及其他组织，以及为自身经营或职业活动行事的个人（',
       editionsTermsLink: '服务条款第 1 条',
-      editionsBusinessPart2: '，英文）。Community Edition 向所有人开放。',
+      editionsBusinessPart2: '，英文）。TUWA 暂不在欧盟、欧洲经济区和英国提供该服务。Community Edition 向所有人开放。',
       editionsNotePart1:
         'Quasar Cloud 的每个新组织可获得 1,000 个免费配额单位；控制台的账单页面开放购买后，可以购买更多。功能、限制和免费单位可能会变更。Community Edition 不包含 SIWX 登录、Passkey、账户邮件、计费系统与客户门户。如需将组织及其密钥、历史数据从 Quasar Cloud 迁移至您自己的节点，请参阅 ',
       editionsMigrateLink: '从 Quasar Cloud 迁移至 Community Edition',

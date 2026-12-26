@@ -235,7 +235,7 @@ export const uk: ComparisonTexts = {
           'Прямо на вашу адресу виплат. У Community Edition рахунок може мати власну адресу, ключі якої є лише у вас.',
         'no-provider-contract': 'Переказ самого токена. На цьому шляху немає жодного контракту TUWA.',
         'no-review':
-          'Community Edition схвалення не потребує. Quasar Cloud відкриває Payments лише після схвалення заявки, а в деяких країнах він недоступний.',
+          'Community Edition схвалення не потребує. Quasar Cloud відкриває Payments лише після схвалення заявки, а в деяких країнах він недоступний. У ЄС, ЄЕЗ і Великій Британії Quasar Cloud поки не пропонується.',
         'oss-server':
           'Уся Community Edition: Apache-2.0. Quasar Cloud додає свій білінг і свої листи, їхній код не опубліковано.',
         'oss-checkout': 'nova-payments і quasar-sdk: Apache-2.0.',
