@@ -100,6 +100,19 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
           <A href="/quasar/migrate-to-community">Перенесення з Quasar Cloud у Community Edition</A>.
         </P>
         <Hr />
+        <H2 id="rpc-providers-for-payments">🔗 RPC-провайдери для платежів</H2>
+        <P>
+          Щоб приймати оплату монетою мережі EVM (ETH, POL або BNB), додайте ключ Alchemy до застосунку або до всієї
+          ноди. У більшості основних мереж досить безкоштовного. Деякі гаманці, наприклад MetaMask зі смарт-акаунтом,
+          надсилають монету через контракт, а публічні ендпоінти зазвичай не показують, хто заплатив. Тоді рахунок
+          чекає, доки ви перевірите платіж і приймете його в панелі <Code>/admin</Code>. Гроші на той час уже у вас, а
+          оплат токенами, як-от USDC і USDT, це не стосується.
+        </P>
+        <P>
+          Які мережі читає ваш застосунок і як ще вибір провайдера впливає на оплату, описано в розділі{' '}
+          <A href="/quasar/apps-and-keys#networks-a-payment-method-needs">Мережі, потрібні способу оплати</A>.
+        </P>
+        <Hr />
         <H2 id="who-is-responsible">⚖️ Хто за що відповідає</H2>
         <P>
           <em>Цей розділ — загальна інформація, а не юридична консультація.</em>
@@ -188,6 +201,18 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
       <P>
         如需将云端组织的 API 密钥、Webhook 密钥及完整历史交易平滑迁移至自建节点，请参考{' '}
         <A href="/quasar/migrate-to-community">从 Quasar Cloud 迁移至 Community Edition</A>。
+      </P>
+      <Hr />
+      <H2 id="rpc-providers-for-payments">🔗 用于收款的 RPC 提供商</H2>
+      <P>
+        如需接受以 EVM 网络原生币（ETH、POL 或 BNB）支付的款项，请为应用或整个节点添加 Alchemy
+        密钥。在大多数主网上，免费密钥就已足够。有些钱包（例如使用智能账户的
+        MetaMask）通过合约发送原生币，而公共端点通常不显示付款方是谁。此时发票会等待您核查付款，并在 <Code>/admin</Code>{' '}
+        面板中接受。这时款项已经到账；USDC、USDT 等代币的付款不受影响。
+      </P>
+      <P>
+        应用读取哪些网络，以及选择提供商还有哪些影响，请参见{' '}
+        <A href="/quasar/apps-and-keys#networks-a-payment-method-needs">付款方式所需的网络</A>。
       </P>
       <Hr />
       <H2 id="who-is-responsible">⚖️ 责任归属</H2>

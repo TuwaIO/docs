@@ -56,6 +56,79 @@ describe('Quasar organization export and self-hosting docs', () => {
     expect(migrateLocalized).toContain('每天最多 3 次');
   });
 
+  // The table named the payment methods and the invoices alone, while the file holds the email addresses of the members too
+  it.each([
+    [
+      'en',
+      migrateMdx,
+      [
+        'payment settings and methods',
+        'signed payout records',
+        'the email addresses of the members',
+        'transfers without an invoice',
+      ],
+    ],
+    [
+      'uk',
+      migrateLocalized,
+      [
+        'налаштування платежів і способи оплати',
+        'підписані записи виплат',
+        'адресами електронної пошти учасників',
+        'перекази без рахунку',
+      ],
+    ],
+    ['zh-CN', migrateLocalized, ['支付设置与付款方式', '已签名的收款地址记录', '成员的电子邮件地址', '无发票转账']],
+  ])('names what goes to the node with a Payments App (%s)', (_locale, page, held) => {
+    for (const words of held) expect(page, words).toContain(words);
+  });
+
+  // With public endpoints alone an invoice paid in the coin of a network often waits for the merchant, and no page said so
+  it.each([
+    [
+      'en',
+      '.mdx',
+      ['a free one is enough on most main networks', "public endpoints usually don't show who paid"],
+      ['but not on base sepolia', "can't be refunded through quasar"],
+      ['`unverified_arrival`', '`data.review.reason`'],
+    ],
+    [
+      'uk',
+      'uk',
+      ['у більшості основних мереж досить безкоштовного', 'публічні ендпоінти зазвичай не показують, хто заплатив'],
+      ['але не в base sepolia', 'повернути його через quasar не можна'],
+      ['unverified_arrival', 'data.review.reason'],
+    ],
+    [
+      'zh-CN',
+      'zh-CN',
+      ['在大多数主网上，免费密钥就已足够', '公共端点通常不显示付款方是谁'],
+      ['但在 base sepolia 上不行', '无法通过 quasar 退款'],
+      ['unverified_arrival', 'data.review.reason'],
+    ],
+  ])(
+    'says when a payment in the coin of a network waits for the merchant (%s)',
+    (_locale, part, hosting, provider, event) => {
+      const read = (mdx: string, component: string) => {
+        const source = readFileSync(
+          resolve(
+            srcDir,
+            part === '.mdx' ? `content/quasar/${mdx}.mdx` : `components/localized/quasar/${component}.tsx`,
+          ),
+          'utf8',
+        );
+        const chinese = source.indexOf('// zh-CN');
+        const language = part === '.mdx' ? source : part === 'uk' ? source.slice(0, chinese) : source.slice(chinese);
+        return normalizeWhitespace(language).toLowerCase();
+      };
+      const link = '/quasar/apps-and-keys#networks-a-payment-method-needs';
+      for (const words of [...hosting, link])
+        expect(read('self-hosting', 'SelfHostingLocalized'), words).toContain(words);
+      for (const words of provider) expect(read('apps-and-keys', 'AppsKeysLocalized'), words).toContain(words);
+      for (const words of [...event, link]) expect(read('webhooks', 'WebhooksLocalized'), words).toContain(words);
+    },
+  );
+
   // Switched on in both places, a Payments App gives two invoices one number, and both services work on the open ones
   it.each([
     ['en', migrateMdx, 'Switch the app off in Quasar Cloud.', 'Export the organization and import it into your node.'],

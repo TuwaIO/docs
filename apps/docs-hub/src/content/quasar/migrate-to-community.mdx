@@ -9,16 +9,17 @@ An organization moves from TUWA Quasar Cloud to your [Community Edition node](/q
 
 An app that only tracks transactions moves while it works. A Payments App is switched off in Quasar Cloud first, because two services must not issue its invoices at once: see [Switch Over](#switch-over).
 
-| Moves to your node                                                                                         | Stays in Quasar Cloud                                    |
-| ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| The organization (with your node's limits; the node admin becomes its owner)                               | Members and their sign-in methods (a node has one admin) |
-| Apps: API keys, IP and domain allow-lists, RPC overrides, Alchemy/QuickNode/Pimlico keys                   | Billing, quota balance and usage history                 |
-| Webhook endpoints with their signing secrets                                                               | System webhooks of Quasar Cloud                          |
-| All transactions, with their AML results                                                                   | Records of requests to export or erase an address        |
-| Webhook deliveries of the last 30 days                                                                     | Payment links: the node makes new ones                   |
-| Payments Apps: payment methods, invoices with their ledger, refunds and documents, and the invoice numbers |                                                          |
-| Addresses an app blocks and its own list of denied addresses                                               |                                                          |
-| Keys of invoice addresses, turned off: turn them on again in the `/admin` panel of your node               |                                                          |
+| Moves to your node                                                                                                                                             | Stays in Quasar Cloud                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| The organization (with your node's limits; the node admin becomes its owner)                                                                                   | Members and their sign-in methods (a node has one admin) |
+| Apps: API keys, IP and domain allow-lists, RPC overrides, Alchemy/QuickNode/Pimlico keys                                                                       | Billing, quota balance and usage history                 |
+| Webhook endpoints with their signing secrets                                                                                                                   | System webhooks of Quasar Cloud                          |
+| All transactions, with their AML results                                                                                                                       | Records of requests to export or erase an address        |
+| Webhook deliveries of the last 30 days                                                                                                                         | Payment links: the node makes new ones                   |
+| Payments Apps: payment settings and methods, signed payout records, and the change history with the email addresses of the members who made the changes        |                                                          |
+| Invoices of Payments Apps with their numbers, ledger, refunds and documents, transfers without an invoice, and the history of collections and gasless payments |                                                          |
+| Addresses an app blocks and its own list of denied addresses                                                                                                   |                                                          |
+| Keys of invoice addresses, turned off: turn them on again in the `/admin` panel of your node                                                                   |                                                          |
 
 ---
 

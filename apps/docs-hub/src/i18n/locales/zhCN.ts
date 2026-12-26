@@ -1578,6 +1578,7 @@ export const zhCN: DocsHubLabels = {
 
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 将 SDK 指向自建节点',
+      'rpc-providers-for-payments': '🔗 用于收款的 RPC 提供商',
       'who-is-responsible': '⚖️ 责任归属',
       'export-the-organization': '📦 导出组织',
       'import-it-into-your-node': '📥 导入到您的节点',
