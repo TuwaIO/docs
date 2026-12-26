@@ -82,8 +82,12 @@ describe('Quasar organization export and self-hosting docs', () => {
     );
   });
 
-  it('keeps the pending lawyer review note in self-hosting.mdx intact', () => {
-    expect(selfHostingMdx).toContain('_A lawyer has not yet reviewed this section._');
+  // The words of the README of Community Edition
+  it('says that who is responsible is general information, not legal advice', () => {
+    expect(selfHostingMdx).toContain('_This section is general information, not legal advice._');
+    const localized = readFileSync(resolve(srcDir, 'components/localized/quasar/SelfHostingLocalized.tsx'), 'utf8');
+    expect(localized).toContain('<em>Цей розділ — загальна інформація, а не юридична консультація.</em>');
+    expect(localized).toContain('<em>本节是一般信息，不是法律意见。</em>');
   });
 });
 
