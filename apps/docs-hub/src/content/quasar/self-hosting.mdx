@@ -3,6 +3,8 @@ title: Self-Hosting
 description: Run TUWA Quasar Community Edition, the open-source, single-tenant Quasar, on your own servers, and point @tuwaio/quasar-sdk at it.
 ---
 
+import { PaymentsNotLive } from '@/components/PaymentsNotLive';
+
 # Self-Hosting
 
 **TUWA Quasar Community Edition** is Quasar under the Apache-2.0 license, published at [TuwaIO/quasar-community](https://github.com/TuwaIO/quasar-community) with Docker images on GHCR. It runs the same tracking engine and the same API as Quasar Cloud, for one operator: see [Quasar Cloud and Quasar Community](/quasar#quasar-cloud-and-quasar-community) for what it leaves out. Anyone can run it, also where TUWA does not offer Quasar Cloud; the law of your country applies.
@@ -37,6 +39,16 @@ export const quasar = new Quasar({
 Pass the same URL to `preFlightTxCheck(url)` from `@tuwaio/quasar-sdk/react` in the browser, and to the webhook relay with `npx @tuwaio/quasar-sdk listen --api-url <url>` (or `QUASAR_BASE_URL` in `.env`).
 
 To bring an organization from Quasar Cloud with its keys, webhook secrets and transaction history, see [Move from Quasar Cloud to Community](/quasar/migrate-to-community).
+
+---
+
+## 🔗 RPC Providers for Payments [#rpc-providers-for-payments]
+
+<PaymentsNotLive />
+
+To take payments in the coin of an EVM network (ETH, POL or BNB), add an Alchemy key to the app or to the whole node. A free one is enough on most main networks. Some wallets, such as MetaMask with a smart account, send the coin through a contract, and public endpoints usually don't show who paid. The invoice then waits until you check the payment and accept it in the `/admin` panel. The money has reached you by then, and payments in tokens, such as USDC and USDT, are not affected.
+
+[Networks a Payment Method Needs](/quasar/apps-and-keys#networks-a-payment-method-needs) lists the networks your app reads and says more about the choice of a provider.
 
 ---
 

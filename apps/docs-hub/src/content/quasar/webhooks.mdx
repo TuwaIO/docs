@@ -233,6 +233,7 @@ export async function POST(request: Request) {
 - **Deduplicate by `id`**: it is the same in every delivery of an event.
 - **Order the events of an invoice by `seq`**, as they can arrive out of order. The numbers can skip: steps that send no webhook are counted too.
 - **`data.invoice` is the invoice at the time of the delivery**, so a retry can show a newer status than the event itself.
+- **`invoice.needs_review` says why in `data.review.reason`.** With `unverified_arrival`, the money has arrived, but your RPC provider doesn't show who sent it: check the transaction in a block explorer, and accept the payment if it is your buyer's. [With an Alchemy key](/quasar/apps-and-keys#networks-a-payment-method-needs), Quasar credits most of these payments by itself.
 - **`verifyWebhook`** of `@tuwaio/quasar-sdk` checks the signature and refuses a delivery sent more than 5 minutes ago (`sentAt`).
 - **Quota:** the first attempt of a delivery costs 1 unit for `invoice.issued`, `invoice.expired`, `invoice.cancelled`, `invoice.replaced`, `invoice.transfer_unmatched` and `invoice.transfer_unmatched_voided`. The other events are free on the first 3 endpoints that subscribe to them and cost 1 unit on each further one (see [Quotas & Limits](/quasar/quotas-and-limits#payments)).
 

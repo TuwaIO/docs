@@ -430,6 +430,15 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           </Li>
           <Li>
             <strong>
+              Причина <Code>invoice.needs_review</Code> стоїть у <Code>data.review.reason</Code>.
+            </strong>{' '}
+            <Code>unverified_arrival</Code> означає, що гроші надійшли, але ваш RPC-провайдер не показує, хто їх
+            надіслав: перевірте транзакцію в оглядачі блоків і прийміть платіж, якщо його надіслав ваш покупець.{' '}
+            <A href="/quasar/apps-and-keys#networks-a-payment-method-needs">З ключем Alchemy</A> більшість таких
+            платежів Quasar зараховує сам.
+          </Li>
+          <Li>
+            <strong>
               <Code>verifyWebhook</Code>
             </strong>{' '}
             з <Code>@tuwaio/quasar-sdk</Code> перевіряє підпис і відхиляє доставку, надіслану понад 5 хвилин тому (
@@ -830,6 +839,15 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
             <Code>data.invoice</Code> 是投递时的发票
           </strong>
           ，因此重试中的状态可能比事件本身更新。
+        </Li>
+        <Li>
+          <strong>
+            <Code>invoice.needs_review</Code> 的原因见 <Code>data.review.reason</Code>。
+          </strong>
+          <Code>unverified_arrival</Code> 表示款项已到账，但您的 RPC
+          提供商不显示由谁发送：请在区块浏览器中核查该交易，确认是您买方的付款后再接受。
+          <A href="/quasar/apps-and-keys#networks-a-payment-method-needs">使用 Alchemy 密钥</A>时，大多数此类付款由
+          Quasar 自行入账。
         </Li>
         <Li>
           <strong>
