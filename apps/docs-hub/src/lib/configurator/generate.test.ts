@@ -134,7 +134,9 @@ describe('a stack with Payments', () => {
         expect(checkout, key).toContain(`${field}: invoice.${field},`);
       expect(webhook, key).toContain('invoice?.total === order.total &&');
       expect(webhook, key).toContain('invoice.currency === order.currency &&');
-      expect(webhook, key).toContain('event.environment === order.environment');
+      expect(webhook, key).toContain('event.environment === order.environment &&');
+      // Beside them, never instead, and never `=== 'api'`: Quasar leaves the field out where it does not know
+      expect(webhook, key).toContain("invoice.issuedBy !== 'dashboard'");
     }
   });
 

@@ -176,6 +176,7 @@ A shortened body of `invoice.paid`:
       "status": "paid",
       "currency": "USD",
       "total": "49.00",
+      "issuedBy": "api",
       "metadata": { "orderId": "1042" }
     },
     "settlement": {
@@ -210,7 +211,8 @@ export async function POST(request: Request) {
         order &&
         invoice?.total === order.total && // '49.00'
         invoice.currency === order.currency && // 'USD'
-        event.environment === order.environment // 'live' or 'test'
+        event.environment === order.environment && // 'live' or 'test'
+        invoice.issuedBy !== 'dashboard' // your server issued it; missing when Quasar does not know
       ) {
         await shipOrder(order.id); // once: the same event can come again
       } else {
@@ -227,6 +229,7 @@ export async function POST(request: Request) {
 ```
 
 - **Ship the order on `invoice.paid`, once the invoice matches it.** Find the order by the `metadata` you gave the invoice, and compare `total`, `currency` and `environment` with what you saved when you issued the invoice. An order ID says nothing of the amount: another invoice can carry the same ID, with another amount. If anything differs, leave the order as it is and look at the invoice.
+- **Look at `issuedBy` as well, never instead of the comparison.** It is `api` for an invoice issued with the secret key of your app and `dashboard` for one a person issued in the dashboard or the admin panel. A corrected invoice keeps the value of the first one in its chain. When Quasar does not know, the field is missing: that never means `api`.
 - **Deduplicate by `id`**: it is the same in every delivery of an event.
 - **Order the events of an invoice by `seq`**, as they can arrive out of order. The numbers can skip: steps that send no webhook are counted too.
 - **`data.invoice` is the invoice at the time of the delivery**, so a retry can show a newer status than the event itself.

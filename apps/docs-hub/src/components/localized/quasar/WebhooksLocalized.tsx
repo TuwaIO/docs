@@ -402,6 +402,15 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           </Li>
           <Li>
             <strong>
+              Дивіться й на <Code>issuedBy</Code>, але ніколи замість звірки.
+            </strong>{' '}
+            Для рахунку, виставленого секретним ключем вашого застосунку, це <Code>api</Code>, а для виставленого
+            людиною в панелі керування чи адмінпанелі <Code>dashboard</Code>. Виправлений рахунок зберігає значення
+            першого рахунку свого ланцюжка. Якщо Quasar цього не знає, поля немає, і це ніколи не означає{' '}
+            <Code>api</Code>.
+          </Li>
+          <Li>
+            <strong>
               Відкидайте повтори за <Code>id</Code>
             </strong>
             : він однаковий у кожній доставці події.
@@ -795,6 +804,14 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           通过您写入发票的 <Code>metadata</Code> 找到订单，并将 <Code>total</Code>、<Code>currency</Code> 和{' '}
           <Code>environment</Code>{' '}
           与您开具发票时保存的内容进行核对。订单号本身并不说明金额：另一张金额不同的发票也可能带有相同的订单号。如有任何不一致，请保持订单不变，并检查这张发票。
+        </Li>
+        <Li>
+          <strong>
+            同时查看 <Code>issuedBy</Code>，但绝不能用它代替核对。
+          </strong>
+          用您应用的密钥开具的发票，其值为 <Code>api</Code>；由人在控制台或管理面板中开具的发票，其值为{' '}
+          <Code>dashboard</Code>。更正后的发票沿用其链条中第一张发票的值。如果 Quasar 不知道，则没有该字段：这绝不表示{' '}
+          <Code>api</Code>。
         </Li>
         <Li>
           <strong>
