@@ -2,6 +2,7 @@
 
 import { Callout } from 'nextra/components';
 
+import { PaymentsNotLive } from '@/components/PaymentsNotLive';
 import type { Locale } from '@/i18n';
 import { useMDXComponents } from '@/mdx-components';
 
@@ -101,6 +102,7 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
         </P>
         <Hr />
         <H2 id="rpc-providers-for-payments">🔗 RPC-провайдери для платежів</H2>
+        <PaymentsNotLive locale="uk" />
         <P>
           Щоб приймати оплату монетою мережі EVM (ETH, POL або BNB), додайте ключ Alchemy до застосунку або до всієї
           ноди. У більшості основних мереж досить безкоштовного. Деякі гаманці, наприклад MetaMask зі смарт-акаунтом,
@@ -204,6 +206,7 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
       </P>
       <Hr />
       <H2 id="rpc-providers-for-payments">🔗 用于收款的 RPC 提供商</H2>
+      <PaymentsNotLive locale="zh-CN" />
       <P>
         如需接受以 EVM 网络原生币（ETH、POL 或 BNB）支付的款项，请为应用或整个节点添加 Alchemy
         密钥。在大多数主网上，免费密钥就已足够。有些钱包（例如使用智能账户的
