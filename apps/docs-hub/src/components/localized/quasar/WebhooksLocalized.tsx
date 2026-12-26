@@ -388,12 +388,17 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           Скорочене тіло <Code>invoice.paid</Code>:
         </P>
         <CodeSnippet index={3} />
+        <P>Знайдіть замовлення за цим рахунком, порівняйте їх і лише тоді відправляйте:</P>
+        <CodeSnippet index={4} />
         <Ul>
           <Li>
             <strong>
-              Відправляйте замовлення після <Code>invoice.paid</Code>
+              Відправляйте замовлення після <Code>invoice.paid</Code>, коли рахунок йому відповідає.
             </strong>{' '}
-            і знаходьте його за <Code>metadata</Code>, які ви передали в рахунку.
+            Знайдіть замовлення за <Code>metadata</Code>, які ви передали в рахунку, і порівняйте <Code>total</Code>,{' '}
+            <Code>currency</Code> та <Code>environment</Code> з тим, що ви зберегли, коли виставляли рахунок. Номер
+            замовлення не каже, скільки сплачено: такий самий номер може бути в іншому рахунку, на іншу суму. Якщо щось
+            не збігається, не чіпайте замовлення й перегляньте рахунок.
           </Li>
           <Li>
             <strong>
@@ -443,7 +448,7 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
           <Code>quasar-sdk listen</Code> запущеним: доставка, яку ніхто не слухає, вважається невдалою й повторюється,
           як будь-яка інша, а з журналу її можна надіслати ще раз.
         </P>
-        <CodeSnippet index={4} />
+        <CodeSnippet index={5} />
       </>
     );
   }
@@ -780,12 +785,16 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
         <Code>invoice.paid</Code> 的请求体（节选）：
       </P>
       <CodeSnippet index={3} />
+      <P>先找到该发票对应的订单，核对两者，然后再发货：</P>
+      <CodeSnippet index={4} />
       <Ul>
         <Li>
           <strong>
-            收到 <Code>invoice.paid</Code> 后再发货
+            收到 <Code>invoice.paid</Code> 且发票与订单一致后再发货。
           </strong>
-          ，并通过您写入发票的 <Code>metadata</Code> 找到订单。
+          通过您写入发票的 <Code>metadata</Code> 找到订单，并将 <Code>total</Code>、<Code>currency</Code> 和{' '}
+          <Code>environment</Code>{' '}
+          与您开具发票时保存的内容进行核对。订单号并不能说明付了多少钱：另一张金额不同的发票也可能带有相同的订单号。如有任何不一致，请不要处理该订单，并查看这张发票。
         </Li>
         <Li>
           <strong>
@@ -829,7 +838,7 @@ export function WebhooksLocalized({ locale }: { locale: Locale }) {
         <Code>http://localhost:3000/api/webhooks/quasar</Code>），并通过官方 CLI 的 SSE 中继转发到本地。请保持{' '}
         <Code>quasar-sdk listen</Code> 运行：没有监听端时，投递会失败，并像其他投递一样重试；您也可以从日志中重新发送。
       </P>
-      <CodeSnippet index={4} />
+      <CodeSnippet index={5} />
     </>
   );
 }

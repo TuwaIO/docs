@@ -250,6 +250,7 @@ const PATHS = {
   checkoutActions: 'src/app/checkoutActions',
   checkoutApi: 'src/api/checkout',
   authStores: 'src/lib/authStores',
+  orders: 'src/lib/orders',
   connectWallets: 'src/components/ConnectWallets',
   signInButton: 'src/components/SignInButton',
   incrementButton: 'src/components/IncrementButton',
@@ -654,14 +655,46 @@ function quasarServerFile(o: StackOptions): GeneratedFile {
   };
 }
 
+const ordersPath = (o: StackOptions) => (o.framework === 'next' ? PATHS.orders : 'server/orders');
+
+/** The orders of the shop, which the checkout saves and the webhook reads */
+function ordersFile(o: StackOptions): GeneratedFile {
+  return {
+    path: `${ordersPath(o)}.ts`,
+    language: 'ts',
+    code: lines(
+      '// The orders of the shop, in the memory of one server process: a restart loses them. Use your database instead.',
+      'export interface Order {',
+      '  id: string;',
+      '  productId: string;',
+      "  // What the paid invoice must say: the total to pay ('5.00', with the VAT), its currency, and live or test",
+      '  total: string;',
+      '  currency: string;',
+      "  environment: 'live' | 'test' | null;",
+      '  shipped: boolean;',
+      '}',
+      '',
+      o.framework === 'next'
+        ? lines(
+            '// Next.js can load this file once for the server action and once for the webhook: `globalThis` is one for both',
+            'const shared = globalThis as typeof globalThis & { orders?: Map<string, Order> };',
+            'export const orders = (shared.orders ??= new Map<string, Order>());',
+          )
+        : 'export const orders = new Map<string, Order>();',
+      '',
+    ),
+  };
+}
+
 function webhookFile(o: StackOptions): GeneratedFile {
   const next = o.framework === 'next';
   const posted = listed(
     o.quasar && 'the final status of each synced transaction',
     o.payments && 'each step of a payment',
   );
+  const path = next ? 'src/app/api/webhooks/quasar/route.ts' : 'server/webhooks.ts';
   return {
-    path: next ? 'src/app/api/webhooks/quasar/route.ts' : 'server/webhooks.ts',
+    path,
     language: 'ts',
     code: lines(
       named(
@@ -669,6 +702,7 @@ function webhookFile(o: StackOptions): GeneratedFile {
         '@tuwaio/quasar-sdk',
       ),
       '',
+      o.payments && lines(named(['orders'], modulePath(o, path, ordersPath(o))), ''),
       `// Quasar posts ${posted} here.`,
       '// verifyWebhook checks the signature over the raw body and refuses a request sent more than 5 minutes ago. Answer',
       '// within 10 seconds, and keep the handler idempotent: a failed delivery is retried, up to 5 attempts in all.',
@@ -687,9 +721,22 @@ function webhookFile(o: StackOptions): GeneratedFile {
       '',
       o.payments &&
         lines(
-          '    // Fulfil the order here, once: the page of the buyer only shows that it is paid',
           "    if (isPaymentWebhookEvent(event) && event.type === 'invoice.paid') {",
-          "      console.info('Paid order', event.data.invoice?.metadata?.orderId);",
+          '      const { invoice } = event.data;',
+          '      const order = orders.get(String(invoice?.metadata?.orderId));',
+          '      // An order ID does not say how much was paid: another invoice can carry the same one, with another amount',
+          '      if (',
+          '        order &&',
+          '        invoice?.total === order.total &&',
+          '        invoice.currency === order.currency &&',
+          '        event.environment === order.environment',
+          '      ) {',
+          '        // Fulfil the order here, once: the page of the buyer only shows that it is paid',
+          "        if (!order.shipped) console.info('Ship order', order.id);",
+          '        order.shipped = true;',
+          '      } else {',
+          "        console.warn('No order was shipped, look at the invoice', invoice?.number);",
+          '      }',
           '    }',
         ),
       o.quasar &&
@@ -720,11 +767,11 @@ const checkoutStart = (o: StackOptions) =>
 /** The call that issues the invoice of an order, from `product` and `appUrl` */
 const createInvoice = (o: StackOptions) =>
   lines(
-    '  // Save the order in your database first, and use its ID',
+    '  // In your shop, the ID the order has in your database',
     '  const orderId = crypto.randomUUID();',
     '',
     '  try {',
-    `    const { ${hasCheckout(o) ? 'checkoutToken, ' : ''}payUrl } = await quasar.payments.createInvoice(`,
+    `    const { invoice, ${hasCheckout(o) ? 'checkoutToken, ' : ''}payUrl } = await quasar.payments.createInvoice(`,
     '      {',
     "        currency: 'USD',",
     "        lineItems: [{ name: product.name, quantity: '1', unitPrice: product.unitPrice }],",
@@ -735,6 +782,15 @@ const createInvoice = (o: StackOptions) =>
     '      },',
     '      { idempotencyKey: orderId }, // the same order asked for again gets the same invoice',
     '    );',
+    '    // The webhook compares the paid invoice with this before the order is shipped',
+    '    orders.set(orderId, {',
+    '      id: orderId,',
+    '      productId: product.id,',
+    '      total: invoice.total,',
+    '      currency: invoice.currency,',
+    '      environment: invoice.environment,',
+    '      shipped: false,',
+    '    });',
   );
 
 function checkoutActionsFile(o: StackOptions): GeneratedFile {
@@ -746,7 +802,8 @@ function checkoutActionsFile(o: StackOptions): GeneratedFile {
       "'use server';",
       '',
       named([!sharesClient(o) && 'Quasar', 'QuasarSDKError'], '@tuwaio/quasar-sdk'),
-      sharesClient(o) && '',
+      '',
+      named(['orders'], modulePath(o, path, ordersPath(o))),
       sharedClient(o, path),
       '',
       !sharesClient(o) && lines(quasarClient(o), ''),
@@ -781,7 +838,8 @@ function checkoutServerFile(o: StackOptions): GeneratedFile {
     language: 'ts',
     code: lines(
       named([!sharesClient(o) && 'Quasar', 'QuasarSDKError'], '@tuwaio/quasar-sdk'),
-      sharesClient(o) && '',
+      '',
+      named(['orders'], modulePath(o, path, ordersPath(o))),
       sharedClient(o, path),
       '',
       !sharesClient(o) && lines(quasarClient(o), ''),
@@ -2288,7 +2346,7 @@ export function generateStack(input: StackOptions): GeneratedStack {
   if (o.siwx) files.push(authStoresFile(o), siwxRouteFile(o));
   if (sharesClient(o)) files.push(quasarClientFile(o));
   if (o.quasar) files.push(next ? quasarActionsFile(o) : quasarServerFile(o));
-  if (o.payments) files.push(next ? checkoutActionsFile(o) : checkoutServerFile(o));
+  if (o.payments) files.push(ordersFile(o), next ? checkoutActionsFile(o) : checkoutServerFile(o));
   if (hasWebhooks(o)) files.push(webhookFile(o));
   if (hasApi(o) && !next) files.push(...serverFiles(o));
   if (!next) files.push(viteConfigFile(o));
