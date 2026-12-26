@@ -122,6 +122,22 @@ describe('a stack with Payments', () => {
       );
   });
 
+  // The order ID alone does not say how much was paid
+  it('compares the paid invoice with the order the checkout saved', () => {
+    for (const { key, options, stack } of payments) {
+      const next = options.framework === 'next';
+      const code = (path: string) => stack.files.find((file) => file.path === path)?.code;
+      const checkout = code(next ? 'src/app/checkoutActions.ts' : 'server/checkout.ts');
+      const webhook = stack.files.find(({ path }) => /webhooks/.test(path))?.code;
+      expect(code(next ? 'src/lib/orders.ts' : 'server/orders.ts'), key).toContain('export const orders');
+      for (const field of ['total', 'currency', 'environment'])
+        expect(checkout, key).toContain(`${field}: invoice.${field},`);
+      expect(webhook, key).toContain('invoice?.total === order.total &&');
+      expect(webhook, key).toContain('invoice.currency === order.currency &&');
+      expect(webhook, key).toContain('event.environment === order.environment');
+    }
+  });
+
   // Vite and Vanilla had a server with SIWX only
   it('has its server without SIWX too', () => {
     for (const framework of ['vite', 'vanilla'] as const) {

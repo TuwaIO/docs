@@ -104,7 +104,7 @@ export async function POST(request: Request) {
   }
 
   if (event.status === 'Success') {
-    // Fulfill the order, credit the balance, notify the user...
+    // Check on your side what the transaction did before you act on it
   }
 
   return Response.json({ received: true });
@@ -187,7 +187,46 @@ A shortened body of `invoice.paid`:
 }
 ```
 
-- **Ship the order on `invoice.paid`**, and find it by the `metadata` you gave the invoice.
+Find the order of the invoice, compare the two, and ship it only if they match:
+
+```ts filename="src/app/api/webhooks/quasar/route.ts"
+import { isPaymentWebhookEvent, QuasarWebhookError, verifyWebhook } from '@tuwaio/quasar-sdk';
+
+import { findOrder, shipOrder } from '@/lib/orders'; // your own code
+
+export async function POST(request: Request) {
+  try {
+    const event = await verifyWebhook({
+      body: await request.text(),
+      signature: request.headers.get('x-quasar-signature'),
+      secret: process.env.QUASAR_WEBHOOK_SECRET ?? '',
+    });
+
+    if (isPaymentWebhookEvent(event) && event.type === 'invoice.paid') {
+      const { invoice } = event.data;
+      const order = await findOrder(invoice?.metadata?.orderId);
+
+      if (
+        order &&
+        invoice?.total === order.total && // '49.00'
+        invoice.currency === order.currency && // 'USD'
+        event.environment === order.environment // 'live' or 'test'
+      ) {
+        await shipOrder(order.id); // once: the same event can come again
+      } else {
+        console.warn('No order was shipped, look at the invoice', invoice?.number);
+      }
+    }
+
+    return Response.json({ received: true });
+  } catch (error) {
+    if (error instanceof QuasarWebhookError) return Response.json({ error: error.code }, { status: 401 });
+    throw error;
+  }
+}
+```
+
+- **Ship the order on `invoice.paid`, once the invoice matches it.** Find the order by the `metadata` you gave the invoice, and compare `total`, `currency` and `environment` with what you saved when you issued the invoice. An order ID says nothing of the amount: another invoice can carry the same ID, with another amount. If anything differs, leave the order as it is and look at the invoice.
 - **Deduplicate by `id`**: it is the same in every delivery of an event.
 - **Order the events of an invoice by `seq`**, as they can arrive out of order. The numbers can skip: steps that send no webhook are counted too.
 - **`data.invoice` is the invoice at the time of the delivery**, so a retry can show a newer status than the event itself.
