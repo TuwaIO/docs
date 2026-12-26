@@ -1078,7 +1078,7 @@ export const en: DocsHubLabels = {
       },
       webhooks: {
         name: 'Webhooks',
-        text: 'Quasar tells your server when an invoice is paid, expires or is refunded. Verify the signature first. On invoice.paid, compare the amount with the order, then ship it.',
+        text: 'Quasar tells your server when an invoice is paid, expires or is refunded. Verify the signature first. On invoice.paid, check the amount against the order, and ship it only if they match.',
         action: 'Payment events',
       },
     },

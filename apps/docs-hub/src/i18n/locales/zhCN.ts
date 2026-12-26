@@ -1035,7 +1035,7 @@ export const zhCN: DocsHubLabels = {
       },
       webhooks: {
         name: 'Webhook',
-        text: '发票已付款、已过期或已退款时，Quasar 会通知您的服务器。请先验证签名；收到 invoice.paid 后，先核对金额与订单一致，再发货。',
+        text: '发票已付款、已过期或已退款时，Quasar 会通知您的服务器。请先验证签名；收到 invoice.paid 后，请核对金额，与订单一致再发货。',
         action: '付款事件',
       },
     },

@@ -724,7 +724,7 @@ function webhookFile(o: StackOptions): GeneratedFile {
           "    if (isPaymentWebhookEvent(event) && event.type === 'invoice.paid') {",
           '      const { invoice } = event.data;',
           '      const order = orders.get(String(invoice?.metadata?.orderId));',
-          '      // An order ID does not say how much was paid: another invoice can carry the same one, with another amount',
+          '      // An order ID says nothing of the amount: another invoice can carry the same ID, with another amount',
           '      if (',
           '        order &&',
           '        invoice?.total === order.total &&',
