@@ -172,7 +172,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
               <Td>
                 <strong>Чи можна вимкнути</strong>
               </Td>
-              <Td>Лише разом з усією перевіркою</Td>
+              <Td>У Quasar Cloud ні. У Community Edition — лише разом з усією перевіркою</Td>
               <Td>
                 <A href="#turn-it-off-or-on">Так</A>, окремо
               </Td>
@@ -207,16 +207,18 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
           біржі, платить із гаманця біржі.
         </P>
         <P>
-          Що буде далі, залежить від AML-режиму застосунку, однакового для цього списку й інших ризиків (
-          <strong>Комплаєнс і газ → AML-перевірка → Якщо платник ризиковий</strong>):
+          Поки цей список увімкнено, Quasar Cloud завжди робить те, що сказано в першому стовпці. У Community Edition це
+          залежить від AML-режиму застосунку, однакового для цього списку й інших ризиків: поле <strong>Режим</strong>{' '}
+          на вкладці <strong>Комплаєнс</strong> у розділі <strong>Платіжні налаштування застосунків</strong>{' '}
+          адмінпанелі.
         </P>
         <Table>
           <thead>
             <Tr>
               <Th />
               <Th>Відмовити в котируванні (типово)</Th>
-              <Th>Прийняти платіж і позначити його</Th>
-              <Th>Не перевіряти</Th>
+              <Th>Прийняти платіж і позначити його (Community Edition)</Th>
+              <Th>Не перевіряти (Community Edition)</Th>
             </Tr>
           </thead>
           <tbody>
@@ -274,9 +276,10 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
         </Ul>
         <H3 id="refunds-to-a-listed-address">Повернення на адресу зі списку</H3>
         <P>
-          Якщо застосунок відмовляє ризиковим платникам у котируванні, Quasar зупиняється перед поверненням на адресу зі
-          списку й називає установу. Ви або вказуєте іншу адресу, або підтверджуєте цю кнопкою{' '}
-          <strong>Повернути на цю адресу</strong>. Історія рахунку фіксує, що ви це підтвердили.
+          Якщо застосунок відмовляє ризиковим платникам у котируванні, як у кожному застосунку Quasar Cloud, Quasar
+          зупиняється перед поверненням на адресу зі списку й називає установу. Ви або вказуєте іншу адресу, або
+          підтверджуєте цю кнопкою <strong>Повернути на цю адресу</strong>. Історія рахунку фіксує, що ви це
+          підтвердили.
         </P>
         <P>Повернення на гаманець біржі може не дійти до покупця. Попросіть у нього іншу адресу.</P>
         <P>
@@ -487,7 +490,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
             <Td>
               <strong>能否关闭</strong>
             </Td>
-            <Td>只能连同全部筛查一起关闭</Td>
+            <Td>在 Quasar Cloud 中不能。在 Community Edition 中，只能连同全部筛查一起关闭</Td>
             <Td>
               <A href="#turn-it-off-or-on">可以</A>，单独关闭
             </Td>
@@ -520,16 +523,16 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
         <strong>匹配结果说明的是地址，而不是买方。</strong>买方直接从交易所账户付款时，款项来自交易所的钱包。
       </P>
       <P>
-        接下来的处理取决于应用的 AML 模式，此名单与其他风险适用同一模式（
-        <strong>合规与 Gas → AML 筛查 → 付款方存在风险时</strong>）：
+        此名单开启期间，Quasar Cloud 始终按第一列处理。在 Community Edition 中，处理方式取决于应用的 AML
+        模式，此名单与其他风险适用同一模式：在管理面板<strong>应用支付设置</strong>的<strong>合规</strong>标签页中设置。
       </P>
       <Table>
         <thead>
           <Tr>
             <Th />
             <Th>拒绝报价（默认）</Th>
-            <Th>接受付款并标记</Th>
-            <Th>不筛查</Th>
+            <Th>接受付款并标记（Community Edition）</Th>
+            <Th>不筛查（Community Edition）</Th>
           </Tr>
         </thead>
         <tbody>
@@ -584,7 +587,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
       </Ul>
       <H3 id="refunds-to-a-listed-address">向名单上的地址退款</H3>
       <P>
-        如果应用拒绝向有风险的付款方报价，Quasar
+        如果应用拒绝向有风险的付款方报价（Quasar Cloud 中的每个应用都是如此），Quasar
         会在向名单上的地址退款之前停下来，并写明该机构。您可以填写其他地址，也可以点击<strong>向此地址退款</strong>
         进行确认。发票的历史记录会记下您的确认。
       </P>

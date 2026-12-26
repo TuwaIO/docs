@@ -50,13 +50,13 @@ The list is a file in the source code of Quasar: `packages/shared/src/sanctions/
 
 ## ⚖️ How It Differs from the OFAC List [#how-it-differs-from-the-ofac-list]
 
-|                                                 | OFAC list                                                             | TUWA's list                                |
-| ----------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------ |
-| **Who names the addresses**                     | OFAC, the sanctions office of the US Treasury                         | TUWA, from public sources                  |
-| **How it is updated**                           | Each node downloads it from OFAC every day                            | It comes with each version of Quasar       |
-| **Can you turn it off?**                        | Only by turning off all screening                                     | [Yes](#turn-it-off-or-on), by itself       |
-| **A payment held because the wallet is listed** | Quasar neither accepts nor refunds it while the wallet is on the list | You accept it or refund it                 |
-| **A refund to a listed address**                | Refused                                                               | [You decide](#refunds-to-a-listed-address) |
+|                                                 | OFAC list                                                                        | TUWA's list                                |
+| ----------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------ |
+| **Who names the addresses**                     | OFAC, the sanctions office of the US Treasury                                    | TUWA, from public sources                  |
+| **How it is updated**                           | Each node downloads it from OFAC every day                                       | It comes with each version of Quasar       |
+| **Can you turn it off?**                        | Not in Quasar Cloud. In the Community Edition, only by turning off all screening | [Yes](#turn-it-off-or-on), by itself       |
+| **A payment held because the wallet is listed** | Quasar neither accepts nor refunds it while the wallet is on the list            | You accept it or refund it                 |
+| **A refund to a listed address**                | Refused                                                                          | [You decide](#refunds-to-a-listed-address) |
 
 ---
 
@@ -66,14 +66,14 @@ Quasar looks up the wallet that asks for a quote, the wallets a payment came fro
 
 **A match is about the address, not about the buyer.** A buyer who pays straight from an account at an exchange pays from a wallet of the exchange.
 
-What happens next depends on the AML mode of the app, the same for this list as for other risks (**Compliance & gas → AML screening → When a payer is risky**):
+While this list is on, Quasar Cloud always does what the first column says. In the Community Edition it depends on the AML mode of the app, the same for this list as for other risks: **Mode** on the **Compliance** tab of **App Payment Settings** in the admin panel.
 
-|                                            | Refuse the quote (default)                       | Accept the payment and mark it          | Do not screen |
-| ------------------------------------------ | ------------------------------------------------ | --------------------------------------- | ------------- |
-| **A listed wallet asks for a quote**       | It gets no quote                                 | It gets a quote                         | Not screened  |
-| **A payment arrives from a listed wallet** | It waits for your review: accept it or refund it | It counts, and the invoice is marked    | Not screened  |
-| **A refund goes to a listed address**      | Quasar asks you first                            | It goes, and the record of it is marked | Not screened  |
-| **You save a listed payout address**       | A warning; the method is saved                   | A warning; the method is saved          | Not screened  |
+|                                            | Refuse the quote (default)                       | Accept the payment and mark it (Community Edition) | Do not screen (Community Edition) |
+| ------------------------------------------ | ------------------------------------------------ | -------------------------------------------------- | --------------------------------- |
+| **A listed wallet asks for a quote**       | It gets no quote                                 | It gets a quote                                    | Not screened                      |
+| **A payment arrives from a listed wallet** | It waits for your review: accept it or refund it | It counts, and the invoice is marked               | Not screened                      |
+| **A refund goes to a listed address**      | Quasar asks you first                            | It goes, and the record of it is marked            | Not screened                      |
+| **You save a listed payout address**       | A warning; the method is saved                   | A warning; the method is saved                     | Not screened                      |
 
 What Quasar does not do:
 
@@ -84,7 +84,7 @@ What Quasar does not do:
 
 ### Refunds to a Listed Address [#refunds-to-a-listed-address]
 
-When the app refuses quotes to risky payers, Quasar stops before a refund to a listed address and names the institution. You either enter another address or confirm this one with **Refund to this address**. The history of the invoice records that you confirmed it.
+When the app refuses quotes to risky payers, as every app in Quasar Cloud does, Quasar stops before a refund to a listed address and names the institution. You either enter another address or confirm this one with **Refund to this address**. The history of the invoice records that you confirmed it.
 
 A refund to a wallet of an exchange may not reach the buyer. Ask them for another address.
 

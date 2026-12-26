@@ -255,7 +255,8 @@ export const uk: ComparisonTexts = {
         'wrong-amount':
           'Недоплачені, переплачені та запізнілі платежі мають свої стани: решту доплачують, надлишок повертають, запізнілий можна прийняти.',
         refunds: 'Ви надсилаєте його зі свого гаманця; Quasar перевіряє його в мережі й видає кредит-ноту.',
-        screening: 'Гаманці платників типово перевіряються за санкційними списками й за вашим власним списком.',
+        screening:
+          'Гаманці платників перевіряються за санкційними списками (у Quasar Cloud завжди, у Community Edition типово) і за вашим власним списком.',
         'evm-stablecoins':
           'Ethereum, Base, Arbitrum, Optimism, Polygon і BNB Chain, з USDC, USDT та іншими стейблкоїнами.',
         solana: 'USDC, USDT і SOL у Solana, з QR-кодом Solana Pay.',

@@ -178,7 +178,8 @@ export const zhCN: ComparisonTexts = {
         gasless: '仅限 Community Edition 的 EVM 网络，且需添加 Pimlico 密钥。Solana 不支持。',
         'wrong-amount': '少付、多付和逾期付款各有自己的状态：不足部分可补付，多付部分可退还，逾期付款可接受。',
         refunds: '您从自己的钱包发出退款；Quasar 在链上核验并开具贷项通知单。',
-        screening: '默认根据制裁名单以及您自己的名单筛查付款钱包。',
+        screening:
+          '根据制裁名单（Quasar Cloud 中始终开启，Community Edition 中默认开启）以及您自己的名单筛查付款钱包。',
         'evm-stablecoins': 'Ethereum、Base、Arbitrum、Optimism、Polygon 和 BNB Chain，支持 USDC、USDT 及其他稳定币。',
         solana: 'Solana 上的 USDC、USDT 和 SOL，支持 Solana Pay 二维码。',
         'other-chains': 'Tron 已列入路线图。',
