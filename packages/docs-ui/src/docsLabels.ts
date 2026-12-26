@@ -86,6 +86,8 @@ export interface DocsLabels {
       services: string;
       brand: string;
       status: string;
+      /** The page of tuwa.io that names the owner of the TUWA sites. */
+      businessDetails: string;
     };
     /** Accessible name of the policies nav. */
     policiesAriaLabel: string;
@@ -173,6 +175,7 @@ const en: DocsLabels = {
       services: 'Services',
       brand: 'Brand',
       status: 'Status',
+      businessDetails: 'Business details',
     },
     policiesAriaLabel: 'Policies',
     allPolicies: 'All policies',
@@ -249,6 +252,7 @@ const uk: DocsLabels = {
       services: 'Послуги',
       brand: 'Бренд',
       status: 'Стан системи',
+      businessDetails: 'Реквізити',
     },
     policiesAriaLabel: 'Політики',
     allPolicies: 'Усі політики',
@@ -329,6 +333,7 @@ const zhCN: DocsLabels = {
       services: '服务',
       brand: '品牌',
       status: '系统状态',
+      businessDetails: '经营者信息',
     },
     policiesAriaLabel: '法律与安全政策',
     allPolicies: '全部政策',

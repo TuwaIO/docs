@@ -61,29 +61,35 @@ describe('Payments-first footer in @tuwaio/docs-ui', () => {
     expect(baseFooterLinks.find((link) => link.title === 'NPM')?.href).toBe('https://npmjs.com/org/tuwaio');
   });
 
-  // One group has one name on every TUWA site: this is the one of the footer of tuwa.io
+  // One group has one name on every TUWA site: this is the one of the footer of tuwa.io. The law asks the owner of a site
+  // to name themself on it: the last link leads to the page that does, from every documentation site
   it.each([
-    ['en', 'About'],
-    ['uk', 'Про TUWA'],
-    ['zh-CN', '关于 TUWA'],
-  ] as const)('names the group of the services, the brand and the status as tuwa.io does: %s', (locale, about) => {
-    const labels = docsLabels[locale].footer;
-    const footers = [
-      renderToStaticMarkup(createElement(DocsUiFooter, { logo: null, labels })),
-      renderToStaticMarkup(
-        createElement(I18nProvider, { initialLocale: locale, children: createElement(HubFooter, { framed: true }) }),
-      ),
-    ];
-    for (const html of footers) {
-      const group = html.slice(html.indexOf(`<nav aria-label="${about}">`)).split('</nav>')[0];
-      expect(group).toContain(`>${about}</p>`);
-      expect([...group!.matchAll(/ href="([^"]+)"/g)].map(([, href]) => href)).toEqual([
-        'https://tuwa.io/services',
-        'https://tuwa.io/brand',
-        'https://tuwa.io/status',
-      ]);
-    }
-  });
+    ['en', 'About', 'Business details'],
+    ['uk', 'Про TUWA', 'Реквізити'],
+    ['zh-CN', '关于 TUWA', '经营者信息'],
+  ] as const)(
+    'names the group of the company and its business details as tuwa.io does: %s',
+    (locale, about, details) => {
+      const labels = docsLabels[locale].footer;
+      const footers = [
+        renderToStaticMarkup(createElement(DocsUiFooter, { logo: null, labels })),
+        renderToStaticMarkup(
+          createElement(I18nProvider, { initialLocale: locale, children: createElement(HubFooter, { framed: true }) }),
+        ),
+      ];
+      for (const html of footers) {
+        const group = html.slice(html.indexOf(`<nav aria-label="${about}">`)).split('</nav>')[0];
+        expect(group).toContain(`>${about}</p>`);
+        expect([...group!.matchAll(/ href="([^"]+)"/g)].map(([, href]) => href)).toEqual([
+          'https://tuwa.io/services',
+          'https://tuwa.io/brand',
+          'https://tuwa.io/status',
+          'https://tuwa.io/business-details',
+        ]);
+        expect(group).toMatch(new RegExp(`href="https://tuwa\\.io/business-details"[^>]*>${details}</a>`));
+      }
+    },
+  );
 
   // The footer under the articles is the one every documentation site shares, that of the React pages is of the hub itself
   it('leads to the comparisons at one address from both footers', () => {
