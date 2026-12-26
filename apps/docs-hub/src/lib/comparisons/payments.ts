@@ -320,7 +320,7 @@ const TUWA: Product = {
     ),
     'no-review': fact(
       'partial',
-      'None in the Community Edition. Quasar Cloud opens Payments only after TUWA approves a request, and not in every country.',
+      'None in the Community Edition. Quasar Cloud opens Payments only after TUWA approves a request, and not in every country. In the EU, the EEA and the UK, Quasar Cloud is not offered yet.',
       'https://tuwa.io/terms',
     ),
     'oss-server': fact(

@@ -1027,7 +1027,8 @@ export const en: DocsHubLabels = {
       before:
         'In Quasar Cloud, an organization can use Payments in the live environment only after TUWA approves its request. In most countries, the test environment is open at once: Section 1 of the ',
       terms: 'Terms of Service',
-      after: ' names the exceptions. The Community Edition, which you run on your own server, needs no approval.',
+      after:
+        ' names the exceptions. TUWA does not offer Quasar Cloud in the European Union, the European Economic Area and the United Kingdom yet. The Community Edition, which you run on your own server, needs no approval.',
     },
     reference: 'Checkout & SDK reference',
     api: 'API reference',
@@ -1979,7 +1980,8 @@ export const en: DocsHubLabels = {
       editionsBusinessPart1:
         'Quasar Cloud is for businesses only: companies and other organizations, and people acting for their trade, business or profession (',
       editionsTermsLink: 'Terms of Service',
-      editionsBusinessPart2: ', Section 1). The Community Edition is open to everyone.',
+      editionsBusinessPart2:
+        ', Section 1). TUWA does not offer it in the European Union, the European Economic Area and the United Kingdom yet. The Community Edition is open to everyone.',
       editionsNotePart1:
         'Every new organization in Quasar Cloud gets 1,000 free quota units and can buy more when Billing in the dashboard offers them. Features, limits and the free units may change. The Community Edition has no SIWX sign-in, no passkeys, no account emails, no billing and no customer portal. To move an organization from Quasar Cloud to your node with its keys and history, see ',
       editionsMigrateLink: 'Move from Quasar Cloud to Community',

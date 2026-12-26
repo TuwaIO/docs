@@ -85,15 +85,15 @@ describe('the first page of the Quasar docs', () => {
     const afterTable = english.split('| **Emails** ')[1]!.split('\n').slice(1, 5);
     expect(afterTable).toEqual([
       '',
-      'Quasar Cloud is for businesses only: companies and other organizations, and people acting for their trade, business or profession ([Terms of Service](https://tuwa.io/terms), Section 1). The Community Edition is open to everyone.',
+      'Quasar Cloud is for businesses only: companies and other organizations, and people acting for their trade, business or profession ([Terms of Service](https://tuwa.io/terms), Section 1). TUWA does not offer it in the European Union, the European Economic Area and the United Kingdom yet. The Community Edition is open to everyone.',
       '',
       expect.stringMatching(/^Every new organization in Quasar Cloud gets/),
     ]);
     expect(uk.split('</table>').at(-1)).toMatch(
-      /^<p>Quasar Cloud призначений лише для бізнес-користувачів: компаній та інших організацій, а також людей, які діють у межах своєї підприємницької чи професійної діяльності \(<a href="https:\/\/tuwa\.io\/terms\?lang=uk">Умови надання послуг<\/a>, розділ 1\)\. Community Edition доступна всім\.<\/p><p>Кожна нова організація/,
+      /^<p>Quasar Cloud призначений лише для бізнес-користувачів: компаній та інших організацій, а також людей, які діють у межах своєї підприємницької чи професійної діяльності \(<a href="https:\/\/tuwa\.io\/terms\?lang=uk">Умови надання послуг<\/a>, розділ 1\)\. У Європейському Союзі, Європейській економічній зоні та Великій Британії TUWA його поки не пропонує\. Community Edition доступна всім\.<\/p><p>Кожна нова організація/,
     );
     expect(zh.split('</table>').at(-1)).toMatch(
-      /^<p>Quasar Cloud 仅面向企业：公司及其他组织，以及为自身经营或职业活动行事的个人（<a href="https:\/\/tuwa\.io\/terms">服务条款第 1 条<\/a>，英文）。Community Edition 向所有人开放。<\/p><p>Quasar Cloud 的每个新组织/,
+      /^<p>Quasar Cloud 仅面向企业：公司及其他组织，以及为自身经营或职业活动行事的个人（<a href="https:\/\/tuwa\.io\/terms">服务条款第 1 条<\/a>，英文）。TUWA 暂不在欧盟、欧洲经济区和英国提供该服务。Community Edition 向所有人开放。<\/p><p>Quasar Cloud 的每个新组织/,
     );
   });
 });

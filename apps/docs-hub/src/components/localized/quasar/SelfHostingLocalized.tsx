@@ -29,7 +29,8 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
           <A href="https://github.com/TuwaIO/quasar-community">TuwaIO/quasar-community</A> з Docker-образами на GHCR.
           Вона запускає те саме ядро відстеження транзакцій і той самий API, що й Quasar Cloud, але для одного
           оператора: дивіться <A href="/quasar#quasar-cloud-and-quasar-community">Quasar Cloud та Quasar Community</A>{' '}
-          щодо відмінностей.
+          щодо відмінностей. Запустити її може кожен, зокрема там, де TUWA не пропонує Quasar Cloud; діє право вашої
+          країни.
         </P>
         <P>Налаштування детально задокументовано в репозиторії; нижче наведено прямі посилання:</P>
         <Table>
@@ -124,7 +125,8 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
         <strong>TUWA Quasar Community Edition</strong> 是基于 Apache-2.0 许可证开源的 Quasar 版本，代码发布在{' '}
         <A href="https://github.com/TuwaIO/quasar-community">TuwaIO/quasar-community</A>，并在 GHCR
         提供官方容器镜像。它运行与 Quasar Cloud 完全相同的链上追踪引擎和 API，专为单租户自建节点打造：详情参见{' '}
-        <A href="/quasar#quasar-cloud-and-quasar-community">Quasar Cloud 与 Quasar Community 的区别</A>。
+        <A href="/quasar#quasar-cloud-and-quasar-community">Quasar Cloud 与 Quasar Community 的区别</A>
+        。任何人都可以运行它，包括在 TUWA 不提供 Quasar Cloud 的国家和地区；适用您所在国家或地区的法律。
       </P>
       <P>详细的部署说明位于代码仓库中，核心指南如下：</P>
       <Table>

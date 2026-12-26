@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -60,6 +60,25 @@ describe('the country pages', () => {
       ['Країни', 'Країни'],
       ['国家和地区', '国家和地区'],
     ]);
+  });
+
+  // The Terms of Service close all of Quasar Cloud there, not only Payments: a reader must learn it before they sign up
+  it.each([
+    ['content/countries', ' does not offer Quasar Cloud in ', 'TUWA does not offer Quasar Cloud yet.'],
+    ['i18n/uk/countries', ' TUWA поки не пропонує Quasar Cloud', ' TUWA поки не пропонує Quasar Cloud.'],
+    ['i18n/zh-CN/countries', 'TUWA 暂不在', 'TUWA 暂不在欧盟、欧洲经济区和英国提供 Quasar Cloud。'],
+  ])('say that Quasar Cloud is not offered in the EU, the EEA and the UK yet: %s', (folder, note, inIndex) => {
+    const read = (page: string) => readFileSync(join(SRC, folder, `${page}.mdx`), 'utf8').replace(/\n(?=\S)/g, ' ');
+    for (const page of ['eu', 'united-kingdom']) {
+      const intro = read(page).split('\n## ')[0]!;
+      expect(intro).toContain(note);
+      expect(intro).toContain('](https://tuwa.io/terms)');
+      expect(intro).toContain('Community Edition');
+    }
+    expect(read('index')).toContain(inIndex);
+    for (const page of pagesIn(folder).filter((name) => !['index', 'eu', 'united-kingdom'].includes(name))) {
+      expect(read(page)).not.toContain(note);
+    }
   });
 
   it('are a section of the hub, in the sitemap and llms.txt', () => {
