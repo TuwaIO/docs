@@ -207,9 +207,10 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
           біржі, платить із гаманця біржі.
         </P>
         <P>
-          Quasar Cloud завжди робить те, що сказано в першому стовпці. У Community Edition це залежить від AML-режиму
-          застосунку, однакового для цього списку й інших ризиків: поле <strong>Режим</strong> на вкладці{' '}
-          <strong>Комплаєнс</strong> у розділі <strong>Платіжні налаштування застосунків</strong> адмінпанелі.
+          Поки цей список увімкнено, Quasar Cloud завжди робить те, що сказано в першому стовпці. У Community Edition це
+          залежить від AML-режиму застосунку, однакового для цього списку й інших ризиків: поле <strong>Режим</strong>{' '}
+          на вкладці <strong>Комплаєнс</strong> у розділі <strong>Платіжні налаштування застосунків</strong>{' '}
+          адмінпанелі.
         </P>
         <Table>
           <thead>
@@ -522,7 +523,7 @@ export function SpecialMeasuresLocalized({ locale }: { locale: Locale }) {
         <strong>匹配结果说明的是地址，而不是买方。</strong>买方直接从交易所账户付款时，款项来自交易所的钱包。
       </P>
       <P>
-        Quasar Cloud 始终按第一列处理。在 Community Edition 中，处理方式取决于应用的 AML
+        此名单开启期间，Quasar Cloud 始终按第一列处理。在 Community Edition 中，处理方式取决于应用的 AML
         模式，此名单与其他风险适用同一模式：在管理面板<strong>应用支付设置</strong>的<strong>合规</strong>标签页中设置。
       </P>
       <Table>
