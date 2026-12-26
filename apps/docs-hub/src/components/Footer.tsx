@@ -57,6 +57,7 @@ export function Footer({ framed = false }: { framed?: boolean }) {
         { href: 'https://tuwa.io/services', label: t.footer.links.services, external: true },
         { href: 'https://tuwa.io/brand', label: t.footer.links.brand, external: true },
         { href: 'https://tuwa.io/status', label: t.footer.links.status, external: true },
+        { href: 'https://tuwa.io/business-details', label: t.footer.links.businessDetails, external: true },
       ],
     },
   ];

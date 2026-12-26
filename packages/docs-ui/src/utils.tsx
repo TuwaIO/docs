@@ -150,6 +150,7 @@ export const baseFooterColumns: readonly FooterNavColumn[] = [
       { id: 'services', title: 'Services', href: 'https://tuwa.io/services' },
       { id: 'brand', title: 'Brand', href: 'https://tuwa.io/brand' },
       { id: 'status', title: 'Status', href: 'https://tuwa.io/status' },
+      { id: 'businessDetails', title: 'Business details', href: 'https://tuwa.io/business-details' },
     ],
   },
 ];
