@@ -395,7 +395,7 @@ const TUWA: Product = {
     ),
     screening: fact(
       'yes',
-      'Paying wallets are checked against sanctions lists by default, and against a list of your own.',
+      'Paying wallets are checked against sanctions lists, always in Quasar Cloud and by default in the Community Edition, and against a list of your own.',
       'https://tuwa.io/payments',
     ),
     'evm-stablecoins': fact(
