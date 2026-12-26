@@ -1682,6 +1682,7 @@ export const uk: DocsHubLabels = {
 
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 Спрямування SDK на вашу власну ноду',
+      'rpc-providers-for-payments': '🔗 RPC-провайдери для платежів',
       'who-is-responsible': '⚖️ Хто за що відповідає',
       'export-the-organization': '📦 Експорт організації',
       'import-it-into-your-node': '📥 Імпорт у вашу ноду',

@@ -1641,6 +1641,7 @@ export const en: DocsHubLabels = {
 
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 Point the SDK at Your Node',
+      'rpc-providers-for-payments': '🔗 RPC Providers for Payments',
       'who-is-responsible': '⚖️ Who Is Responsible',
       'export-the-organization': '📦 Export the Organization',
       'import-it-into-your-node': '📥 Import It into Your Node',
