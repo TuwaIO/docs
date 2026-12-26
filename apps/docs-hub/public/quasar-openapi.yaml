@@ -27,18 +27,19 @@ tags:
       Refunds sent from your wallet, verified by Quasar, with credit notes.
 
 
-      **Senders on a sanctions list.** When the screening of a wallet that sent a payment or a transfer finds it on a
-      sanctions list (Quasar's copy of the OFAC list, the Chainalysis sanctions oracle, or the GoPlus signal
-      `sanctioned` while the app's signals count it), Quasar refuses to refund that payment or transfer, to that wallet
-      or to any other address, and to accept a payment from it that waits for review. This holds in every AML mode. In a
-      mode that screens, Quasar decides by a screening made when the request comes: once the wallet is no longer on a
-      list, refunds and acceptance work as usual. With AML screening off, Quasar screens nothing and goes by what
-      earlier screenings of the app found: a wallet they found on a sanctions list gets no refund and no acceptance
-      until screening is on again and finds it on no list. The refusal is `409` with the code `sender_sanctioned`. While
-      a source that could find a sanction does not answer, an earlier finding still refuses, and a request without one
-      may wait: `409` with the code `screening_unavailable`. Quasar does not report anything to OFAC for you: if US
-      sanctions bind you, the law may require you to block such funds and report them to OFAC within 10 business days.
-      Ask your lawyer what applies to you.
+      **Senders on a sanctions list.** Quasar Cloud screens the wallets that pay every app (AML mode `block`); an app of
+      a self-hosted node chooses its mode: `block`, `flag` or `off`. When the screening of a wallet that sent a payment
+      or a transfer finds it on a sanctions list (Quasar's copy of the OFAC list, the Chainalysis sanctions oracle, or
+      the GoPlus signal `sanctioned` while the app's signals count it), Quasar refuses to refund that payment or
+      transfer, to that wallet or to any other address, and to accept a payment from it that waits for review. This
+      holds in every AML mode. In a mode that screens, Quasar decides by a screening made when the request comes: once
+      the wallet is no longer on a list, refunds and acceptance work as usual. With AML screening off, Quasar screens
+      nothing and goes by what earlier screenings of the app found: a wallet they found on a sanctions list gets no
+      refund and no acceptance until screening is on again and finds it on no list. The refusal is `409` with the code
+      `sender_sanctioned`. While a source that could find a sanction does not answer, an earlier finding still refuses,
+      and a request without one may wait: `409` with the code `screening_unavailable`. Quasar does not report anything
+      to OFAC for you: if US sanctions bind you, the law may require you to block such funds and report them to OFAC
+      within 10 business days. Ask your lawyer what applies to you.
 
 
       **Transfers whose sender Quasar cannot tell.** When coin reaches the invoice's own address or your payout wallet
@@ -481,6 +482,15 @@ components:
             - "null"
           format: date-time
           description: When it was issued.
+        issuedBy:
+          type: string
+          enum:
+            - api
+            - dashboard
+          description: "Where the invoice was issued: `api` with the secret key of the app, `dashboard` by a person in the
+            dashboard or the admin panel. Of an invoice that replaces another (`replaces`) it says where the first one
+            of the chain was issued, not who corrected it: a correction changes the buyer, never the lines, the amounts
+            or the `metadata`. Left out when that is not known. No field means unknown, never `api`."
         supplyDate:
           type:
             - string
@@ -2255,6 +2265,45 @@ components:
         logged:
           type: boolean
           description: Whether the app's change log keeps an addition or removal of the address on its denied list.
+        invoices:
+          type:
+            - object
+            - "null"
+          properties:
+            refunds:
+              type: integer
+              description: Invoices that sent a refund to the address.
+            paid:
+              type: integer
+              description: Invoices that were paid, from this address or from another one.
+            transfers:
+              type: integer
+              description: Invoices that got money that paid nothing.
+            open:
+              type: integer
+              description: Invoices that can still be paid.
+            sanctions:
+              type: integer
+              description: Invoices that were closed without a payment, and a check found the address on a sanctions list or under a
+                special measure.
+            unpaid:
+              type: integer
+              description: Invoices that were closed without a payment, and there is no more to them.
+          required:
+            - refunds
+            - paid
+            - transfers
+            - open
+            - sanctions
+            - unpaid
+          description: How many invoices of the app keep the address, each counted once, by the first of these that is true of it;
+            `null` where the app has more invoices than one request can search. Left out by older versions of Quasar.
+        notice:
+          type:
+            - string
+            - "null"
+          description: What stays in the invoices and how it is copied or taken out, in words; `null` where no invoice keeps the
+            address. Left out by older versions of Quasar.
       required:
         - erasure
         - transactions
@@ -2410,6 +2459,46 @@ components:
             - type:
                 - object
                 - "null"
+        invoices:
+          type:
+            - object
+            - "null"
+          properties:
+            refunds:
+              type: integer
+              description: Invoices that sent a refund to the address.
+            paid:
+              type: integer
+              description: Invoices that were paid, from this address or from another one.
+            transfers:
+              type: integer
+              description: Invoices that got money that paid nothing.
+            open:
+              type: integer
+              description: Invoices that can still be paid.
+            sanctions:
+              type: integer
+              description: Invoices that were closed without a payment, and a check found the address on a sanctions list or under a
+                special measure.
+            unpaid:
+              type: integer
+              description: Invoices that were closed without a payment, and there is no more to them.
+          required:
+            - refunds
+            - paid
+            - transfers
+            - open
+            - sanctions
+            - unpaid
+          description: How many invoices of the app keep the address, each counted once, by the first of these that is true of it;
+            `null` where the app has more invoices than one request can search, and on every page after the first. Left
+            out by older versions of Quasar.
+        notice:
+          type:
+            - string
+            - "null"
+          description: What stays in the invoices and how it is copied or taken out, in words; `null` where no invoice keeps the
+            address, and on every page after the first. Left out by older versions of Quasar.
       required:
         - export
         - transactions
@@ -3613,7 +3702,9 @@ components:
                 `price_no_rpc` (none of the network its price is read on, often another one), `method_not_priced`
                 (nothing prices it), `payee_unsigned` (its receiving wallet has not signed its payout record),
                 `testnet_required` or `mainnet_required` (a test app takes test networks only, a live one main networks
-                only), `mainnet_disabled_on_node` (the node takes test networks only)."
+                only), `mainnet_disabled_on_node` (the node takes test networks only), `rouble_asset` (an asset backed
+                by the Russian rouble, in which no invoice is paid), `token_retired` (another token has taken the place
+                of this one on its network: add a payment method in that one, which the message names)."
             message:
               type: string
               description: The refusal in words, in English and for you, not for the buyer. Where an RPC endpoint is missing it names
@@ -3735,7 +3826,7 @@ components:
               type:
                 - string
                 - "null"
-              description: A page where buyers get the token, for a wallet with too little.
+              description: A page where buyers get the token, for a wallet with too little. Always `null` in Quasar Cloud.
           required:
             - name
             - website
@@ -4073,8 +4164,8 @@ components:
             the text.
         amlScreening:
           type: boolean
-          description: "`true` when the merchant checks paying wallets before payment (its AML mode is `block` or `flag`); the
-            checkout says so to the buyer only then."
+          description: "`true` when the merchant checks paying wallets before payment: in Quasar Cloud always, on a self-hosted
+            node while the AML mode of the app is `block` or `flag`. The checkout says so to the buyer only then."
         methods:
           type: array
           items:
@@ -5134,9 +5225,10 @@ paths:
         17): the transactions that name it (as the sender, the recipient, the smart account or the contract, or in the
         call data, the instructions of a Solana transaction, the title, the description, the payload or the error) and
         their webhook deliveries. Payments of invoices and refunds that name it stay as accounting records
-        (`keptPayments`). With `block: true` the app also refuses the syncs of the address from then on; `dryRun: true`
-        only counts what would go. Free: an erasure costs no quota. An erasure runs 30 seconds at most; an app that
-        keeps more is erased by the operator, as [the erasure
+        (`keptPayments`). The invoices of a Payments app stay as they are: `invoices` counts those that keep the address
+        and `notice` says what that means. With `block: true` the app also refuses the syncs of the address from then
+        on; `dryRun: true` only counts what would go. Free: an erasure costs no quota. An erasure runs 30 seconds at
+        most; an app that keeps more is erased by the operator, as [the erasure
         guide](https://github.com/TuwaIO/quasar-community/blob/main/docs/ADDRESS_ERASURE.md) describes. Each erasure is
         recorded, never with the address."
       tags:
@@ -5216,10 +5308,11 @@ paths:
       summary: Export a wallet address
       description: "Gives a copy of what the app keeps of a wallet address, for the person behind it (GDPR Articles 15 and
         20), a page at a time: the transactions that name it, found exactly as an erasure finds them, with their webhook
-        deliveries, and whether an erasure would keep each one. Ask for the next page with the `next` of the page
-        before, until it is `null`. An export gives at most 10,000 transactions; each page takes one of the app's 10
-        erasures and exports per minute (and one of the hourly limit in Quasar Cloud) and runs 30 seconds at most. A
-        larger export is done by the operator, as [the erasure
+        deliveries, and whether an erasure would keep each one. The invoices of a Payments app are not in it: `invoices`
+        counts those that keep the address and `notice` says how to get a copy of what they keep. Ask for the next page
+        with the `next` of the page before, until it is `null`. An export gives at most 10,000 transactions; each page
+        takes one of the app's 10 erasures and exports per minute (and one of the hourly limit in Quasar Cloud) and runs
+        30 seconds at most. A larger export is done by the operator, as [the erasure
         guide](https://github.com/TuwaIO/quasar-community/blob/main/docs/ADDRESS_ERASURE.md) describes. Free: an export
         costs no quota. Each page that finds data is recorded, never with the address; empty pages and identical repeats
         within 24 hours increment the daily counter instead."
@@ -5413,9 +5506,11 @@ paths:
                 $ref: "#/components/schemas/InvoiceWithCheckout"
         "400":
           description: "`invalid_request` with `issues` (one for `lineItems` when the text the invoice prints is over 20,000
-            characters), `invalid_lines`, `seller_details_missing`, `buyer_reference_required`, `buyer_tax_id_required`
-            (a reverse charge without it), `exemption_reason_required` (a line of category `E` without one),
-            `invalid_idempotency_key`."
+            characters), `invalid_lines`, `seller_details_missing` (a live invoice of an app whose settings lack the
+            legal name, the address, the country or the support email of the seller), `privacy_notice_missing` (a live
+            invoice of an app whose checkout settings link no privacy notice of the seller), `buyer_reference_required`,
+            `buyer_tax_id_required` (a reverse charge without it), `exemption_reason_required` (a line of category `E`
+            without one), `invalid_idempotency_key`."
           content:
             application/json:
               schema:
@@ -5864,8 +5959,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/InvoiceCorrection"
         "400":
-          description: "`invalid_request` with `issues`, `seller_details_missing` and the other codes of `POST /invoices` about
-            what an invoice needs."
+          description: "`invalid_request` with `issues`, `seller_details_missing`, `privacy_notice_missing` and the other codes of
+            `POST /invoices` about what an invoice needs."
           content:
             application/json:
               schema:
@@ -6021,7 +6116,10 @@ paths:
         answer) and why (`reasons`, such as `ofac:sanctioned`, `fincen:<measure>`, `merchant:listed` or
         `goplus:<signal>`); it is sent as no webhook. The steps `refund.wallet_asked`, `refund.wallet_answered` and
         `refund.sent_twice` say that a wallet of the merchant was asked for a refund in the dashboard, what became of
-        it, and that the buyer got a refund twice; no webhook tells them."
+        it, and that the buyer got a refund twice; no webhook tells them. The step `wallet.erased` says that the
+        operator took a wallet out of the invoice, at the request of the person behind it (`data.by`, `data.request`;
+        never the wallet): in the steps before it, `erased` stands where the wallet stood, and their hashes are new, so
+        a hash you kept from before the erasure no longer matches; no webhook tells it either."
       security: *a1
       parameters:
         - schema:
@@ -6322,7 +6420,10 @@ paths:
             a refund of the excess waits for its transaction (`error.refundId`), also for `exact_received` meanwhile;
             `refund_may_have_landed`: an earlier refund's transaction may have reached the buyer, check it
             (`error.refundId`); `method_not_priced`, `price_no_rpc`: the refund cannot be priced, as for `POST /quotes`;
-            `nothing_left_after_fee`: what the sender can send after the network fee is worth less than a cent."
+            `no_rpc` with `error.reason` `read_no_rpc`: no RPC endpoint of the app reads the network of the payment
+            (`error.network`), so Quasar cannot tell whether the sender is a contract; add one in the app's Settings, as
+            the message says, or give `to`; `nothing_left_after_fee`: what the sender can send after the network fee is
+            worth less than a cent."
           content:
             application/json:
               schema:
@@ -6687,8 +6788,11 @@ paths:
             the app's own list names the address the refund would go to (`error.destination`, with `error.reasons`,
             `error.measures` and `error.listedAt`); give another address in `to`, or confirm the refund to this one with
             `confirmReasons`; `nothing_overpaid`, `excess_refunded`, `excess_refund_under_way` (`error.refundId`);
-            `refund_may_have_landed` (`error.refundId`); `method_not_priced`, `price_no_rpc`; `nothing_left_after_fee`:
-            what the sender can send after the network fee is worth less than a cent; as the refund would be."
+            `refund_may_have_landed` (`error.refundId`); `method_not_priced`, `price_no_rpc`; `no_rpc` with
+            `error.reason` `read_no_rpc`: no RPC endpoint of the app reads the network of the payment (`error.network`),
+            so Quasar cannot tell whether the sender is a contract; add one in the app's Settings, as the message says,
+            or give `to`; `nothing_left_after_fee`: what the sender can send after the network fee is worth less than a
+            cent; as the refund would be."
           content:
             application/json:
               schema:
@@ -6941,14 +7045,16 @@ paths:
             `error.reasons`), `sender_blocked` (AML blocks the address it would go to, or held it for a GoPlus signal or
             no reason named), `screening_unavailable` (a wallet could not be screened as the app's AML mode needs; try
             again later), `refund_may_have_landed` (an earlier refund of it may have reached its sender, check it:
-            `error.refundId`), `nothing_left_after_fee`; `refund_destination_required`: `error.reason` says why.
-            `sender_is_contract`: the transfer came from a contract (`error.sender`), give `to`. `several_senders`: the
-            transfer came from several addresses (`error.senders`, `error.accounts` in all), and Quasar cannot tell
-            which of them is the buyer's; ask the buyer, and give one of them or another address in `to`.
-            `error.mustBeWhole` says that this refund cannot be sent in parts. `special_measure` or `merchant_list`: AML
-            in `block` mode, and a FinCEN special measure or the app's own list names the address the refund would go to
-            (`error.destination`, with `error.reasons`, `error.measures` and `error.listedAt`); give another address in
-            `to`, or confirm the refund to this one with `confirmReasons`."
+            `error.refundId`), `nothing_left_after_fee`; `no_rpc` with `error.reason` `read_no_rpc`: no RPC endpoint of
+            the app reads the network of the payment (`error.network`), so Quasar cannot tell whether the sender is a
+            contract; add one in the app's Settings, as the message says, or give `to`; `refund_destination_required`:
+            `error.reason` says why. `sender_is_contract`: the transfer came from a contract (`error.sender`), give
+            `to`. `several_senders`: the transfer came from several addresses (`error.senders`, `error.accounts` in
+            all), and Quasar cannot tell which of them is the buyer's; ask the buyer, and give one of them or another
+            address in `to`. `error.mustBeWhole` says that this refund cannot be sent in parts. `special_measure` or
+            `merchant_list`: AML in `block` mode, and a FinCEN special measure or the app's own list names the address
+            the refund would go to (`error.destination`, with `error.reasons`, `error.measures` and `error.listedAt`);
+            give another address in `to`, or confirm the refund to this one with `confirmReasons`."
           content:
             application/json:
               schema:
@@ -7531,16 +7637,18 @@ paths:
             `invoice_expired`, `invoice_processing`, `invoice_not_payable`, `amount_out_of_range`, `method_not_priced`
             (nothing prices the method), `price_no_rpc` (its price is read on a network the app has no RPC endpoint for)
             or `no_rpc` (the app has no RPC endpoint for the network of the method, so Quasar would not see the
-            payment): the checkout offers no such method; `testnet_required` (an invoice of a test app is paid on a test
-            network only), `mainnet_required` (one of a live app on a main network only), `receiving_keys_changed` (the
-            seller turned invoice addresses off meanwhile: ask for the quote again), `payment_on_its_way` (a payment of
-            the invoice is being followed: wait for it, the quote it pays stays), `native_from_contract` (a smart wallet
-            cannot pay in this coin: choose a token), `payer_is_recipient` (the payer is the wallet the method is paid
-            to: its transfer would pay nothing), `too_many_payments` (the invoice was handed 50 transactions already:
-            the buyer contacts the seller, before any money moves), `payee_unsigned` (the wallet of the receiving
-            address has not signed its payout record yet: the merchant signs it in the dashboard, or in the admin panel
-            of a self-hosted node), `too_many_quotes` (the link was priced 50 times, before the wallet is screened or
-            the invoice priced: the seller gives a new link, `POST /invoices/{id}/checkout`, which quotes again)."
+            payment), `rouble_asset` (an asset backed by the Russian rouble, in which no invoice is paid) or
+            `token_retired` (another token has taken the place of this one on its network): the checkout offers no such
+            method; `testnet_required` (an invoice of a test app is paid on a test network only), `mainnet_required`
+            (one of a live app on a main network only), `receiving_keys_changed` (the seller turned invoice addresses
+            off meanwhile: ask for the quote again), `payment_on_its_way` (a payment of the invoice is being followed:
+            wait for it, the quote it pays stays), `native_from_contract` (a smart wallet cannot pay in this coin:
+            choose a token), `payer_is_recipient` (the payer is the wallet the method is paid to: its transfer would pay
+            nothing), `too_many_payments` (the invoice was handed 50 transactions already: the buyer contacts the
+            seller, before any money moves), `payee_unsigned` (the wallet of the receiving address has not signed its
+            payout record yet: the merchant signs it in the dashboard, or in the admin panel of a self-hosted node),
+            `too_many_quotes` (the link was priced 50 times, before the wallet is screened or the invoice priced: the
+            seller gives a new link, `POST /invoices/{id}/checkout`, which quotes again)."
           content:
             application/json:
               schema:
@@ -7745,7 +7853,8 @@ paths:
         - Checkout
       summary: Send the buyer details
       description: "Takes them and queues the invoice document that waited for them, which follows within a second or two
-        (`invoice.document_issued` in the ledger); `company: true` asks for an invoice for a company. Takes from the
+        (`invoice.document_issued` in the ledger); `company: true` asks for an invoice for a company, which needs a
+        name, an address line and a country, and outside the United States and its territories a tax ID. Takes from the
         page only what the merchant's buyer lacks: the merchant's fields stay. Counts as a quote against the limits (10
         a minute per invoice). Refuses only what the invoice cannot be issued without (`buyer_incomplete`, and
         `buyer_tax_id_required` of a reverse charge), never a rule of the merchant's settings. No key: the token opens
