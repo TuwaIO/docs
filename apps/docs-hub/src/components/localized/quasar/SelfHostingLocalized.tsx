@@ -101,7 +101,7 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
         <Hr />
         <H2 id="who-is-responsible">⚖️ Хто за що відповідає</H2>
         <P>
-          <em>Юрист ще не перевіряв цей розділ.</em>
+          <em>Цей розділ — загальна інформація, а не юридична консультація.</em>
         </P>
         <P>
           TUWA розробляє та публікує Quasar Community Edition під ліцензією Apache-2.0, на умовах «як є» і без гарантій.
@@ -190,7 +190,7 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
       <Hr />
       <H2 id="who-is-responsible">⚖️ 责任归属</H2>
       <P>
-        <em>律师尚未审阅本节。</em>
+        <em>本节是一般信息，不是法律意见。</em>
       </P>
       <P>
         TUWA 依据 Apache-2.0 许可证开发并发布 Quasar Community Edition，按“原样”提供，不附带担保。TUWA
