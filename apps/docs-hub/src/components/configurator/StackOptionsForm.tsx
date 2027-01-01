@@ -143,9 +143,18 @@ export function StackOptionsForm({
   onChange: (options: StackOptions) => void;
   compact?: boolean;
 }) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
+  const extra = t.ui.configuratorExtra;
   const set = (patch: Partial<StackOptions>) => onChange(normalizeStackOptions({ ...options, ...patch }));
   const vanilla = options.framework === 'vanilla';
+  const featuresHint = [
+    options.quasar && extra.featuresHintQuasar,
+    options.payments && extra.featuresHintPayments,
+    options.payments && options.ui === 'headless' && extra.featuresHintPaymentPage,
+  ]
+    .filter(Boolean)
+    // A full stop of Chinese is as wide as a character, and no space follows it
+    .join(locale === 'zh-CN' ? '' : ' ');
 
   return (
     <div
@@ -157,11 +166,7 @@ export function StackOptionsForm({
       )}
     >
       <div>
-        <Group
-          label={t.configurator.form.framework}
-          hint={t.ui.configuratorExtra.frameworkHints[options.framework]}
-          compact={compact}
-        >
+        <Group label={t.configurator.form.framework} hint={extra.frameworkHints[options.framework]} compact={compact}>
           {FRAMEWORKS.map(({ id, label }) => (
             <Choice
               key={id}
@@ -176,7 +181,7 @@ export function StackOptionsForm({
       </div>
 
       <div>
-        <Group label={t.configurator.form.chains} hint={t.ui.configuratorExtra.chainsHintFull} compact={compact}>
+        <Group label={t.configurator.form.chains} hint={extra.chainsHintFull} compact={compact}>
           <Choice
             pressed={options.evm}
             // At least one family stays selected
@@ -200,13 +205,7 @@ export function StackOptionsForm({
       <div>
         <Group
           label={t.configurator.form.ui}
-          hint={
-            vanilla
-              ? t.ui.configuratorExtra.uiHintVanilla
-              : options.ui === 'nova'
-                ? t.ui.configuratorExtra.uiHintNova
-                : t.ui.configuratorExtra.uiHintHeadless
-          }
+          hint={vanilla ? extra.uiHintVanilla : options.ui === 'nova' ? extra.uiHintNova : extra.uiHintHeadless}
           compact={compact}
         >
           <Choice
@@ -224,21 +223,20 @@ export function StackOptionsForm({
       </div>
 
       <div>
-        <Group
-          label={t.ui.configuratorExtra.featuresLabel}
-          hint={options.quasar ? t.ui.configuratorExtra.featuresHintQuasar : t.ui.configuratorExtra.featuresHintDefault}
-          compact={compact}
-        >
+        <Group label={extra.featuresLabel} hint={featuresHint || extra.featuresHintDefault} compact={compact}>
           <Choice
             pressed={options.siwx}
             disabled={options.quasar}
             onClick={() => set({ siwx: !options.siwx })}
             compact={compact}
           >
-            {t.ui.configuratorExtra.siwxChoice}
+            {extra.siwxChoice}
           </Choice>
           <Choice pressed={options.quasar} onClick={() => set({ quasar: !options.quasar })} compact={compact}>
-            {t.ui.configuratorExtra.quasarChoice}
+            {extra.quasarChoice}
+          </Choice>
+          <Choice pressed={options.payments} onClick={() => set({ payments: !options.payments })} compact={compact}>
+            {extra.paymentsChoice}
           </Choice>
         </Group>
       </div>

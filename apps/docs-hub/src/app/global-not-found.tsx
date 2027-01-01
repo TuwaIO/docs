@@ -1,3 +1,4 @@
+import { HOLD_TEXTS } from '@tuwaio/docs-ui';
 import type { Metadata } from 'next';
 
 import { HubShell } from '../components/HubShell';
@@ -11,13 +12,16 @@ export const metadata: Metadata = {
 };
 
 /**
- * The 404 of a URL outside the two root layouts of the site, such as `/de/quasar`.
+ * The 404 of every address with no page, such as `/de/quasar`, `/uk/nowhere` or `/guides/nowhere`. It is prerendered once,
+ * in English; the browser puts it in the language its address names, else in that of the reader (`detectLocale` of
+ * docs-ui). Where that is not English, the English texts are not drawn on the way ({@link HOLD_TEXTS}).
  *
  * @returns The page.
  */
 export default function GlobalNotFound() {
   return (
     <RootDocument lang="en">
+      <script dangerouslySetInnerHTML={{ __html: HOLD_TEXTS }} />
       <PageBackground />
       <HubShell framed>
         <NotFoundContent />

@@ -1,35 +1,35 @@
 ---
 title: Quotas & Limits
-description: What Quasar counts against the quota of an organization, what happens when the quota is used up, and the other limits of the API.
+description: What TUWA Quasar counts against the quota of an organization, what happens when the quota is used up, and the other limits of the API.
 ---
 
 import { PaymentsNotLive } from '@/components/PaymentsNotLive';
 
 # Quotas & Limits
 
-Quasar Cloud meters usage per organization in **quota units**. The Community Edition keeps the same accounting, but its limits are set so high (a balance of 100,000,000 units and 100,000 requests per second) that they do not limit a single node.
+TUWA Quasar Cloud meters usage per organization in **quota units**. The Community Edition keeps the same accounting, but its limits are set so high (a balance of 100,000,000 units and 100,000 requests per second) that they do not limit a single node.
 
 ---
 
-## 🧪 Public Beta [#public-beta]
-
-Quasar Cloud is in public beta and free of charge:
+## 🎁 Free Units and How to Get More [#free-units]
 
 - **Every organization receives 1,000 free quota units** when it is created.
-- **Quota cannot be bought** during the beta. If your organization needs more units, write to [admin@tuwa.io](mailto:admin@tuwa.io) from the email address of your account.
-- During the beta, features, limits and the free units may change.
+- **Your organization can buy more units when Billing in the dashboard offers them.** Until then, Quasar Cloud is free of charge. If you need more units before that, ask for them at [admin@tuwa.io](mailto:admin@tuwa.io) from the email address of your account: TUWA decides on each request.
+- Features, limits and the free units may change. The [Terms of Service](https://tuwa.io/terms) say which changes TUWA announces by email at least 30 days ahead.
 
 ---
 
 ## 🧮 What Costs Quota [#what-costs-quota]
 
-| Operation                                                    | Units                         |
-| ------------------------------------------------------------ | ----------------------------- |
-| Sync a transaction (`POST /v1/engine/pulsar/sync`), live app | 10                            |
-| Sync a transaction, test app                                 | 5                             |
-| Deliver a webhook                                            | 1, for the first attempt only |
-| Read the history (`GET /v1/engine/pulsar/history`)           | 0                             |
-| Health check (`GET /v1/engine/monitoring/health`)            | 0 (public, no key)            |
+| Operation                                                                                   | Units                                             |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Sync a transaction or an EIP-5792 batch (`POST /v1/engine/pulsar/sync`), live app           | 10                                                |
+| Sync a transaction or an EIP-5792 batch, test app                                           | 5                                                 |
+| Add the hash of a batch that is already tracked (`POST /v1/engine/pulsar/sync/:txKey/hash`) | 0                                                 |
+| Track a transaction again through the API (`POST /v1/engine/pulsar/sync/retry/:txKey`)      | 10 (5 on a test app); 0 if the request is refused |
+| Deliver a webhook                                                                           | 1, for the first attempt only                     |
+| Read the history (`GET /v1/engine/pulsar/history`)                                          | 0                                                 |
+| Health check (`GET /v1/engine/monitoring/health`)                                           | 0 (public, no key)                                |
 
 Every sync request is counted, also one that Quasar answers with `duplicate: true` because it already has a transaction with that `txKey`. A duplicate creates no second record and no second tracking, so a retried `onRemoteCreate` is safe, but not free.
 
@@ -39,41 +39,68 @@ Every sync request is counted, also one that Quasar answers with `duplicate: tru
 
 A Payments app pays for the outcome, never a percentage of the money, which goes straight to the merchant's wallet:
 
-| Operation                                                                                     | Units                 |
-| --------------------------------------------------------------------------------------------- | --------------------- |
-| An invoice that becomes paid: once, whatever its amount and however many payments paid it     | 88 (43 on a test app) |
-| A payment or refund that Quasar tracks and verifies, each                                     | 12 (7 on a test app)  |
-| An invoice issued through the API                                                             | 1                     |
-| An email to the buyer or to the merchant                                                      | 1                     |
-| An AML screening with the TUWA GoPlus key (the same payer within 6 hours is free)             | 5                     |
-| An AML screening with the merchant's own GoPlus key, OFAC, Chainalysis                        | 0                     |
-| Money events to webhooks, on the first 3 endpoints that subscribe to them                     | 0                     |
-| Other payment events to webhooks (issued, expired, cancelled, replaced), per delivery         | 1                     |
-| Checkout, quotes, the payment page, invoice documents (PDF, UBL, Factur-X), dashboard actions | 0                     |
+| Operation                                                                                                                                                                                                                        | Units                 |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| An invoice that becomes paid: once, whatever its amount and however many payments paid it                                                                                                                                        | 88 (43 on a test app) |
+| A payment or refund that Quasar tracks and verifies, each                                                                                                                                                                        | 12 (7 on a test app)  |
+| An invoice issued or corrected, through the API or by hand in the dashboard                                                                                                                                                      | 1                     |
+| Any other request to the Payments API with the secret key: reading an invoice, a document or the payment methods, a quote, a refund                                                                                              | 1                     |
+| An email to the buyer or to the merchant                                                                                                                                                                                         | 1                     |
+| An AML screening with the GoPlus key of the node, in the Community Edition (the same payer within 6 hours is free)                                                                                                               | 5                     |
+| An AML screening against the OFAC list, the [FinCEN special measures](/quasar/fincen-special-measures), the Chainalysis oracle and the merchant's own list, and in the Community Edition also with the merchant's own GoPlus key | 0                     |
+| Money events to webhooks, on the first 3 endpoints that subscribe to them                                                                                                                                                        | 0                     |
+| Other payment events to webhooks (an invoice issued, expired, cancelled or replaced; a transfer tied to no invoice: `invoice.transfer_unmatched`, `invoice.transfer_unmatched_voided`), per delivery                             | 1                     |
+| Checkout with its quotes, the payment page, making the documents of an invoice (PDF, UBL, Factur-X), other dashboard actions                                                                                                     | 0                     |
 
-A paid invoice issued through the API therefore costs 101 units, and up to 105 with the emails and notices the merchant turns on.
+An invoice paid in one payment therefore costs 101 units, and about 105 with the emails and notices the merchant turns on. Each request of your server that reads it costs 1 unit more.
 
 ---
 
 ## 📉 When the Quota Is Used Up [#when-the-quota-is-used-up]
 
-- **Syncs are still accepted** so that no transaction of your users is lost: the response has `mode: "lazy"` (HTTP `202` instead of `200`), and the transaction waits in a queue instead of being tracked right away.
-- **Other requests with a key**, including the history, are rejected with `402 Payment Required` until the organization has quota again.
+- **Syncs go on for up to 500 units past the quota**, counted for the whole organization: at most 50 syncs of a live app, fewer if the app has webhooks. Such a sync is answered with HTTP `202` and `mode: "lazy"` instead of `200`, and its transaction is tracked as usual.
+- **After that, syncs are refused** with `402 Payment Required`. Quasar keeps no record of a refused transaction: sync it again once the organization has quota.
+- **Other requests with a key** are refused with `402` until the organization has quota again, the history too, although it costs no units. What still works: erasing or exporting what an app keeps of an address (`POST /v1/engine/pulsar/address/erase` and `/export`, with the secret key), and adding the hash of a batch that is already tracked (`POST /v1/engine/pulsar/sync/:txKey/hash`).
+- **In a [Payments](#payments) app**, buyers can still pay the invoices already issued, but no new invoice can be issued. You can read your invoices, refunds and documents, and report a refund that your wallet has already sent. A sync that names the invoice it pays (`appInvoiceId`) is accepted past the 500 units too, while that invoice waits for a payment and for a day after: up to 50 for one invoice and 1,000 for the organization in 30 days.
+- **Emails to buyers stop.** While the quota is used up, Quasar Cloud sends the buyer no invoice, receipt, credit note or refund email, and does not send it later either. The card of the invoice in the dashboard says which email was skipped: send the buyer the document or the payment link yourself.
 
-Watch the usage of your organization in the dashboard; Quasar Cloud emails the owners when the balance runs low. During the public beta, write to [admin@tuwa.io](mailto:admin@tuwa.io) for more units.
+The allowance is small, so watch the usage of your organization in the dashboard. Quasar Cloud emails the owner when fewer than 100 units are left: that is fewer than 10 syncs of a live app. [How to get more units](#free-units).
 
 ---
 
 ## 🚦 Other Limits [#other-limits]
 
-| Limit                         | Value                                                                                                                              |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Requests per second           | Per organization (5 in Quasar Cloud); more requests are rejected with `429`                                                        |
-| Transactions per history page | `limit` up to 100 (default 10)                                                                                                     |
-| History depth                 | Pages reach 10,000 transactions back; deeper pages answer `400 page_too_deep` (filter by status, chain, wallet or `txKey` instead) |
-| Apps per organization         | 30                                                                                                                                 |
-| Webhook endpoints per app     | 20                                                                                                                                 |
-| `localhost` webhook endpoints | 1 per organization (see [Webhooks](/quasar/webhooks#-local-development))                                                           |
-| Webhook response time         | 10 seconds per delivery attempt                                                                                                    |
+| Limit                                  | Value                                                                                                                                                                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Requests per second                    | Per organization (5 in Quasar Cloud); more requests are rejected with `429`                                                                                                                                           |
+| Transactions per history page          | `limit` up to 100 (default 10)                                                                                                                                                                                        |
+| History depth                          | Pages reach 10,000 transactions back; deeper pages answer `400 page_too_deep` (filter by status, chain, wallet or `txKey` instead)                                                                                    |
+| Apps per organization                  | 10                                                                                                                                                                                                                    |
+| Webhook endpoints per app              | 20                                                                                                                                                                                                                    |
+| `localhost` webhook endpoints          | 1 per organization (see [Webhooks](/quasar/webhooks#local-development))                                                                                                                                               |
+| Webhook test events                    | 50 a day (UTC) per app, and one every 10 seconds per endpoint                                                                                                                                                         |
+| Requests to erase or export an address | 10 a minute per app, and in Quasar Cloud also 60 an hour per app (fewer for [free organizations](#free-organizations)). Each page of an export through the API is a request; a dry run counts towards the minute only |
+| Webhook response time                  | 10 seconds per delivery attempt                                                                                                                                                                                       |
 
-A synced transaction must also pass the safety limits of Pulsar (sizes of the text fields and of `payload`); a transaction that does not is rejected with `400`.
+A synced transaction has size limits too: `title` and `description` up to 256 characters each, `payload` up to 4 KB. A transaction past any of them is rejected with `400`.
+
+### Free Organizations [#free-organizations]
+
+In Quasar Cloud, an organization has lower limits until it buys quota or TUWA approves it, for example its request for access to [Payments](#payments). If these limits hold you back while Billing offers no units, write to [admin@tuwa.io](mailto:admin@tuwa.io) from the email address of your account.
+
+| Limit                                  | Value                                                                                                                          |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| New payment links                      | 100 a day; 60 a day in the first 7 days of the organization                                                                    |
+| Quota units                            | 1,500 a day; 900 a day in the first 7 days. This is not extra quota: the units still come from the balance of the organization |
+| New apps                               | 10 a day, also when you delete an app and create another                                                                       |
+| Requests to erase or export an address | 10 an hour for all apps of the organization together, instead of 60 for each app                                               |
+
+**What takes a payment link.** Each invoice you issue, and each correction of an invoice that is not paid yet. Replacing the link of an invoice takes nothing the first time, and one link each time after that.
+
+**What counts towards the units.** Syncs, other requests with a key that cost quota, and invoices issued or corrected by hand. Each sync also counts 1 unit for every webhook endpoint that may get its events, even if nothing is sent. Paid invoices, tracked payments, emails and reads from the Payments API do not count. Refunds, cancelled invoices, accepted payments and replaced links do not count either, although each such request through the API costs 1 unit.
+
+**At a limit**, the request is refused with `429`: nothing is saved and no quota is charged. The `Retry-After` header says how long to wait. Daily limits start again at 00:00 UTC; the hour of the address requests starts with the first of them.
+
+**What still works.** Buyers can pay the invoices already issued. You can refund and accept payments and cancel invoices as usual, in the dashboard and through the API, and read invoices and documents. A sync that names the invoice it pays (`appInvoiceId`) is accepted on the same terms as [past the quota](#when-the-quota-is-used-up).
+
+**Free organizations also share daily limits.** On a very busy day, a request can be refused with `429` before your organization reaches a limit of its own.

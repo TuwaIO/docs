@@ -1,15 +1,18 @@
 import { docsLabels } from '@tuwaio/docs-ui';
 
+import { countrySidebar } from '../countrySidebar';
 import type { DocsHubLabels } from '../types';
+import countryTitles from '../zh-CN/countries/_meta';
 
 /**
  * Simplified Chinese localization dictionary for the TUWA Documentation Hub.
  */
 export const zhCN: DocsHubLabels = {
   nav: {
-    mainScreen: '主屏幕',
+    payments: docsLabels['zh-CN'].siteNav.payments,
     guides: '指南',
     quasar: 'Quasar',
+    countries: '国家和地区',
     comparisons: '对比分析',
     configurator: '配置器',
     playground: '演练场',
@@ -38,19 +41,33 @@ export const zhCN: DocsHubLabels = {
     yes: '支持',
     partial: '部分支持',
     no: '不支持',
+    undocumented: '未见说明',
   },
   home: {
     hero: {
-      badge: '交互式 Web3 技术文档',
+      badge: 'Payments 与 Web3 文档',
       titlePrefix: 'TUWA',
       titleHighlight: '文档',
       description:
-        '面向 EVM 与 Solana 的开源 TypeScript 工具包：钱包连接、CAIP-122 签名登录与交易生命周期追踪，配以可选 React 组件库以及托管云或自部署后端。',
+        '面向 EVM 与 Solana 的开源 TypeScript 软件包与 TUWA Quasar 后端，用于直接付到您钱包的加密货币付款、钱包连接、CAIP-122 签名登录与交易追踪。',
       license: '所有 TUWA 软件包及 Quasar Community Edition 均采用 Apache-2.0 许可证，并将始终保持 Apache-2.0。',
       searchAria: '搜索全部 TUWA 文档',
       searchButton: '搜索全部文档…',
       explorePackages: '浏览软件包',
       tryPlayground: '在演练场中体验',
+    },
+    paymentsCard: {
+      kicker: 'Quasar Payments · EVM 与 Solana',
+      title: '接入 Payments',
+      description: '由您的服务器开具发票，嵌入 Nova Payments 结账界面，并在链上核验每笔直达您钱包的付款。',
+      steps: {
+        invoice: '发票',
+        checkout: '结账',
+        check: '链上核验',
+        receipt: '收据与退款',
+      },
+      primaryCta: 'Payments 文档',
+      secondaryCta: '结账与 SDK 参考',
     },
     plate: {
       ariaLabel: 'TUWA 项目',
@@ -157,6 +174,7 @@ export const zhCN: DocsHubLabels = {
     packageDialog: {
       deprecatedPrefix: '已弃用：',
       install: '安装命令',
+      createApp: '创建应用',
       copyInstallTitle: '复制安装命令',
       lighterEntryHeading: '只需要其中一个模块？',
       guidesHeading: '相关指南',
@@ -246,63 +264,34 @@ export const zhCN: DocsHubLabels = {
       method: '评估方法',
       next: '开始',
     },
-    badge: '交互式对比',
-    titlePrefix: 'TUWA 与',
-    titleHighlight: '同类方案对比',
+    titlePrefix: 'TUWA',
+    titleHighlight: '与同类方案对比',
     description:
       'TUWA 横跨钱包连接、身份登录、交易追踪与服务端后端。市面上没有单一工具覆盖完全相同的切面，因此本页将 TUWA 与您原本需要拼凑组合的多种工具进行对比——同时也诚实展示了托管平台在设计上更具优势的维度。',
-    verifiedPrefix: '每项得分均根据下方表格中的细项自动计算，每条事实均附有来源链接。最近核验日期：',
-    methodologyLink: '阅读评分方法论 ↓',
-    radar: {
-      sectionTitle: '六维雷达图对比',
-      sectionDescription:
-        '选择最多三款产品与 TUWA 在六个维度上进行对比。每个维度的得分等于该产品在下方表格中满足的细项比例（“部分支持”计 0.5 分）。',
-      compareLabel: '与 TUWA 对比（最多选择 {max} 项）',
-      chartLabel: 'TUWA 与所选产品在六个维度上的雷达对比图',
-      axisColumn: '评估维度',
-      favorsHostedNote:
-        '* 托管钱包与 RPC 平台在“新用户转化 (Onboarding)”和“多链覆盖”维度上得分更高是架构使然：TUWA 专注于连接用户已有的自托管钱包，并聚焦于 EVM 与 Solana。',
-    },
+    switch: { aria: '对比分析', payments: '支付', packages: '软件包' },
+    radar: { sectionTitle: '六维雷达图对比', chartLabel: 'TUWA 与所选产品在六个维度上的雷达对比图' },
     matrix: {
       sectionTitle: '评估细项与来源',
-      sectionDescription:
-        '每个单元格均标注“支持”、“部分支持”或“不支持”，并附带简要说明及指向官方文档、定价页或开源协议的编号链接。',
-      allAxes: '全部维度 ({count})',
+      lead: '将指针移到标记上可查看说明，也可在上方雷达图中打开对应维度；编号指向来源。',
+      caption: 'TUWA 与另外 {products}：{criteria}，每个标记均附来源',
       criterionColumn: '评估标准',
-      licenseRow: '开源协议',
+      licenseRow: '许可证',
       pricingRow: '定价模式',
-      sourceLabel: '来源',
     },
     chooseInstead: {
       sectionTitle: '何时应该选择其他工具',
-      sectionDescription:
-        '每款竞品都解决了真实痛点。以下是它们比 TUWA 更合适的场景，以及 TUWA 在同一任务上的核心差异。',
-      vsTuwa: '对比 TUWA：',
       pickWhen: '何时选择 {name}',
       howTuwaDiffers: 'TUWA 的核心差异',
     },
-    methodology: {
-      sectionTitle: '评分方法与勘误',
-      howScoresWorkTitle: '得分如何计算',
-      howScoresWorkP1:
-        '六个雷达维度各包含三项标准。满足计 1 分，部分满足计 0.5 分，不满足计 0 分；维度得分为三项之和除以 3 后的百分比。',
-      howScoresWorkP2:
-        '“部分支持”表示该特性仅覆盖产品的部分范围：例如仅对该厂商自有的嵌入式钱包推送交易事件，或者客户端库虽无自有后端但仍须经过托管中继服务。',
-      whyOnboardingTitle: '为什么 TUWA 在新用户转化维度得分为 0%',
-      whyOnboardingP1:
-        '六个维度中的两个——“新用户转化”和“多链覆盖”——天然偏向托管钱包与 RPC 平台。这是有意为之：一份让 TUWA 在所有维度都拿满分的对比表无法帮您做出真实的技术选型。',
-      whyOnboardingP2:
-        'TUWA 专为自托管 (Self-Custodial) 应用打造，用户使用自己的 EVM 或 Solana 钱包。如果您的目标用户还没有加密钱包，Privy、Dynamic、Reown AppKit 或 thirdweb 才是为此设计的工具。',
-      reportErrorTitle: '报告勘误',
-      reportErrorP1:
-        '各家竞品的功能更新与价格调整非常频繁。表中的每项事实都链接到了核验时的原始页面；如果某个单元格已过期或存在偏差，请提交 Issue，我们会及时更新。',
-      openIssue: '附带来源链接提交 Issue',
-      transparencyTitle: '透明度声明。',
-      transparencyText: '本页面由 TUWA 团队编写与维护。文中提及的产品名称均为其各自所有者的商标。',
-    },
-    cta: {
-      configureStack: '配置您的技术栈',
-      readOverview: '阅读指南概览',
+    methodology: { sectionTitle: '评分方法与勘误' },
+    disclaimer: {
+      title: '关于本页',
+      part1:
+        '本页面由 TUWA 撰写，标准由 TUWA 选定，TUWA 的产品也在比较之列。其他公司均未参与或认可本比较，TUWA 与它们没有关联。产品名称和商标归各自所有者所有，此处仅用于指称相应产品。每一项事实均于 {date} 在产品自己的公开页面上核对；产品和价格会变化。如有错误或过时之处，请',
+      issueLink: '提交 Issue',
+      part2: ' 或写信至 ',
+      email: 'admin@tuwa.io',
+      part3: '，我们会更正。',
     },
     segments: {
       connectors: { label: '钱包连接 UI' },
@@ -394,23 +383,24 @@ export const zhCN: DocsHubLabels = {
     },
     products: {
       tuwa: {
-        summary: '用于签名登录、钱包连接和交易追踪的无头开源工具包，以及 Quasar 后端。',
+        summary: '用于签名登录、钱包连接和交易追踪的无头开源工具包，以及 TUWA Quasar 后端。',
         license: 'Apache-2.0',
-        pricingText: '客户端包完全免费。Quasar Cloud：公开测试期间免费，每个组织赠 1,000 免费配额单位。社区版：免费。',
+        pricingText:
+          '客户端包免费。Quasar Cloud：每个新组织可获得 1,000 个免费配额单位，账单页面开放购买后，更多单位需付费。Community Edition：免费。',
         chooseWhen: '',
         tuwaDifference: '',
         facts: {
           'own-wallets':
             '通过 wagmi 支持 EIP-6963 钱包，在 Solana 上支持 Wallet Standard 钱包，同时支持 WalletConnect 与 Safe{Wallet}。',
-          'no-vendor-keys': 'TUWA 不创建托管钱包，也绝不接触私钥。',
+          'no-vendor-keys': 'TUWA 不创建托管钱包，也不保存任何钱包的密钥或助记词。',
           'no-vendor-accounts':
-            '会话保存在您自己的服务器上 (siwx-server)。Quasar Cloud 仅存储应用同步的交易；社区版将所有数据保存在您自己的服务器中。',
+            '会话保存在您自己的服务器上 (siwx-server)。Quasar Cloud 仅存储应用同步的交易；Community Edition 将所有数据保存在您自己的服务器中。',
           'oss-client': 'Apache-2.0。',
-          'oss-backend': 'Quasar 社区版采用 Apache-2.0 协议，可通过 Docker Compose 一键运行。',
+          'oss-backend': 'Quasar Community Edition 采用 Apache-2.0 协议，可通过 Docker Compose 一键运行。',
           'no-vendor-key': '仅在启用 WalletConnect 时需要免费的 Reown Project ID。自部署 Quasar 无需任何 TUWA 密钥。',
-          'free-to-ship': '客户端包免费；Quasar Cloud 在公测期间免费，每个组织享有 1,000 免费配额单位。',
+          'free-to-ship': '客户端包和 Community Edition 免费；Quasar Cloud 为每个新组织提供 1,000 个免费配额单位。',
           'no-mau-billing': 'Quasar Cloud 按追踪的交易笔数和 Webhook 投递次数计算配额，绝不按用户数计费。',
-          'free-self-host': '社区版：免费，Apache-2.0 协议。',
+          'free-self-host': 'Community Edition：免费，Apache-2.0 协议。',
           'tracks-to-final':
             'Pulsar 将 EVM 交易（标准、ERC-4337 与 Safe）和 Solana 交易一路追踪至 Success、Failed 或 Replaced。',
           'survives-reload': '交易池持久化在 localStorage 中，页面刷新后追踪器自动恢复。',
@@ -420,7 +410,7 @@ export const zhCN: DocsHubLabels = {
           'gas-or-onramp': 'Pulsar 可追踪 ERC-4337 交易，但 TUWA 本身不提供 Gas 代付或法币入金服务。',
           evm: '基于 wagmi 与 viem 构建。',
           solana: '基于 @solana/kit 与 Wallet Standard 构建。',
-          'other-chains': 'Starknet、Tron、Bitcoin 与 TON 已列入路线图（第 8 阶段）。',
+          'other-chains': 'Starknet、Tron、Bitcoin 与 TON 已列入路线图（第 9 阶段）。',
         },
       },
       rainbowkit: {
@@ -429,7 +419,7 @@ export const zhCN: DocsHubLabels = {
         pricingText: '免费 (MIT)。使用 WalletConnect 需申请免费的 Reown Project ID。',
         chooseWhen: '您的应用仅支持 EVM，且希望以最少配置快速接入成熟美观的连接弹窗。',
         tuwaDifference:
-          'Satellite Connect 在无头状态库中同时管理 EVM 和 Solana 连接，而 Pulsar 会追踪每笔交易直至成功、失败或被替换，而非仅停留在首次确认。',
+          'Satellite Connect 在无头状态库中同时管理 EVM 和 Solana 的连接，Pulsar 则追踪每笔交易直至 Success、Failed 或 Replaced。',
         facts: {
           'own-wallets': '通过 wagmi 连接器与 WalletConnect 连接钱包。',
           'no-vendor-keys': '无嵌入式钱包。',
@@ -468,12 +458,12 @@ export const zhCN: DocsHubLabels = {
           'free-to-ship': '免费，Family Accounts 集成同样免费。',
           'no-mau-billing': '无按量计费。',
           'free-self-host': '纯前端库，无服务端可部署。',
-          'tracks-to-final': '文档未涉及。',
-          'survives-reload': '文档未涉及。',
+          'tracks-to-final': '未见说明。',
+          'survives-reload': '未见说明。',
           'status-webhooks': '仅限客户端。',
           'email-social': '通过 Family Accounts 支持邮箱或手机号登录。',
           'embedded-wallets': 'Family Accounts，由通行密钥 (Passkey) 或密码保护。',
-          'gas-or-onramp': '文档未涉及。',
+          'gas-or-onramp': '未见说明。',
           evm: '基于 wagmi 构建。',
           solana: '仅支持 EVM。',
           'other-chains': '仅支持 EVM。',
@@ -503,13 +493,14 @@ export const zhCN: DocsHubLabels = {
           'gas-or-onramp': '支持法币入金及 EVM 链上兑换。',
           evm: '支持 EVM 链。',
           solana: '支持 Solana。',
-          'other-chains': '支持 Bitcoin。',
+          'other-chains': 'Bitcoin、TON 和 TRON。',
         },
       },
       privy: {
         summary: '以全托管云服务形式提供的嵌入式钱包与用户身份认证平台。',
         license: 'Apache-2.0 SDK，托管云服务',
-        pricingText: '499 MAU 内免费；Scale 套餐 $299/月（500–2,499 MAU）；超过 10,000 MAU 为 $2,000 + $0.05/MAU。',
+        pricingText:
+          '499 MAU 以内免费；Core $299/月（500–2,499 MAU）；Scale $499/月（2,500–9,999）；超过 10,000 MAU 为 $2,000 + $0.05/MAU。',
         chooseWhen:
           '您的绝大多数用户没有加密钱包，且希望将邮箱/社交登录、嵌入式钱包、Gas 代付和多链支持全部交由托管服务打理。',
         tuwaDifference:
@@ -524,9 +515,8 @@ export const zhCN: DocsHubLabels = {
           'free-to-ship': '499 MAU 以内免费。',
           'no-mau-billing': '500 MAU 起 $299/月；10,000 MAU 以上每增一位收 $0.05。',
           'free-self-host': '仅提供托管云服务。',
-          'tracks-to-final':
-            '仅针对 Privy 嵌入式钱包发出的交易提供 transaction.broadcasted 与 transaction.confirmed 事件。',
-          'survives-reload': '文档未涉及。',
+          'tracks-to-final': 'Privy 钱包的交易：已广播、已确认、已回滚、失败和被替换。',
+          'survives-reload': '未见说明。',
           'status-webhooks': '仅限 Privy 钱包；定价页将 Webhook 列入 Enterprise 企业版功能。',
           'email-social': '支持邮箱、短信、Passkey、社交账号及任意 OAuth 登录。',
           'embedded-wallets': '为每位用户生成嵌入式钱包。',
@@ -537,10 +527,10 @@ export const zhCN: DocsHubLabels = {
         },
       },
       dynamic: {
-        summary: '以托管云服务形式提供的身份认证与 MPC 嵌入式钱包。',
+        summary: 'Fireblocks 提供的身份认证与 MPC 嵌入式钱包托管云服务。',
         license: 'MIT SDK，托管云服务',
-        pricingText: '1,000 MAU 内免费，之后 $0.05/MAU；5,000 MAU 套餐为 $249/月。',
-        chooseWhen: '您需要在尽可能多的链上提供嵌入式钱包，并由托管平台负责企业级策略与委托访问控制。',
+        pricingText: '沙盒免费。正式环境 $249/月起，含 5,000 MAU，之后 $0.05/MAU。',
+        chooseWhen: '您需要在多条链上提供嵌入式钱包，并由服务商负责企业级策略和委托访问。',
         tuwaDifference: 'TUWA 绝不持有任何密钥分片：用户用自己的钱包签名，会话保存在您的服务器，且不按用户数收费。',
         facts: {
           'own-wallets': '用户可通过连接外部钱包登录。',
@@ -549,18 +539,48 @@ export const zhCN: DocsHubLabels = {
           'oss-client': '@dynamic-labs/sdk-react-core 以 MIT 协议发布在 npm，但无公开源码仓库。',
           'oss-backend': '仅提供托管云服务。',
           'no-vendor-key': '必须配置控制台生成的 environmentId。',
-          'free-to-ship': '1,000 MAU 以内免费。',
-          'no-mau-billing': '超过 1,000 MAU 后按 $0.05/MAU 计费。',
+          'free-to-ship': '仅沙盒免费；正式环境需要付费套餐，$249/月起。',
+          'no-mau-billing': '5,000 MAU 以内 $249/月，之后 $0.05/MAU。',
           'free-self-host': '仅提供托管云服务。',
-          'tracks-to-final': 'wallet.activity 可报告嵌入式钱包的已确认链上活动。',
-          'survives-reload': '文档未涉及。',
-          'status-webhooks': '提供针对嵌入式钱包的 wallet.activity Webhook。',
+          'tracks-to-final': 'Gas 代付的 EVM 交易：从广播到完成、回滚或失败。',
+          'survives-reload': '未见说明。',
+          'status-webhooks': 'Gas 代付的 EVM 交易提供 wallet.transaction 事件，嵌入式钱包提供 wallet.activity 事件。',
           'email-social': '支持邮箱、短信、社交账号及 Passkey 注册。',
           'embedded-wallets': 'MPC 嵌入式钱包。',
-          'gas-or-onramp': '支持为嵌入式钱包代付 Gas。',
+          'gas-or-onramp': '在 EVM 和 Solana 上支持 Gas 代付；主网需 Enterprise 套餐。',
           evm: '支持所有 EVM 网络。',
           solana: '支持 Solana。',
           'other-chains': '支持 Bitcoin、Sui、TON、Stellar、Tron 等。',
+        },
+      },
+      openfort: {
+        summary: '嵌入式钱包与服务端钱包，支持 Gas 代付和充值，是基于开源签名器的托管云服务。',
+        license: 'SDK 采用 BSD-2-Clause 与 Apache-2.0，签名器采用 MIT，托管云服务',
+        pricingText: '免费：每月 2,000 次操作，超出后需升级。Growth $99/月（25,000 次），之后每次操作 $0.008。',
+        chooseWhen:
+          '您的许多用户还没有钱包，您需要支持 Gas 代付和充值的嵌入式钱包、按操作计费，以及可以自行部署的签名器。',
+        tuwaDifference:
+          'TUWA 连接用户已有的钱包，不创建新钱包。会话保留在您的服务器上，整个后端（Quasar Community Edition）也在您自己的服务器上运行。',
+        facts: {
+          'own-wallets': '外部 Ethereum 钱包通过 SIWE 登录。',
+          'no-vendor-keys':
+            '用户钱包：密钥分为三个分片，其中一个加密存放在 Openfort 服务器上，使用 OpenSigner 时则存放在您的服务器上。企业钱包由其托管，并在 TEE 中签名。',
+          'no-vendor-accounts': '每位用户都是 Openfort 用户，即使使用您自己的登录方式。',
+          'oss-client': '@openfort/react：BSD-2-Clause。@openfort/openfort-js：Apache-2.0。',
+          'oss-backend': '负责密钥管理的 OpenSigner 采用 MIT，可自行部署。平台本身不可以。',
+          'no-vendor-key': '需要来自 Openfort 控制台的可公开密钥。',
+          'free-to-ship': '免费：每月 2,000 次操作。超出后，计费请求会停止，直至您升级。',
+          'no-mau-billing': '按操作计费：创建钱包、签名、广播、Webhook。登录免费。',
+          'free-self-host': '仅密钥管理（OpenSigner），不含平台。',
+          'tracks-to-final': '通过 Openfort 发送的交易：先是已提交，然后成功或失败。',
+          'survives-reload': '未见说明。',
+          'status-webhooks': '为通过 Openfort 发送的交易提供带签名的 Webhook。免费套餐仅限一个端点。',
+          'email-social': '支持邮箱、短信、社交登录和访客账户。',
+          'embedded-wallets': '适用于网页、移动端和游戏的嵌入式钱包。',
+          'gas-or-onramp': 'Gas 代付，以及通过银行卡、Apple Pay、Google Pay 或银行转账充值。',
+          evm: 'EVM 网络。',
+          solana: 'Solana 主网与开发网。',
+          'other-chains': 'EVM 与 Solana。',
         },
       },
       thirdweb: {
@@ -569,7 +589,7 @@ export const zhCN: DocsHubLabels = {
         pricingText: '套餐 $99/月起；用户钱包在首 1,000 MAU 后按 $0.015/MAU 计费；主网代付 Gas 收取 2.5% 附加费。',
         chooseWhen: '您希望由单一厂商包揽应用内钱包、服务端钱包、Gas 代付、RPC 与合约部署，且订阅费用符合预算。',
         tuwaDifference:
-          'Pulsar 可在浏览器中追踪来自任意钱包的交易，而 Quasar 则以托管云或 Apache-2.0 开源社区版的形式提供跨设备历史与 Webhook。',
+          'Pulsar 可在浏览器中追踪来自任意钱包的交易，而 Quasar 则以托管云或开源的 Community Edition (Apache-2.0) 形式提供跨设备历史与 Webhook。',
         facts: {
           'own-wallets': '支持外部钱包与应用内钱包并存。',
           'no-vendor-keys': '应用内钱包在 thirdweb 运维的 AWS Nitro Enclaves 内部生成并使用。',
@@ -581,25 +601,25 @@ export const zhCN: DocsHubLabels = {
           'no-mau-billing': '前 1,000 名之后，每个用户钱包 MAU 收费 $0.015。',
           'free-self-host': 'Engine v2 已归档。',
           'tracks-to-final': '仅限通过 thirdweb Transactions API 发送的交易，带时间线。',
-          'survives-reload': '文档未涉及。',
-          'status-webhooks': '套餐含 1,000 次投递，超出后每 1,000 次收费 $0.10。',
+          'survives-reload': '未见说明。',
+          'status-webhooks': '在上一代版本 Engine V2 中，交易发送、上链或失败时会通知您的服务器。',
           'email-social': '支持邮箱、手机号与社交登录。',
           'embedded-wallets': '应用内钱包 (In-app wallets)。',
           'gas-or-onramp': '支持 Gas 代付。',
           evm: '支持 2,500+ 条 EVM 链。',
           solana: '提供 Solana 服务端钱包与 API。',
-          'other-chains': '文档未涉及。',
+          'other-chains': '未见说明。',
         },
       },
       alchemy: {
         summary: '提供智能钱包 Wallet API 与 Gas 代付能力的 RPC 及链上数据平台。',
         license: 'MIT SDK，云端后端',
-        pricingText: '免费额度：每月 3,000 万计算单元 (CU)；按量付费从每百万 CU $0.525 起。',
+        pricingText: '免费：每月 3,000 万计算单元 (CU)；按量付费每百万 CU $0.50，超过 3 亿 CU 后为 $0.45。',
         chooseWhen: '您已经在用 Alchemy RPC，且需要在 EVM 和 Solana 上使用 Gas 代付和智能钱包 (EIP-7702)。',
         tuwaDifference:
           'Pulsar 可追踪任意钱包发出的交易（而非仅限通过单一 API 发送的调用），在刷新页面后保留挂起交易，且 Quasar 可部署在您自己的服务器上。',
         facts: {
-          'own-wallets': 'Wallet API 可搭配任意嵌入式钱包或密钥管理方案使用。',
+          'own-wallets': '可使用 Privy、Turnkey 或任何兼容 viem 的钱包作为签名方。',
           'no-vendor-keys': 'Alchemy 自有的签名器 (Account Kit) 已弃用；密钥由您选择的签名服务商管理。',
           'no-vendor-accounts': '登录已交由外部签名提供商处理；Wallet API 直接面向地址工作。',
           'oss-client': 'aa-sdk：MIT 协议。',
@@ -609,11 +629,11 @@ export const zhCN: DocsHubLabels = {
           'no-mau-billing': '按计算单元 (CU) 计费，而非按用户数计费。',
           'free-self-host': '仅限云端服务。',
           'tracks-to-final': '通过 wallet_getCallsStatus 追踪经由 Wallet API 发送的调用。',
-          'survives-reload': '文档未涉及。',
+          'survives-reload': '未见说明。',
           'status-webhooks': 'Address Activity 与 Custom Webhook 报告链上地址活动，而非单笔已发送交易的生命周期状态。',
           'email-social': 'Account Kit 登录已弃用；Alchemy 官方推荐使用 Privy。',
           'embedded-wallets': 'Account Kit 嵌入式钱包已弃用；Alchemy 官方推荐使用 Privy。',
-          'gas-or-onramp': '在 EVM 上支持 Gas 代付，在 Solana 上支持手续费与账户租金代付。',
+          'gas-or-onramp': '在 EVM 上代付 Gas，在 Solana 上代付手续费和账户租金。免费套餐仅限测试网。',
           evm: '支持 EVM 网络。',
           solana: '支持 Solana。',
           'other-chains': '通过 Chain API 支持 Bitcoin、Sui、Aptos 等。',
@@ -645,7 +665,7 @@ export const zhCN: DocsHubLabels = {
           'gas-or-onramp': '非其职责范围。',
           evm: '支持 Ethereum 及众多 EVM 网络。',
           solana: '支持 Solana。',
-          'other-chains': '支持 Bitcoin、NEAR、Starknet、Stellar、TRON 等。',
+          'other-chains': 'Bitcoin、Stellar、TRON 等。',
         },
       },
     },
@@ -673,7 +693,7 @@ export const zhCN: DocsHubLabels = {
       quasarLabel: 'Quasar 交易同步与 Webhook',
       quasarTooltipLabel: '关于 Quasar 同步与 Webhook',
       quasarTooltip:
-        '将每一笔 Pulsar 交易同步至 Quasar（托管云或自部署社区版），使交易追踪在服务端持续运行、跨设备同步历史记录，并向您的后端推送 HMAC-SHA256 签名 Webhook。',
+        '将每一笔 Pulsar 交易同步至 TUWA Quasar（托管云或自部署的 Community Edition），使交易追踪在服务端持续运行、跨设备同步历史记录，并向您的后端推送 HMAC-SHA256 签名 Webhook。',
       quasarHint: '自动启用 SIWX：Quasar 仅同步已登录验证钱包的交易',
     },
     steps: {
@@ -697,17 +717,23 @@ export const zhCN: DocsHubLabels = {
     },
     templateNotes: {
       'No template uses Vanilla TypeScript: the files below are the whole setup.':
-        '暂无独立的 Vanilla TypeScript 模板：上方生成的文件即为您所需的全部代码。',
+        '暂无独立的 Vanilla TypeScript 模板：下方生成的文件即为您所需的全部代码。',
       'The closest template: EVM and Solana with Nova, without a server. The files below add the rest.':
-        '最接近的模板：包含 EVM、Solana 与 Nova（无服务端）。上方生成的文件为您补齐其余模块。',
+        '最接近的模板：包含 EVM、Solana 与 Nova（无服务端）。下方生成的文件为您补齐其余模块。',
       'Matches your stack: EVM and Solana with Nova Connect and Nova Transactions.':
         '完美匹配您的技术栈：EVM 与 Solana，集成 Nova Connect 与 Nova Transactions。',
       'The full stack: SIWX, Quasar sync and history, webhooks.':
         '全栈模板：包含 SIWX 登录、Quasar 交易同步与历史记录、Webhook 处理。',
+      'TUWA Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
+        'TUWA Store，基于 Quasar Payments 的商店：每笔订单一张发票、Nova 结账与 Webhook。',
+      'The closest template: TUWA Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
+        '最接近的模板：TUWA Store，基于 Quasar Payments 并使用 Nova 结账的商店。下方生成的文件为您补齐其余部分。',
+      'The closest template: TUWA Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
+        '最接近的模板：TUWA Store，基于 Quasar Payments 的商店。该模板使用 Nova 结账；下方生成的文件改为将买方引导至 Quasar 收银页。',
       'EVM only, with SIWX sign-in.': '纯 EVM 模板，集成 SIWX 签名登录。',
       'Solana only, with SIWX sign-in and a Codama program.': '纯 Solana 模板，集成 SIWX 签名登录与 Codama 程序交互。',
       'The closest template: it uses Nova; the files below replace it with your own UI.':
-        '最接近的模板：该模板默认使用 Nova，上方生成的文件将其替换为您自己的无头 UI。',
+        '最接近的模板：该模板默认使用 Nova，下方生成的文件将其替换为您自己的无头 UI。',
       'EVM and Solana with Nova Connect and Nova Transactions.':
         'EVM 与 Solana，集成 Nova Connect 与 Nova Transactions。',
     },
@@ -724,6 +750,7 @@ export const zhCN: DocsHubLabels = {
       'Multi-Chain Auth with SIWX': '基于 SIWX 的多链身份认证',
       'Sync Transactions to Quasar': '将交易同步至 Quasar',
       'Quasar Webhooks': 'Quasar Webhooks 指南',
+      'Quasar Payments': 'Quasar Payments',
       'TUWA_AGENTS.md': 'TUWA_AGENTS.md',
       'Sovereign Account Abstraction (ERC-4337)': '主权账户抽象指南 (ERC-4337)',
       'Why Web3 Tx State is Broken': '为什么 Web3 交易状态管理如此困难',
@@ -737,7 +764,7 @@ export const zhCN: DocsHubLabels = {
     titlePrefix: 'TUWA',
     titleHighlight: '演练场',
     description:
-      '在浏览器中直接运行 Satellite Connect、SIWX、Pulsar、Nova UI Kit 与 Quasar，配合全真模拟钱包与区块链。自由触发确认、链上回滚、加速替换、页面重载与跨设备接力，并实时检视状态库与事件流。',
+      '在浏览器中直接运行 Satellite Connect、SIWX、Pulsar、Nova UI Kit 与 TUWA Quasar，配合全真模拟钱包与区块链。自由触发确认、链上回滚、加速替换、页面重载与跨设备接力，并实时检视状态库与事件流。',
     controls: {
       stackHeading: '1. 技术栈选项',
       chains: '区块链网络',
@@ -805,9 +832,13 @@ export const zhCN: DocsHubLabels = {
       noTransactionsYet: '暂无交易记录。',
       syncedToQuasar: '已同步至 Quasar',
       syncPending: '等待同步',
+      actionGuide:
+        '每项操作都会通过 Pulsar 发起一笔模拟合约调用。在上方场景栏中选择交易结果与速度，再点击按钮查看钱包确认弹窗、实时通知、事件流与状态变化。',
+      connectToRunHint: '请先在上方连接模拟钱包以启用这些操作。',
       actions: {
         MINT: {
           label: '铸造 NFT',
+          guide: '通过 Pulsar 发送模拟 NFT 铸造交易（Orbit #42）：请求钱包确认，追踪区块确认进度并将结果写入历史记录。',
           title: ['正在铸造 Orbit #42', 'Orbit #42 铸造成功', '铸造失败', '铸造交易已替换'],
           description: [
             '正在铸造 TUWA Orbits 系列 NFT',
@@ -818,6 +849,7 @@ export const zhCN: DocsHubLabels = {
         },
         SWAP: {
           label: '代币兑换 (Swap)',
+          guide: '通过 Pulsar 发送模拟 100 USDC 兑换交易：触发钱包确认，并按场景栏中选定的结果完成结算。',
           title: ['正在兑换 100 USDC', '兑换完成', '兑换失败', '兑换交易已替换'],
           description: [
             '正在将 100 USDC 兑换为原生代币',
@@ -828,6 +860,8 @@ export const zhCN: DocsHubLabels = {
         },
         STAKE: {
           label: '质押代币 (Stake)',
+          guide:
+            '通过 Pulsar 发送模拟 1.5 代币质押交易：用于测试待确认追踪、页面刷新恢复、EVM 加速或取消以及 Quasar 同步。',
           title: ['正在质押 1.5 个代币', '质押完成', '质押失败', '质押交易已替换'],
           description: [
             '正在将 1.5 个代币锁定至质押池',
@@ -951,41 +985,93 @@ export const zhCN: DocsHubLabels = {
       },
     },
   },
+  payments: {
+    kicker: 'TUWA Quasar Payments · EVM 与 Solana',
+    title: 'Payments',
+    lead: '您开具发票，买方用自己的钱包付款，Quasar 在链上核验这笔付款。资金从买方的钱包直达您的钱包。',
+    limits: 'Quasar 不收取银行卡付款，不做兑换，也不向银行打款。付款就是原生币或代币本身的转账，途中没有 TUWA 的合约。',
+    access: {
+      before:
+        '在 Quasar Cloud 中，组织的申请获得 TUWA 批准后，才能在正式环境中使用 Payments。在大多数国家和地区，测试环境可立即使用，例外情况见',
+      terms: '服务条款第 1 条',
+      after:
+        '（英文）。TUWA 暂不在欧盟、欧洲经济区和英国提供 Quasar Cloud。您在自己的服务器上运行的 Community Edition 无需批准。',
+    },
+    reference: '结账与 SDK 参考',
+    api: 'API 参考',
+    bars: {
+      steps: '付款流程',
+      start: '从哪里开始',
+      next: '继续阅读',
+    },
+    meta: {
+      steps: '4 个步骤',
+      parts: '4 个部分',
+      pages: '6 个页面',
+    },
+    steps: {
+      invoice: { name: '发票', text: '您的服务器通过 API 开具发票，并获得付款链接和结账令牌。' },
+      checkout: { name: '结账', text: '买方用自己的钱包付款：在收银页上，或在您的应用内。' },
+      check: { name: '链上核验', text: 'Quasar 在链上核验金额、资产和收款方，然后将发票标记为已付款。' },
+      receipt: { name: '收据与退款', text: 'Quasar 为买方开具收据，退款由您从自己的钱包发出。' },
+    },
+    groups: {
+      buyer: { name: '买方在哪里付款', note: '选择其一，也可以两种都用。' },
+      server: { name: '您的服务器做什么', note: '两种方式相同。' },
+    },
+    entries: {
+      link: {
+        name: '付款链接',
+        text: '把链接发给买方，买方在 Quasar 收银页付款，您无需自建结账界面。',
+        action: '发票 API',
+      },
+      component: {
+        name: 'Nova Payments 组件',
+        text: '在您的应用内使用 React 结账组件：弹窗、页面内嵌或独立页面。',
+        action: '组件文档',
+      },
+      sdk: {
+        name: '服务器 SDK',
+        text: '开具和读取发票，发起退款。它使用应用的密钥，因此只能在服务器上运行。',
+        action: 'SDK 文档',
+      },
+      webhooks: {
+        name: 'Webhook',
+        text: '发票已付款、已过期或已退款时，Quasar 会通知您的服务器。请先验证签名；收到 invoice.paid 后，请核对金额，与订单一致再发货。',
+        action: '付款事件',
+      },
+    },
+    configurator: '商店的配置文件',
+    quota: 'Payments 的配额',
+    countries: '国家和地区',
+    comparison: '与其他产品对比',
+  },
   policies: {
     badge: '法律与安全合规',
     title: '法律与安全政策',
     description:
-      '适用于 tuwa.io 与 Quasar Cloud 的服务条款、隐私声明、数据处理协议及安全政策。每份文档均在 tuwa.io 上同步提供 HTML、PDF 与 Markdown 版本。',
+      '适用于 tuwa.io 与 TUWA Quasar Cloud 的服务条款、隐私政策、数据处理协议及安全政策。每份文档均在 tuwa.io 上同步提供 HTML、PDF 与 Markdown 版本。',
     listAria: '政策文档列表',
     read: '在线阅读',
     pdf: '下载 PDF',
     securityContactTitle: '安全漏洞报告：',
-    securityContactText: '请将安全问题发送至',
-    securityContactSuffix: '（测试范围与响应时间目标请参阅《安全政策》）。',
-    legalPrivacyTitle: '法务与隐私联系：',
     items: {
       terms: {
-        title: '服务条款',
-        description: '使用 TUWA 网站与文档、Quasar Cloud、Quasar 社区版以及各开源软件包的适用规则。',
+        description: '使用 TUWA 网站与文档、Quasar Cloud、Quasar Community Edition 以及各开源软件包的适用规则。',
       },
       privacy: {
-        title: '隐私政策',
         description: 'TUWA 收集哪些数据及其原因、如何保护这些数据，以及如何访问或删除您的数据。',
       },
       cookie: {
-        title: 'Cookie 政策',
         description: 'TUWA 各站点与 Quasar 控制台所使用的 Cookie 与浏览器本地存储 (Local Storage) 说明。',
       },
       refund: {
-        title: '退款政策',
         description: 'Quasar Cloud 配额付款的退款适用条件与处理流程。',
       },
       security: {
-        title: '安全政策',
         description: '如何报告安全漏洞、TUWA 的安全响应承诺以及双方安全责任边界。',
       },
       dpa: {
-        title: '数据处理附录 (DPA)',
         description: '当您使用 Quasar Cloud 时，我们如何受您委托处理您的应用用户的个人数据。',
       },
     },
@@ -994,26 +1080,28 @@ export const zhCN: DocsHubLabels = {
     heading: '未找到页面',
     description: '该地址不对应 TUWA 文档中心内的任何页面。',
     backToMain: '返回主屏幕',
-    browseGuides: '浏览开发指南',
-    destinationsAria: '文档中心主要入口',
     packageRefHeading: '正在查找某个软件包的 API 手册？',
     packageRefDescription: '每个 TUWA 核心库均托管有独立的 API 参考文档站点：',
     destinations: {
-      '/': {
-        title: '主屏幕',
-        description: '探索 TUWA 五阶段生态架构与所有开源 npm 软件包。',
+      '/payments': {
+        title: 'Payments',
+        description: 'Quasar Payments 的发票、结账界面、服务器 SDK 与 Webhook。',
       },
       '/guides': {
         title: '指南',
         description: '涵盖 React 全栈应用、SIWX 认证与 Quasar 同步的端到端实战教程。',
       },
       '/quasar': {
-        title: 'Quasar',
+        title: 'TUWA Quasar',
         description: '服务端交易追踪、Webhook、API 参考手册与私有化自部署指南。',
       },
-      '/comparisons': {
+      '/countries': {
+        title: '国家和地区',
+        description: '按国家和地区整理的公开说明，面向以加密资产收款的企业，附官方来源。',
+      },
+      '/comparisons/payments': {
         title: '对比分析',
-        description: 'TUWA 与 RainbowKit、AppKit、Privy、Dynamic、thirdweb、Alchemy 及 The Graph 的深度对比。',
+        description: 'Quasar Payments 和 TUWA 软件包与其他产品的对比，每项事实均附来源。',
       },
       '/configurator': {
         title: '配置器',
@@ -1068,12 +1156,10 @@ export const zhCN: DocsHubLabels = {
     },
     comparisonsExtra: {
       verifiedBadge: '核验于 {date}',
-      productsCount: '{count} 款产品',
-      criteriaCount: '{count} 项评估标准',
+      productsCount: { one: '{n} 款产品', few: '{n} 款产品', many: '{n} 款产品', other: '{n} 款产品' },
+      criteriaCount: { one: '{n} 项评估标准', few: '{n} 项评估标准', many: '{n} 项评估标准', other: '{n} 项评估标准' },
       radarIntro:
         '选择一款产品将其叠加在 TUWA 之上进行对比。点击任意维度查看评分背后的具体标准。TUWA 是一组模块化包而非托管钱包服务商，因此每款产品均与执行相同职责的 TUWA 模块进行对照：',
-      criteriaIntro:
-        '支撑雷达图评分的全部 {count} 项评估标准及所有产品的横向对比。将鼠标悬停在标记上可查看说明；编号链接直达事实来源。',
       chooseInsteadIntro:
         '没有任何工具包适合所有应用。以下列出了每款竞品更优的适用场景，以及 TUWA 在同类任务中的架构差异。',
       methodologyIntro: '评分计算公式、各标记的含义以及每项事实数据的来源说明。',
@@ -1100,28 +1186,27 @@ export const zhCN: DocsHubLabels = {
       compareTuwaWith: '将 TUWA 与以下产品对比',
       radarAxesAria: '雷达图评估维度',
       favorsHostedOnboarding:
-        '托管平台在此维度按设计初衷占优：TUWA 专注于连接用户已有的自托管钱包，绝不代用户创建或保管钱包。',
+        '托管平台在此维度按设计初衷占优：TUWA 专注于连接用户已有的自托管钱包，绝不代用户创建或持有托管钱包。',
       favorsHostedChains:
         '嵌入式钱包服务目前覆盖更多长尾链生态。TUWA 深度支持 EVM 与 Solana；Starknet、Tron、Bitcoin 与 TON 已列入下一阶段路线图。',
       tuwaCounterpartLabel: 'TUWA 对应模块',
       scoringHeading: '评分机制',
-      scoringBodyPart1: '每个维度包含上方表格列出的 {count} 项客观标准。产品在该维度的得分为 ',
-      scoringBodyPart2: '。没有任何人工权重或主观调分：页面上的所有分数均由事实数据直接计算得出。',
+      scoringBodyPart1: '每个维度包含上方表格中列出的 {count} 项标准。产品在该维度的得分为 ',
+      scoringBodyPart2: '。没有加权，也没有人工调整：页面上的每个分数都由事实计算得出。',
       markMetLead: '完全支持 (Met)：',
       markMetBody: ' 厂商在官方文档中明确记载该功能适用于整个产品。',
       markPartialLead: '部分支持 (Partial)：',
       markPartialBody: ' 仅适用于部分钱包、部分交易类型或付费套餐，或需关闭某项默认功能才能成立。',
       markNoLead: '不支持 (Not met)：',
-      markNoBody: ' 功能缺失、不属于该产品的职责范围，或未见文档记载（截至核验日期未在厂商文档中找到相关说明）。',
+      markNoBody: ' 没有此功能，或不属于该产品的职责范围。',
+      markUndocumentedLead: '未见说明：',
+      markUndocumentedBody: '截至核验日期，我们未在该公司的公开页面上找到相关内容。与“不支持”一样计为 0。',
       whatWeCompareHeading: '对比基准说明',
       whatWeCompareBody:
         '每款产品均按厂商默认提供的方式（含可选功能）进行评分。TUWA 是一组模块化软件包，因此每款竞品均与承担相同职责的 TUWA 模块对照，雷达图则展示完整 TUWA 栈的表现。新用户引导与多链覆盖度这两个维度按设计天然偏向托管平台，我们保留它们以呈现最真实的对比全貌。',
-      transparencyPart1:
-        '本页面由 TUWA 团队编写并维护。每一项事实均于 {date} 对照一手来源（厂商官方文档、GitHub 与 npm 许可证、官方定价页）完成核验，并每季度复核一次。所有数据保存在 ',
-      transparencyFileLink: '单一类型化数据文件',
-      transparencyPart2: ' 中；如果您发现任何过时或有误之处，欢迎 ',
-      transparencyIssueLink: '提交 Issue',
-      transparencyPart3: '，我们将第一时间修正。',
+      dataPart1: '本页的全部事实都在',
+      dataLink: '同一个文件',
+      dataPart2: '中。',
       sourcesHeading: '参考来源',
     },
     configuratorExtra: {
@@ -1138,9 +1223,14 @@ export const zhCN: DocsHubLabels = {
       uiHintHeadless: '在 Satellite 与 Pulsar 无头状态仓库之上构建您自己的 UI 组件。',
       featuresLabel: '功能模块',
       featuresHintQuasar: 'Quasar 负责同步已登录钱包的交易，因此会自动启用 SIWX。',
-      featuresHintDefault: 'SIWX 让用户通过钱包签名登录 (CAIP-122)；Quasar 提供跨设备历史同步与 Webhook 通知。',
+      featuresHintPayments:
+        'Payments：您的服务器为订单开具发票，买方直接付款到您的钱包，付款完成后由 Webhook 通知您的服务器。',
+      featuresHintPaymentPage: '不使用 Nova UI Kit 时，买方在 Quasar 收银页付款。',
+      featuresHintDefault:
+        'SIWX 让用户通过钱包签名登录 (CAIP-122)。Quasar 交易同步提供跨设备历史记录与 Webhook 通知。Payments 提供发票，买方以加密货币付款，款项直达您的钱包。',
       siwxChoice: 'SIWX 钱包登录',
       quasarChoice: 'Quasar 交易同步',
+      paymentsChoice: 'Payments',
       fastestStart: '最快起步方式：使用启动模板',
       starterTemplate: '启动模板',
       runCommandAndPick: '在终端运行以下命令并选择 ',
@@ -1232,11 +1322,23 @@ export const zhCN: DocsHubLabels = {
   },
   nextra: {
     ...docsLabels['zh-CN'].nextra,
+    copyPage: {
+      copy: '复制页面',
+      copied: '已复制',
+      menu: '更多操作',
+      copyNote: '复制页面的 Markdown 文本，供 AI 使用',
+      copyNoteEnglish: '复制页面英文原文的 Markdown 文本，供 AI 使用',
+      openIn: '在 {name} 中打开',
+      askNote: '就本页内容提问',
+      question: '请阅读 {url}，我想就本页内容提问。',
+    },
     sidebar: {
-      main: '主屏幕',
+      payments: docsLabels['zh-CN'].siteNav.payments,
       guides: '指南',
       quasar: 'Quasar',
-      comparisons: '对比',
+      countries: '国家和地区',
+      ...countrySidebar(countryTitles),
+      comparisons: '对比分析',
       configurator: '配置器',
       playground: '演练场',
       index: '概览',
@@ -1252,11 +1354,12 @@ export const zhCN: DocsHubLabels = {
       'starter-templates': '启动模板',
       'apps-and-keys': '应用与密钥管理',
       webhooks: 'Webhooks 回调',
+      'fincen-special-measures': 'FinCEN 特别措施',
       'rpc-and-chains': 'RPC 与支持的网络',
       'quotas-and-limits': '配额与速率限制',
       api: 'API 参考手册',
-      'self-hosting': '私有化自部署 (社区版)',
-      'migrate-to-community': '从托管云迁移至社区版',
+      'self-hosting': '私有化自部署 (Community Edition)',
+      'migrate-to-community': '从托管云迁移至 Community Edition',
       policies: 'TUWA 政策与条款',
     },
     guidesOverview: {
@@ -1297,7 +1400,7 @@ export const zhCN: DocsHubLabels = {
           emoji: '🛡️',
           title: '解密 ERC-4337：无需闭源 WaaS 的主权账户抽象',
           description:
-            '为什么账户抽象不需要依赖专有 WaaS 平台、替代内存池与 userOpHash → txHash 双阶段生命周期如何运作，以及如何结合 Solady、Orbit EVM、Pulsar 与 Quasar 构建 Gas 优化的自主权智能账户。',
+            '为什么账户抽象不需要依赖专有 WaaS 平台、替代内存池与 userOpHash → txHash 双阶段生命周期如何运作，以及如何结合 Solady、Orbit EVM、Pulsar 与 TUWA Quasar 构建 Gas 优化的自主权智能账户。',
           meta1Label: '核心议题：',
           meta1Text: '标准 EntryPoint v0.7、Solady 反事实智能账户、Pimlico Bundler/Paymaster RPC、两阶段 UserOp 追踪。',
           meta2Label: '核心方案：',
@@ -1368,7 +1471,7 @@ export const zhCN: DocsHubLabels = {
       apiReferencesMainScreenLink: '主屏幕 (Main Screen)',
       apiReferencesP2After: ' 上。访问主门户即可浏览完整的交互式分层路线图并直达指定包的文档。',
       apiReferencesP3Before:
-        '关于 Quasar 的应用与密钥、配额、Webhook、社区版私有化部署以及 HTTP API 参考，请查阅本中心的 ',
+        '关于 Quasar 的应用与密钥、配额、Webhook、Community Edition 私有化部署以及 HTTP API 参考，请查阅本中心的 ',
       apiReferencesQuasarLink: 'Quasar 专区',
       apiReferencesP3After: '。',
       principlesHeading: '核心架构原则',
@@ -1376,7 +1479,7 @@ export const zhCN: DocsHubLabels = {
       principles: [
         {
           lead: '自托管与主权架构 (Self-Custodial & Sovereign)：',
-          body: ' 前端始终保持非托管属性，绝不强制捆绑闭源专有的钱包即服务 (WaaS) 平台。客户端应用保有高可用的本地优先状态，并可按需接入 Quasar 实现跨设备索引、Webhook 投递与服务端编排——无论是使用托管云还是开源自部署的社区版 (Apache-2.0)，都绝不触碰用户私钥。',
+          body: ' 前端始终保持非托管属性，绝不强制捆绑闭源专有的钱包即服务 (WaaS) 平台。客户端应用保有高可用的本地优先状态，并可按需接入 Quasar 实现跨设备索引、Webhook 投递与服务端编排——无论是使用托管云还是开源自部署的 Community Edition (Apache-2.0)，都绝不触碰用户私钥。',
         },
         {
           lead: '无头关注点分离 (Headless Separation of Concerns)：',
@@ -1392,136 +1495,178 @@ export const zhCN: DocsHubLabels = {
       'guides/choose-packages':
         '如何在统一的 @tuwaio/sdk 与用于钱包连接、SIWX 登录、Pulsar 追踪及 Nova UI 的独立包之间做出选择。',
       'guides/full-stack-react':
-        '在单个 Next.js 应用中为 EVM 或 Solana 完整集成钱包连接、SIWX 登录、Pulsar 追踪与 Quasar 同步。',
+        '在单个 Next.js 应用中为 EVM 或 Solana 完整集成钱包连接、SIWX 登录、Pulsar 追踪与 TUWA Quasar 同步。',
       'guides/react-transaction-tracking': '如何使用 Pulsar 与 Nova UI Kit 在 React 应用中追踪 EVM 与 Solana 交易。',
       'guides/multi-chain-auth-siwx-caip122':
         '面向 EVM 与 Solana 钱包的 Sign-In With X (CAIP-122) 身份认证与自有服务端会话验证。',
       'guides/why-web3-transaction-state-is-broken':
         '剖析为何用 React useState 管理链上写操作会在组件卸载和交易替换时崩溃，以及无头状态机如何根治该问题。',
       'guides/erc-4337-sovereign-account-abstraction':
-        '结合 Solady、EntryPoint v0.7、Pimlico Bundler/Paymaster、Orbit EVM、Pulsar 与 Quasar 构建自主权 ERC-4337 智能账户。',
+        '结合 Solady、EntryPoint v0.7、Pimlico Bundler/Paymaster、Orbit EVM、Pulsar 与 TUWA Quasar 构建自主权 ERC-4337 智能账户。',
       'guides/quasar-transaction-sync':
-        '如何使用 @tuwaio/quasar-sdk 将客户端与服务端签名的交易同步至 Quasar 并校验 HMAC Webhook。',
+        '如何使用 @tuwaio/quasar-sdk 将客户端与服务端签名的交易同步至 TUWA Quasar 并校验 HMAC Webhook。',
       'guides/siwx-jwt-external-auth':
         '基于 SIWX 登录会话签发短期 JWT 并暴露 JWKS 端点，供外部认证提供商与微服务共享信任链。',
       'guides/siwx-supabase': '将 SIWX 钱包签名登录与 Supabase 行级安全策略 (RLS) 及 supabase-js 结合使用。',
       'guides/starter-templates':
         '来自 Cosmos Playground 的即用型 Next.js 与 Vite 启动模板，以及用于快速创建项目的 CLI。',
-      'quasar/apps-and-keys': 'Quasar Cloud 与社区版中的组织、应用、服务端私钥 (sk_live_...) 及密钥轮换规范。',
+      'quasar/apps-and-keys':
+        'TUWA Quasar Cloud 与 Community Edition 中的组织、应用、服务端密钥 (sk_live_...) 及密钥轮换规范。',
       'quasar/webhooks': 'HMAC-SHA256 签名 Webhook、x-quasar-signature 验签、自动重试策略与本地 CLI 转发调试。',
+      'quasar/fincen-special-measures':
+        '哪些地址据 TUWA 判断属于 FinCEN 特别措施所针对的机构、TUWA Quasar Payments 如何处理它们，以及如何报告误列的地址。',
       'quasar/rpc-and-chains': '支持的 EVM 与 Solana 网络 (CAIP-2)、自定义 RPC 节点以及 Alchemy/QuickNode 密钥配置。',
-      'quasar/quotas-and-limits': 'Quasar 中的配额单位计算方式、公开测试版免费额度以及 API 速率限制。',
+      'quasar/quotas-and-limits':
+        'TUWA Quasar 中哪些操作消耗配额单位、新组织的免费单位、配额用完后的情况，以及 API 的其他限制。',
       'quasar/api': 'Quasar Engine API 的完整 HTTP 端点参考手册（交易同步、历史记录与健康检查）。',
-      'quasar/self-hosting': '使用 Docker Compose 在您自己的服务器上部署 Quasar 社区版 (Apache-2.0)。',
+      'quasar/self-hosting': '使用 Docker Compose 在您自己的服务器上部署 TUWA Quasar Community Edition (Apache-2.0)。',
       'quasar/migrate-to-community':
-        '将组织数据从 Quasar Cloud 导出为加密的 .qex 归档文件并导入自部署的 Quasar 社区版节点。',
+        '将组织数据从 TUWA Quasar Cloud 导出为加密的 .qex 归档文件并导入自部署的 Quasar Community Edition 节点。',
     },
     headings: {
       'where-to-start': '🧭 从哪里开始',
       'shared-rules-across-every-guide': '📐 所有指南通用的架构规范',
       'how-quasar-fits-in': '🔄 Quasar 在架构中的位置',
       'finality-expiry-and-reconciliation': '⛓️ 最终确定性、过期判定与状态对账',
-      'quasar-cloud-and-quasar-community': '☁️ Quasar Cloud 与 Quasar 社区版对比',
+      'quasar-cloud-and-quasar-community': '☁️ Quasar Cloud 与 Quasar Community Edition 对比',
       'which-path-fits-your-stack': '哪种部署方案最适合您的技术栈',
       'next-steps': '📚 下一步阅读',
+      'guides/starter-templates#next-steps': '📚 下一步探索',
+      'guides/quasar-transaction-sync#next-steps': '📚 后续指引',
+      'guides/react-transaction-tracking#next-steps': '📚 后续指引',
+      'guides/siwx-supabase#next-steps': '📚 下一步探索',
+      'guides/erc-4337-sovereign-account-abstraction#next-steps': '📚 后续指引',
+      'guides/why-web3-transaction-state-is-broken#next-steps': '📚 后续指引',
+      'guides/siwx-jwt-external-auth#next-steps': '📚 下一步探索',
+      'guides/full-stack-react#next-steps': '📚 后续指引',
+      'guides/multi-chain-auth-siwx-caip122#next-steps': '📚 后续指引',
 
       // Quasar: Apps & Keys
       'create-an-app': '🛠️ 创建与配置应用',
-      'secret-key-and-public-key': '🔑 Secret Key 与 Public Key',
+      'secret-key-and-public-key': '🔑 Secret Key 与 Public Key 的职责边界',
       'app-settings-that-restrict-requests': '🛡️ 应用访问策略与安全防御',
+      'networks-a-payment-method-needs': '🌐 付款方式所需的网络',
       'isolation-between-apps': '🏢 应用间多租户严格隔离',
 
       // Quasar: Quotas & Limits
-      'public-beta': '🧪 公开测试版政策',
+      'free-units': '🎁 免费单位与获取更多单位',
       'what-costs-quota': '🧮 配额消耗费率表',
-      'when-the-quota-is-used-up': '📉 配额耗尽时的降级机制',
+      'quasar/quotas-and-limits#payments': '💳 Payments',
+      'when-the-quota-is-used-up': '📉 配额用尽后',
       'other-limits': '🚦 平台其他安全限额',
+      'free-organizations': '免费组织',
 
       // Quasar: Webhooks
       'register-an-endpoint': '🛠️ 注册与管理 Webhook 节点',
       'the-request': '📨 回调请求规范与载荷结构',
       'verify-the-signature': '🔐 服务端 HMAC 验签与幂等处理',
       'retries-and-delivery-logs': '🔁 自动重试与投递审计日志',
+      'payment-events': '💳 付款事件',
       'local-development': '💻 本地无公网 IP 调试 (Local Relay)',
+      'guides/siwx-jwt-external-auth#local-development': '本地调试建议',
+      'guides/siwx-supabase#local-development': '本地开发注意项',
+
+      // Quasar: FinCEN Special Measures
+      'what-the-list-is': '📋 这份名单是什么',
+      'whom-a-measure-binds': '措施约束哪些机构',
+      'where-the-addresses-come-from': '地址从何而来',
+      'how-it-differs-from-the-ofac-list': '⚖️ 与 OFAC 名单有何不同',
+      'what-quasar-does': '🔎 Quasar 会做什么',
+      'refunds-to-a-listed-address': '向名单上的地址退款',
+      'what-you-and-your-buyer-see': '👀 您和买方会看到什么',
+      'turn-it-off-or-on': '🎚️ 关闭或开启',
+      'report-an-address': '✉️ 报告误列的地址',
 
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 将 SDK 指向自建节点',
-      'export-the-organization': '📦 导出组织数据',
-      'import-it-into-your-node': '📥 导入自建社区版节点',
-      'switch-over': '🔁 生产流量平滑割接',
-      'when-the-import-stops': '🧯 导入异常故障排查',
+      'rpc-providers-for-payments': '🔗 用于收款的 RPC 提供商',
+      'who-is-responsible': '⚖️ 责任归属',
+      'export-the-organization': '📦 导出组织',
+      'import-it-into-your-node': '📥 导入到您的节点',
+      'switch-over': '🔁 切换',
+      'apps-that-track-transactions': '跟踪交易的应用',
+      'payments-apps': 'Payments 应用',
+      'when-the-import-stops': '🧯 导入停止时',
 
       // Guides Index
-      'deep-dive-guides': '核心架构深度剖析',
+      'deep-dive-guides': '深度工程剖析',
       'multi-chain-authentication-with-siwx-caip-122-beyond-evm-silos':
-        '🔐 突破单链孤岛：基于 SIWX (CAIP-122) 的全链统一身份鉴权',
+        '🔐 基于 SIWX 的多链身份认证（以 CAIP-122 打破 EVM 孤岛）',
       'why-web3-transaction-state-management-is-broken-and-why-usestate-is-an-anti-pattern':
-        '⚡ 为什么现代 Web3 交易状态管理彻底失效（以及为什么 useState 是反模式）',
+        '⚡ 为什么 Web3 交易状态管理如此困难（以及为何 useState 是反模式）',
       'demystifying-erc-4337-sovereign-account-abstraction-without-proprietary-waas':
-        '🛡️ 揭秘 ERC-4337：无需第三方 WaaS 的主权账户抽象与确定性闭环',
-      'step-by-step-guides': '实战集成指南',
-      'track-transactions-in-react-with-pulsar': '🧭 使用 Pulsar 在 React 中实现确定性交易追踪',
-      'build-a-full-stack-react-app-with-the-tuwa-sdk': '🧱 基于 TUWA SDK 构建端到端 Full-Stack React 应用',
-      'sync-transactions-to-quasar': '☁️ 将链端状态持久化同步至 Quasar',
-      'hand-a-siwx-sign-in-to-external-auth-with-jwt-and-jwks': '🔑 通过 JWT 与 JWKS 将 SIWX 身份交付给外部系统',
-      'use-a-siwx-sign-in-with-supabase-row-level-security': '🗄️ 在 Supabase 行级安全 (RLS) 中无缝校验 SIWX 会话',
-      'starter-templates': '🚀 生产级脚手架模板',
-      'package-api-references': '软件包 API 参考手册',
-      'architectural-principles': '核心系统架构原则',
+        '🛡️ 解密 ERC-4337：无需闭源 WaaS 的主权账户抽象',
+      'step-by-step-guides': '分步实战教程',
+      'track-transactions-in-react-with-pulsar': '🧭 使用 Pulsar 在 React 中追踪交易',
+      'build-a-full-stack-react-app-with-the-tuwa-sdk': '🧱 使用 TUWA SDK 构建全栈 React 应用',
+      'sync-transactions-to-quasar': '☁️ 将交易同步至 Quasar',
+      'hand-a-siwx-sign-in-to-external-auth-with-jwt-and-jwks':
+        '🔑 通过 JWT 与 JWKS 将 SIWX 登录凭证传递给外部认证服务',
+      'use-a-siwx-sign-in-with-supabase-row-level-security': '🗄️ 将 SIWX 登录与 Supabase 行级安全策略 (RLS) 结合使用',
+      'starter-templates': '🚀 启动模板 (Starter Templates)',
+      'package-api-references': '软件包 API 参考文档',
+      'architectural-principles': '核心架构原则',
 
       // Guides Details
-      'before-you-start': '前置准备',
+      'guides/quasar-transaction-sync#before-you-start': '准备工作',
+      'guides/react-transaction-tracking#before-you-start': '准备工作',
+      'guides/siwx-supabase#before-you-start': '开始之前',
+      'guides/siwx-jwt-external-auth#before-you-start': '开始之前',
+      'guides/full-stack-react#before-you-start': '准备工作',
       'step-1-install-the-packages': '步骤 1：安装依赖包',
-      'step-2-configure-the-network': '步骤 2：配置网络连接',
-      'step-3-add-the-siwx-routes': '步骤 3：接入 SIWX 路由',
-      'step-4-create-the-transaction-store': '步骤 4：初始化交易存储',
-      'step-5-render-the-providers': '步骤 5：渲染 Provider 上下文',
-      'step-6-send-a-tracked-transaction': '步骤 6：发送并追踪链上交易',
-      'step-7-read-the-session-on-the-server': '步骤 7：服务端读取会话',
-      'evm-and-solana-together': '🌐 EVM 与 Solana 双链并存',
-      'step-2-describe-the-contract-or-program': '步骤 2：描述合约或程序交互',
-      'step-3-create-an-action': '步骤 3：定义交易 Action',
-      'step-5-resume-tracking-after-a-reload': '步骤 5：页面刷新后自动恢复追踪',
-      'step-6-send-and-track-the-transaction': '步骤 6：发起并跟踪交易生命周期',
-      'step-7-react-to-finished-transactions': '步骤 7：响应交易终态事件',
-      'step-1-install-the-quasar-client': '步骤 1：安装 Quasar 客户端',
-      'step-2-add-the-server-actions': '步骤 2：添加 Server Actions',
-      'step-3-sync-from-the-transaction-store': '步骤 3：从交易存储中同步',
-      'eip-5792-batches': 'EIP-5792 批量交易',
-      'step-4-show-the-history': '步骤 4：展示历史交易列表',
-      'server-signed-transactions-withdrawals--payouts': '服务端签名交易（出金与提现）',
-      'step-1-create-a-signing-key': '步骤 1：生成签名密钥',
-      'step-2-enable-jwt-in-the-route-handler': '步骤 2：在路由中启用 JWT 颁发',
+      'guides/full-stack-react#step-1-install-the-packages': '步骤 1：安装 SDK 与导入全局设计系统样式',
+      'step-2-configure-the-network': '步骤 2：配置链端连接池与 RPC 传输通道',
+      'step-3-add-the-siwx-routes': '步骤 3：添加服务端 SIWX 认证路由',
+      'step-4-create-the-transaction-store': '步骤 4：初始化 Local-First 交易存储库',
+      'step-5-render-the-providers': '步骤 5：注入 Web3 顶层 Provider 组合',
+      'step-6-send-a-tracked-transaction': '步骤 6：发送并追踪区块链交易',
+      'step-7-read-the-session-on-the-server': '步骤 7：在服务端 Server Actions 中读取身份凭证',
+      'evm-and-solana-together': '🌐 EVM 与 Solana 双链协同',
+      'step-2-describe-the-contract-or-program': '步骤 2：定义目标合约 ABI 或程序规范',
+      'step-3-create-an-action': '步骤 3：编写交易 Action 执行函数',
+      'step-5-resume-tracking-after-a-reload': '步骤 5：页面重载后自动恢复活跃轮询池',
+      'step-6-send-and-track-the-transaction': '步骤 6：发送交易并接入状态机追踪',
+      'step-7-react-to-finished-transactions': '步骤 7：监听交易终态完成事件',
+      'step-1-install-the-quasar-client': '步骤 1：安装 Quasar 客户端 SDK',
+      'step-2-add-the-server-actions': '步骤 2：添加安全 Server Actions',
+      'step-3-sync-from-the-transaction-store': '步骤 3：自 Pulsar 交易状态机发起同步',
+      'eip-5792-batches': '批量调用（EIP-5792）',
+      'step-4-show-the-history': '步骤 4：渲染多端一致的交易历史面板',
+      'server-signed-transactions-withdrawals--payouts': '服务端签署交易（出金与提现批量处理）',
+      'step-1-create-a-signing-key': '步骤 1：生成 JWT 签名密钥对',
+      'step-2-enable-jwt-in-the-route-handler': '步骤 2：在 API 路由处理器中启用 JWT 下发',
       'step-3-connect-coinbase-cdp-custom-authentication': '步骤 3：配置 Coinbase CDP 自定义认证',
-      'step-4-trust-the-token-in-your-own-services': '步骤 4：在独立服务中验签',
-      'what-ends-up-in-the-token': 'Token 载荷声明明细',
-      'security-and-key-rotation': '安全策略与密钥轮换',
-      'how-it-works': '架构原理与运作机制',
-      'siwx-or-the-supabase-web3-sign-in': '方案对比：SIWX 还是 Supabase Web3？',
-      'step-1-add-the-role-claim-to-the-token': '步骤 1：为 Token 注入角色声明',
-      'step-2-register-your-jwks-with-supabase': '步骤 2：在 Supabase 登记 JWKS',
-      'step-3-create-a-table-with-row-level-security': '步骤 3：配置行级安全表 (RLS)',
-      'step-4-create-the-supabase-client': '步骤 4：创建 Supabase 客户端',
+      'step-4-trust-the-token-in-your-own-services': '步骤 4：在独立微服务中本地验签',
+      'what-ends-up-in-the-token': 'JWT 载荷声明明细 (Claims)',
+      'guides/siwx-supabase#security-and-key-rotation': '安全防护与密钥轮换',
+      'guides/siwx-jwt-external-auth#security-and-key-rotation': '安全考量与密钥轮换',
+      'guides/siwx-supabase#how-it-works': '架构原理与数据流转',
+      'guides/siwx-jwt-external-auth#how-it-works': '架构流转与验签机制',
+      'siwx-or-the-supabase-web3-sign-in': '方案对比：SIWX 第三方鉴权 vs Supabase 原生 Web3 登录',
+      'step-1-add-the-role-claim-to-the-token': '步骤 1：为 JWT 载荷注入角色声明 (role)',
+      'step-2-register-your-jwks-with-supabase': '步骤 2：在 Supabase 控制台登记第三方 JWKS',
+      'step-3-create-a-table-with-row-level-security': '步骤 3：编写 Postgres 行级安全防御策略 (RLS)',
+      'step-4-create-the-supabase-client': '步骤 4：初始化 supabase-js 客户端并绑定 Token',
       'step-5-read-and-write-rows': '步骤 5：读写数据行',
-      'step-6-query-as-the-wallet-from-a-server-action': '步骤 6：通过 Server Action 代钱包发起查询',
-      'what-supabase-reads-from-the-token': 'Supabase 从 Token 中读取的字段',
-      templates: '🚀 脚手架模板',
-      'create-a-project': '🛠️ 创建新项目',
-      '1-run-the-cli': '1. 运行 CLI 脚手架',
-      '2-configure-and-start': '2. 配置并启动应用',
-      '3-build-with-an-ai-agent': '3. 使用 AI 编码助手开发',
+      'step-6-query-as-the-wallet-from-a-server-action': '步骤 6：通过 Server Action 代表钱包发起查询',
+      'what-supabase-reads-from-the-token': 'Supabase 读取的 Token 声明',
+      templates: '🚀 预置模板矩阵',
+      'create-a-project': '🛠️ 初始化项目',
+      '1-run-the-cli': '1. 运行交互式脚手架 CLI',
+      '2-configure-and-start': '2. 环境变量配置与本地启动',
+      '3-build-with-an-ai-agent': '3. 借助 AI 编码 Agent 协同开发',
       '1-the-architectural-problem-single-chain-silos': '1. 架构死局：单链孤岛的反模式',
-      'critical-security-pitfalls-of-fragmented-auth': '碎片化认证的安全陷阱',
-      '2-enter-caip-122-sign-in-with-x': '2. 走向标准：CAIP-122 (Sign-In with X)',
-      'the-authentication-lifecycle': '全流程鉴权生命周期',
-      '3-the-siwx-modular-architecture-packages--adapters': '3. SIWX 模块化架构：核心包与适配器',
-      '4-multi-chain-network-adapter-comparison': '4. 多链网络适配器对比矩阵',
-      '5-end-to-end-implementation-in-the-tuwa-ecosystem': '5. 在 TUWA 生态中的端到端集成',
-      'step-1-client-side-multi-chain-sign-in': '步骤 1：客户端多链登录',
+      'critical-security-pitfalls-of-fragmented-auth': '碎片化鉴权的核心安全隐患',
+      '2-enter-caip-122-sign-in-with-x': '2. 走向标准：CAIP-122 链无关身份模型',
+      'the-authentication-lifecycle': '认证生命周期流转',
+      '3-the-siwx-modular-architecture-packages--adapters': '3. SIWX 模块化架构：包结构与适配器',
+      '4-multi-chain-network-adapter-comparison': '4. 跨链网络适配器对比分析',
+      '5-end-to-end-implementation-in-the-tuwa-ecosystem': '5. TUWA 生态端到端实施方案',
+      'step-1-client-side-multi-chain-sign-in': '步骤 1：客户端多链签名组件实现',
       'programmatic-sign-in-button-with-satellite-connect': '使用 Satellite Connect 的编程式登录按钮',
       'declarative-watcher-pattern-with-satellite-nova-uikit': '结合 Satellite 与 Nova UI Kit 的声明式 Watcher 模式',
       'declarative-watcher-pattern-with-satellite--nova-uikit': '结合 Satellite 与 Nova UI Kit 的声明式 Watcher 模式',
-      'step-2-server-side-cryptographic-verification': '步骤 2：服务端统一密码学验签',
+      'step-2-server-side-cryptographic-verification': '步骤 2：服务端密码学签名校验路由',
       'production-route-handler-atomic-redis-nonce-session-store':
         '生产级 Route Handler（原子 Redis Nonce 与会话存储）',
       'production-route-handler-atomic-redis-nonce--session-store':
@@ -1529,50 +1674,46 @@ export const zhCN: DocsHubLabels = {
       'zero-infrastructure-stateless-route-handler-hmac-signed-token':
         '无基础设施 Stateless Route Handler（HMAC 签名令牌）',
       'step-3-guarding-server-actions--backend-dispatches': '步骤 3：保护 Server Actions 与后端调度',
-      '6-technical-comparison-eip-4361-vs-caip-122-siwx': '6. 技术对比：EIP-4361 vs CAIP-122 (SIWX)',
-      conclusion: '架构总结',
-      '1-the-distributed-state-mismatch': '1. 状态模型的本质错配：分布式账本 vs 前端内存',
-      '2-four-production-failure-modes-of-usestate': '2. 生产环境中基于 useState 的四大致命灾难',
-      'failure-mode-1-the-component-unmount-bug': '灾难 1：组件意外卸载导致的状态丢失',
-      'failure-mode-2-the-mempool-replacement-trap-speed-ups-and-cancels': '灾难 2：内存池替换陷阱（加速与取消）',
-      'failure-mode-3-cross-tab--browser-reload-amnesia': '灾难 3：多标签页与刷新后的记忆断层',
-      'failure-mode-4-soft-confirmations-finality--blockhash-expiry': '灾难 4：软确认、最终确定性与 Blockhash 过期',
-      '3-the-solution-decoupled-local-first-state-machines': '3. 终极解法：解耦的 Local-First 状态机',
-      '4-implementation-in-the-tuwa-ecosystem': '4. TUWA 生态实战实现',
-      'step-1-define-strongly-typed-transaction-unions': '步骤 1：定义强类型交易联集',
+      '6-technical-comparison-eip-4361-vs-caip-122-siwx': '6. 方案技术对比：EIP-4361 vs CAIP-122 (SIWX)',
+      conclusion: '总结',
+      '1-the-distributed-state-mismatch': '1. 分布式网络的状态失配',
+      '2-four-production-failure-modes-of-usestate': '2. useState 的四大致命生产级故障',
+      'failure-mode-1-the-component-unmount-bug': '故障 1：组件卸载导致追踪丢失',
+      'failure-mode-2-the-mempool-replacement-trap-speed-ups-and-cancels': '故障 2：加速与替换交易陷阱',
+      'failure-mode-3-cross-tab--browser-reload-amnesia': '故障 3：多标签页与刷新健忘症',
+      'failure-mode-4-soft-confirmations-finality--blockhash-expiry': '故障 4：软确认与区块高度失效',
+      '3-the-solution-decoupled-local-first-state-machines': '3. 架构解法：本地优先的状态机',
+      '4-implementation-in-the-tuwa-ecosystem': '4. TUWA 生态实操落地',
+      'step-1-define-strongly-typed-transaction-unions': '步骤 1：定义强类型业务交易联合类型',
       'step-2-initialize-the-persistent-pulsar-store': '步骤 2：初始化持久化 Pulsar Store',
       'step-3-dispatching-write-actions-via-executetxaction': '步骤 3：通过 executeTxAction 派发写操作',
-      'step-4-resuming-active-trackers-on-page-reload': '步骤 4：页面重载后主动恢复追踪',
-      'step-5-passive-ui-subscriptions-via-selectors': '步骤 5：通过选择器实现被动 UI 订阅',
-      'step-6-reactions-that-survive-a-reload': '步骤 6：在重载后依然可靠存活的副作用 Reactions',
-      '5-architectural-comparison-usestate-vs-pulsar': '5. 架构深度对比：useState vs Pulsar',
-      '1-the-account-abstraction-spectrum-signer-vs-account': '1. 账户抽象光谱：签名者 (Signer) 与智能账户 (Account)',
-      'deconstructing-the-waas-trade-off': '解构 WaaS 的中心化妥协',
-      '2-the-two-phase-lifecycle-userophash-vs-txhash': '2. 核心双阶段生命周期：userOpHash vs txHash',
-      'the-dual-identifier-dilemma': '双重标识符困境',
-      'three-production-failure-modes-of-naive-frontends': '初级前端的三大生产故障场景',
+      'step-4-resuming-active-trackers-on-page-reload': '步骤 4：页面重载时恢复活跃轮询池',
+      'step-5-passive-ui-subscriptions-via-selectors': '步骤 5：基于选择器的响应式 UI 订阅',
+      'step-6-reactions-that-survive-a-reload': '步骤 6：具备抗刷新能力的状态副作用',
+      '5-architectural-comparison-usestate-vs-pulsar': '5. 架构对比：useState 与 Pulsar',
+      '1-the-account-abstraction-spectrum-signer-vs-account': '1. 账户抽象的光谱：签名者 vs 智能账户',
+      'deconstructing-the-waas-trade-off': '解构 WaaS 的权衡陷阱',
+      '2-the-two-phase-lifecycle-userophash-vs-txhash': '2. 两阶段生命周期：userOpHash 与 txHash',
+      'the-dual-identifier-dilemma': '双标识符两难困境',
+      'three-production-failure-modes-of-naive-frontends': '朴素前端的三个生产级崩溃陷阱',
       '1-rpc-node-polling-vs-bundler-mempool-mismatch': '1. RPC 节点轮询与 Bundler 内存池不匹配',
       '2-bundle-calldata-obfuscation': '2. Bundle 调用数据混淆',
       '3-silent-execution-reverts-inside-entrypointhandleops': '3. EntryPoint.handleOps 内部隐式执行回滚',
-      '3-smart-account-architectures-solady-vs-erc-7579-modular-accounts':
-        '3. 智能账户架构演进：Solady 对比 ERC-7579 模块化账户',
-      'the-cryptographic-reality-of-solady--passkeys': 'Solady 与 Passkeys 的密码学底层真相',
-      '4-implementation-canonical-viem-aa-vs-tuwa-open-source-stack': '4. 方案实现：标准 Viem AA vs TUWA 开源技术栈',
-      '41-implementation-a-canonical-native-viem-viemaccount-abstraction':
-        '4.1 实现 A：标准原生 Viem (viem/account-abstraction)',
-      '42-implementation-b-ergonomic-tuwa-stack-tuwaioorbit-evm--tuwaiopulsar-evm':
-        '4.2 实现 B：TUWA 开源工程化架构 (@tuwaio/orbit-evm 与 @tuwaio/pulsar-evm)',
+      '3-smart-account-architectures-solady-vs-erc-7579-modular-accounts': '3. 智能账户架构：Solady vs ERC-7579',
+      'the-cryptographic-reality-of-solady--passkeys': 'Solady 与 Passkeys 的密码学现实',
+      '4-implementation-canonical-viem-aa-vs-tuwa-open-source-stack': '4. 方案落地：标准 Viem AA vs TUWA 栈',
+      '41-implementation-a-canonical-native-viem-viemaccount-abstraction': '4.1 方案 A：标准原生 Viem 链下编排',
+      '42-implementation-b-ergonomic-tuwa-stack-tuwaioorbit-evm--tuwaiopulsar-evm': '4.2 方案 B：TUWA 开源工具链组合',
       'step-1-orchestrating-the-smart-account-with-orbit-evm': '步骤 1：使用 Orbit EVM 编排智能账户',
       'step-2-reactive-two-stage-tracking-with-pulsar': '步骤 2：使用 Pulsar 进行响应式两阶段追踪',
       'part-a-pure-transaction-action-incrementpimlicots': '部分 A：纯事务动作执行 (incrementPimlico.ts)',
       'part-b-reactive-ui-component-dispatch-counterbuttontsx': '部分 B：响应式 UI 组件派发 (CounterButton.tsx)',
       'how-pulsars-two-stage-pipeline-executes-under-the-hood': 'Pulsar 两阶段流水线底层工作原理',
-      '5-cross-device-persistence-build-your-own-indexer-or-use-quasar':
-        '5. 跨设备持久化对账：自建索引器还是使用 Quasar',
-      'option-a-build-your-own-indexer-ponder--envio': '选项 A：自建专属索引器 (Ponder / Envio)',
-      'option-b-non-custodial-sync-with-quasar-cloud-or-self-hosted': '选项 B：使用 Quasar 进行非托管对账同步',
-      '6-comprehensive-architectural-comparison-matrix': '6. 架构方案全方位综合对比矩阵',
-      'summary-designing-sovereign-smart-accounts': '架构总结：构建真正的主权智能账户',
+      '5-cross-device-persistence-build-your-own-indexer-or-use-quasar': '5. 跨设备持久化：自建索引器还是采用 Quasar',
+      'option-a-build-your-own-indexer-ponder--envio': '方案 A：自建轻量级事件索引器 (Ponder / Envio)',
+      'option-b-non-custodial-sync-with-quasar-cloud-or-self-hosted': '方案 B：采用 Quasar 非托管云端/自部署同步',
+      '6-comprehensive-architectural-comparison-matrix': '6. 综合架构对比矩阵',
+      'summary-designing-sovereign-smart-accounts': '总结：设计主权智能账户',
     },
     guidesIndex: {
       title: '开发指南',
@@ -1649,10 +1790,12 @@ export const zhCN: DocsHubLabels = {
       },
     },
     quasarIndex: {
-      title: 'Quasar',
+      title: 'TUWA Quasar',
       introPart1:
         ' 是 TUWA 生态的服务端引擎（第 3 阶段，“服务端与状态同步”）。Pulsar 在浏览器标签页打开期间追踪交易；Quasar 则在服务器上持续追踪同一笔交易直至到达最终状态，为每个设备维护应用历史记录，并通过签名 Webhook 通知您的后端。您的服务器通过 ',
       introPart2: ' 与其通信。',
+      paymentsPart1: 'Quasar Payments（发票、结账、退款）的文档从 ',
+      paymentsPart2: ' 页面开始。',
       howFitsHeading: '🔄 Quasar 在架构中的位置',
       howFitsIntro:
         'Quasar 同时支持来自浏览器的钱包签名交易（充值、兑换、合约调用）和来自您后端的服务端签名交易（提现、自动化派奖、服务端中继），无需依赖浏览器的 localStorage 存储。',
@@ -1664,7 +1807,7 @@ export const zhCN: DocsHubLabels = {
         serverKeyPart2: ' 详细介绍了这两种流程。',
         trackingTwiceLead: '双阶段追踪机制。',
         trackingTwiceBody:
-          ' 快速阶段会在交易同步后立即高频跟踪，随后延迟队列与每小时巡检进程会再次核查挂起交易，以应对区块重组与滞后的 RPC 节点。Quasar 支持所有 Pulsar 追踪器类型：EVM 标准交易、EIP-5792 批量调用、Safe 多签交易、ERC-4337 用户操作与 Solana 签名。目前 Quasar Cloud 暂不追踪 Safe 多签交易，自部署社区版节点则完全支持。',
+          ' 快速阶段会在交易同步后立即高频跟踪，随后延迟队列与每小时巡检进程会再次核查挂起交易，以应对区块重组与滞后的 RPC 节点。Quasar 支持所有 Pulsar 追踪器类型：EVM 标准交易、EIP-5792 批量调用、Safe 多签交易、ERC-4337 用户操作与 Solana 签名。目前 Quasar Cloud 暂不追踪 Safe 多签交易，自部署的 Community Edition 节点则完全支持。',
         webhooksLead: 'Webhook 回调',
         webhooksPart1: ' 会在交易到达终态（Success、Failed 或 Replaced）时通知您的后端。',
         webhooksSee: '详见 ',
@@ -1713,14 +1856,14 @@ export const zhCN: DocsHubLabels = {
           ' 无论是 Pulsar 还是 Quasar 都绝不存储私钥或原始签名交易字节。如果您的后端负责签署提现交易并在 lastValidBlockHeight 之前重复广播同一笔签名交易，请在您的广播服务中保留签名后的原始字节；使用相同 txKey 重复调用 quasar.pulsar.syncCreate 是完全幂等的 (duplicate: true)，Quasar 会持续追踪该签名直至 finalized 或区块哈希过期。',
         recoveryLead: '服务端自愈与重试机制：',
         recoveryBody:
-          ' 每小时巡检器会自动重新入队因 RPC 故障而停滞的挂起交易；任何处于 Failed/Replaced 终态或挂起超过 60 秒的交易，均可在控制台或通过 POST /v1/engine/pulsar/sync/retry/:txKey 手动触发重试。',
+          ' 每小时的巡检会将因 RPC 故障而停滞的挂起交易重新加入队列。状态为 Failed、状态为 Replaced 但没有已知替换交易，或挂起 45 分钟及以上的交易，可在控制台或通过 POST /v1/engine/pulsar/sync/retry/:txKey 重新追踪，每笔交易每分钟最多一次。',
       },
-      editionsHeading: '☁️ Quasar Cloud 与 Quasar 社区版对比',
+      editionsHeading: '☁️ Quasar Cloud 与 Quasar Community Edition 对比',
       editionsIntro:
         'Quasar 提供两个版本，共享完全相同的追踪引擎与 API，因此 @tuwaio/quasar-sdk 可无缝对接两者——只需更改 baseUrl。',
       editionsHeaders: {
         cloud: 'Quasar Cloud（托管云）',
-        community: 'Quasar 社区版（自部署）',
+        community: 'Quasar Community Edition（自部署）',
       },
       editionsRows: [
         {
@@ -1740,7 +1883,7 @@ export const zhCN: DocsHubLabels = {
         },
         {
           label: '配额管理',
-          cloud: '按组织计量；公开测试期间免费，每个组织享有 1,000 免费配额单位',
+          cloud: '按组织计量；每个新组织可获得 1,000 个免费配额单位',
           community: '默认配额上限极高，不会限制单节点的正常使用',
         },
         {
@@ -1750,26 +1893,29 @@ export const zhCN: DocsHubLabels = {
         },
         {
           label: '邮件通知',
-          cloud: '提供引导邮件与配额不足预警邮件',
-          community: '不发送邮件',
+          cloud: '提供引导邮件与配额不足预警邮件，使用 Quasar Payments 时还有付款邮件',
+          community: '使用您自己的 Resend 密钥向买方和商户发送付款邮件；不发送账户邮件',
         },
       ],
+      editionsBusinessPart1: 'Quasar Cloud 仅面向企业：公司及其他组织，以及为自身经营或职业活动行事的个人（',
+      editionsTermsLink: '服务条款第 1 条',
+      editionsBusinessPart2: '，英文）。TUWA 暂不在欧盟、欧洲经济区和英国提供该服务。Community Edition 向所有人开放。',
       editionsNotePart1:
-        'Quasar Cloud 目前处于公开测试阶段且完全免费：暂不提供付费配额购买，公测期间其功能、限制及免费额度可能会有所调整。社区版不包含 SIWX 登录、Passkey、事务性邮件、计费系统与客户门户。如需将组织及其密钥、历史数据从 Quasar Cloud 迁移至您自己的节点，请参阅 ',
-      editionsMigrateLink: '从 Quasar Cloud 迁移至社区版',
+        'Quasar Cloud 的每个新组织可获得 1,000 个免费配额单位；控制台的账单页面开放购买后，可以购买更多。功能、限制和免费单位可能会变更。Community Edition 不包含 SIWX 登录、Passkey、账户邮件、计费系统与客户门户。如需将组织及其密钥、历史数据从 Quasar Cloud 迁移至您自己的节点，请参阅 ',
+      editionsMigrateLink: '从 Quasar Cloud 迁移至 Community Edition',
       editionsNotePart2: '；如需从零搭建节点，请参阅 ',
       editionsSelfHostLink: '私有化自部署指南',
       whichPathHeading: '哪种部署方案最适合您的技术栈',
       whichPaths: {
         serverlessLead: 'Serverless 或边缘计算后端（Vercel、Cloudflare Workers）：',
         serverlessBody:
-          ' 推荐使用 Quasar Cloud。在无服务器函数内部等待 13–15 秒的 Solana finalized 确认或 EVM 区块确认会白白消耗计费时长并面临超时风险，而为小型 Serverless 团队单独维护整套 Quasar 社区版 Docker 栈（NestJS、BullMQ、Redis、Payload）又过于繁重。使用 Quasar Cloud 时，您的路由处理器只需发起一次 quasar.pulsar.syncCreate 调用即可立即返回，待交易达成 finalized 或过期时直接接收签名 Webhook。',
+          ' 推荐使用 Quasar Cloud。在无服务器函数内部等待 13–15 秒的 Solana finalized 确认或 EVM 区块确认会白白消耗计费时长并面临超时风险，而为小型 Serverless 团队单独维护整套 Quasar Community Edition 的 Docker 栈（NestJS、BullMQ、Redis、Payload）又过于繁重。使用 Quasar Cloud 时，您的路由处理器只需发起一次 quasar.pulsar.syncCreate 调用即可立即返回，待交易达成 finalized 或过期时直接接收签名 Webhook。',
         customWorkerLead: '自有数据库 + 自定义后台 Worker 或定时任务（不使用 Quasar）：',
         customWorkerBody:
           ' 如果您只需要在自己的定时任务或后台进程中运行链上拉取与最终性/过期轮询循环，可以直接从 @tuwaio/pulsar-solana（solanaFetcher + initializePollingTracker）或 @tuwaio/pulsar-evm 导入独立的无头追踪器——这两个包均不依赖 React、浏览器或 localStorage。',
         selfHostedLead: '自有服务器基础设施：',
         selfHostedBody:
-          ' 当您希望在自己的 VPS 或物理服务器上拥有完整的交易索引引擎、跨设备历史 API、Webhook 投递队列以及管理后台时，请通过 Docker Compose 运行 Quasar 社区版。',
+          ' 当您希望在自己的 VPS 或物理服务器上拥有完整的交易索引引擎、跨设备历史 API、Webhook 投递队列以及管理后台时，请通过 Docker Compose 运行 Quasar Community Edition。',
       },
       nextStepsHeading: '📚 下一步阅读',
       nextSteps: {

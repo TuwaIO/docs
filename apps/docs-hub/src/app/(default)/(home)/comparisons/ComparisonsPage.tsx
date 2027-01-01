@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 
 import { type LanguagePageProps, localizedJsonLd } from '@/lib/languageMetadata';
 
-import { ComparisonsContent } from '../../../../components/comparisons/ComparisonsContent';
+import { PackagesComparison } from '../../../../components/comparisons/PackagesComparison';
 import { JsonLd } from '../../../../components/JsonLd';
 import { PageBackground } from '../../../../components/PageBackground';
-import { COMPETITORS, verifiedAsOf } from '../../../../lib/comparisons';
+import { verifiedAsOf } from '../../../../lib/comparisons';
+import { PACKAGES } from '../../../../lib/comparisons/packages';
 import { ORGANIZATION, SITE_URL, WEBSITE_ID, withPageMetadata } from '../../../../lib/site';
 
 const ROUTE = '/comparisons';
@@ -27,8 +28,8 @@ const structuredData = {
       isPartOf: { '@id': WEBSITE_ID },
       author: ORGANIZATION,
       publisher: ORGANIZATION,
-      dateModified: verifiedAsOf(),
-      about: COMPETITORS.map((product) => ({ '@type': 'SoftwareApplication', name: product.name, url: product.url })),
+      dateModified: verifiedAsOf(PACKAGES),
+      about: PACKAGES.competitors.map(({ name, url }) => ({ '@type': 'SoftwareApplication', name, url })),
     },
     {
       '@type': 'BreadcrumbList',
@@ -41,8 +42,9 @@ const structuredData = {
 };
 
 /**
- * `/comparisons`: TUWA against eight products on six axes, with the radar, every criterion with its source, when to
- * choose each product instead, and the methodology. The data is `src/lib/comparisons.ts`.
+ * `/comparisons`: the TUWA packages against other tools for wallets, sign-in and transactions, with the radar, every
+ * criterion with its source, when to choose each product instead, the sizes and the methodology. The data is
+ * `src/lib/comparisons/packages.ts`.
  */
 export default async function ComparisonsPage({ params }: LanguagePageProps) {
   const { lang } = await params;
@@ -50,7 +52,7 @@ export default async function ComparisonsPage({ params }: LanguagePageProps) {
     <>
       <JsonLd data={localizedJsonLd(structuredData, '/comparisons', lang)} />
       <PageBackground />
-      <ComparisonsContent />
+      <PackagesComparison />
     </>
   );
 }

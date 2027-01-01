@@ -1,7 +1,7 @@
 import type { DocsLabels, PolicySlug } from '@tuwaio/docs-ui';
 import type { TuwaLocale } from '@tuwaio/docs-ui/locale';
 
-import type { AxisId, SegmentId } from '../lib/comparisons';
+import type { PackagesAxisId, PackagesSegmentId } from '../lib/comparisons/packages';
 import type { StyleKit } from '../lib/playground/customization';
 import type { ThemeId } from '../lib/playground/themes';
 import type { PluralLabel } from '../lib/plural';
@@ -14,7 +14,7 @@ export type SimulatedOutcomeKey = 'succeed' | 'fail' | 'replace' | 'cancel' | 'r
 export type Locale = TuwaLocale;
 
 /**
- * Localized strings for a single product in `/comparisons`.
+ * Localized strings for a single product of a comparison.
  */
 export interface ComparisonProductTranslation {
   summary: string;
@@ -52,6 +52,22 @@ export interface NextraSectionLabels {
   themeLight: string;
   themeDark: string;
   themeSystem: string;
+  /** The button at the top of an article, `CopyPageButton`. */
+  copyPage: {
+    copy: string;
+    copied: string;
+    /** The name of the arrow that opens the menu. */
+    menu: string;
+    /** For a section with Markdown in every language. */
+    copyNote: string;
+    /** For a section with Markdown in English alone. */
+    copyNoteEnglish: string;
+    /** `{name}`: the assistant. */
+    openIn: string;
+    askNote: string;
+    /** What the assistant is asked; `{url}`: the address of the page. */
+    question: string;
+  };
   sidebar: Record<string, string>;
   pageDescriptions: Record<string, string>;
   headings: Record<string, string>;
@@ -129,6 +145,9 @@ export interface NextraSectionLabels {
     title: string;
     introPart1: string;
     introPart2: string;
+    /** The line that leads to `/payments`, around the link named after the page */
+    paymentsPart1: string;
+    paymentsPart2: string;
     howFitsHeading: string;
     howFitsIntro: string;
     bullets: {
@@ -176,6 +195,10 @@ export interface NextraSectionLabels {
       cloud: string;
       community: string;
     }[];
+    /** Whom each edition is for, around the link to the Terms of Service: the approved words, not to be rephrased */
+    editionsBusinessPart1: string;
+    editionsTermsLink: string;
+    editionsBusinessPart2: string;
     editionsNotePart1: string;
     editionsMigrateLink: string;
     editionsNotePart2: string;
@@ -212,9 +235,10 @@ export interface NextraSectionLabels {
  */
 export interface DocsHubLabels {
   nav: {
-    mainScreen: string;
+    payments: string;
     guides: string;
     quasar: string;
+    countries: string;
     comparisons: string;
     configurator: string;
     playground: string;
@@ -232,14 +256,7 @@ export interface DocsHubLabels {
     /** The link past the header to the content, the first stop of the keyboard */
     skipToContent: string;
   };
-  footer: {
-    description: string;
-    license: string;
-    policiesAriaLabel: string;
-    allPolicies: string;
-    copyright: string;
-    policyTitles: Record<PolicySlug, string>;
-  };
+  footer: DocsLabels['footer'];
   common: {
     /** The flight plan of a page (`FlightPlan` of docs-ui): its texts are those of docs-ui, the same on every site */
     flight: DocsLabels['flight'];
@@ -253,6 +270,8 @@ export interface DocsHubLabels {
     yes: string;
     partial: string;
     no: string;
+    /** The fourth mark of the comparisons: not mentioned on the pages of the product */
+    undocumented: string;
   };
   home: {
     hero: {
@@ -266,6 +285,20 @@ export interface DocsHubLabels {
       searchButton: string;
       explorePackages: string;
       tryPlayground: string;
+    };
+    /** First featured entry card on the hub home page: leads straight to the Payments docs. */
+    paymentsCard: {
+      kicker: string;
+      title: string;
+      description: string;
+      steps: {
+        invoice: string;
+        checkout: string;
+        check: string;
+        receipt: string;
+      };
+      primaryCta: string;
+      secondaryCta: string;
     };
     /** The plate of the projects in the hero: their links around the count of the packages */
     plate: {
@@ -341,6 +374,8 @@ export interface DocsHubLabels {
     packageDialog: {
       deprecatedPrefix: string;
       install: string;
+      /** The heading of the command of the CLI that creates an app: it is run, not installed */
+      createApp: string;
       copyInstallTitle: string;
       lighterEntryHeading: string;
       guidesHeading: string;
@@ -364,56 +399,27 @@ export interface DocsHubLabels {
   comparisons: {
     /** The short names of the sections of the page, for their bars (`01 / Radar`); `next` names its end, for the flight plan */
     sections: { radar: string; criteria: string; alternatives: string; bundle: string; method: string; next: string };
-    badge: string;
     titlePrefix: string;
     titleHighlight: string;
     description: string;
-    verifiedPrefix: string;
-    methodologyLink: string;
-    radar: {
-      sectionTitle: string;
-      sectionDescription: string;
-      compareLabel: string;
-      chartLabel: string;
-      axisColumn: string;
-      favorsHostedNote: string;
-    };
+    /** The way from one comparison to the other, at the top of both pages */
+    switch: { aria: string; payments: string; packages: string };
+    radar: { sectionTitle: string; chartLabel: string };
+    /** The table of the criteria. Its lead and its caption (`{products}`, `{criteria}`) are those of both pages */
     matrix: {
       sectionTitle: string;
-      sectionDescription: string;
-      allAxes: string;
+      lead: string;
+      caption: string;
       criterionColumn: string;
       licenseRow: string;
       pricingRow: string;
-      sourceLabel: string;
     };
-    chooseInstead: {
-      sectionTitle: string;
-      sectionDescription: string;
-      vsTuwa: string;
-      pickWhen: string;
-      howTuwaDiffers: string;
-    };
-    methodology: {
-      sectionTitle: string;
-      howScoresWorkTitle: string;
-      howScoresWorkP1: string;
-      howScoresWorkP2: string;
-      whyOnboardingTitle: string;
-      whyOnboardingP1: string;
-      whyOnboardingP2: string;
-      reportErrorTitle: string;
-      reportErrorP1: string;
-      openIssue: string;
-      transparencyTitle: string;
-      transparencyText: string;
-    };
-    cta: {
-      configureStack: string;
-      readOverview: string;
-    };
-    segments: Record<SegmentId, { label: string }>;
-    axes: Record<AxisId, { label: string; question: string }>;
+    chooseInstead: { sectionTitle: string; pickWhen: string; howTuwaDiffers: string };
+    methodology: { sectionTitle: string };
+    /** Who wrote the comparison and how to correct it, the same on both pages; `{date}` is the day of the check */
+    disclaimer: { title: string; part1: string; issueLink: string; part2: string; email: string; part3: string };
+    segments: Record<PackagesSegmentId, { label: string }>;
+    axes: Record<PackagesAxisId, { label: string; question: string }>;
     criteria: Record<string, { label: string; description: string }>;
     products: Record<string, ComparisonProductTranslation>;
   };
@@ -527,10 +533,16 @@ export interface DocsHubLabels {
       noTransactionsYet: string;
       syncedToQuasar: string;
       syncPending: string;
+      /** Plain-text summary explaining how the simulated stage actions interact with Pulsar, the scenario bar and Quasar. */
+      actionGuide: string;
+      /** Shown beneath disabled action buttons when no simulated wallet is connected yet. */
+      connectToRunHint: string;
       actions: Record<
         'MINT' | 'SWAP' | 'STAKE',
         {
           label: string;
+          /** Clear plain-text explanation of what clicking this playground action does. */
+          guide: string;
           title: [string, string, string, string];
           description: [string, string, string, string];
         }
@@ -600,6 +612,33 @@ export interface DocsHubLabels {
       };
     };
   };
+  payments: {
+    kicker: string;
+    title: string;
+    lead: string;
+    /** What Quasar does not do: the comparison names it as the source of three marks of TUWA */
+    limits: string;
+    /** Who can use Payments, under the notice that it is not live yet: the sentence around the link to the Terms */
+    access: { before: string; terms: string; after: string };
+    /** The reference of the checkout and the SDK: a button under the title and the first row of "Read next" */
+    reference: string;
+    /** The reference of the API of Quasar: the second button and the second row */
+    api: string;
+    /** The names of the three parts of the page, on their bars */
+    bars: { steps: string; start: string; next: string };
+    /** What each part holds, on the right of its bar; each begins with how many */
+    meta: { steps: string; parts: string; pages: string };
+    /** How a payment goes, in the order of the page */
+    steps: Record<'invoice' | 'checkout' | 'check' | 'receipt', { name: string; text: string }>;
+    /** The ways to start, by who takes part: the buyer, who pays, and the server of the merchant */
+    groups: Record<'buyer' | 'server', { name: string; note: string }>;
+    entries: Record<'link' | 'component' | 'sdk' | 'webhooks', { name: string; text: string; action: string }>;
+    /** The rows of "Read next", before and after the two references */
+    configurator: string;
+    quota: string;
+    countries: string;
+    comparison: string;
+  };
   policies: {
     badge: string;
     title: string;
@@ -608,17 +647,13 @@ export interface DocsHubLabels {
     read: string;
     pdf: string;
     securityContactTitle: string;
-    securityContactText: string;
-    securityContactSuffix: string;
-    legalPrivacyTitle: string;
-    items: Record<PolicySlug, { title: string; description: string }>;
+    /** What each policy covers; its name is that of the footer (`footer.policyTitles`), so that a document has one name */
+    items: Record<PolicySlug, { description: string }>;
   };
   notFound: {
     heading: string;
     description: string;
     backToMain: string;
-    browseGuides: string;
-    destinationsAria: string;
     packageRefHeading: string;
     packageRefDescription: string;
     destinations: Record<string, { title: string; description: string }>;
@@ -665,10 +700,9 @@ export interface DocsHubLabels {
     };
     comparisonsExtra: {
       verifiedBadge: string;
-      productsCount: string;
-      criteriaCount: string;
+      productsCount: PluralLabel;
+      criteriaCount: PluralLabel;
       radarIntro: string;
-      criteriaIntro: string;
       chooseInsteadIntro: string;
       methodologyIntro: string;
       bundleTitle: string;
@@ -697,13 +731,14 @@ export interface DocsHubLabels {
       markPartialBody: string;
       markNoLead: string;
       markNoBody: string;
+      markUndocumentedLead: string;
+      markUndocumentedBody: string;
       whatWeCompareHeading: string;
       whatWeCompareBody: string;
-      transparencyPart1: string;
-      transparencyFileLink: string;
-      transparencyPart2: string;
-      transparencyIssueLink: string;
-      transparencyPart3: string;
+      /** The line on the file with the data, around its link */
+      dataPart1: string;
+      dataLink: string;
+      dataPart2: string;
       sourcesHeading: string;
     };
     configuratorExtra: {
@@ -715,9 +750,13 @@ export interface DocsHubLabels {
       uiHintHeadless: string;
       featuresLabel: string;
       featuresHintQuasar: string;
+      featuresHintPayments: string;
+      /** Follows `featuresHintPayments` in a stack with a UI of its own */
+      featuresHintPaymentPage: string;
       featuresHintDefault: string;
       siwxChoice: string;
       quasarChoice: string;
+      paymentsChoice: string;
       fastestStart: string;
       starterTemplate: string;
       runCommandAndPick: string;

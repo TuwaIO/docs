@@ -1,8 +1,8 @@
 'use client';
 
-import { ARROW_RIGHT, PixelArt } from '@tuwaio/docs-ui';
+import { ARROW_RIGHT, drawTexts, PixelArt } from '@tuwaio/docs-ui';
 import { ExternalLinkIcon } from '@tuwaio/nova-core';
-import { useSyncExternalStore } from 'react';
+import { useLayoutEffect, useSyncExternalStore } from 'react';
 
 import Link from '@/components/LocaleNextLink';
 import { useI18n } from '@/i18n';
@@ -14,6 +14,7 @@ import {
   primaryButtonClassName,
   secondaryButtonClassName,
   smallButtonClassName,
+  wrappingButtonClassName,
 } from './buttonStyles';
 import {
   homeContentClassName,
@@ -24,7 +25,27 @@ import {
 } from './home/homeLayout';
 import { CrossMark, Kicker } from './home/SectionHead';
 
-const destinationHrefs = ['/guides', '/quasar', '/configurator', '/playground', '/comparisons', '/policies'] as const;
+const destinationHrefs = [
+  '/payments',
+  '/guides',
+  '/quasar',
+  '/countries',
+  '/configurator',
+  '/playground',
+  '/comparisons/payments',
+  '/policies',
+] as const;
+
+/** The place of a section among the cells, two in a row, then four: a line to the right of all but the last of a row. */
+const cellClassName = (index: number) =>
+  `${index % 2 === 1 ? '' : 'sm:max-lg:border-r'} ${index % 4 === 3 ? '' : 'lg:border-r'}`;
+
+/**
+ * The margins of the text in a cell: those of the column at the sides of the frame, and closer to the line between two
+ * cells where four stand in a row.
+ */
+const cellMarginClassName = (index: number) =>
+  `${index % 4 === 0 ? homeMarginLeftClassName : 'pl-4 md:pl-8 lg:pl-6'} ${index % 4 === 3 ? homeMarginRightClassName : 'pr-4 md:pr-8 lg:pr-6'}`;
 
 // The reference sites of the projects (absolute URLs only; Quasar lives in this hub)
 const projectSites = productsInOrder()
@@ -64,12 +85,19 @@ const noPath = () => '';
  * The address is read in the browser after the page has loaded: a 404 is prerendered once for every address of its
  * language, so the server does not know it.
  *
+ * Side effect: draws the texts of the page once its language is known ({@link drawTexts}).
+ *
  * @returns The page.
  */
 export function NotFoundContent() {
-  const { locale, t } = useI18n();
+  const { locale, resolved, t } = useI18n();
   const path = useSyncExternalStore(noSubscription, readPath, noPath);
   const shownPath = path.length > PATH_LENGTH ? `${path.slice(0, PATH_LENGTH)}…` : path;
+
+  // The page is in the language of its reader now: its texts, held until then, are drawn with this very change
+  useLayoutEffect(() => {
+    if (resolved) drawTexts();
+  }, [resolved]);
 
   return (
     <div className="relative z-10">
@@ -115,7 +143,7 @@ export function NotFoundContent() {
               target="_blank"
               rel="noopener noreferrer"
               // On the narrowest phones the longest of its texts (Ukrainian) is wider than the screen: it takes two lines
-              className={`${largeButtonClassName} ${secondaryButtonClassName} max-w-full max-[400px]:h-auto max-[400px]:min-h-11 max-[400px]:py-2.5 max-[400px]:leading-[1.35] max-[400px]:whitespace-normal`}
+              className={`${largeButtonClassName} ${secondaryButtonClassName} ${wrappingButtonClassName}`}
             >
               {t.ui.notFoundExtra.reportBrokenLink}
               <ExternalLinkIcon className="h-3 w-3 shrink-0" />
@@ -132,20 +160,17 @@ export function NotFoundContent() {
           >
             {t.ui.notFoundExtra.hubSectionsHeading}
           </h2>
-          <ul className="m-0 grid list-none grid-cols-1 p-0 sm:grid-cols-2 lg:grid-cols-3">
-            {destinationHrefs.map((href) => {
+          <ul className="m-0 grid list-none grid-cols-1 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {destinationHrefs.map((href, index) => {
               const destination =
                 href === '/policies'
                   ? { title: t.ui.notFoundExtra.policiesTitle, description: t.ui.notFoundExtra.policiesDescription }
                   : t.notFound.destinations[href];
               return (
-                <li
-                  key={href}
-                  className={`border-b sm:max-lg:odd:border-r lg:border-r lg:[&:nth-child(3n)]:border-r-0 ${lineClassName}`}
-                >
+                <li key={href} className={`border-b ${lineClassName} ${cellClassName(index)}`}>
                   <Link
                     href={href}
-                    className="group flex h-full flex-col gap-2 px-4 py-6 transition-colors hover:bg-[color-mix(in_srgb,var(--tuwa-text-primary)_3.5%,transparent)] md:px-8 xl:px-12 min-[1600px]:px-14"
+                    className={`group flex h-full flex-col gap-2 py-6 transition-colors hover:bg-[color-mix(in_srgb,var(--tuwa-text-primary)_3.5%,transparent)] ${cellMarginClassName(index)}`}
                   >
                     <span className="flex items-center justify-between gap-3 font-mono text-base leading-[1.25] font-bold text-[var(--tuwa-text-primary)]">
                       {destination?.title ?? href}

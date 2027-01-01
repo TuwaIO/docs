@@ -126,8 +126,7 @@ export const policies: readonly Policy[] = [
     title: 'Refund Policy',
     description: 'When and how payments for Quasar Cloud quota are refunded.',
     href: '/refund',
-    // Quota purchases are paused; the policy is published again when they reopen
-    published: false,
+    published: true,
   },
   {
     slug: 'security',

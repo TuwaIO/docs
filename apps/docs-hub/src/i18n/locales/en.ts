@@ -1,5 +1,7 @@
 import { docsLabels } from '@tuwaio/docs-ui';
 
+import countryTitles from '../../content/countries/_meta';
+import { countrySidebar } from '../countrySidebar';
 import type { DocsHubLabels } from '../types';
 
 /**
@@ -7,9 +9,10 @@ import type { DocsHubLabels } from '../types';
  */
 export const en: DocsHubLabels = {
   nav: {
-    mainScreen: 'Main Screen',
+    payments: docsLabels.en.siteNav.payments,
     guides: 'Guides',
     quasar: 'Quasar',
+    countries: 'Countries',
     comparisons: 'Comparisons',
     configurator: 'Configurator',
     playground: 'Playground',
@@ -38,19 +41,34 @@ export const en: DocsHubLabels = {
     yes: 'Yes',
     partial: 'Partial',
     no: 'No',
+    undocumented: 'Not documented',
   },
   home: {
     hero: {
-      badge: 'Interactive Web3 Documentation',
+      badge: 'Payments & Web3 documentation',
       titlePrefix: 'TUWA',
       titleHighlight: 'Docs',
       description:
-        'Open-source TypeScript packages for EVM and Solana: wallet connection, CAIP-122 sign-in and transaction tracking, with optional React components and a cloud or self-hosted backend.',
+        'Open-source TypeScript packages and the TUWA Quasar backend for crypto payments straight to your wallet, wallet connection, CAIP-122 sign-in and transaction tracking on EVM and Solana.',
       license: 'Every TUWA package and Quasar Community Edition is Apache-2.0, and it will stay Apache-2.0.',
       searchAria: 'Search all TUWA documentation',
       searchButton: 'Search all documentation…',
-      explorePackages: 'Explore Packages',
+      explorePackages: 'Explore packages',
       tryPlayground: 'Try in the Playground',
+    },
+    paymentsCard: {
+      kicker: 'Quasar Payments · EVM & Solana',
+      title: 'Set up Payments',
+      description:
+        'Issue invoices from your server, embed the Nova Payments checkout and check every payment on-chain. The money goes straight to your own wallet.',
+      steps: {
+        invoice: 'Invoice',
+        checkout: 'Checkout',
+        check: 'On-chain check',
+        receipt: 'Receipt and refund',
+      },
+      primaryCta: 'Payments docs',
+      secondaryCta: 'Checkout & SDK reference',
     },
     plate: {
       ariaLabel: 'The TUWA projects',
@@ -158,6 +176,7 @@ export const en: DocsHubLabels = {
     packageDialog: {
       deprecatedPrefix: 'Deprecated:',
       install: 'Install',
+      createApp: 'Create an app',
       copyInstallTitle: 'Copy the install command',
       lighterEntryHeading: 'Only need one part?',
       guidesHeading: 'Guides',
@@ -247,64 +266,37 @@ export const en: DocsHubLabels = {
       method: 'Method',
       next: 'Start',
     },
-    badge: 'Interactive Comparison',
     titlePrefix: 'TUWA and the',
     titleHighlight: 'Alternatives',
     description:
       'TUWA spans wallet connection, sign-in, transaction tracking and a backend. No single tool covers the same slice, so this page compares TUWA with the tools you would otherwise combine — including the axes where hosted platforms are stronger by design.',
-    verifiedPrefix: 'Every score is calculated from the criteria below, each linked to its source. Last verified:',
-    methodologyLink: 'Read the methodology ↓',
+    switch: { aria: 'Comparisons', payments: 'Payments', packages: 'Packages' },
     radar: {
       sectionTitle: 'Radar Comparison',
-      sectionDescription:
-        'Pick up to three products to compare with TUWA across six axes. Each axis score is the share of its three criteria that the product meets in the table below (a partial mark counts half).',
-      compareLabel: 'Compare with TUWA (up to {max})',
       chartLabel: 'Radar comparison of TUWA and the selected products across the six axes',
-      axisColumn: 'Axis',
-      favorsHostedNote:
-        '* Hosted wallet and RPC platforms score higher on Onboarding and Chain Coverage by design: TUWA connects the wallets users already have and focuses on EVM and Solana.',
     },
     matrix: {
       sectionTitle: 'Criteria & Sources',
-      sectionDescription:
-        'Every cell is a yes, partial or no with a note and a numbered link to the documentation, pricing page or license that supports it.',
-      allAxes: 'All axes ({count})',
+      lead: 'Point at a mark to see its note, or open the axis in the radar above; the number leads to the source.',
+      caption: 'TUWA beside {products}: {criteria}, with the source of every mark',
       criterionColumn: 'Criterion',
       licenseRow: 'License',
       pricingRow: 'Pricing',
-      sourceLabel: 'source',
     },
     chooseInstead: {
       sectionTitle: 'When to Choose Another Tool',
-      sectionDescription:
-        'Each competitor solves a real problem. Here is when it is a better fit than TUWA, and how TUWA differs.',
-      vsTuwa: 'vs TUWA:',
       pickWhen: 'Pick {name} when',
       howTuwaDiffers: 'How TUWA differs',
     },
-    methodology: {
-      sectionTitle: 'Methodology & Corrections',
-      howScoresWorkTitle: 'How Scores Work',
-      howScoresWorkP1:
-        'Each of the six radar axes has three criteria. A product gets 1 point for Yes, 0.5 for Partial and 0 for No; the axis score is the sum divided by 3, in percent.',
-      howScoresWorkP2:
-        'Partial means the feature covers only part of the product: for example, transaction events only for the vendor’s own embedded wallets, or a client library without a backend of its own that still routes through a hosted relay.',
-      whyOnboardingTitle: 'Why TUWA Scores 0% on Onboarding',
-      whyOnboardingP1:
-        'Two of the six axes — Onboarding and Chain Coverage — favor hosted wallet and RPC platforms. That is intentional: a comparison where TUWA won every axis would not help you choose.',
-      whyOnboardingP2:
-        'TUWA is built for self-custodial apps where users bring their own EVM or Solana wallets. If your users do not have wallets yet, Privy, Dynamic, Reown AppKit or thirdweb are built for that job.',
-      reportErrorTitle: 'Report an Error',
-      reportErrorP1:
-        'Competitors ship new features and change pricing often. Every fact in the table links to the page it was checked against; if a cell is outdated or inaccurate, open an issue and we will update it.',
-      openIssue: 'Open an issue with the source link',
-      transparencyTitle: 'Transparency note.',
-      transparencyText:
-        'This page is written and maintained by the TUWA team. Product names are trademarks of their respective owners.',
-    },
-    cta: {
-      configureStack: 'Configure Your Stack',
-      readOverview: 'Read the Overview',
+    methodology: { sectionTitle: 'Methodology & Corrections' },
+    disclaimer: {
+      title: 'About this page',
+      part1:
+        'TUWA wrote this page, chose its criteria and is one of the products in it. None of the other companies took part in it or approved it, and TUWA is not affiliated with them. Product names and trademarks belong to their owners and are used here only to name the products. Every fact was checked on {date} on public pages of the product itself; products and prices change. If something is wrong or out of date, ',
+      issueLink: 'open an issue',
+      part2: ' or write to ',
+      email: 'admin@tuwa.io',
+      part3: ', and we will correct it.',
     },
     segments: {
       connectors: { label: 'Wallet Connection UI' },
@@ -397,16 +389,17 @@ export const en: DocsHubLabels = {
     },
     products: {
       tuwa: {
-        summary: 'Headless, open-source packages for sign-in, wallet connection and transaction tracking, plus Quasar.',
+        summary:
+          'Headless, open-source packages for sign-in, wallet connection and transaction tracking, plus TUWA Quasar.',
         license: 'Apache-2.0',
         pricingText:
-          'Client packages free. Quasar Cloud: free public beta, 1,000 free quota units per organization. Community Edition: free.',
+          'Client packages: free. Quasar Cloud: 1,000 free quota units for every new organization, more units are paid once Billing offers them. Community Edition: free.',
         chooseWhen: '',
         tuwaDifference: '',
         facts: {
           'own-wallets':
             'EIP-6963 wallets through wagmi, Wallet Standard wallets on Solana, WalletConnect and Safe{Wallet}.',
-          'no-vendor-keys': 'TUWA creates no wallets and never handles keys.',
+          'no-vendor-keys': 'TUWA creates no custodial wallets and keeps no wallet keys or seed phrases.',
           'no-vendor-accounts':
             'Sessions live on your server (siwx-server). Quasar Cloud stores the transactions your app syncs; the Community Edition keeps them on your servers.',
           'oss-client': 'Apache-2.0.',
@@ -414,7 +407,7 @@ export const en: DocsHubLabels = {
           'no-vendor-key':
             'Only WalletConnect, if you enable it, needs a free Reown project ID. A self-hosted Quasar needs no TUWA key.',
           'free-to-ship':
-            'The client packages are free; Quasar Cloud is free during its public beta, with 1,000 free quota units per organization.',
+            'The client packages and the Community Edition are free; Quasar Cloud gives every new organization 1,000 free quota units.',
           'no-mau-billing': 'Quasar Cloud counts quota units per tracked transaction and webhook delivery, not users.',
           'free-self-host': 'Community Edition: free, Apache-2.0.',
           'tracks-to-final':
@@ -426,7 +419,7 @@ export const en: DocsHubLabels = {
           'gas-or-onramp': 'Pulsar tracks ERC-4337 transactions, but TUWA sponsors no gas and has no on-ramp.',
           evm: 'Built on wagmi and viem.',
           solana: 'Built on @solana/kit and Wallet Standard.',
-          'other-chains': 'Starknet, Tron, Bitcoin and TON are on the roadmap (Phase 8).',
+          'other-chains': 'Starknet, Tron, Bitcoin and TON are on the roadmap (Phase 9).',
         },
       },
       rainbowkit: {
@@ -435,7 +428,7 @@ export const en: DocsHubLabels = {
         pricingText: 'Free (MIT). WalletConnect needs a free Reown project ID.',
         chooseWhen: 'Your app is EVM-only and you want a polished, well-known connect modal with the least setup.',
         tuwaDifference:
-          'Satellite Connect keeps the connection in a headless store for EVM and Solana, and Pulsar follows every transaction to Success, Failed or Replaced, not only until the first confirmation.',
+          'Satellite Connect keeps the connection in a headless store for EVM and Solana, and Pulsar follows every transaction to Success, Failed or Replaced.',
         facts: {
           'own-wallets': 'Wallets connect through wagmi connectors and WalletConnect.',
           'no-vendor-keys': 'No embedded wallets.',
@@ -516,13 +509,14 @@ export const en: DocsHubLabels = {
           'gas-or-onramp': 'On-ramp, and swaps on EVM.',
           evm: 'EVM chains.',
           solana: 'Solana.',
-          'other-chains': 'Bitcoin.',
+          'other-chains': 'Bitcoin, TON and TRON.',
         },
       },
       privy: {
         summary: 'Embedded wallets and user authentication as a managed service.',
         license: 'Apache-2.0 SDK, managed service',
-        pricingText: 'Free up to 499 MAU; Scale $299/month (500–2,499 MAU); above 10,000 MAU $2,000 + $0.05 per MAU.',
+        pricingText:
+          'Free up to 499 MAU; Core $299/month (500–2,499 MAU); Scale $499/month (2,500–9,999); above 10,000 MAU $2,000 + $0.05 per MAU.',
         chooseWhen:
           'Most of your users have no wallet, and you want email and social login, embedded wallets, gas sponsorship and many chains, managed for you.',
         tuwaDifference:
@@ -537,8 +531,7 @@ export const en: DocsHubLabels = {
           'free-to-ship': 'Free up to 499 MAU.',
           'no-mau-billing': '$299/month from 500 MAU; $0.05 per MAU above 10,000.',
           'free-self-host': 'Managed service only.',
-          'tracks-to-final':
-            'transaction.broadcasted and transaction.confirmed events for transactions of Privy wallets.',
+          'tracks-to-final': 'Transactions of Privy wallets: broadcasted, confirmed, reverted, failed and replaced.',
           'survives-reload': 'Not documented.',
           'status-webhooks': 'For Privy wallets; the pricing page lists webhooks with the Enterprise plan.',
           'email-social': 'Email, SMS, passkey, social and any OAuth login.',
@@ -550,11 +543,11 @@ export const en: DocsHubLabels = {
         },
       },
       dynamic: {
-        summary: 'Authentication and MPC embedded wallets as a managed service.',
+        summary: 'Authentication and MPC embedded wallets by Fireblocks, as a managed service.',
         license: 'MIT SDK, managed service',
-        pricingText: 'Free up to 1,000 MAU, then $0.05 per MAU; $249/month up to 5,000 MAU.',
+        pricingText: 'Free sandbox. Live from $249/month up to 5,000 MAU, then $0.05 per MAU.',
         chooseWhen:
-          'You need embedded wallets on the widest list of chains, with enterprise policies and delegated access, managed for you.',
+          'You need embedded wallets on many chains, with enterprise policies and delegated access, managed for you.',
         tuwaDifference:
           'TUWA never holds a key share: users sign with their own wallets, sessions stay on your server, and nothing is billed per user.',
         facts: {
@@ -564,18 +557,52 @@ export const en: DocsHubLabels = {
           'oss-client': '@dynamic-labs/sdk-react-core is published under MIT, without a public repository.',
           'oss-backend': 'Managed service only.',
           'no-vendor-key': 'environmentId from the dashboard is required.',
-          'free-to-ship': 'Free up to 1,000 MAU.',
-          'no-mau-billing': '$0.05 per MAU above 1,000.',
+          'free-to-ship': 'A free sandbox; live mode needs a paid plan, from $249/month.',
+          'no-mau-billing': '$249/month up to 5,000 MAU, then $0.05 per MAU.',
           'free-self-host': 'Managed service only.',
-          'tracks-to-final': 'wallet.activity reports confirmed activity of embedded wallets.',
+          'tracks-to-final': 'Gas-sponsored EVM transactions, from broadcast to completed, reverted or failed.',
           'survives-reload': 'Not documented.',
-          'status-webhooks': 'wallet.activity webhooks, for embedded wallets.',
+          'status-webhooks':
+            'wallet.transaction events for gas-sponsored EVM transactions, wallet.activity for embedded wallets.',
           'email-social': 'Email, SMS, social and passkey sign-up.',
           'embedded-wallets': 'MPC embedded wallets.',
-          'gas-or-onramp': 'Gas sponsorship for embedded wallets.',
+          'gas-or-onramp': 'Gas sponsorship on EVM and Solana; on mainnet with the Enterprise plan.',
           evm: 'All EVM networks.',
           solana: 'Solana.',
           'other-chains': 'Bitcoin, Sui, TON, Stellar, Tron and more.',
+        },
+      },
+      openfort: {
+        summary:
+          'Embedded and server wallets with gas sponsorship and funding, as a managed service on an open-source signer.',
+        license: 'BSD-2-Clause and Apache-2.0 SDKs, MIT signer, managed service',
+        pricingText:
+          'Free: 2,000 operations a month, then an upgrade is required. Growth $99/month (25,000), then $0.008 per operation.',
+        chooseWhen:
+          'Many of your users have no wallet, and you want embedded wallets with gas sponsorship and funding, a bill per operation and a signer you can host yourself.',
+        tuwaDifference:
+          'TUWA connects the wallets users already have and creates none. Sessions stay on your server, and the whole backend, Quasar Community Edition, runs on your own servers.',
+        facts: {
+          'own-wallets': 'External Ethereum wallets sign in with SIWE.',
+          'no-vendor-keys':
+            'User wallets: a key in three shares, one of them encrypted on Openfort servers, or on yours with OpenSigner. Company wallets are custodial and sign in a TEE.',
+          'no-vendor-accounts': 'Every user is an Openfort user, also with your own login.',
+          'oss-client': '@openfort/react: BSD-2-Clause. @openfort/openfort-js: Apache-2.0.',
+          'oss-backend': 'OpenSigner, the key management, is MIT and self-hostable. The platform is not.',
+          'no-vendor-key': 'A publishable key from the Openfort dashboard.',
+          'free-to-ship': 'Free: 2,000 operations a month. Above that, billable requests stop until you upgrade.',
+          'no-mau-billing':
+            'Billed per operation: creating a wallet, signing, broadcasting, a webhook. Sign-ins are free.',
+          'free-self-host': 'The key management (OpenSigner), not the platform.',
+          'tracks-to-final': 'Transactions sent through Openfort: submitted, then succeeded or failed.',
+          'survives-reload': 'Not documented.',
+          'status-webhooks': 'Signed webhooks for transactions sent through Openfort. One endpoint on the Free plan.',
+          'email-social': 'Email, SMS, social login and guest accounts.',
+          'embedded-wallets': 'Embedded wallets for web, mobile and games.',
+          'gas-or-onramp': 'Gas sponsorship, and funding by card, Apple Pay, Google Pay or bank transfer.',
+          evm: 'EVM networks.',
+          solana: 'Solana, mainnet and devnet.',
+          'other-chains': 'EVM and Solana.',
         },
       },
       thirdweb: {
@@ -599,7 +626,8 @@ export const en: DocsHubLabels = {
           'free-self-host': 'Engine v2 is archived.',
           'tracks-to-final': "Transactions sent through thirdweb's Transactions API, with timelines.",
           'survives-reload': 'Not documented.',
-          'status-webhooks': '1,000 deliveries included, then $0.10 per 1,000.',
+          'status-webhooks':
+            'In Engine V2, the previous version, your server is told when a transaction is sent, mined or fails.',
           'email-social': 'Email, phone and social sign-in.',
           'embedded-wallets': 'In-app wallets.',
           'gas-or-onramp': 'Gas sponsorship.',
@@ -611,13 +639,13 @@ export const en: DocsHubLabels = {
       alchemy: {
         summary: 'RPC and data platform with Wallet APIs for smart wallets and gas sponsorship.',
         license: 'MIT SDK, cloud backend',
-        pricingText: 'Free: 30M compute units a month; pay as you go from $0.525 per 1M compute units.',
+        pricingText: 'Free: 30M compute units a month; pay as you go $0.50 per 1M, $0.45 above 300M.',
         chooseWhen:
           'You already run on Alchemy RPC and need gas sponsorship and smart wallets (EIP-7702) on EVM and Solana.',
         tuwaDifference:
           'Pulsar follows any transaction, not only the calls sent through one API, keeps pending ones across reloads, and Quasar can run on your own servers.',
         facts: {
-          'own-wallets': 'Wallet APIs work with any embedded wallet or key management solution.',
+          'own-wallets': 'Works with Privy, Turnkey or any viem-compatible wallet as the signer.',
           'no-vendor-keys': "Alchemy's own signer (Account Kit) is deprecated; keys come from your signer provider.",
           'no-vendor-accounts': 'Login moved to signer providers; Wallet APIs work with addresses.',
           'oss-client': 'aa-sdk: MIT.',
@@ -632,7 +660,8 @@ export const en: DocsHubLabels = {
             'Address Activity and Custom webhooks report on-chain activity, not the status of a sent transaction.',
           'email-social': 'Account Kit login is deprecated; Alchemy recommends Privy.',
           'embedded-wallets': 'Account Kit embedded wallets are deprecated; Alchemy recommends Privy.',
-          'gas-or-onramp': 'Gas sponsorship on EVM, fee and rent sponsorship on Solana.',
+          'gas-or-onramp':
+            'Gas sponsorship on EVM, fee and rent sponsorship on Solana. On the Free plan for testnets only.',
           evm: 'EVM networks.',
           solana: 'Solana.',
           'other-chains': 'Bitcoin, Sui, Aptos and more through Chain APIs.',
@@ -664,7 +693,7 @@ export const en: DocsHubLabels = {
           'gas-or-onramp': 'Not its job.',
           evm: 'Ethereum and many EVM networks.',
           solana: 'Solana.',
-          'other-chains': 'Bitcoin, NEAR, Starknet, Stellar, TRON and more.',
+          'other-chains': 'Bitcoin, Stellar, TRON and more.',
         },
       },
     },
@@ -692,7 +721,7 @@ export const en: DocsHubLabels = {
       quasarLabel: 'Quasar sync & webhooks',
       quasarTooltipLabel: 'About Quasar sync & webhooks',
       quasarTooltip:
-        'Syncs every Pulsar transaction to Quasar (Cloud or self-hosted Community Edition) so tracking continues on the server, history follows the wallet across devices, and your backend receives HMAC-SHA256 webhooks.',
+        'Syncs every Pulsar transaction to TUWA Quasar (Cloud or self-hosted Community Edition) so tracking continues on the server, history follows the wallet across devices, and your backend receives HMAC-SHA256 webhooks.',
       quasarHint: 'Turns on SIWX: Quasar syncs transactions of signed-in wallets',
     },
     steps: {
@@ -723,6 +752,12 @@ export const en: DocsHubLabels = {
         'Matches your stack: EVM and Solana with Nova Connect and Nova Transactions.',
       'The full stack: SIWX, Quasar sync and history, webhooks.':
         'The full stack: SIWX, Quasar sync and history, webhooks.',
+      'TUWA Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
+        'TUWA Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.',
+      'The closest template: TUWA Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
+        'The closest template: TUWA Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.',
+      'The closest template: TUWA Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
+        'The closest template: TUWA Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.',
       'EVM only, with SIWX sign-in.': 'EVM only, with SIWX sign-in.',
       'Solana only, with SIWX sign-in and a Codama program.': 'Solana only, with SIWX sign-in and a Codama program.',
       'The closest template: it uses Nova; the files below replace it with your own UI.':
@@ -743,6 +778,7 @@ export const en: DocsHubLabels = {
       'Multi-Chain Auth with SIWX': 'Multi-Chain Auth with SIWX',
       'Sync Transactions to Quasar': 'Sync Transactions to Quasar',
       'Quasar Webhooks': 'Quasar Webhooks',
+      'Quasar Payments': 'Quasar Payments',
       'TUWA_AGENTS.md': 'TUWA_AGENTS.md',
       'Sovereign Account Abstraction (ERC-4337)': 'Sovereign Account Abstraction (ERC-4337)',
       'Why Web3 Tx State is Broken': 'Why Web3 Tx State is Broken',
@@ -756,7 +792,7 @@ export const en: DocsHubLabels = {
     titlePrefix: 'TUWA',
     titleHighlight: 'Playground',
     description:
-      'Run Satellite Connect, SIWX, Pulsar, Nova UI Kit and Quasar in your browser against a simulated wallet and chain. Trigger confirmations, failures, replacements, reloads and device handoffs, and watch the stores and events.',
+      'Run Satellite Connect, SIWX, Pulsar, Nova UI Kit and TUWA Quasar in your browser against a simulated wallet and chain. Trigger confirmations, failures, replacements, reloads and device handoffs, and watch the stores and events.',
     controls: {
       stackHeading: '1. Stack',
       chains: 'Chains',
@@ -826,9 +862,14 @@ export const en: DocsHubLabels = {
       noTransactionsYet: 'No transactions yet.',
       syncedToQuasar: 'synced to Quasar',
       syncPending: 'sync pending',
+      actionGuide:
+        'Each action runs a simulated contract call through Pulsar. Pick an outcome or a speed in the scenario bar above, press a button and watch the wallet prompt, the toasts, the event log and the state of the stores.',
+      connectToRunHint: 'Connect a simulated wallet above to enable these actions.',
       actions: {
         MINT: {
           label: 'Mint NFT',
+          guide:
+            'Sends a simulated NFT mint (Orbit #42) through Pulsar: asks the wallet to confirm, tracks block confirmations and records the result in history.',
           title: ['Minting Orbit #42', 'Orbit #42 minted', 'Mint failed', 'Mint replaced'],
           description: [
             'Minting an NFT of the TUWA Orbits collection',
@@ -839,6 +880,8 @@ export const en: DocsHubLabels = {
         },
         SWAP: {
           label: 'Swap',
+          guide:
+            'Sends a simulated swap of 100 USDC through Pulsar: the wallet asks for confirmation, and the transaction ends with the outcome picked in the scenario bar.',
           title: ['Swapping 100 USDC', 'Swap complete', 'Swap failed', 'Swap replaced'],
           description: [
             'Swapping 100 USDC for the native token',
@@ -849,6 +892,8 @@ export const en: DocsHubLabels = {
         },
         STAKE: {
           label: 'Stake',
+          guide:
+            'Sends a simulated 1.5-token stake through Pulsar: use it to test pending tracking, reload recovery, EVM speed-up or cancel, and Quasar sync.',
           title: ['Staking 1.5 tokens', 'Staked', 'Staking failed', 'Stake replaced'],
           description: [
             'Locking 1.5 tokens in the staking pool',
@@ -973,42 +1018,104 @@ export const en: DocsHubLabels = {
       },
     },
   },
+  payments: {
+    kicker: 'TUWA Quasar Payments · EVM & Solana',
+    title: 'Payments',
+    lead: 'You issue an invoice, the buyer pays it from their own wallet, and Quasar checks the payment on-chain. The money goes straight from the buyer’s wallet to yours.',
+    limits:
+      'Quasar takes no cards, converts nothing and pays nothing out to a bank. A payment is a transfer of the coin or token itself, with no contract of TUWA on the way.',
+    access: {
+      before:
+        'In Quasar Cloud, an organization can use Payments in the live environment only after TUWA approves its request. In most countries, the test environment is open at once: Section 1 of the ',
+      terms: 'Terms of Service',
+      after:
+        ' names the exceptions. TUWA does not offer Quasar Cloud in the European Union, the European Economic Area and the United Kingdom yet. The Community Edition, which you run on your own server, needs no approval.',
+    },
+    reference: 'Checkout & SDK reference',
+    api: 'API reference',
+    bars: {
+      steps: 'How a payment works',
+      start: 'Where to start',
+      next: 'Read next',
+    },
+    meta: {
+      steps: '4 steps',
+      parts: '4 parts',
+      pages: '6 pages',
+    },
+    steps: {
+      invoice: {
+        name: 'Invoice',
+        text: 'Your server creates an invoice through the API and gets its payment link and checkout token.',
+      },
+      checkout: { name: 'Checkout', text: 'The buyer pays from their own wallet, on the payment page or in your app.' },
+      check: {
+        name: 'On-chain check',
+        text: 'Quasar checks the amount, the asset and the recipient on-chain, then marks the invoice as paid.',
+      },
+      receipt: {
+        name: 'Receipt and refund',
+        text: 'Quasar issues a receipt for the buyer, and you send refunds from your own wallet.',
+      },
+    },
+    groups: {
+      buyer: { name: 'Where the buyer pays', note: 'Choose one, or use both.' },
+      server: { name: 'What your server does', note: 'The same for both.' },
+    },
+    entries: {
+      link: {
+        name: 'Payment link',
+        text: 'Send the buyer a link: they pay on the Quasar payment page, and you have no checkout to build.',
+        action: 'Invoice API',
+      },
+      component: {
+        name: 'Nova Payments component',
+        text: 'A React checkout in your app: in a window, inside a page or as a page of its own.',
+        action: 'Component docs',
+      },
+      sdk: {
+        name: 'Server SDK',
+        text: 'Create invoices, read them and start refunds. It uses the secret key of your app, so run it on your server only.',
+        action: 'SDK docs',
+      },
+      webhooks: {
+        name: 'Webhooks',
+        text: 'Quasar tells your server when an invoice is paid, expires or is refunded. Verify the signature first. On invoice.paid, check the amount against the order, and ship it only if they match.',
+        action: 'Payment events',
+      },
+    },
+    configurator: 'Setup files for a shop',
+    quota: 'Quota for Payments',
+    countries: 'Countries',
+    comparison: 'Comparison with other products',
+  },
   policies: {
     badge: 'Legal & Security',
     title: 'Policies',
     description:
-      'The terms, privacy notices, data processing agreements and security policy for tuwa.io and Quasar Cloud. Every document is published on tuwa.io in HTML, PDF and Markdown.',
+      'The terms, privacy notices, data processing agreements and security policy for tuwa.io and TUWA Quasar Cloud. Every document is published on tuwa.io in HTML, PDF and Markdown.',
     listAria: 'Policy documents',
     read: 'Read',
     pdf: 'PDF',
     securityContactTitle: 'Security contact:',
-    securityContactText: 'report vulnerabilities to',
-    securityContactSuffix: '(see the Security Policy for scope and response targets).',
-    legalPrivacyTitle: 'Legal & privacy:',
     items: {
       terms: {
-        title: 'Terms of Service',
         description:
           'The rules for using the TUWA websites and documentation, Quasar Cloud, Quasar Community Edition and the open-source packages.',
       },
       privacy: {
-        title: 'Privacy Policy',
         description: 'What data TUWA collects and why, how it is protected, and how to access or delete it.',
       },
       cookie: {
-        title: 'Cookie Policy',
         description: 'The cookies and Local Storage that the TUWA sites and the Quasar dashboard use.',
       },
       refund: {
-        title: 'Refund Policy',
         description: 'When and how payments for Quasar Cloud quota are refunded.',
       },
       security: {
-        title: 'Security Policy',
         description: 'How to report a vulnerability, what TUWA promises in return, and who is responsible for what.',
       },
       dpa: {
-        title: 'Data Processing Addendum',
         description: 'How we process the personal data of your app users on your behalf when you use Quasar Cloud.',
       },
     },
@@ -1017,26 +1124,28 @@ export const en: DocsHubLabels = {
     heading: 'Page not found',
     description: 'This address does not match any page in the TUWA documentation hub.',
     backToMain: 'Back to Main Screen',
-    browseGuides: 'Browse Guides',
-    destinationsAria: 'Documentation destinations',
     packageRefHeading: 'Looking for a package reference?',
     packageRefDescription: 'Each TUWA library hosts its own API reference and guides:',
     destinations: {
-      '/': {
-        title: 'Main Screen',
-        description: 'Explore the 5-stage TUWA ecosystem architecture and all packages.',
+      '/payments': {
+        title: 'Payments',
+        description: 'Invoices, the checkout, the server SDK and webhooks of Quasar Payments.',
       },
       '/guides': {
         title: 'Guides',
         description: 'End-to-end tutorials for React apps, SIWX authentication, and Quasar sync.',
       },
       '/quasar': {
-        title: 'Quasar',
+        title: 'TUWA Quasar',
         description: 'Server-side transaction tracking, webhooks, API reference, and self-hosting.',
       },
-      '/comparisons': {
+      '/countries': {
+        title: 'Countries',
+        description: 'Public notes for businesses that accept crypto payments, by country, with official sources.',
+      },
+      '/comparisons/payments': {
         title: 'Comparisons',
-        description: 'How TUWA compares to RainbowKit, AppKit, Privy, Dynamic, thirdweb, Alchemy, and The Graph.',
+        description: 'Quasar Payments and the TUWA packages beside other products, with a source for every fact.',
       },
       '/configurator': {
         title: 'Configurator',
@@ -1091,12 +1200,10 @@ export const en: DocsHubLabels = {
     },
     comparisonsExtra: {
       verifiedBadge: 'Verified {date}',
-      productsCount: '{count} products',
-      criteriaCount: '{count} criteria',
+      productsCount: { one: '{n} product', few: '{n} products', many: '{n} products', other: '{n} products' },
+      criteriaCount: { one: '{n} criterion', few: '{n} criteria', many: '{n} criteria', other: '{n} criteria' },
       radarIntro:
         'Pick a product to lay it over TUWA. Click an axis to see the criteria behind its score. TUWA is a set of packages, not a wallet provider, so each product faces the TUWA projects that do the same job:',
-      criteriaIntro:
-        'The {count} criteria behind the radar for all products at once. Hover a mark for the note; the number links to its source.',
       chooseInsteadIntro:
         'No toolkit fits every app. Here is where each product is the better pick, and what TUWA does differently in the same job.',
       methodologyIntro: 'How the scores are computed, what the marks mean and where every fact comes from.',
@@ -1123,12 +1230,12 @@ export const en: DocsHubLabels = {
       compareTuwaWith: 'Compare TUWA with',
       radarAxesAria: 'Radar axes',
       favorsHostedOnboarding:
-        'Hosted platforms lead here by design: TUWA connects the wallets users already have and never creates or holds wallets for them.',
+        'Hosted platforms lead here by design: TUWA connects the wallets users already have and never creates or holds custodial wallets for them.',
       favorsHostedChains:
         'Embedded-wallet services reach more chain families today. TUWA covers EVM and Solana; Starknet, Tron, Bitcoin and TON are next on the roadmap.',
       tuwaCounterpartLabel: 'TUWA counterpart',
       scoringHeading: 'Scoring',
-      scoringBodyPart1: 'Each axis has {count} yes-or-no criteria, listed in the table above. A product scores ',
+      scoringBodyPart1: 'Each axis has {count} criteria, listed in the table above. A product scores ',
       scoringBodyPart2:
         ' on the axis. Nothing is weighted or adjusted by hand: the page computes every score from the facts.',
       markMetLead: 'Met:',
@@ -1137,17 +1244,16 @@ export const en: DocsHubLabels = {
       markPartialBody:
         ' only for some of its wallets, transactions or plans, or only with an optional feature turned off.',
       markNoLead: 'Not met:',
-      markNoBody:
-        " missing, outside the product's job, or not documented (we found no mention in the vendor's documentation on the check date).",
+      markNoBody: " missing, or outside the product's job.",
+      markUndocumentedLead: 'Not documented:',
+      markUndocumentedBody:
+        ' we found no mention of it on the company\'s public pages on the check date. It counts as 0, as "Not met" does.',
       whatWeCompareHeading: 'What we compare',
       whatWeCompareBody:
         'A product is scored as its vendor offers it by default, optional features included. TUWA is a set of packages, so each competitor faces the TUWA projects that do the same job; the radar shows the whole stack. Two axes, Onboarding and Chain Coverage, favor hosted platforms by design, and we keep them so the picture stays honest.',
-      transparencyPart1:
-        'TUWA wrote this page. Every fact was verified on {date} against primary sources: vendor documentation, licenses on GitHub and npm, and pricing pages. We recheck it every quarter. The data lives in ',
-      transparencyFileLink: 'one typed file',
-      transparencyPart2: '; if something is outdated or wrong, ',
-      transparencyIssueLink: 'open an issue',
-      transparencyPart3: ' and we will fix it.',
+      dataPart1: 'All the facts of this page are in ',
+      dataLink: 'one file',
+      dataPart2: '.',
       sourcesHeading: 'Sources',
     },
     configuratorExtra: {
@@ -1164,10 +1270,14 @@ export const en: DocsHubLabels = {
       uiHintHeadless: 'Your own components on the Satellite and Pulsar stores.',
       featuresLabel: 'Features',
       featuresHintQuasar: 'Quasar syncs the transactions of a signed-in wallet, so it turns on SIWX.',
+      featuresHintPayments:
+        'Payments: your server issues an invoice for an order, the buyer pays it straight to your wallet, and a webhook tells your server when it is paid.',
+      featuresHintPaymentPage: 'Without Nova UI Kit the buyer pays on the payment page of Quasar.',
       featuresHintDefault:
-        'SIWX signs users in with their wallet (CAIP-122); Quasar adds history across devices and webhooks.',
+        'SIWX signs users in with their wallet (CAIP-122). Quasar sync adds history across devices and webhooks. Payments adds invoices that buyers pay in crypto, straight to your wallet.',
       siwxChoice: 'SIWX sign-in',
       quasarChoice: 'Quasar sync',
+      paymentsChoice: 'Payments',
       fastestStart: 'Fastest start: a starter template',
       starterTemplate: 'Starter template',
       runCommandAndPick: 'Run the command and pick ',
@@ -1265,10 +1375,22 @@ export const en: DocsHubLabels = {
   },
   nextra: {
     ...docsLabels.en.nextra,
+    copyPage: {
+      copy: 'Copy page',
+      copied: 'Copied',
+      menu: 'More options',
+      copyNote: 'Copy page as Markdown for LLMs',
+      copyNoteEnglish: 'Copy page as Markdown for LLMs',
+      openIn: 'Open in {name}',
+      askNote: 'Ask questions about this page',
+      question: 'Read from {url} so I can ask questions about it.',
+    },
     sidebar: {
-      main: 'Main Screen',
+      payments: docsLabels.en.siteNav.payments,
       guides: 'Guides',
       quasar: 'Quasar',
+      countries: 'Countries',
+      ...countrySidebar(countryTitles),
       comparisons: 'Comparisons',
       configurator: 'Configurator',
       playground: 'Playground',
@@ -1285,6 +1407,7 @@ export const en: DocsHubLabels = {
       'starter-templates': 'Starter Templates',
       'apps-and-keys': 'Apps & Keys',
       webhooks: 'Webhooks',
+      'fincen-special-measures': 'FinCEN Special Measures',
       'rpc-and-chains': 'RPC & Chains',
       'quotas-and-limits': 'Quotas & Limits',
       api: 'API Reference',
@@ -1333,7 +1456,7 @@ export const en: DocsHubLabels = {
           emoji: '🛡️',
           title: 'Demystifying ERC-4337: Sovereign Account Abstraction Without Proprietary WaaS',
           description:
-            'Why Account Abstraction does not require a proprietary WaaS platform, how the alternative mempool and userOpHash vs txHash lifecycle works, and how to build gas-optimized, sovereign smart accounts with Solady, Orbit EVM, Pulsar, and Quasar.',
+            'Why Account Abstraction does not require a proprietary WaaS platform, how the alternative mempool and userOpHash vs txHash lifecycle works, and how to build gas-optimized, sovereign smart accounts with Solady, Orbit EVM, Pulsar, and TUWA Quasar.',
           meta1Label: 'Focus:',
           meta1Text:
             'Canonical EntryPoint v0.7, Solady counterfactual accounts, Pimlico bundler/paymaster RPCs, Two-Stage UserOp tracking.',
@@ -1432,7 +1555,7 @@ export const en: DocsHubLabels = {
       'guides/choose-packages':
         'How to decide between @tuwaio/sdk and individual packages for wallet connection, SIWX sign-in, Pulsar tracking, and Nova UI.',
       'guides/full-stack-react':
-        'Complete integration of wallet connection, SIWX sign-in, Pulsar tracking, and Quasar sync in Next.js for EVM and Solana.',
+        'Complete integration of wallet connection, SIWX sign-in, Pulsar tracking, and TUWA Quasar sync in Next.js for EVM and Solana.',
       'guides/react-transaction-tracking':
         'How to track EVM and Solana transactions in a React application using Pulsar and Nova UI Kit.',
       'guides/multi-chain-auth-siwx-caip122':
@@ -1440,26 +1563,29 @@ export const en: DocsHubLabels = {
       'guides/why-web3-transaction-state-is-broken':
         'Why modeling blockchain writes with React useState breaks on unmounts and replacements, and how headless state machines solve it.',
       'guides/erc-4337-sovereign-account-abstraction':
-        'Sovereign ERC-4337 smart accounts with Solady, EntryPoint v0.7, Pimlico bundlers/paymasters, Orbit EVM, Pulsar, and Quasar.',
+        'Sovereign ERC-4337 smart accounts with Solady, EntryPoint v0.7, Pimlico bundlers/paymasters, Orbit EVM, Pulsar, and TUWA Quasar.',
       'guides/quasar-transaction-sync':
-        'How to sync client and server-signed transactions to Quasar with @tuwaio/quasar-sdk and verify HMAC webhooks.',
+        'How to sync client and server-signed transactions to TUWA Quasar with @tuwaio/quasar-sdk and verify HMAC webhooks.',
       'guides/siwx-jwt-external-auth':
         'Issue short-lived JWTs and a JWKS endpoint from a SIWX session for external auth providers and microservices.',
       'guides/siwx-supabase': 'Use a SIWX wallet sign-in with Supabase Row Level Security policies and supabase-js.',
       'guides/starter-templates':
         'Ready-to-run Next.js and Vite starter templates from Cosmos Playground and the CLI to scaffold them.',
       'quasar/apps-and-keys':
-        'Organizations, applications, secret keys (sk_live_...), key rotation, and security in Quasar Cloud and Community Edition.',
+        'Organizations, applications, secret keys (sk_live_...), key rotation, and security in TUWA Quasar Cloud and Community Edition.',
       'quasar/webhooks':
-        'HMAC-SHA256 signed Quasar webhooks, x-quasar-signature verification, retries, and local CLI forwarding.',
+        'HMAC-SHA256 signed TUWA Quasar webhooks, x-quasar-signature verification, retries, and local CLI forwarding.',
+      'quasar/fincen-special-measures':
+        'Which addresses TUWA attributes to institutions under FinCEN special measures, what TUWA Quasar Payments does with them, and how to report an address listed in error.',
       'quasar/rpc-and-chains':
-        'Supported EVM and Solana networks (CAIP-2), custom RPC endpoints, and Alchemy/QuickNode keys in Quasar.',
+        'Supported EVM and Solana networks (CAIP-2), custom RPC endpoints, and Alchemy/QuickNode keys in TUWA Quasar.',
       'quasar/quotas-and-limits':
-        'How quota units are metered, public beta free limits, and API rate limits in Quasar.',
+        'What costs quota units in TUWA Quasar, the free units of a new organization, what happens when they run out, and the other limits of the API.',
       'quasar/api': 'Complete HTTP endpoint reference for the Quasar Engine API (sync, history, and health).',
-      'quasar/self-hosting': 'Deploy Quasar Community Edition (Apache-2.0) on your own server with Docker Compose.',
+      'quasar/self-hosting':
+        'Deploy TUWA Quasar Community Edition (Apache-2.0) on your own server with Docker Compose.',
       'quasar/migrate-to-community':
-        'Export an organization from Quasar Cloud to an encrypted .qex archive and import it into a self-hosted Quasar Community Edition node.',
+        'Export an organization from TUWA Quasar Cloud to an encrypted .qex archive and import it into a self-hosted Quasar Community Edition node.',
     },
     headings: {
       'where-to-start': '🧭 Where to Start',
@@ -1469,31 +1595,61 @@ export const en: DocsHubLabels = {
       'quasar-cloud-and-quasar-community': '☁️ Quasar Cloud and Quasar Community',
       'which-path-fits-your-stack': 'Which Path Fits Your Stack',
       'next-steps': '📚 Next Steps',
+      'guides/siwx-jwt-external-auth#next-steps': '📚 Next Steps',
+      'guides/quasar-transaction-sync#next-steps': '📚 Next Steps',
+      'guides/react-transaction-tracking#next-steps': '📚 Next Steps',
+      'guides/why-web3-transaction-state-is-broken#next-steps': '📚 Next Steps',
+      'guides/starter-templates#next-steps': '📚 Next Steps',
+      'guides/siwx-supabase#next-steps': '📚 Next Steps',
+      'guides/full-stack-react#next-steps': '📚 Next Steps',
+      'guides/erc-4337-sovereign-account-abstraction#next-steps': '📚 Next Steps',
+      'guides/multi-chain-auth-siwx-caip122#next-steps': '📚 Next Steps',
 
       // Quasar: Apps & Keys
       'create-an-app': '🛠️ Create an App',
       'secret-key-and-public-key': '🔑 Secret Key and Public Key',
       'app-settings-that-restrict-requests': '🛡️ App Settings That Restrict Requests',
+      'networks-a-payment-method-needs': '🌐 Networks a Payment Method Needs',
       'isolation-between-apps': '🏢 Isolation Between Apps',
 
       // Quasar: Quotas & Limits
-      'public-beta': '🧪 Public Beta',
+      'free-units': '🎁 Free Units and How to Get More',
       'what-costs-quota': '🧮 What Costs Quota',
+      'quasar/quotas-and-limits#payments': '💳 Payments',
       'when-the-quota-is-used-up': '📉 When the Quota Is Used Up',
       'other-limits': '🚦 Other Limits',
+      'free-organizations': 'Free Organizations',
 
       // Quasar: Webhooks
       'register-an-endpoint': '🛠️ Register an Endpoint',
       'the-request': '📨 The Request',
       'verify-the-signature': '🔐 Verify the Signature',
       'retries-and-delivery-logs': '🔁 Retries and Delivery Logs',
+      'payment-events': '💳 Payment Events',
       'local-development': '💻 Local Development',
+      'guides/siwx-jwt-external-auth#local-development': 'Local Development',
+      'guides/siwx-supabase#local-development': 'Local Development',
+
+      // Quasar: FinCEN Special Measures
+      'what-the-list-is': '📋 What the List Is',
+      'whom-a-measure-binds': 'Whom a Measure Binds',
+      'where-the-addresses-come-from': 'Where the Addresses Come From',
+      'how-it-differs-from-the-ofac-list': '⚖️ How It Differs from the OFAC List',
+      'what-quasar-does': '🔎 What Quasar Does',
+      'refunds-to-a-listed-address': 'Refunds to a Listed Address',
+      'what-you-and-your-buyer-see': '👀 What You and Your Buyer See',
+      'turn-it-off-or-on': '🎚️ Turn It Off or On',
+      'report-an-address': '✉️ Report an Address Listed in Error',
 
       // Quasar: Self-Hosting & Migration
       'point-the-sdk-at-your-node': '🔌 Point the SDK at Your Node',
+      'rpc-providers-for-payments': '🔗 RPC Providers for Payments',
+      'who-is-responsible': '⚖️ Who Is Responsible',
       'export-the-organization': '📦 Export the Organization',
       'import-it-into-your-node': '📥 Import It into Your Node',
       'switch-over': '🔁 Switch Over',
+      'apps-that-track-transactions': 'Apps That Track Transactions',
+      'payments-apps': 'Payments Apps',
       'when-the-import-stops': '🧯 When the Import Stops',
 
       // Guides Index
@@ -1516,8 +1672,13 @@ export const en: DocsHubLabels = {
       'architectural-principles': 'Architectural Principles',
 
       // Guides Details
-      'before-you-start': 'Before You Start',
+      'guides/siwx-jwt-external-auth#before-you-start': 'Before You Start',
+      'guides/quasar-transaction-sync#before-you-start': 'Before You Start',
+      'guides/react-transaction-tracking#before-you-start': 'Before You Start',
+      'guides/full-stack-react#before-you-start': 'Before You Start',
+      'guides/siwx-supabase#before-you-start': 'Before You Start',
       'step-1-install-the-packages': 'Step 1: Install the Packages',
+      'guides/full-stack-react#step-1-install-the-packages': 'Step 1: Install the Packages',
       'step-2-configure-the-network': 'Step 2: Configure the Network',
       'step-3-add-the-siwx-routes': 'Step 3: Add the SIWX Routes',
       'step-4-create-the-transaction-store': 'Step 4: Create the Transaction Store',
@@ -1541,8 +1702,10 @@ export const en: DocsHubLabels = {
       'step-3-connect-coinbase-cdp-custom-authentication': 'Step 3: Connect Coinbase CDP Custom Authentication',
       'step-4-trust-the-token-in-your-own-services': 'Step 4: Trust the Token in Your Own Services',
       'what-ends-up-in-the-token': 'What Ends Up in the Token',
-      'security-and-key-rotation': 'Security and Key Rotation',
-      'how-it-works': 'How It Works',
+      'guides/siwx-jwt-external-auth#security-and-key-rotation': 'Security and Key Rotation',
+      'guides/siwx-supabase#security-and-key-rotation': 'Security and Key Rotation',
+      'guides/siwx-jwt-external-auth#how-it-works': 'How It Works',
+      'guides/siwx-supabase#how-it-works': 'How It Works',
       'siwx-or-the-supabase-web3-sign-in': 'SIWX or the Supabase Web3 Sign-In?',
       'step-1-add-the-role-claim-to-the-token': 'Step 1: Add the Role Claim to the Token',
       'step-2-register-your-jwks-with-supabase': 'Step 2: Register Your JWKS with Supabase',
@@ -1707,10 +1870,12 @@ export const en: DocsHubLabels = {
       },
     },
     quasarIndex: {
-      title: 'Quasar',
+      title: 'TUWA Quasar',
       introPart1:
-        'Quasar is the backend of TUWA (Stage 3, "Backend & Sync"). Pulsar tracks a transaction in the browser while the tab is open; Quasar tracks the same transaction on a server until it reaches a final status, keeps the history of your app for every device, and notifies your backend with signed webhooks. Your server talks to it with ',
+        'TUWA Quasar is the backend of the stack (Stage 3, "Backend & Sync"). Pulsar tracks a transaction in the browser while the tab is open; Quasar tracks the same transaction on a server until it reaches a final status, keeps the history of your app for every device, and notifies your backend with signed webhooks. Your server talks to it with ',
       introPart2: '.',
+      paymentsPart1: 'The docs for Quasar Payments (invoices, checkout, refunds) start on the ',
+      paymentsPart2: ' page.',
       howFitsHeading: '🔄 How Quasar Fits In',
       howFitsIntro:
         'Quasar supports both wallet-signed transactions from the browser (deposits, swaps, contract calls) and server-signed transactions from your backend (withdrawals, automated payouts, server relayers) without requiring a browser localStorage store.',
@@ -1773,7 +1938,7 @@ export const en: DocsHubLabels = {
           ' Neither Pulsar nor Quasar ever stores private keys or raw signed wire transactions. If your backend signs withdrawals and rebroadcasts the same signed transaction while it is in flight before lastValidBlockHeight, keep the raw signed bytes in your broadcaster; calling quasar.pulsar.syncCreate with the same txKey is idempotent (duplicate: true) while Quasar tracks the signature to finalized or blockhash expiry.',
         recoveryLead: 'Server-side recovery and retries:',
         recoveryBody:
-          ' An hourly sweeper re-enqueues pending transactions that were stalled by an RPC outage, and any transaction that finished in Failed/Replaced or has been pending for 60 seconds or longer can be retried from the dashboard or via POST /v1/engine/pulsar/sync/retry/:txKey.',
+          ' An hourly sweeper re-enqueues pending transactions that were stalled by an RPC outage. A transaction that finished in Failed, or in Replaced with no known replacement, or that has been pending for 45 minutes or longer can be retried from the dashboard or via POST /v1/engine/pulsar/sync/retry/:txKey, at most once a minute per transaction.',
       },
       editionsHeading: '☁️ Quasar Cloud and Quasar Community',
       editionsIntro:
@@ -1800,8 +1965,7 @@ export const en: DocsHubLabels = {
         },
         {
           label: 'Quotas',
-          cloud:
-            'Metered per organization; free during the public beta, with 1,000 free quota units for every organization',
+          cloud: 'Metered per organization; every new organization gets 1,000 free quota units',
           community: 'Set so high that they do not limit a single node',
         },
         {
@@ -1811,12 +1975,17 @@ export const en: DocsHubLabels = {
         },
         {
           label: 'Emails',
-          cloud: 'Onboarding and low-quota emails',
-          community: 'None',
+          cloud: 'Onboarding and low-quota emails, and payment emails with Quasar Payments',
+          community: 'Payment emails to buyers and merchants, with your own Resend key; no account emails',
         },
       ],
+      editionsBusinessPart1:
+        'Quasar Cloud is for businesses only: companies and other organizations, and people acting for their trade, business or profession (',
+      editionsTermsLink: 'Terms of Service',
+      editionsBusinessPart2:
+        ', Section 1). TUWA does not offer it in the European Union, the European Economic Area and the United Kingdom yet. The Community Edition is open to everyone.',
       editionsNotePart1:
-        'Quasar Cloud is in public beta and free of charge: paid quota is not available, and during the beta its features, limits and the free units may change. The Community Edition has no SIWX sign-in, no passkeys, no transactional email, no billing and no customer portal. To move an organization from Quasar Cloud to your node with its keys and history, see ',
+        'Every new organization in Quasar Cloud gets 1,000 free quota units and can buy more when Billing in the dashboard offers them. Features, limits and the free units may change. The Community Edition has no SIWX sign-in, no passkeys, no account emails, no billing and no customer portal. To move an organization from Quasar Cloud to your node with its keys and history, see ',
       editionsMigrateLink: 'Move from Quasar Cloud to Community',
       editionsNotePart2: '; to set up a node, see ',
       editionsSelfHostLink: 'Self-Hosting',

@@ -23,6 +23,8 @@ import {
   loadNextraSlugger,
 } from '../../../../packages/docs-ui/src/translationCheck';
 import { en, uk, zhCN } from '../i18n';
+import { paymentsComparisonTexts } from '../i18n/paymentsComparison';
+import countryTitles from '../i18n/uk/countries/_meta';
 
 // The project documentation sites (Orbit, SIWX, Satellite Connect, Pulsar, SDK) are in English, Ukrainian and
 // Simplified Chinese (owner decision 2026-10-28): the hub model (one URL, the language kept in `tuwa-locale`), with the
@@ -158,12 +160,89 @@ describe('the interface texts of the documentation sites', () => {
       .filter((file) => file.endsWith('.tsx'))
       .map((file) => join(hub, 'components/localized', file));
     expect(localized.length).toBeGreaterThan(10);
-    for (const file of [join(hub, 'i18n/locales/uk.ts'), join(hub, 'i18n/locales/zhCN.ts'), ...localized]) {
+    const texts = ['locales', 'paymentsComparison'].flatMap((folder) =>
+      ['uk.ts', 'zhCN.ts'].map((file) => join(hub, 'i18n', folder, file)),
+    );
+    for (const file of [...texts, ...localized]) {
       const source = readFileSync(file, 'utf8');
       expect(source, file).not.toMatch(/руші/i);
       expect(source, file).not.toContain('基语');
     }
     expect(JSON.stringify(docsLabels['zh-CN'])).not.toContain('基语');
+  });
+
+  // A product keeps its name in every language: a reader looks for it on GitHub and in the dashboard under that name
+  it('call the self-hosted edition by its name in Chinese too, on every page', () => {
+    const root = resolve(__dirname, '..');
+    const sources = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter(
+      (file) => /\.(mdx|tsx?)$/.test(file) && !file.endsWith('.test.ts'),
+    );
+    expect(sources.length).toBeGreaterThan(200);
+    const translated = sources.filter((file) => readFileSync(join(root, file), 'utf8').includes('社区版'));
+    expect(translated).toEqual([]);
+  });
+
+  // A Ukrainian title has one capital letter, that of its first word: names keep their own, a common word never takes the
+  // capital it has in an English title, nor one after a colon or a bracket
+  it('write a Ukrainian title as a Ukrainian sentence', () => {
+    const root = resolve(__dirname, '..');
+    const pages = readdirSync(join(root, 'components/localized'), { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.tsx'))
+      .map((file) => readFileSync(join(root, 'components/localized', file), 'utf8'));
+    const pageTitles = pages.flatMap((source) =>
+      [...source.matchAll(/<H1>([^<]*[а-яіїєґ][^<]*)<\/H1>/g)].map(([, title]) => title!),
+    );
+    expect(pageTitles.length).toBeGreaterThan(10);
+    // The names of countries keep all their capitals
+    const countries = Object.values<unknown>(countryTitles);
+    const textsOf = (value: unknown, key = ''): [key: string, text: string][] =>
+      typeof value === 'string'
+        ? [[key, value]]
+        : Object.entries(value ?? {}).flatMap(([name, inner]) => textsOf(inner, name));
+    const texts = [...textsOf(uk), ...textsOf(docsLabels.uk), ...textsOf(paymentsComparisonTexts.uk)];
+    // A title in two parts is read as one; the configurator shows the second part alone
+    const inTwoParts = [uk.home.hero, uk.home.timeline, uk.comparisons, uk.playground].map(
+      ({ titlePrefix, titleHighlight }) => `${titlePrefix} ${titleHighlight}`,
+    );
+    const titles = [
+      ...pageTitles,
+      ...inTwoParts,
+      ...texts.filter(([key]) => /title|label|aria|^[a-z]+(?:-[a-z]+)+$/i.test(key)).map(([, title]) => title),
+    ].filter((title) => !countries.includes(title) && !title.endsWith('.'));
+    expect(titles.length).toBeGreaterThan(200);
+    // A numbered part has a title of its own after its number
+    const part = /^(?:\d+\. |(?:[\d.]+ )?(?:Крок|Етап|Збій|Частина|Варіант|Опція) \S+(?: —)? )/;
+    const wrong = titles.filter((title) => {
+      const [, ...rest] = title
+        .replace(/^[^\p{L}\d]+/u, '')
+        .replace(part, '')
+        .split(' ');
+      return rest.some((word) => /^[(«]?[А-ЯІЇЄҐ][а-яіїєґ]/.test(word));
+    });
+    expect(wrong).toEqual([]);
+
+    const everywhere = [
+      ...texts.map(([, text]) => text),
+      ...pages.flatMap((source) => source.split('\n').filter((line) => /[а-яіїєґ]/.test(line))),
+    ];
+    const capitals =
+      /.{0,30}(?:Full-Stack|Self-Host|Open-Source|Local-First|[а-яіїєґ] (?:Пісочниц|Конфігуратор)).{0,30}/g;
+    expect(everywhere.flatMap((text) => text.match(capitals) ?? [])).toEqual([]);
+  });
+
+  // 自托管 is said of a wallet whose keys the person keeps; a node of one's own is 自部署, as everywhere in these docs
+  it('tell a node of one’s own from a wallet of one’s own keys in Chinese', () => {
+    const root = resolve(__dirname, '..');
+    const lines = readdirSync(root, { recursive: true, encoding: 'utf8' })
+      .filter((file) => /\.(mdx|tsx?)$/.test(file) && !file.endsWith('.test.ts'))
+      .flatMap((file) =>
+        readFileSync(join(root, file), 'utf8')
+          .split('\n')
+          .map((line, index) => `${file}:${index + 1} ${line.trim()}`),
+      )
+      .filter((line) => line.includes('自托管'));
+    expect(lines.length).toBeGreaterThan(3);
+    expect(lines.filter((line) => /Quasar|Community|云端|节点/.test(line.slice(line.indexOf(' '))))).toEqual([]);
   });
 
   it('are the texts of the docs hub, kept in one place', () => {
@@ -321,7 +400,7 @@ describe('DocsLayout', () => {
     // Language first, then theme: the one theme switch of the page sits in the header, as on the hub and the website
     // (after them, the hidden anchor of the arrows of the row of pages, which takes no place)
     expect(html).toMatch(
-      /<nav><img alt="TUWA"\/>.*<button data-locale="uk" aria-label="Оберіть мову"><\/button><button data-theme-switch="light" aria-label="Перемкнути тему"><\/button><span hidden=""><\/span><\/div><\/nav>/,
+      /<nav><img alt="TUWA"\/>.*<button data-locale="uk" aria-label="Виберіть мову"><\/button><button data-theme-switch="light" aria-label="Тема: світла"><\/button><span hidden=""><\/span><\/div><\/nav>/,
     );
     expect(html).toContain(`placeholder="${docsLabels.uk.nextra.searchPlaceholder}"`);
     expect(html).toContain(docsLabels.uk.footer.description);
@@ -366,7 +445,7 @@ describe('DocsLayout', () => {
       }),
     );
     expect(html).toContain(`aria-label="${docsLabels['zh-CN'].selectLanguage}"`);
-    expect(html).toContain(`aria-label="${docsLabels['zh-CN'].toggleTheme}"`);
+    expect(html).toContain(`aria-label="${docsLabels['zh-CN'].themeState.light}"`);
     expect(html).toContain(docsLabels['zh-CN'].footer.description);
     const props = propsOf(html);
     expect(props.darkMode).toBe(false);
@@ -402,8 +481,31 @@ describe('Footer', () => {
     );
     expect(copyright?.props.suppressHydrationWarning).toBe(true);
     expect(copyright?.props.children).toBe(
-      `© 2025 - ${new Date().getFullYear()} TUWA. ${docsLabels.uk.footer.copyright}`,
+      `© 2025–${new Date().getFullYear()} TUWA. ${docsLabels.uk.footer.copyright}`,
     );
+  });
+
+  it('uses the approved payments-ready footer tagline, default EN fallback, and official policy titles', () => {
+    const defaultDesc = elementsOf(Footer({ logo: null })).find(
+      (element) => element.props.className === 'tuwa-footer-description',
+    );
+    expect(defaultDesc?.props.children).toBe(docsLabels.en.footer.description);
+    expect(docsLabels.en.footer.description).toBe(
+      'Open-source TypeScript packages and backend software for self-custodial apps and direct-to-wallet crypto payments on EVM and Solana.',
+    );
+    expect(docsLabels.uk.footer.description).toBe(
+      'Open-source TypeScript пакети та бекенд для self-custodial застосунків і прямих криптоплатежів на гаманець у мережах EVM і Solana.',
+    );
+    expect(docsLabels['zh-CN'].footer.description).toBe(
+      '面向 EVM 与 Solana 上非托管应用及直达钱包加密支付的开源 TypeScript 包和后端软件。',
+    );
+    expect(docsLabels['zh-CN'].footer.description).not.toContain('自托管应用');
+    expect(docsLabels.uk.footer.policyTitles).toMatchObject({
+      terms: 'Умови надання послуг',
+      cookie: 'Політика щодо файлів cookie',
+      dpa: 'Додаток про обробку даних',
+    });
+    expect(docsLabels['zh-CN'].footer.policyTitles.dpa).toBe('数据处理协议（DPA）');
   });
 });
 

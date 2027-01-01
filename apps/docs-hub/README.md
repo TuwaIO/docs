@@ -108,17 +108,23 @@ A step that fails (registry, jsDelivr or GitHub unreachable) keeps its last save
 
 ### Comparisons
 
-`/comparisons` is built from `src/lib/comparisons.ts`: the radar axes, their criteria, and for every product a fact per criterion with its source URL and check date. Scores are computed from the facts. Recheck the facts every quarter and update `checkedAt`; the page shows the oldest date.
+`/comparisons/payments` sets Quasar Payments beside other ways to take a payment in stablecoins, `/comparisons` the packages beside other tools. Each is one `Comparison` (`src/lib/comparisons/types.ts`): the radar axes, their criteria, and for every product a fact per criterion with its mark, note, source URL and check date; that of Payments also has what a payment costs. The data is in `payments.ts` and `packages.ts` of that folder, and the components of `src/components/comparisons` draw both pages. Scores are computed from the facts. Recheck the facts every quarter and update `checkedAt`; the page shows the oldest date.
+
+- A mark is `yes`, `partial`, `no` or `undocumented`: the last one for what the public pages of the product do not mention. Its note begins with "Not documented", in the words of each language.
+- The texts of the packages are in the dictionaries. Those of Payments are in `src/i18n/paymentsComparison`, as the browser gets the dictionaries with every page.
+- The picture of a link to `/comparisons/payments` is drawn by tuwa.io from the scores of TUWA and BTCPay Server, kept in `og-comparison.json`. When a score or an axis changes, `linkPictures.test.ts` fails until the picture is drawn again.
 
 ### Stack Configurator
 
-`/configurator` (and its compact version in Quick Start) generates the install command, the setup files and the closest starter template of a TUWA app with `src/lib/configurator/generate.ts`. Its code follows `TUWA_AGENTS.md`. After changing the generator or releasing TUWA packages, check every stack it can generate:
+`/configurator` (and its compact version in Quick Start) generates the install command, the setup files and the closest starter template of a TUWA app with `src/lib/configurator/generate.ts`; with Payments (`payments=1` in the query) these are the files of a shop on Quasar Payments, and the template is TUWA Store. Its code follows `TUWA_AGENTS.md`. After changing the generator or releasing TUWA packages, check every stack it can generate:
 
 ```bash
 cd ../../tools/configurator-check
 pnpm install --ignore-workspace   # once, and after bumping the versions in its package.json
-pnpm check                        # type-checks the 45 stacks, their install commands and their formatting,
-                                  # and the 4650 variants of the Playground customization
+pnpm check                        # type-checks the 90 stacks with the settings of a new Vite or Next.js app,
+                                  # their install commands and their formatting, and the variants of the
+                                  # Playground customization
+pnpm pages                        # builds one stack of each kind and opens it in Chrome
 ```
 
 The generator has no runtime imports and uses only erasable TypeScript, because the check runs it with Node's type stripping.
@@ -151,7 +157,8 @@ apps/docs-hub/
 │   │   ├── (home)/
 │   │   │   ├── layout.tsx           # Header + Footer shell of the main screen
 │   │   │   ├── page.tsx             # Main screen: hero, timeline, quick start
-│   │   │   ├── comparisons/page.tsx # TUWA against eight products, with the radar
+│   │   │   ├── payments/page.tsx    # Quasar Payments: how a payment goes, the ways to start, what to read next
+│   │   │   ├── comparisons/         # The packages beside other tools; payments/: Quasar Payments (page.ts, out of Nextra's page map)
 │   │   │   ├── configurator/page.tsx # Stack Configurator
 │   │   │   └── playground/page.tsx  # Interactive Web3 Playground
 │   │   ├── guides/
@@ -170,19 +177,20 @@ apps/docs-hub/
 │   │   └── providers.tsx            # next-themes ThemeProvider
 │   ├── components/
 │   │   ├── CommandLine.tsx          # Terminal command with copy, package manager switch
-│   │   ├── comparisons/             # Radar, criteria matrix, methodology of /comparisons
+│   │   ├── comparisons/             # Radar, costs, criteria matrix and methodology of both comparisons
 │   │   ├── configurator/            # Options, code blocks (Shiki), file tabs, full and compact Stack Configurator
 │   │   ├── DocCard.tsx              # Card linking to a project's Docs + GitHub
 │   │   ├── Footer.tsx               # Footer of the hub pages: logo, description, policies in mono caps, copyright
 │   │   ├── Header.tsx               # Fixed paper header: logo, links, language and theme cells; links-only menu below 1024px
 │   │   ├── HeroSection.tsx          # Hero: kicker, mono title, lead, licence, buttons, the plate
-│   │   ├── home/                    # Parts of the main page: HeroPlate (the counts over the nine projects), EcosystemBoard (what builds on what, solid and optional links), HomePixelHandoff (the icons fly from the plate to the board on scroll: `PixelHandoff` of docs-ui with the range of this page), HomeFlightPlan (the waypoints of the page for `FlightPlan` of docs-ui), SectionHead (head, sticky SectionBar, CrossMark), homeLayout (column, frame)
+│   │   ├── home/                    # Parts of the main page: HeroPlate (the counts over the nine projects), EcosystemBoard (what builds on what, solid and optional links), assemblyInSight (the icons of the board assemble as their node comes into sight), HomeFlightPlan (the waypoints of the page for `FlightPlan` of docs-ui), SectionHead (head, sticky SectionBar, CrossMark), homeLayout (column, frame)
 │   │   ├── HubShell.tsx             # Frame of the hub pages: skip link, header, main, footer
 │   │   ├── JsonLd.tsx               # Structured data script
 │   │   ├── LayerTimeline.tsx        # Vertical timeline of ecosystem layers
 │   │   ├── PackageDialog.tsx        # Details of an npm package (Dialog of @tuwaio/nova-core)
 │   │   ├── PackagePreview.tsx       # Hover preview of an npm package
 │   │   ├── PageBackground.tsx       # Paper with Nova's scanlines under the hub pages
+│   │   ├── PaymentsContent.tsx      # Content of /payments
 │   │   ├── playground/              # Studio: controls, stage, inspector; nova/: copyable Nova customization
 │   │   ├── QuickStartSection.tsx    # Cosmos Playground CLI quick start, compact Stack Configurator
 │   │   ├── QuasarApiReference.tsx   # Scalar reference of the Quasar API (client only, not in the barrel)
@@ -209,7 +217,7 @@ apps/docs-hub/
 │   │       └── api.mdx              # API reference (QuasarApiReference)
 │   ├── generated/                   # GENERATED by scripts/build-data.mjs (git-ignored)
 │   ├── lib/
-│   │   ├── comparisons.ts           # Facts, sources and scores of /comparisons
+│   │   ├── comparisons/             # Facts, sources and scores: packages.ts, payments.ts
 │   │   ├── configurator/generate.ts # Setup files of every stack (checked by tools/configurator-check)
 │   │   ├── ecosystem.ts             # Stages, projects and packages of the main page
 │   │   ├── github.ts                # Saved release tags

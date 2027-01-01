@@ -1,6 +1,6 @@
 ---
 title: 'Demystifying ERC-4337: Sovereign Account Abstraction with Viem, Solady, and Pimlico'
-description: 'ERC-4337 v0.7 in depth: alternative mempools, userOpHash vs txHash, Solady vs ERC-7579, and sovereign account abstraction with Viem, TUWA and Quasar.'
+description: 'ERC-4337 v0.7 in depth: alternative mempools, userOpHash vs txHash, Solady vs ERC-7579, and sovereign account abstraction with Viem, the TUWA packages and TUWA Quasar.'
 ---
 
 # Demystifying ERC-4337: Sovereign Account Abstraction with Viem, Solady, and Pimlico
@@ -9,7 +9,7 @@ Account Abstraction (ERC-4337) fundamentally transforms how users interact with 
 
 However, the ecosystem's initial rush toward adoption introduced widespread confusion between **convenience** and **sovereignty**. Many teams adopted monolithic Wallet-as-a-Service (WaaS) suites under the assumption that Account Abstraction requires proprietary relayer networks and vendor-hosted wallet infrastructure.
 
-This guide provides an exhaustive architectural audit of ERC-4337 v0.7. It deconstructs the alternative mempool mechanics, details the dual-identifier lifecycle (`userOpHash` vs `txHash`), analyzes the trade-offs between assembly-optimized accounts (Solady) and modular architectures (ERC-7579), and contrasts **canonical, framework-neutral Viem implementations** with **TUWA's modular open-source toolkit (`@tuwaio/orbit-evm`, `@tuwaio/pulsar-evm`)** and optional Quasar indexing — managed cloud or self-hosted.
+This guide provides an exhaustive architectural audit of ERC-4337 v0.7. It deconstructs the alternative mempool mechanics, details the dual-identifier lifecycle (`userOpHash` vs `txHash`), analyzes the trade-offs between assembly-optimized accounts (Solady) and modular architectures (ERC-7579), and contrasts **canonical, framework-neutral Viem implementations** with **TUWA's modular open-source toolkit (`@tuwaio/orbit-evm`, `@tuwaio/pulsar-evm`)** and optional TUWA Quasar indexing — managed cloud or self-hosted.
 
 ---
 
@@ -544,7 +544,7 @@ Teams that want a fully custom data model can deploy a lightweight open-source i
 
 For teams that prefer not to build their own event indexer, **Quasar** provides an optional, non-custodial synchronization and webhook engine. It ships in two editions that run the same engine behind the same Engine API:
 
-- **Quasar Cloud** — managed and multi-tenant. TUWA operates the infrastructure; you get the developer dashboard. Free during the public beta, with 1,000 free quota units for every organization; add your Pimlico key or bundler URL and an RPC provider to the app.
+- **Quasar Cloud** — managed and multi-tenant. TUWA operates the infrastructure; you get the developer dashboard. Every new organization gets 1,000 free quota units; add your Pimlico key or bundler URL and an RPC provider to the app.
 - **Quasar Community Edition** — open source (Apache-2.0) and single-tenant. You run it on your own servers with Docker Compose and manage it from a Payload admin panel. Source and deployment guides: [TuwaIO/quasar-community](https://github.com/TuwaIO/quasar-community).
 
 From your dApp's point of view, both editions behave the same:
@@ -567,6 +567,9 @@ import { cookies } from 'next/headers';
 import { createPublicClient, http } from 'viem';
 import { sepolia } from 'viem/chains';
 
+// The store your SIWX route saves its sessions in, as in the Full-Stack React guide
+import { sessionStore } from '@/lib/authStores';
+
 const quasar = new Quasar({
   // Quasar Cloud by default; set to your Community Edition node, e.g. https://api.your-domain.com
   baseUrl: process.env.NEXT_PUBLIC_QUASAR_BASE_URL || 'https://api.tuwa.io',
@@ -579,10 +582,7 @@ const quasar = new Quasar({
  * Accurately validates the cryptographic relationship between EOA Signer and Smart Account Sender.
  */
 export async function syncTransaction(tx: Transaction) {
-  const session = await getSiwxServerSession({
-    cookieSource: await cookies(),
-    cookieName: 'siwx-session',
-  });
+  const session = await getSiwxServerSession({ cookieSource: await cookies(), sessionStore });
 
   if (!session?.address) {
     return { success: false, reason: 'unauthenticated' };
@@ -639,14 +639,14 @@ export async function syncTransaction(tx: Transaction) {
     return { success: true };
   } catch (error) {
     console.error('[Quasar Sync Error]', error);
-    return { success: false, error: error instanceof Error ? error.message : String(error) };
+    return { success: false, error: 'Quasar did not save the transaction.' };
   }
 }
 ```
 
 > [!NOTE]
 >
-> **Switching editions:** Moving between Quasar Cloud and a self-hosted node means changing `baseUrl` and the secret key — the SDK calls stay the same. Existing Cloud history is not migrated automatically yet; an export from Cloud to self-hosted nodes is on the roadmap.
+> **Switching editions:** The SDK calls are the same in Quasar Cloud and on your own node. When you move from Quasar Cloud, an export brings your apps, keys and history, so your apps change only the Quasar URL: see [Move from Quasar Cloud to Community](/quasar/migrate-to-community).
 
 ---
 

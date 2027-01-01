@@ -5,9 +5,9 @@ import { describe, expect, it } from 'vitest';
 
 import { handoffPixel, handoffProgress } from '../../../../packages/docs-ui/src/pixelHandoff';
 
-// Scrolling from the hero to the ecosystem, the pixels of the project icons scatter from the plate and gather into the
-// icons of the board; scrolling back takes them back. No motion for reduced motion. The handoff is `PixelHandoff` of
-// docs-ui.
+// `PixelHandoff` of docs-ui: as the reader scrolls from one part of a page to another, the pixels of the icons scatter
+// from the first and gather into the same icons of the second; scrolling back takes them back. No motion for reduced
+// motion. No page of the hub uses it: on the main page the icons assemble where they stand (`homeIcons.test.ts`).
 
 const docsUi = path.resolve(__dirname, '../../../../packages/docs-ui/src');
 
@@ -17,7 +17,7 @@ const pixel = (seed: number) => ({
   seed,
 });
 
-describe('the handoff of the project icons', () => {
+describe('the handoff of the icons of a page', () => {
   it('follows the scroll between its two positions, and rests outside them', () => {
     const range = { start: 100, end: 900 };
     expect(handoffProgress(0, range)).toBe(0);
@@ -54,18 +54,6 @@ describe('the handoff of the project icons', () => {
     );
     const source = readFileSync(path.resolve(docsUi, 'components/PixelHandoff.tsx'), 'utf8');
     expect(source).toContain("matchMedia('(prefers-reduced-motion: reduce)').matches) return;");
-  });
-
-  // The component is that of docs-ui, which other sites fly too: the main page gives it its two ends and its range
-  it('flies from the plate of the hero to the board of the ecosystem', () => {
-    const read = (file: string) => readFileSync(path.resolve(__dirname, '..', file), 'utf8');
-    expect(read('components/home/HeroPlate.tsx')).toContain('data-handoff-from={entry.id}');
-    expect(read('components/home/EcosystemBoard.tsx')).toContain('data-handoff-to={entry.id}');
-    const home = read('components/home/HomePixelHandoff.tsx');
-    expect(home).toContain('return <PixelHandoff range={plateToBoard} />;');
-    expect(home).toContain("document.querySelector('[data-handoff-from]')?.closest('nav')");
-    expect(home).toContain("document.querySelector('#ecosystem [data-lanes]')");
-    expect(read('app/(default)/(home)/page.tsx')).toContain('<HomePixelHandoff />');
   });
 
   // A page may move the icons its pixels leave (the orbits of tuwa.io): the pixels leave from where the icons stand

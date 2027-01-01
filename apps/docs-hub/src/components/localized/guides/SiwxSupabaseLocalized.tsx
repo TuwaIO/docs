@@ -27,7 +27,7 @@ export function SiwxSupabaseLocalized({ locale }: { locale: Locale }) {
       <>
         <H1>Використання входу SIWX із Supabase Row Level Security (RLS)</H1>
         <P>
-          Більшість Web3-додатків зберігають користувацькі дані в базі Supabase і самостійно реалізують авторизацію:
+          Більшість Web3-застосунків зберігають користувацькі дані в базі Supabase і самостійно реалізують авторизацію:
           підпис довільного повідомлення через <Code>signMessage</Code>, перевірку підпису в кастомному API-роуті та
           ручне створення запису користувача в системній таблиці Supabase Auth.
         </P>
@@ -88,7 +88,7 @@ export function SiwxSupabaseLocalized({ locale }: { locale: Locale }) {
         <H2 id="before-you-start">Перед початком</H2>
         <Ul>
           <Li>
-            <strong>Додаток з посібника Full-Stack React</strong>, з маршрутами SIWX та{' '}
+            <strong>Застосунок з посібника Full-stack React</strong>, з маршрутами SIWX та{' '}
             <Code>src/lib/authStores.ts</Code>.
           </Li>
           <Li>
@@ -121,7 +121,7 @@ export function SiwxSupabaseLocalized({ locale }: { locale: Locale }) {
 
         <Hr />
         <H2 id="step-2-register-your-jwks-with-supabase">Крок 2: Реєстрація JWKS у консолі Supabase</H2>
-        <P>Зареєструйте URL публічних ключів додатку через Management API Supabase:</P>
+        <P>Зареєструйте URL публічних ключів застосунку через Management API Supabase:</P>
         <CodeSnippet index={4} />
         <P>
           Під час локальної розробки можна безпосередньо передати публічні ключі через параметр <Code>custom_jwks</Code>
@@ -261,8 +261,8 @@ export function SiwxSupabaseLocalized({ locale }: { locale: Locale }) {
         表中人工写入假邮箱或用户行。这种做法破坏了多链一致性，且在处理智能合约账户或跨系统统一认证时极易出现断层。
       </P>
       <P>
-        本指南提供更纯粹的原生集成架构：Supabase 直接信任由 SIWX 签发的短时效非对称 JWT，并在 PostgreSQL 内核级别通过
-        Row Level Security (RLS) 行级策略保障数据物理隔离：
+        本指南提供更纯粹的原生集成架构：Supabase 直接信任由 SIWX 签发的短时效非对称 JWT，并由 PostgreSQL 的 Row Level
+        Security (RLS) 行级策略限定每个钱包只能读写自己的数据：
       </P>
 
       <Callout type="info">

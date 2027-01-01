@@ -1,0 +1,46 @@
+{
+  "axes": [
+    {
+      "id": "custody",
+      "label": "Direct to You"
+    },
+    {
+      "id": "openness",
+      "label": "Openness"
+    },
+    {
+      "id": "cost",
+      "label": "Price Model"
+    },
+    {
+      "id": "documents",
+      "label": "Documents"
+    },
+    {
+      "id": "checkout",
+      "label": "Checkout"
+    },
+    {
+      "id": "after-payment",
+      "label": "After Payment"
+    },
+    {
+      "id": "networks",
+      "label": "Networks"
+    },
+    {
+      "id": "ordinary-money",
+      "label": "Ordinary Money"
+    }
+  ],
+  "products": [
+    {
+      "name": "TUWA",
+      "scores": [83, 100, 100, 100, 83, 100, 67, 0]
+    },
+    {
+      "name": "BTCPay Server",
+      "scores": [100, 100, 100, 33, 67, 67, 67, 67]
+    }
+  ]
+}

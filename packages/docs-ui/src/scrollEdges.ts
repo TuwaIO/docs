@@ -3,9 +3,12 @@
  * moves it. Pure functions: the browser is read in `useScrollArrows`.
  */
 
+/** How much may be out of sight with no arrow to it, in pixels. */
+const SLACK_PX = 2;
+
 /**
- * Whether a row that scrolls sideways has content out of sight on its two sides. A pixel of slack: a browser may report
- * a scroll position a fraction short of the end.
+ * Whether a row that scrolls sideways has content out of sight on its two sides. Two pixels are nothing to scroll to: a
+ * browser may report a scroll position a fraction short of the end, and the tracking after the last letter is empty.
  *
  * @param row - The row, as its element reports it.
  * @param row.scrollLeft - How far the row is scrolled, in pixels.
@@ -17,7 +20,7 @@ export function scrollEdges(row: { scrollLeft: number; clientWidth: number; scro
   before: boolean;
   after: boolean;
 } {
-  return { before: row.scrollLeft > 1, after: row.scrollLeft + row.clientWidth < row.scrollWidth - 1 };
+  return { before: row.scrollLeft > SLACK_PX, after: row.scrollLeft + row.clientWidth < row.scrollWidth - SLACK_PX };
 }
 
 /**

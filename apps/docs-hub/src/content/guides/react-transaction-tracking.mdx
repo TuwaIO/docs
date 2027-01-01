@@ -11,7 +11,7 @@ This guide adds [Pulsar](https://pulsar.docs.tuwa.io/) to a React app, step by s
 
 - a transaction store from `@tuwaio/pulsar-core`, saved to `localStorage`;
 - the chain adapter from `@tuwaio/pulsar-evm` or `@tuwaio/pulsar-solana`, which tracks each transaction in the background;
-- `@tuwaio/pulsar-react` restarting the trackers after a page reload;
+- `@tuwaio/pulsar-react`, which turns the store into a React hook and restarts the trackers after a page reload;
 - a button that sends a contract (EVM) or program (Solana) call and tracks it until its final status;
 - a component that refreshes its data when the transaction finishes, also after a reload.
 
@@ -38,7 +38,7 @@ The guide installs the Pulsar packages one by one. The **`nextjs-tuwa-not-sdk`**
   </Tabs.Tab>
 </Tabs>
 
-Pulsar validates the metadata of every transaction before anything else runs: each `title` string must be 100 characters or less, each `description` string 300 characters or less, and the JSON of `payload` 10 KB or less, without executable-like strings. Invalid metadata makes `executeTxAction` throw `PulsarTransactionValidationError`.
+Pulsar validates the metadata of every transaction before anything else runs: each `title` string must be 100 characters or less, each `description` string 300 characters or less, and the JSON of `payload` 10 KB or less, without executable-like strings. Invalid metadata makes `executeTxAction` throw `PulsarTransactionValidationError`. TUWA Quasar accepts less: a `description` up to 256 characters and a `payload` up to 4 KB ([Quotas & Limits](/quasar/quotas-and-limits#other-limits)).
 
 ---
 
@@ -267,7 +267,7 @@ export function increment({ client, signer }: { client: SolanaClient; signer: Tr
 
 ## Step 4: Create the Transaction Store [#step-4-create-the-transaction-store]
 
-Create the store once, in a client module. `createPulsarStore` connects Pulsar to your network through its adapter and saves the transactions to `localStorage` under `name`. `createBoundedUseStore` turns the vanilla store into a React hook. `beforeTxProcess` is an optional check that runs before the wallet is asked to sign: throw to block the transaction.
+Create the store once, in a client module. `createPulsarStore` connects Pulsar to your network through its adapter and saves the transactions to `localStorage` under `name`. `createBoundedUseStore` of `@tuwaio/pulsar-react` turns the vanilla store into a React hook. `beforeTxProcess` is an optional check that runs before the wallet is asked to sign: throw to block the transaction.
 
 <Tabs items={['EVM', 'Solana']} storageKey="tuwa-guide-network">
   <Tabs.Tab>
@@ -275,8 +275,9 @@ Create the store once, in a client module. `createPulsarStore` connects Pulsar t
 ```ts filename="src/hooks/txTrackingHooks.ts"
 'use client';
 
-import { createBoundedUseStore, createPulsarStore, type EvmTransaction } from '@tuwaio/pulsar-core';
+import { createPulsarStore, type EvmTransaction } from '@tuwaio/pulsar-core';
 import { pulsarEvmAdapter } from '@tuwaio/pulsar-evm';
+import { createBoundedUseStore } from '@tuwaio/pulsar-react';
 
 import { appChains, wagmiConfig } from '@/configs/wagmiConfig';
 
@@ -307,7 +308,8 @@ export const usePulsarStore = createBoundedUseStore(pulsarStore);
 ```ts filename="src/hooks/txTrackingHooks.ts"
 'use client';
 
-import { createBoundedUseStore, createPulsarStore, type SolanaTransaction } from '@tuwaio/pulsar-core';
+import { createPulsarStore, type SolanaTransaction } from '@tuwaio/pulsar-core';
+import { createBoundedUseStore } from '@tuwaio/pulsar-react';
 import { pulsarSolanaAdapter } from '@tuwaio/pulsar-solana';
 
 import { solanaRPCUrls } from '@/configs/appConfig';
@@ -520,7 +522,7 @@ export const Increment = () => {
 
 ## Step 7: React to Finished Transactions [#step-7-react-to-finished-transactions]
 
-Functions cannot be saved to `localStorage`, so a transaction still pending at a reload finishes without the callbacks of its `executeTxAction`. Refresh the data a transaction changes (a balance, a list, the counter) in the "transaction finished" event of the store instead. It fires once for every transaction that reaches `Success`, `Failed` or `Replaced`, whatever finished it: the tracker started by `executeTxAction`, one restarted by `useInitializeTransactionsPool` after a reload, or the history of [Quasar](/guides/quasar-transaction-sync).
+Functions cannot be saved to `localStorage`, so a transaction still pending at a reload finishes without the callbacks of its `executeTxAction`. Refresh the data a transaction changes (a balance, a list, the counter) in the "transaction finished" event of the store instead. It fires once for every transaction that reaches `Success`, `Failed` or `Replaced`, whatever finished it: the tracker started by `executeTxAction`, one restarted by `useInitializeTransactionsPool` after a reload, or the history of [TUWA Quasar](/guides/quasar-transaction-sync).
 
 `useTxFinished` from `@tuwaio/pulsar-react` listens to it while a component is mounted. Use it in the component that owns the data, and decide what to do from the transaction itself: one listener serves every transaction of the app, so check its `type` and read what you need from its `payload`.
 

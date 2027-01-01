@@ -1,8 +1,10 @@
 import { publishedPolicies } from '@tuwaio/docs-ui';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import * as locales from '../../../../packages/docs-ui/src/locale';
 import { en, formatLabel, LOCALE_STORAGE_KEY, normalizeLocale, resolveClientLocale, uk, zhCN } from '../i18n';
-import { AXES, COMPETITORS, CRITERIA, SEGMENTS, TUWA } from './comparisons';
+import { productsOf } from './comparisons';
+import { PACKAGES } from './comparisons/packages';
 import { layers } from './ecosystem';
 
 function collectKeys(obj: unknown, prefix = ''): string[] {
@@ -62,6 +64,33 @@ describe('docs-hub i18n', () => {
     expect(resolveClientLocale()).toBe('uk');
   });
 
+  // A 404 is prerendered once, in English, for every address: only the browser can read the language its address names
+  it('puts the language an address names before the choice of the reader and the browser', () => {
+    const { detectLocale } = locales;
+    const reader = { stored: 'zh-CN', languages: ['en-US'], timeZone: 'Asia/Shanghai' };
+    expect(detectLocale({ ...reader, path: '/uk/nowhere' })).toBe('uk');
+    expect(detectLocale({ languages: ['uk-UA'], timeZone: 'Europe/Kyiv', path: '/zh-CN/quasar/nowhere' })).toBe(
+      'zh-CN',
+    );
+    // An address with no language leaves the choice to the reader
+    for (const path of ['/nowhere', '/', '/ukraine', '/countries/uk', undefined]) {
+      expect(detectLocale({ ...reader, path }), path).toBe('zh-CN');
+      expect(detectLocale({ languages: ['en-US'], timeZone: 'UTC', path }), path).toBe('en');
+    }
+  });
+
+  it('reads the address of the page, where the browser gives one', () => {
+    const { resolveClientLocale } = locales;
+    const localStorage = { getItem: () => 'zh-CN' };
+    vi.stubGlobal('navigator', { language: 'en-US', languages: ['en-US'] });
+    vi.stubGlobal('window', { localStorage, location: { pathname: '/uk/guides/nowhere' } });
+    expect(resolveClientLocale()).toBe('uk');
+    vi.stubGlobal('window', { localStorage, location: { pathname: '/guides/nowhere' } });
+    expect(resolveClientLocale()).toBe('zh-CN');
+    vi.stubGlobal('window', { localStorage });
+    expect(resolveClientLocale()).toBe('zh-CN');
+  });
+
   it('maintains identical recursive key structure across en, uk, and zh-CN', () => {
     const enKeys = collectKeys(en).sort();
     const ukKeys = collectKeys(uk).sort();
@@ -91,25 +120,21 @@ describe('docs-hub i18n', () => {
       }
     }
 
-    for (const axis of AXES) {
-      expect(uk.comparisons.axes[axis.id]?.label).toBeTruthy();
-      expect(zhCN.comparisons.axes[axis.id]?.label).toBeTruthy();
+    const idsOf = (items: { id: string }[]) => items.map(({ id }) => id).sort();
+    for (const dictionary of [en, uk, zhCN]) {
+      expect(Object.keys(dictionary.comparisons.axes).sort()).toEqual(idsOf(PACKAGES.axes));
+      expect(Object.keys(dictionary.comparisons.segments).sort()).toEqual(idsOf(PACKAGES.segments));
     }
 
-    for (const segment of SEGMENTS) {
-      expect(uk.comparisons.segments[segment.id]?.label).toBeTruthy();
-      expect(zhCN.comparisons.segments[segment.id]?.label).toBeTruthy();
-    }
-
-    for (const criterion of CRITERIA) {
+    for (const criterion of PACKAGES.criteria) {
       expect(uk.comparisons.criteria[criterion.id]?.label).toBeTruthy();
       expect(zhCN.comparisons.criteria[criterion.id]?.label).toBeTruthy();
     }
 
-    for (const product of [TUWA, ...COMPETITORS]) {
+    for (const product of productsOf(PACKAGES)) {
       expect(uk.comparisons.products[product.id]?.summary).toBeTruthy();
       expect(zhCN.comparisons.products[product.id]?.summary).toBeTruthy();
-      for (const criterion of CRITERIA) {
+      for (const criterion of PACKAGES.criteria) {
         expect(uk.comparisons.products[product.id]?.facts[criterion.id]).toBeTruthy();
         expect(zhCN.comparisons.products[product.id]?.facts[criterion.id]).toBeTruthy();
       }
@@ -118,8 +143,8 @@ describe('docs-hub i18n', () => {
     for (const policy of publishedPolicies) {
       expect(uk.footer.policyTitles[policy.slug]).toBeTruthy();
       expect(zhCN.footer.policyTitles[policy.slug]).toBeTruthy();
-      expect(uk.policies.items[policy.slug]?.title).toBeTruthy();
-      expect(zhCN.policies.items[policy.slug]?.title).toBeTruthy();
+      expect(uk.policies.items[policy.slug]?.description).toBeTruthy();
+      expect(zhCN.policies.items[policy.slug]?.description).toBeTruthy();
     }
   });
 });

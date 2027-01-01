@@ -27,9 +27,9 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
   if (locale === 'uk') {
     return (
       <>
-        <H1>Створення Full-Stack React застосунку на базі TUWA SDK</H1>
+        <H1>Створення full-stack React застосунку на базі TUWA SDK</H1>
         <P>
-          Цей посібник крок за кроком описує створення Next.js додатку на базі{' '}
+          Цей посібник крок за кроком описує створення Next.js-застосунку на базі{' '}
           <A href="https://sdk.docs.tuwa.io/">TUWA SDK</A>. За підсумком ви отримаєте:
         </P>
         <Ul>
@@ -46,14 +46,14 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
         </Ul>
         <P>
           Усе імпортується з єдиного пакету <Code>@tuwaio/sdk</Code> та плагіна потрібної мережі. Продовженням цього
-          посібника є <A href="/guides/quasar-transaction-sync">синхронізація транзакцій із Quasar</A>. Готовими
+          посібника є <A href="/guides/quasar-transaction-sync">синхронізація транзакцій із TUWA Quasar</A>. Готовими
           прикладами архітектури є стартові шаблони <strong>nextjs-evm</strong> та <strong>nextjs-tuwa-quasar</strong> (
           <A href="/guides/starter-templates">Starter Templates</A>).
         </P>
         <Callout type="info">
           Кроки, що відрізняються залежно від мережі, мають вкладки <strong>EVM</strong> та <strong>Solana</strong>.
-          Вкладки синхронізовані: оберіть мережу один раз, і всі кроки адаптуються автоматично. Для одночасної підтримки
-          обох мереж перегляньте розділ про EVM та Solana разом.
+          Вкладки синхронізовані: виберіть мережу один раз, і всі кроки адаптуються автоматично. Для одночасної
+          підтримки обох мереж перегляньте розділ про EVM та Solana разом.
         </Callout>
 
         <Hr />
@@ -65,7 +65,7 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
             <Code>&apos;use client&apos;</Code> та аліас імпорту <Code>@/</Code> для каталогу <Code>src/</Code>.
           </Li>
           <Li>
-            <strong>URL вашого додатку</strong> в змінній <Code>NEXT_PUBLIC_APP_URL</Code> (наприклад{' '}
+            <strong>URL вашого застосунку</strong> в змінній <Code>NEXT_PUBLIC_APP_URL</Code> (наприклад{' '}
             <Code>http://localhost:3000</Code>): сервер приймає повідомлення авторизації виключно для цього домену.
           </Li>
         </Ul>
@@ -88,9 +88,8 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
           </Tabs.Tab>
         </Tabs>
         <P>
-          Пакет <Code>@tuwaio/sdk</Code> надає базові пакети TUWA та спільні бібліотеки; додаток мережі містить
-          специфічні для неї інструменти. Підключіть таблицю стилів Nova один раз у глобальному CSS-файлі вашого
-          додатку:
+          Пакет <Code>@tuwaio/sdk</Code> надає базові пакети TUWA та спільні бібліотеки; аддон мережі містить специфічні
+          для неї інструменти. Підключіть таблицю стилів Nova один раз у глобальному CSS-файлі вашого застосунку:
         </P>
         <CodeSnippet index={2} />
 
@@ -109,15 +108,15 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
             </P>
             <CodeSnippet index={3} />
             <P>
-              Не використовуйте розробницький конектор <Code>impersonated</Code> у додатку з SIWX: імітований гаманець
-              не може підписати повідомлення авторизації, тому Nova Connect автоматично відключить його.
+              Не використовуйте розробницький конектор <Code>impersonated</Code> у застосунку з SIWX: імітований
+              гаманець не може підписати повідомлення авторизації, тому Nova Connect автоматично відключить його.
             </P>
           </Tabs.Tab>
           <Tabs.Tab>
             <P>
-              Вкажіть URL RPC для кожного кластера, який використовує додаток (<Code>mainnet</Code>, <Code>devnet</Code>
-              , <Code>testnet</Code>). Публічні ендпоінти <Code>api.*.solana.com</Code> мають рейт-ліміти; у продакшні
-              використовуйте власний RPC.
+              Вкажіть URL RPC для кожного кластера, який використовує застосунок (<Code>mainnet</Code>,{' '}
+              <Code>devnet</Code>, <Code>testnet</Code>). Публічні ендпоінти <Code>api.*.solana.com</Code> мають
+              рейт-ліміти; у продакшні використовуйте власний RPC.
             </P>
             <CodeSnippet index={4} />
           </Tabs.Tab>
@@ -191,7 +190,7 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
         <CodeSnippet index={11} />
         <CodeSnippet index={12} />
         <P>
-          Відкрийте додаток, підключіть гаманець і підпишіть повідомлення: кнопка відобразить адресу підключеного
+          Відкрийте застосунок, підключіть гаманець і підпишіть повідомлення: кнопка відобразить адресу підключеного
           гаманця, а на сервері з&apos;явиться дійсна криптографічна сесія.
         </P>
         <P>
@@ -298,15 +297,15 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
         <CodeSnippet index={13} />
         <Callout type="warning">
           Ніколи не довіряйте об&apos;єкту сесії, надісланому браузером у тілі запиту: стан SIWX із{' '}
-          <Code>@tuwaio/sdk/siwx</Code> на фронтенді є виключно станом UI. Лише криптографічна кука, прочитана на
-          сервері, є юридичним і технічним доказом автентифікації.
+          <Code>@tuwaio/sdk/siwx</Code> на фронтенді є виключно станом UI. Вхід підтверджує лише кука, прочитана на
+          сервері.
         </Callout>
 
         <Hr />
 
         <H2 id="evm-and-solana-together">🌐 EVM та Solana разом</H2>
         <P>
-          Додаток з одночасною підтримкою обох мереж встановлює обидва аддони та поєднує конфігурації: обидва
+          Застосунок з одночасною підтримкою обох мереж встановлює обидва аддони та поєднує конфігурації: обидва
           налаштування в <Code>appConfig.ts</Code>, обидва адаптери Pulsar у масиві <Code>adapter</Code> сховища, а в{' '}
           <Code>Providers.tsx</Code> — обидва адаптери Satellite, обидва компоненти-watcher та списки мереж:
         </P>
@@ -544,7 +543,8 @@ export function FullStackReactLocalized({ locale }: { locale: Locale }) {
       <H2 id="next-steps">📚 后续指引</H2>
       <Ul>
         <Li>
-          将交易同步至 Quasar Cloud 实现多设备持久化：<A href="/guides/quasar-transaction-sync">Quasar 同步指南</A>。
+          将交易同步至 TUWA Quasar Cloud 实现多设备持久化：<A href="/guides/quasar-transaction-sync">Quasar 同步指南</A>
+          。
         </Li>
         <Li>
           使用 JWT 与 JWKS 接入外部认证系统：<A href="/guides/siwx-jwt-external-auth">SIWX JWT 外部认证</A>。

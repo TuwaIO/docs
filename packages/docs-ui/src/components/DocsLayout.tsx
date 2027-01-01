@@ -117,7 +117,7 @@ export function NextraDocsLayout({
             }}
             ariaLabel={labels.selectLanguage}
           />
-          <NavbarThemeSwitch ariaLabel={labels.toggleTheme} />
+          <NavbarThemeSwitch ariaLabel={labels.toggleTheme} labels={labels.themeState} />
         </Navbar>
       }
       footer={

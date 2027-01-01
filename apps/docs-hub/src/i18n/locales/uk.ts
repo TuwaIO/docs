@@ -1,15 +1,18 @@
 import { docsLabels } from '@tuwaio/docs-ui';
 
+import { countrySidebar } from '../countrySidebar';
 import type { DocsHubLabels } from '../types';
+import countryTitles from '../uk/countries/_meta';
 
 /**
  * Ukrainian localization dictionary for the TUWA Documentation Hub.
  */
 export const uk: DocsHubLabels = {
   nav: {
-    mainScreen: 'Головна',
+    payments: docsLabels.uk.siteNav.payments,
     guides: 'Посібники',
     quasar: 'Quasar',
+    countries: 'Країни',
     comparisons: 'Порівняння',
     configurator: 'Конфігуратор',
     playground: 'Пісочниця',
@@ -38,20 +41,35 @@ export const uk: DocsHubLabels = {
     yes: 'Так',
     partial: 'Частково',
     no: 'Ні',
+    undocumented: 'Не задокументовано',
   },
   home: {
     hero: {
-      badge: 'Інтерактивна Web3 документація',
-      titlePrefix: 'TUWA',
+      badge: 'Документація Payments і Web3',
       // "Документація" took twice the width of the column and half the size of the title
-      titleHighlight: 'Довідник',
+      titlePrefix: 'Довідник',
+      titleHighlight: 'TUWA',
       description:
-        'Open-source TypeScript пакети для EVM і Solana: підключення гаманців, вхід за стандартом CAIP-122 та відстеження транзакцій, з опціональними React-компонентами та хмарним або self-hosted бекендом.',
+        'TypeScript-пакети з відкритим кодом і бекенд TUWA Quasar для криптоплатежів прямо на ваш гаманець, підключення гаманців, входу за стандартом CAIP-122 і відстеження транзакцій у мережах EVM та Solana.',
       license: 'Усі пакети TUWA і Quasar Community Edition мають ліцензію Apache-2.0, і так залишиться.',
       searchAria: 'Пошук по всій документації TUWA',
       searchButton: 'Пошук по всій документації…',
       explorePackages: 'Огляд пакетів',
-      tryPlayground: 'Спробувати в Пісочниці',
+      tryPlayground: 'Спробувати в пісочниці',
+    },
+    paymentsCard: {
+      kicker: 'Quasar Payments · EVM і Solana',
+      title: 'Налаштуйте Payments',
+      description:
+        'Виставляйте рахунки зі свого сервера, вбудуйте форму оплати Nova Payments і перевіряйте кожен платіж у мережі. Гроші надходять прямо на ваш гаманець.',
+      steps: {
+        invoice: 'Рахунок',
+        checkout: 'Оплата',
+        check: 'Перевірка в мережі',
+        receipt: 'Квитанція й повернення',
+      },
+      primaryCta: 'Документація Payments',
+      secondaryCta: 'Довідник Checkout і SDK',
     },
     plate: {
       ariaLabel: 'Проєкти TUWA',
@@ -83,9 +101,9 @@ export const uk: DocsHubLabels = {
     },
     timeline: {
       titlePrefix: 'Архітектура',
-      titleHighlight: 'Екосистеми',
+      titleHighlight: 'екосистеми',
       subtitle:
-        'Кожен етап спирається на попередній. Встановіть увесь стек через @tuwaio/sdk або оберіть окремий пакет.',
+        'Кожен етап спирається на попередній. Встановіть увесь стек через @tuwaio/sdk або виберіть окремий пакет.',
       stages: {
         1: {
           label: 'Етап 1 — Базова автентифікація та примітиви',
@@ -159,6 +177,7 @@ export const uk: DocsHubLabels = {
     packageDialog: {
       deprecatedPrefix: 'Застарілий пакет:',
       install: 'Встановлення',
+      createApp: 'Створення застосунку',
       copyInstallTitle: 'Скопіювати команду встановлення',
       lighterEntryHeading: 'Потрібна лише одна частина?',
       guidesHeading: 'Посібники',
@@ -234,7 +253,7 @@ export const uk: DocsHubLabels = {
     },
     compactConfigurator: {
       title: 'Налаштуйте свій стек',
-      description: 'Оберіть фреймворк, мережі та функції, щоб отримати команду встановлення та файли налаштування.',
+      description: 'Виберіть фреймворк, мережі та функції, щоб отримати команду встановлення та файли налаштування.',
       openWithFiles: 'Відкрити з усіма {count} файлами налаштування',
       install: 'Встановлення',
     },
@@ -248,65 +267,37 @@ export const uk: DocsHubLabels = {
       method: 'Методика',
       next: 'Старт',
     },
-    badge: 'Інтерактивне порівняння',
     titlePrefix: 'TUWA та',
-    titleHighlight: 'Альтернативи',
+    titleHighlight: 'альтернативи',
     description:
       'TUWA охоплює підключення гаманців, автентифікацію, відстеження транзакцій і серверний бекенд. Жоден окремий інструмент не закриває всі ці рівні водночас, тому ця сторінка порівнює TUWA з рішеннями, які інакше довелося б комбінувати — включно з осями, де керовані платформи сильніші за своєю архітектурою.',
-    verifiedPrefix:
-      'Кожна оцінка обчислюється на основі наведених нижче критеріїв із посиланнями на першоджерела. Остання перевірка:',
-    methodologyLink: 'Читати методологію ↓',
+    switch: { aria: 'Порівняння', payments: 'Платежі', packages: 'Пакети' },
     radar: {
       sectionTitle: 'Радарне порівняння',
-      sectionDescription:
-        'Оберіть до трьох продуктів для порівняння з TUWA за шістьма осями. Оцінка на кожній осі — це частка виконаних критеріїв у таблиці нижче (часткове виконання дає половину бала).',
-      compareLabel: 'Порівняти з TUWA (до {max})',
-      chartLabel: 'Радарне порівняння TUWA та обраних продуктів за шістьма осями',
-      axisColumn: 'Вісь',
-      favorsHostedNote:
-        '* Керовані платформи гаманців та RPC отримують вищі бали за Онбординг і Покриття мереж за задумом: TUWA підключає гаманці, які вже є у користувачів, і фокусується на EVM та Solana.',
+      chartLabel: 'Радарне порівняння TUWA та вибраних продуктів за шістьма осями',
     },
     matrix: {
       sectionTitle: 'Критерії та джерела',
-      sectionDescription:
-        'Кожна клітинка містить оцінку «Так», «Частково» або «Ні» з поясненням і пронумерованим посиланням на документацію, сторінку тарифів або ліцензію.',
-      allAxes: 'Усі осі ({count})',
+      lead: 'Наведіть курсор на позначку, щоб побачити примітку, або відкрийте вісь у радарі вище; номер веде до джерела.',
+      caption: 'TUWA та ще {products}: {criteria}, із джерелом кожної позначки',
       criterionColumn: 'Критерій',
       licenseRow: 'Ліцензія',
       pricingRow: 'Тарифи',
-      sourceLabel: 'джерело',
     },
     chooseInstead: {
-      sectionTitle: 'Коли варто обрати інший інструмент',
-      sectionDescription:
-        'Кожен конкурент вирішує реальну задачу. Ось випадки, коли він підійде краще за TUWA, і чим саме відрізняється підхід TUWA.',
-      vsTuwa: 'проти TUWA:',
-      pickWhen: 'Обирайте {name}, коли',
+      sectionTitle: 'Коли варто вибрати інший інструмент',
+      pickWhen: 'Вибирайте {name}, коли',
       howTuwaDiffers: 'Чим відрізняється TUWA',
     },
-    methodology: {
-      sectionTitle: 'Методологія та виправлення',
-      howScoresWorkTitle: 'Як рахуються бали',
-      howScoresWorkP1:
-        'Кожна з шести осей радара складається з трьох критеріїв. Продукт отримує 1 бал за «Так», 0.5 за «Частково» і 0 за «Ні»; оцінка осі дорівнює сумі балів, поділеній на 3, у відсотках.',
-      howScoresWorkP2:
-        '«Частково» означає, що функція охоплює лише частину продукту: наприклад, події транзакцій доступні лише для вбудованих гаманців самого вендора, або клієнтська бібліотека без власного бекенду все одно залежить від пропрієтарного релея.',
-      whyOnboardingTitle: 'Чому TUWA має 0% за Онбординг',
-      whyOnboardingP1:
-        'Дві з шести осей — Онбординг і Покриття мереж — грають на користь керованих платформ вбудованих гаманців та RPC. Це зроблено свідомо: порівняння, де TUWA перемагає на кожній осі, не допомогло б вам зробити чесний технічний вибір.',
-      whyOnboardingP2:
-        'TUWA створено для self-custodial застосунків, куди користувачі приходять із власними гаманцями EVM або Solana. Якщо ваші користувачі ще не мають гаманців, Privy, Dynamic, Reown AppKit або thirdweb створені саме для цього.',
-      reportErrorTitle: 'Повідомити про неточність',
-      reportErrorP1:
-        'Конкуренти часто випускають нові функції та змінюють тарифи. Кожен факт у таблиці посилається на сторінку, за якою його перевіряли; якщо дані застаріли або містять неточність, створіть issue, і ми оновимо таблицю.',
-      openIssue: 'Створити issue з посиланням на джерело',
-      transparencyTitle: 'Примітка щодо прозорості.',
-      transparencyText:
-        'Цю сторінку підтримує команда TUWA. Назви продуктів є торговельними марками відповідних власників.',
-    },
-    cta: {
-      configureStack: 'Налаштувати свій стек',
-      readOverview: 'Читати огляд посібників',
+    methodology: { sectionTitle: 'Методологія та виправлення' },
+    disclaimer: {
+      title: 'Про цю сторінку',
+      part1:
+        'Цю сторінку написала TUWA: вона вибрала критерії, і її продукт теж є в порівнянні. Жодна з інших компаній не брала в ньому участі й не схвалювала його, і TUWA з ними не пов’язана. Назви продуктів і торговельні марки належать їхнім власникам і вжиті тут лише для того, щоб назвати продукти. Кожен факт перевірено {date} на публічних сторінках самого продукту; продукти й ціни змінюються. Якщо щось неправильно або застаріло, ',
+      issueLink: 'створіть issue',
+      part2: ' або напишіть на ',
+      email: 'admin@tuwa.io',
+      part3: ', і ми це виправимо.',
     },
     segments: {
       connectors: { label: 'UI підключення гаманців' },
@@ -413,16 +404,16 @@ export const uk: DocsHubLabels = {
     products: {
       tuwa: {
         summary:
-          'Headless open-source пакети для входу, підключення гаманців і відстеження транзакцій, плюс бекенд Quasar.',
+          'Headless open-source пакети для входу, підключення гаманців і відстеження транзакцій, плюс бекенд TUWA Quasar.',
         license: 'Apache-2.0',
         pricingText:
-          'Клієнтські пакети безкоштовні. Quasar Cloud: безкоштовна публічна бета, 1 000 безкоштовних одиниць квоти на організацію. Community Edition: безкоштовно.',
+          'Клієнтські пакети безкоштовні. Quasar Cloud: 1 000 безкоштовних одиниць квоти для кожної нової організації, додаткові одиниці платні, коли їх пропонує розділ «Оплата». Community Edition: безкоштовно.',
         chooseWhen: '',
         tuwaDifference: '',
         facts: {
           'own-wallets':
             'Гаманці EIP-6963 через wagmi, гаманці Wallet Standard на Solana, WalletConnect та Safe{Wallet}.',
-          'no-vendor-keys': 'TUWA не створює гаманців і ніколи не торкається приватних ключів.',
+          'no-vendor-keys': 'TUWA не створює кастодіальних гаманців і не зберігає ключів чи seed-фраз гаманців.',
           'no-vendor-accounts':
             'Сесії живуть на вашому сервері (siwx-server). Quasar Cloud зберігає транзакції, які синхронізує ваш застосунок; Community Edition зберігає їх на ваших серверах.',
           'oss-client': 'Apache-2.0.',
@@ -430,7 +421,7 @@ export const uk: DocsHubLabels = {
           'no-vendor-key':
             'Лише WalletConnect, якщо ви його вмикаєте, потребує безкоштовного Reown project ID. Self-hosted Quasar не потребує жодного ключа TUWA.',
           'free-to-ship':
-            'Клієнтські пакети безкоштовні; Quasar Cloud безкоштовний під час публічної бети (1 000 одиниць квоти на організацію).',
+            'Клієнтські пакети й Community Edition безкоштовні; Quasar Cloud дає кожній новій організації 1 000 безкоштовних одиниць квоти.',
           'no-mau-billing':
             'Quasar Cloud рахує одиниці квоти за відстежені транзакції та доставлені вебхуки, а не за користувачів.',
           'free-self-host': 'Community Edition: безкоштовно, Apache-2.0.',
@@ -445,7 +436,7 @@ export const uk: DocsHubLabels = {
             'Pulsar відстежує транзакції ERC-4337, але TUWA не спонсорує газ і не має вбудованого онрампу.',
           evm: 'Побудовано на wagmi та viem.',
           solana: 'Побудовано на @solana/kit та Wallet Standard.',
-          'other-chains': 'Starknet, Tron, Bitcoin та TON заплановані в дорожній карті (Фаза 8).',
+          'other-chains': 'Starknet, Tron, Bitcoin і TON є в дорожній карті (фаза 9).',
         },
       },
       rainbowkit: {
@@ -455,7 +446,7 @@ export const uk: DocsHubLabels = {
         chooseWhen:
           'Ваш застосунок працює лише з EVM, і вам потрібна добре знайома модалка підключення з мінімальним налаштуванням.',
         tuwaDifference:
-          'Satellite Connect зберігає з’єднання в headless-сховищі для EVM та Solana, а Pulsar супроводжує кожну транзакцію до Success, Failed або Replaced, а не лише до першого підтвердження.',
+          'Satellite Connect зберігає з’єднання в headless-сховищі для EVM та Solana, а Pulsar супроводжує кожну транзакцію до Success, Failed або Replaced.',
         facts: {
           'own-wallets': 'Гаманці підключаються через конектори wagmi та WalletConnect.',
           'no-vendor-keys': 'Немає вбудованих гаманців.',
@@ -540,14 +531,14 @@ export const uk: DocsHubLabels = {
           'gas-or-onramp': 'Фіатний онрамп та свопи на EVM.',
           evm: 'Мережі EVM.',
           solana: 'Solana.',
-          'other-chains': 'Bitcoin.',
+          'other-chains': 'Bitcoin, TON і TRON.',
         },
       },
       privy: {
         summary: 'Вбудовані гаманці та автентифікація користувачів як керований хмарний сервіс.',
         license: 'Apache-2.0 SDK, керований сервіс',
         pricingText:
-          'Безкоштовно до 499 MAU; Scale $299/міс (500–2 499 MAU); понад 10 000 MAU — $2 000 + $0.05 за MAU.',
+          'Безкоштовно до 499 MAU; Core $299/міс (500–2 499 MAU); Scale $499/міс (2 500–9 999); понад 10 000 MAU — $2 000 + $0.05 за MAU.',
         chooseWhen:
           'Більшість ваших користувачів не мають криптогаманця, і вам потрібні вхід через email/соцмережі, вбудовані гаманці, спонсорування газу та багато мереж у форматі керованого сервісу.',
         tuwaDifference:
@@ -562,7 +553,7 @@ export const uk: DocsHubLabels = {
           'free-to-ship': 'Безкоштовно до 499 MAU.',
           'no-mau-billing': '$299/міс від 500 MAU; $0.05 за кожного MAU понад 10 000.',
           'free-self-host': 'Лише керований сервіс.',
-          'tracks-to-final': 'Події transaction.broadcasted та transaction.confirmed для транзакцій гаманців Privy.',
+          'tracks-to-final': 'Транзакції гаманців Privy: надіслано, підтверджено, відкочено, не вдалася, замінено.',
           'survives-reload': 'Не задокументовано.',
           'status-webhooks': 'Для гаманців Privy; на сторінці тарифів вебхуки вказані в плані Enterprise.',
           'email-social': 'Email, SMS, passkey, соцмережі та будь-який OAuth-провайдер.',
@@ -574,32 +565,71 @@ export const uk: DocsHubLabels = {
         },
       },
       dynamic: {
-        summary: 'Автентифікація та вбудовані MPC-гаманці як керований хмарний сервіс.',
+        summary: 'Автентифікація та вбудовані MPC-гаманці від Fireblocks як керований сервіс.',
         license: 'MIT SDK, керований сервіс',
-        pricingText: 'Безкоштовно до 1 000 MAU, далі $0.05 за MAU; $249/міс до 5 000 MAU.',
+        pricingText: 'Безкоштовна пісочниця. Робочий режим від $249/міс до 5 000 MAU, далі $0.05 за MAU.',
         chooseWhen:
-          'Вам потрібні вбудовані гаманці на найширшому переліку мереж із корпоративними політиками та делегованим доступом у форматі керованого сервісу.',
+          'Вам потрібні вбудовані гаманці в багатьох мережах, із корпоративними політиками та делегованим доступом, як керований сервіс.',
         tuwaDifference:
           'TUWA ніколи не зберігає частку приватного ключа: користувачі підписують власними гаманцями, сесії залишаються на вашому сервері, а плата за користувача відсутня.',
         facts: {
           'own-wallets': 'Користувачі можуть увійти, підключивши власний гаманець.',
-          'no-vendor-keys': 'Гаманці TSS-MPC: Dynamic зберігаєверну частку ключа і координує підписання.',
+          'no-vendor-keys': 'Гаманці TSS-MPC: Dynamic зберігає серверну частку ключа і координує підписання.',
           'no-vendor-accounts': 'Кожен користувач є користувачем Dynamic і тарифікується як MAU.',
           'oss-client': '@dynamic-labs/sdk-react-core опубліковано під MIT без публічного репозиторію.',
           'oss-backend': 'Лише керований хмарний сервіс.',
           'no-vendor-key': 'Потрібен environmentId із панелі керування.',
-          'free-to-ship': 'Безкоштовно до 1 000 MAU.',
-          'no-mau-billing': '$0.05 за кожного MAU понад 1 000.',
+          'free-to-ship': 'Безкоштовна лише пісочниця; для робочого режиму потрібен платний тариф, від $249/міс.',
+          'no-mau-billing': '$249/міс до 5 000 MAU, далі $0.05 за MAU.',
           'free-self-host': 'Лише керований сервіс.',
-          'tracks-to-final': 'wallet.activity повідомляє про підтверджену активність вбудованих гаманців.',
+          'tracks-to-final':
+            'EVM-транзакції зі спонсорованим газом: від надсилання в мережу до завершення, відкату або помилки.',
           'survives-reload': 'Не задокументовано.',
-          'status-webhooks': 'Вебхуки wallet.activity для вбудованих гаманців.',
+          'status-webhooks':
+            'Події wallet.transaction для EVM-транзакцій зі спонсорованим газом, wallet.activity для вбудованих гаманців.',
           'email-social': 'Реєстрація через email, SMS, соцмережі та passkey.',
           'embedded-wallets': 'Вбудовані MPC-гаманці.',
-          'gas-or-onramp': 'Спонсорування газу для вбудованих гаманців.',
+          'gas-or-onramp': 'Спонсорування газу на EVM і Solana; в основній мережі — з тарифом Enterprise.',
           evm: 'Усі EVM-мережі.',
           solana: 'Solana.',
           'other-chains': 'Bitcoin, Sui, TON, Stellar, Tron та інші.',
+        },
+      },
+      openfort: {
+        summary:
+          'Вбудовані й серверні гаманці зі спонсоруванням газу та поповненням: керований сервіс на підписувачі з відкритим кодом.',
+        license: 'SDK під BSD-2-Clause і Apache-2.0, підписувач під MIT, керований сервіс',
+        pricingText:
+          'Безкоштовно: 2 000 операцій на місяць, далі потрібен платний тариф. Growth $99/міс (25 000), далі $0.008 за операцію.',
+        chooseWhen:
+          'Багато ваших користувачів не мають гаманця, і вам потрібні вбудовані гаманці зі спонсоруванням газу та поповненням, оплата за операції й підписувач, який можна запустити на своєму сервері.',
+        tuwaDifference:
+          'TUWA підключає гаманці, які вже є в користувачів, і не створює нових. Сесії лишаються на вашому сервері, а весь бекенд, Quasar Community Edition, працює на ваших серверах.',
+        facts: {
+          'own-wallets': 'Зовнішні гаманці Ethereum входять через SIWE.',
+          'no-vendor-keys':
+            'Гаманці користувачів: ключ із трьох часток, одна з них зашифрована на серверах Openfort або на ваших, з OpenSigner. Гаманці компаній кастодіальні й підписують у TEE.',
+          'no-vendor-accounts': 'Кожен користувач є користувачем Openfort, навіть із вашим власним входом.',
+          'oss-client': '@openfort/react: BSD-2-Clause. @openfort/openfort-js: Apache-2.0.',
+          'oss-backend':
+            'OpenSigner, керування ключами, має ліцензію MIT і запускається на своєму сервері. Сама платформа — ні.',
+          'no-vendor-key': 'Публічний ключ із панелі керування Openfort.',
+          'free-to-ship':
+            'Безкоштовно: 2 000 операцій на місяць. Понад це платні запити зупиняються, доки ви не змините тариф.',
+          'no-mau-billing':
+            'Оплата за операції: створення гаманця, підпис, надсилання в мережу, вебхук. Вхід безкоштовний.',
+          'free-self-host': 'Керування ключами (OpenSigner), але не платформа.',
+          'tracks-to-final': 'Транзакції, надіслані через Openfort: спершу надіслано, потім успіх або помилка.',
+          'survives-reload': 'Не задокументовано.',
+          'status-webhooks':
+            'Підписані вебхуки для транзакцій, надісланих через Openfort. На безкоштовному тарифі — одна адреса.',
+          'email-social': 'Email, SMS, вхід через соцмережі та гостьові акаунти.',
+          'embedded-wallets': 'Вбудовані гаманці для вебу, мобільних застосунків та ігор.',
+          'gas-or-onramp':
+            'Спонсорування газу й поповнення карткою, через Apple Pay, Google Pay або банківським переказом.',
+          evm: 'Мережі EVM.',
+          solana: 'Solana, mainnet і devnet.',
+          'other-chains': 'EVM і Solana.',
         },
       },
       thirdweb: {
@@ -624,7 +654,8 @@ export const uk: DocsHubLabels = {
           'free-self-host': 'Engine v2 заархівовано.',
           'tracks-to-final': 'Транзакції, відправлені через Transactions API від thirdweb, із таймлайнами.',
           'survives-reload': 'Не задокументовано.',
-          'status-webhooks': '1 000 доставок включено, далі $0.10 за кожні 1 000.',
+          'status-webhooks':
+            'В Engine V2, попередній версії, ваш сервер дізнається, коли транзакцію надіслано, коли вона потрапила в блок або не вдалася.',
           'email-social': 'Вхід через email, телефон та соцмережі.',
           'embedded-wallets': 'In-app гаманці.',
           'gas-or-onramp': 'Спонсорування газу.',
@@ -636,13 +667,13 @@ export const uk: DocsHubLabels = {
       alchemy: {
         summary: 'Платформа RPC та даних із Wallet API для смарт-гаманців і спонсорування газу.',
         license: 'MIT SDK, хмарний бекенд',
-        pricingText: 'Безкоштовно: 30M compute units на місяць; pay-as-you-go від $0.525 за 1M compute units.',
+        pricingText: 'Безкоштовно: 30M compute units на місяць; далі за використання: $0.50 за 1M, понад 300M — $0.45.',
         chooseWhen:
           'Ви вже використовуєте RPC від Alchemy і потребуєте спонсорування газу та смарт-гаманців (EIP-7702) на EVM і Solana.',
         tuwaDifference:
           'Pulsar відстежує будь-яку транзакцію (а не лише виклики через один API), зберігає незавершені транзакції після перезавантаження, а Quasar можна запустити на власних серверах.',
         facts: {
-          'own-wallets': 'Wallet API працюють із будь-яким гаманцем або системою управління ключами.',
+          'own-wallets': 'Підписувати може Privy, Turnkey або будь-який гаманець, сумісний із viem.',
           'no-vendor-keys':
             'Власний підписувач Alchemy (Account Kit) застарів; ключі надаються вашим провайдером підпису.',
           'no-vendor-accounts': 'Вхід перенесено до провайдерів підпису; Wallet API працюють безпосередньо з адресами.',
@@ -658,7 +689,8 @@ export const uk: DocsHubLabels = {
             'Вебхуки Address Activity та Custom повідомляють про ончейн-активність, а не про життєвий цикл конкретної відправленої транзакції.',
           'email-social': 'Вхід через Account Kit застарів; Alchemy рекомендує Privy.',
           'embedded-wallets': 'Вбудовані гаманці Account Kit застаріли; Alchemy рекомендує Privy.',
-          'gas-or-onramp': 'Спонсорування газу на EVM, спонсорування комісій та ренти на Solana.',
+          'gas-or-onramp':
+            'Спонсорування газу на EVM, комісій і ренти на Solana. На безкоштовному тарифі — лише в тестових мережах.',
           evm: 'Мережі EVM.',
           solana: 'Solana.',
           'other-chains': 'Bitcoin, Sui, Aptos та інші через Chain API.',
@@ -692,7 +724,7 @@ export const uk: DocsHubLabels = {
           'gas-or-onramp': 'Не його задача.',
           evm: 'Ethereum та багато EVM-мереж.',
           solana: 'Solana.',
-          'other-chains': 'Bitcoin, NEAR, Starknet, Stellar, TRON та інші.',
+          'other-chains': 'Bitcoin, Stellar, TRON та інші.',
         },
       },
     },
@@ -703,13 +735,13 @@ export const uk: DocsHubLabels = {
     titlePrefix: 'Конфігуратор',
     titleHighlight: 'Конфігуратор',
     description:
-      'Оберіть фреймворк, блокчейни та функції, щоб отримати команду встановлення, готові файли налаштування й найближчий стартовий шаблон — або скопіюйте весь стек як промпт для ШІ-агента.',
+      'Виберіть фреймворк, блокчейни та функції, щоб отримати команду встановлення, готові файли налаштування й найближчий стартовий шаблон — або скопіюйте весь стек як промпт для ШІ-агента.',
     form: {
       framework: 'Фреймворк',
       chains: 'Блокчейни',
-      chainsHint: 'Оберіть один або обидва',
+      chainsHint: 'Виберіть один або обидва',
       ui: 'Інтерфейс (UI)',
-      uiVanillaHint: 'Headless-стори (Nova призначена для React)',
+      uiVanillaHint: 'Headless-сховища (Nova призначена для React)',
       uiNova: 'Nova UI Kit',
       uiHeadless: 'Власний UI (headless)',
       authBackend: 'Автентифікація та бекенд',
@@ -720,14 +752,14 @@ export const uk: DocsHubLabels = {
       quasarLabel: 'Синхронізація та вебхуки Quasar',
       quasarTooltipLabel: 'Про синхронізацію та вебхуки Quasar',
       quasarTooltip:
-        'Синхронізує кожну транзакцію Pulsar із Quasar (Cloud або self-hosted Community Edition), щоб відстеження тривало на сервері, історія синхронізувалася між пристроями, а ваш бекенд отримував вебхуки з підписом HMAC-SHA256.',
+        'Синхронізує кожну транзакцію Pulsar із TUWA Quasar (Cloud або self-hosted Community Edition), щоб відстеження тривало на сервері, історія синхронізувалася між пристроями, а ваш бекенд отримував вебхуки з підписом HMAC-SHA256.',
       quasarHint: 'Автоматично вмикає SIWX: Quasar синхронізує транзакції авторизованих гаманців',
     },
     steps: {
       step1Title: '1. Ваш стек',
       copyShareLink: 'Скопіювати посилання',
       linkCopied: 'Посилання скопійовано',
-      tryInPlayground: 'Спробувати в Пісочниці',
+      tryInPlayground: 'Спробувати в пісочниці',
       copyPromptForAi: 'Скопіювати промпт для ШІ',
       promptCopied: 'Промпт скопійовано',
       promptTitle: 'Скопіювати стек як промпт для Claude Code, Cursor або іншого ШІ-агента',
@@ -744,18 +776,24 @@ export const uk: DocsHubLabels = {
     },
     templateNotes: {
       'No template uses Vanilla TypeScript: the files below are the whole setup.':
-        'Для Vanilla TypeScript окремий шаблон не потрібен: наведені вище файли містять усе налаштування.',
+        'Шаблону на Vanilla TypeScript немає: наведені нижче файли містять усе налаштування.',
       'The closest template: EVM and Solana with Nova, without a server. The files below add the rest.':
-        'Найближчий шаблон: EVM та Solana з Nova без сервера. Згенеровані вище файли додають решту функцій.',
+        'Найближчий шаблон: EVM та Solana з Nova без сервера. Наведені нижче файли додають решту функцій.',
       'Matches your stack: EVM and Solana with Nova Connect and Nova Transactions.':
         'Повністю відповідає вашому стеку: EVM та Solana з Nova Connect і Nova Transactions.',
       'The full stack: SIWX, Quasar sync and history, webhooks.':
         'Повний стек: вхід SIWX, синхронізація та історія Quasar, вебхуки.',
+      'TUWA Store, a shop on Quasar Payments: an invoice for every order, the Nova checkout and webhooks.':
+        'TUWA Store, магазин на Quasar Payments: рахунок на кожне замовлення, оплата в Nova Payments і вебхуки.',
+      'The closest template: TUWA Store, a shop on Quasar Payments with the Nova checkout. The files below add the rest.':
+        'Найближчий шаблон: TUWA Store, магазин на Quasar Payments з оплатою в Nova Payments. Наведені нижче файли додають решту.',
+      'The closest template: TUWA Store, a shop on Quasar Payments. It uses the Nova checkout; the files below send the buyer to the payment page of Quasar instead.':
+        'Найближчий шаблон: TUWA Store, магазин на Quasar Payments. У ньому оплата в Nova Payments, а наведені нижче файли натомість ведуть покупця на сторінку оплати Quasar.',
       'EVM only, with SIWX sign-in.': 'Лише EVM, із входом SIWX.',
       'Solana only, with SIWX sign-in and a Codama program.':
         'Лише Solana, із входом SIWX та клієнтом програми Codama.',
       'The closest template: it uses Nova; the files below replace it with your own UI.':
-        'Найближчий шаблон: він використовує Nova, а наведені вище файли замінюють її на ваш власний UI.',
+        'Найближчий шаблон: він використовує Nova, а наведені нижче файли замінюють її на ваш власний UI.',
       'EVM and Solana with Nova Connect and Nova Transactions.': 'EVM та Solana з Nova Connect і Nova Transactions.',
     },
     commandLabels: {
@@ -764,19 +802,20 @@ export const uk: DocsHubLabels = {
       'Relay Quasar webhooks to localhost': 'Пересилати вебхуки Quasar на localhost',
     },
     guideTitles: {
-      'Full-Stack React App': 'Full-Stack React застосунок',
+      'Full-Stack React App': 'Full-stack React застосунок',
       'Transaction Tracking in React': 'Відстеження транзакцій у React',
       'Satellite Connect without React': 'Satellite Connect без React',
       'Pulsar trackers standalone': 'Автономні трекери Pulsar',
       'Multi-Chain Auth with SIWX': 'Мультичейн-автентифікація з SIWX',
       'Sync Transactions to Quasar': 'Синхронізація транзакцій із Quasar',
       'Quasar Webhooks': 'Вебхуки Quasar',
+      'Quasar Payments': 'Quasar Payments',
       'TUWA_AGENTS.md': 'TUWA_AGENTS.md',
       'Sovereign Account Abstraction (ERC-4337)': 'Некастодіальна абстракція акаунтів (ERC-4337)',
       'Why Web3 Tx State is Broken': 'Чому стан Web3-транзакцій зламаний',
-      'Self-Hosting': 'Self-Hosting (Community Edition)',
+      'Self-Hosting': 'Self-hosting (Community Edition)',
       Quasar: 'Quasar',
-      'Choose Your Packages': 'Оберіть свої пакети',
+      'Choose Your Packages': 'Виберіть свої пакети',
     },
   },
   playground: {
@@ -784,11 +823,11 @@ export const uk: DocsHubLabels = {
     titlePrefix: 'Пісочниця',
     titleHighlight: 'TUWA',
     description:
-      'Запустіть Satellite Connect, SIWX, Pulsar, Nova UI Kit та Quasar прямо в браузері з симульованим гаманцем і блокчейном. Тестуйте підтвердження, реверти, пришвидшення, перезавантаження сторінки та перехід між пристроями, спостерігаючи за станом сторів і подіями.',
+      'Запустіть Satellite Connect, SIWX, Pulsar, Nova UI Kit та TUWA Quasar прямо в браузері з симульованим гаманцем і блокчейном. Тестуйте підтвердження, реверти, пришвидшення, перезавантаження сторінки та перехід між пристроями, спостерігаючи за станом сховищ і подіями.',
     controls: {
       stackHeading: '1. Стек',
       chains: 'Блокчейни',
-      chainsHint: 'Оберіть один або обидва',
+      chainsHint: 'Виберіть один або обидва',
       ui: 'Інтерфейс (UI)',
       uiNova: 'Nova UI Kit',
       uiHeadless: 'Headless',
@@ -805,7 +844,7 @@ export const uk: DocsHubLabels = {
       txOutcome: 'Результат транзакції',
       outcomeInfoLabel: 'Про результати транзакцій',
       outcomeInfo:
-        'Визначає, як симульований блокчейн завершить наступну транзакцію на сцені. Оберіть результат і натисніть Mint NFT, Swap або Stake.',
+        'Визначає, як симульований блокчейн завершить наступну транзакцію на сцені. Виберіть результат і натисніть Mint NFT, Swap або Stake.',
       outcomes: {
         succeed: { label: 'Успіх', hint: '3 підтвердження → Success' },
         fail: { label: 'Реверт', hint: 'Помилка ончейн → Failed' },
@@ -814,7 +853,7 @@ export const uk: DocsHubLabels = {
         reject: { label: 'Відмова в гаманці', hint: 'Користувач відхиляє запит у гаманці' },
       },
       latency: 'Затримка підтвердження',
-      fast: 'Швидко (~1.5 с)',
+      fast: 'Швидко (~1,5 с)',
       realistic: 'Реалістично (~5 с)',
       multiDevice: 'Кілька пристроїв',
       multiDeviceInfoLabel: 'Про режим кількох пристроїв',
@@ -846,7 +885,7 @@ export const uk: DocsHubLabels = {
       novaConnectAndSignInHint: 'Підключіть гаманець і увійдіть, щоб відправляти транзакції.',
       historyHeading: 'Історія',
       historyAria: 'Історія транзакцій',
-      headlessSubtitle: 'Без Nova UI Kit: це власний інтерфейс застосунку поверх сторів Satellite, SIWX та Pulsar.',
+      headlessSubtitle: 'Без Nova UI Kit: це власний інтерфейс застосунку поверх сховищ Satellite, SIWX та Pulsar.',
       networkAria: 'Мережа',
       disconnect: 'Відключити',
       signedInWithSiwx: 'Авторизовано через SIWX',
@@ -855,9 +894,14 @@ export const uk: DocsHubLabels = {
       noTransactionsYet: 'Транзакцій ще немає.',
       syncedToQuasar: 'синхронізовано з Quasar',
       syncPending: 'очікує синхронізації',
+      actionGuide:
+        'Кожна дія запускає симульований виклик контракту через Pulsar. Виберіть результат або швидкість у панелі сценарію вище й натисніть кнопку: ви побачите запит гаманця, сповіщення, журнал подій і стан сховищ.',
+      connectToRunHint: 'Підключіть симульований гаманець вище, щоб активувати ці дії.',
       actions: {
         MINT: {
           label: 'Смінтити NFT',
+          guide:
+            'Надсилає симульований мінт NFT (Orbit #42) через Pulsar: запитує підтвердження в гаманці, відстежує підтвердження блоків і записує результат в історію.',
           title: ['Мінтинг Orbit #42', 'Orbit #42 смінчено', 'Помилка мінтингу', 'Мінтинг замінено'],
           description: [
             'Мінтинг NFT із колекції TUWA Orbits',
@@ -868,20 +912,24 @@ export const uk: DocsHubLabels = {
         },
         SWAP: {
           label: 'Обмін (Swap)',
+          guide:
+            'Надсилає симульований обмін 100 USDC через Pulsar: відкриває підтвердження в гаманці й завершує транзакцію з результатом, вибраним у панелі сценарію.',
           title: ['Обмін 100 USDC', 'Обмін завершено', 'Помилка обміну', 'Обмін замінено'],
           description: [
             'Обмін 100 USDC на нативний токен мережі',
-            '100 USDC успішно обміняно',
+            '100 USDC обміняно',
             'Транзакція обміну не пройшла',
             'Інша транзакція зайняла її місце',
           ],
         },
         STAKE: {
           label: 'Стейкінг (Stake)',
-          title: ['Стейкінг 1.5 токенів', 'Застейкано', 'Помилка стейкінгу', 'Стейкінг замінено'],
+          guide:
+            'Надсилає симульований стейкінг 1,5 токена через Pulsar: перевіряє відстеження в очікуванні, відновлення після оновлення сторінки, пришвидшення чи скасування в EVM та синхронізацію з Quasar.',
+          title: ['Стейкінг 1,5 токена', 'Застейкано', 'Помилка стейкінгу', 'Стейкінг замінено'],
           description: [
-            'Блокування 1.5 токенів у пулі стейкінгу',
-            '1.5 токенів успішно застейкано',
+            'Блокування 1,5 токена в пулі стейкінгу',
+            '1,5 токена застейкано',
             'Транзакція стейкінгу не пройшла',
             'Інша транзакція зайняла її місце',
           ],
@@ -988,7 +1036,7 @@ export const uk: DocsHubLabels = {
         },
       },
       code: {
-        introPart1: 'Сцена запускає ці стори TUWA та компоненти Nova із симульованими адаптерами замість ',
+        introPart1: 'Сцена запускає ці сховища TUWA та компоненти Nova із симульованими адаптерами замість ',
         introPart2: ' та ',
         introPart3:
           ' і їхніх аналогів для Solana. Ось цей самий стек для вашого реального застосунку зі справжніми гаманцями.',
@@ -1000,48 +1048,113 @@ export const uk: DocsHubLabels = {
         passObjectsNote:
           'Передайте об’єкти з customization.tsx у провайдери та компоненти Nova, як показано в перших рядках файлу.',
         customizationFilesAria: 'Файли кастомізації',
-        openInConfigurator: 'Відкрити в Конфігураторі стеку',
+        openInConfigurator: 'Відкрити в конфігураторі стеку',
         openInStackblitz: 'Відкрити шаблон Vite у StackBlitz',
       },
     },
+  },
+  payments: {
+    kicker: 'TUWA Quasar Payments · EVM і Solana',
+    title: 'Payments',
+    lead: 'Ви виставляєте рахунок, покупець оплачує його зі свого гаманця, а Quasar перевіряє платіж у мережі. Гроші йдуть із гаманця покупця прямо у ваш.',
+    limits:
+      'Quasar не приймає карток, нічого не конвертує й нічого не виплачує на банківський рахунок. Платіж — це переказ самої монети чи токена, і контракту TUWA на цьому шляху немає.',
+    access: {
+      before:
+        'У Quasar Cloud організація може користуватися Payments у робочому середовищі лише після того, як TUWA схвалить її заявку. У більшості країн тестове середовище відкрите одразу: винятки названо в розділі 1 ',
+      terms: 'Умов надання послуг',
+      after:
+        '. У Європейському Союзі, Європейській економічній зоні та Великій Британії TUWA поки не пропонує Quasar Cloud. Community Edition, яку ви запускаєте на власному сервері, схвалення не потребує.',
+    },
+    reference: 'Довідник Checkout і SDK',
+    api: 'Довідник API',
+    bars: {
+      steps: 'Як проходить платіж',
+      start: 'З чого почати',
+      next: 'Що читати далі',
+    },
+    meta: {
+      steps: '4 кроки',
+      parts: '4 частини',
+      pages: '6 сторінок',
+    },
+    steps: {
+      invoice: {
+        name: 'Рахунок',
+        text: 'Ваш сервер створює рахунок через API й отримує посилання на оплату та токен для оформлення оплати.',
+      },
+      checkout: {
+        name: 'Оплата',
+        text: 'Покупець платить зі свого гаманця: на сторінці оплати або у вашому застосунку.',
+      },
+      check: {
+        name: 'Перевірка в мережі',
+        text: 'Quasar перевіряє в мережі суму, актив і отримувача, а потім позначає рахунок сплаченим.',
+      },
+      receipt: {
+        name: 'Квитанція й повернення',
+        text: 'Quasar видає покупцеві квитанцію, а повернення ви надсилаєте зі свого гаманця.',
+      },
+    },
+    groups: {
+      buyer: { name: 'Де платить покупець', note: 'Виберіть одне або використовуйте обидва.' },
+      server: { name: 'Що робить ваш сервер', note: 'Однаково для обох варіантів.' },
+    },
+    entries: {
+      link: {
+        name: 'Посилання на оплату',
+        text: 'Надішліть покупцеві посилання: він заплатить на сторінці оплати Quasar, тож власну форму робити не треба.',
+        action: 'API рахунків',
+      },
+      component: {
+        name: 'Компонент Nova Payments',
+        text: 'Оформлення оплати на React у вашому застосунку: у вікні, усередині сторінки або на окремій сторінці.',
+        action: 'Про компонент',
+      },
+      sdk: {
+        name: 'SDK для сервера',
+        text: 'Створюйте рахунки, читайте їх і починайте повернення. SDK працює із секретним ключем застосунку, тому запускайте його лише на сервері.',
+        action: 'Про SDK',
+      },
+      webhooks: {
+        name: 'Вебхуки',
+        text: 'Quasar повідомляє ваш сервер, коли рахунок сплачено, прострочено або за ним повернуто кошти. Спершу перевірте підпис. Після invoice.paid звірте суму із замовленням і відправляйте його, лише якщо вона збігається.',
+        action: 'Події оплати',
+      },
+    },
+    configurator: 'Готові файли для магазину',
+    quota: 'Квота для Payments',
+    countries: 'Країни',
+    comparison: 'Порівняння з іншими продуктами',
   },
   policies: {
     badge: 'Правова інформація та безпека',
     title: 'Політики',
     description:
-      'Умови використання, повідомлення про конфіденційність, угода про обробку даних і політика безпеки для tuwa.io та Quasar Cloud. Кожен документ опубліковано на tuwa.io у форматах HTML, PDF та Markdown.',
+      'Умови надання послуг, Політика конфіденційності, Додаток про обробку даних і Політика безпеки для tuwa.io та TUWA Quasar Cloud. Кожен документ опубліковано на tuwa.io у форматах HTML, PDF та Markdown.',
     listAria: 'Документи політик',
     read: 'Читати',
     pdf: 'PDF',
     securityContactTitle: 'Контакт з питань безпеки:',
-    securityContactText: 'повідомляйте про вразливості на',
-    securityContactSuffix: '(область дії та цільовий час реакції описані в Політиці безпеки).',
-    legalPrivacyTitle: 'Юридичні питання та приватність:',
     items: {
       terms: {
-        title: 'Умови використання',
         description:
           'Правила використання сайтів і документації TUWA, Quasar Cloud, Quasar Community Edition та open-source пакетів.',
       },
       privacy: {
-        title: 'Політика конфіденційності',
         description: 'Які дані збирає TUWA і навіщо, як вони захищаються та як отримати до них доступ або видалити їх.',
       },
       cookie: {
-        title: 'Політика файлів cookie',
         description: 'Файли cookie та записи Local Storage, які використовують сайти TUWA та панель керування Quasar.',
       },
       refund: {
-        title: 'Політика повернення коштів',
         description: 'Коли та як повертаються платежі за квоту Quasar Cloud.',
       },
       security: {
-        title: 'Політика безпеки',
         description:
           'Як повідомити про вразливість, що TUWA зобов’язується зробити у відповідь і хто за що відповідає.',
       },
       dpa: {
-        title: 'Доповнення щодо обробки даних',
         description:
           'Як ми обробляємо персональні дані користувачів вашого застосунку від вашого імені у Quasar Cloud.',
       },
@@ -1051,30 +1164,32 @@ export const uk: DocsHubLabels = {
     heading: 'Сторінку не знайдено',
     description: 'За цією адресою немає жодної сторінки в центрі документації TUWA.',
     backToMain: 'На головну',
-    browseGuides: 'Переглянути посібники',
-    destinationsAria: 'Основні розділи документації',
     packageRefHeading: 'Шукаєте довідник конкретного пакета?',
     packageRefDescription: 'Кожна бібліотека TUWA має власний сайт із довідником API та прикладами:',
     destinations: {
-      '/': {
-        title: 'Головна',
-        description: 'Огляд 5-рівневої архітектури екосистеми TUWA та всіх npm-пакетів.',
+      '/payments': {
+        title: 'Payments',
+        description: 'Рахунки, оформлення оплати, SDK для сервера та вебхуки Quasar Payments.',
       },
       '/guides': {
         title: 'Посібники',
         description: 'Покрокові інструкції для React-застосунків, автентифікації SIWX та синхронізації з Quasar.',
       },
       '/quasar': {
-        title: 'Quasar',
+        title: 'TUWA Quasar',
         description: 'Серверне відстеження транзакцій, вебхуки, довідник API та self-hosting.',
       },
-      '/comparisons': {
+      '/countries': {
+        title: 'Країни',
+        description: 'Публічні нотатки за країнами для бізнесу, який приймає криптоплатежі, з офіційними джерелами.',
+      },
+      '/comparisons/payments': {
         title: 'Порівняння',
-        description: 'Порівняння TUWA з RainbowKit, AppKit, Privy, Dynamic, thirdweb, Alchemy та The Graph.',
+        description: 'Quasar Payments і пакети TUWA поруч з іншими продуктами, із джерелом кожного факту.',
       },
       '/configurator': {
         title: 'Конфігуратор',
-        description: 'Оберіть фреймворк, мережі та функції для генерації готових файлів проєкту.',
+        description: 'Виберіть фреймворк, мережі та функції для генерації готових файлів проєкту.',
       },
       '/playground': {
         title: 'Пісочниця',
@@ -1117,8 +1232,8 @@ export const uk: DocsHubLabels = {
     quickStartSteps: {
       step1Title: 'Запустіть команду',
       step1Desc: 'Виконайте інтерактивну CLI-команду в директорії вашого проєкту.',
-      step2Title: 'Оберіть шаблон',
-      step2Desc: 'Оберіть шаблони React або Next.js для EVM, Solana чи мультичейну.',
+      step2Title: 'Виберіть шаблон',
+      step2Desc: 'Виберіть шаблони React або Next.js для EVM, Solana чи мультичейну.',
       compareTemplates: 'Порівняти шаблони',
       step3Title: 'Починайте розробку',
       step3Desc: 'Запустіть локальний dev-сервер і створюйте некастодіальні Web3-застосунки.',
@@ -1127,12 +1242,10 @@ export const uk: DocsHubLabels = {
     },
     comparisonsExtra: {
       verifiedBadge: 'Перевірено {date}',
-      productsCount: '{count} продуктів',
-      criteriaCount: '{count} критеріїв',
+      productsCount: { one: '{n} продукт', few: '{n} продукти', many: '{n} продуктів', other: '{n} продукту' },
+      criteriaCount: { one: '{n} критерій', few: '{n} критерії', many: '{n} критеріїв', other: '{n} критерію' },
       radarIntro:
-        'Оберіть продукт, щоб накласти його на TUWA. Натисніть на вісь, щоб побачити критерії, з яких складається її оцінка. TUWA — це набір пакетів, а не кастодіальний провайдер гаманців, тому кожен продукт порівнюється з тими проєктами TUWA, які виконують ту саму задачу:',
-      criteriaIntro:
-        'Усі {count} критеріїв, що лежать в основі радара, для всіх продуктів одночасно. Наведіть курсор на позначку, щоб побачити примітку; номер веде до першоджерела.',
+        'Виберіть продукт, щоб накласти його на TUWA. Натисніть на вісь, щоб побачити критерії, з яких складається її оцінка. TUWA — це набір пакетів, а не кастодіальний провайдер гаманців, тому кожен продукт порівнюється з тими проєктами TUWA, які виконують ту саму задачу:',
       chooseInsteadIntro:
         'Жоден інструментарій не підходить для кожного застосунку. Ось випадки, коли інший продукт є кращим вибором, і чим TUWA відрізняється у виконанні тієї самої задачі.',
       methodologyIntro: 'Як обчислюються бали, що означають позначки та звідки походить кожен факт.',
@@ -1155,58 +1268,60 @@ export const uk: DocsHubLabels = {
       },
       readyHeading: 'Готові спробувати?',
       startFromTemplate: 'Почати з шаблону',
-      fullStackGuide: 'Full-Stack посібник',
+      fullStackGuide: 'Full-stack посібник',
       compareTuwaWith: 'Порівняти TUWA з',
       radarAxesAria: 'Осі радара',
       favorsHostedOnboarding:
-        'Хмарні платформи лідирують тут за задумом: TUWA підключає гаманці, які вже є у користувачів, і ніколи не створює та не зберігає гаманці замість них.',
+        'Хмарні платформи лідирують тут за задумом: TUWA підключає гаманці, які вже є у користувачів, і ніколи не створює та не зберігає кастодіальних гаманців замість них.',
       favorsHostedChains:
         'Сервіси вбудованих гаманців наразі охоплюють більше сімейств блокчейнів. TUWA підтримує EVM та Solana; Starknet, Tron, Bitcoin і TON — наступні у дорожній карті.',
       tuwaCounterpartLabel: 'Відповідник у TUWA',
       scoringHeading: 'Підрахунок балів',
-      scoringBodyPart1: 'Кожна вісь має {count} критеріїв «так/ні», наведених у таблиці вище. Продукт отримує ',
-      scoringBodyPart2:
-        ' балів на осі. Жодні ваги не коригуються вручну: сторінка автоматично обчислює кожну оцінку безпосередньо з фактів.',
+      scoringBodyPart1: 'Бал осі складається з {count} критеріїв, наведених у таблиці вище. Продукт отримує ',
+      scoringBodyPart2: ' балів. Вагових коефіцієнтів і ручних правок немає: сторінка обчислює кожен бал із фактів.',
       markMetLead: 'Виконано:',
       markMetBody: ' вендор офіційно документує це для продукту в цілому.',
       markPartialLead: 'Частково:',
       markPartialBody:
         ' лише для частини гаманців, транзакцій чи тарифних планів, або лише за умови вимкнення опціональної функції.',
       markNoLead: 'Не виконано:',
-      markNoBody:
-        ' відсутнє, виходить за межі призначення продукту або не задокументовано (на дату перевірки ми не знайшли згадки в документації вендора).',
+      markNoBody: ' цього немає, або це не завдання продукту.',
+      markUndocumentedLead: 'Не задокументовано:',
+      markUndocumentedBody:
+        ' на дату перевірки ми не знайшли згадки про це на публічних сторінках компанії. Рахується як 0, так само як «Не виконано».',
       whatWeCompareHeading: 'Що саме ми порівнюємо',
       whatWeCompareBody:
         'Продукт оцінюється у тому вигляді, в якому вендор пропонує його за замовчуванням, включно з опціональними функціями. TUWA — це набір пакетів, тому кожен конкурент порівнюється з тими проєктами TUWA, що виконують ту саму задачу; радар показує весь стек. Дві осі — Онбординг та Покриття мереж — за задумом надають перевагу хмарним платформам, і ми зберігаємо їх для чесної картини.',
-      transparencyPart1:
-        'Цю сторінку підготувала команда TUWA. Кожен факт перевірено {date} за першоджерелами: документацією вендорів, ліцензіями на GitHub та npm і сторінками тарифів. Ми оновлюємо дані щокварталу. Усі дані зберігаються в ',
-      transparencyFileLink: 'одному типізованому файлі',
-      transparencyPart2: '; якщо щось застаріло або містить неточність, ',
-      transparencyIssueLink: 'створіть issue',
-      transparencyPart3: ', і ми це виправимо.',
+      dataPart1: 'Усі факти цієї сторінки — в ',
+      dataLink: 'одному файлі',
+      dataPart2: '.',
       sourcesHeading: 'Джерела',
     },
     configuratorExtra: {
       subtitle:
-        'Оберіть фреймворк, мережі та функції. Отримайте команду встановлення, усі файли налаштування та найближчий стартовий шаблон. Кожна з {count} комбінацій стеку автоматично перевіряється тайпчекером проти опублікованих пакетів.',
+        'Виберіть фреймворк, мережі та функції. Отримайте команду встановлення, усі файли налаштування та найближчий стартовий шаблон. Кожна з {count} комбінацій стеку автоматично перевіряється тайпчекером проти опублікованих пакетів.',
       frameworkHints: {
         next: 'App Router із серверними route-хендлерами',
         vite: 'Клієнтський застосунок; серверні частини працюють на будь-якому Fetch API рантаймі',
-        vanilla: 'Без React: стори TUWA та ваш власний DOM-код',
+        vanilla: 'Без React: сховища TUWA та ваш власний DOM-код',
       },
       chainsHintFull: 'Кожне сімейство мереж додає власний аддон; застосунок ніколи не бандлить зайвого.',
       uiHintVanilla: 'Nova UI Kit складається з React-компонентів; у Vanilla TS інтерфейс повністю ваш.',
       uiHintNova: 'Модальні вікна Nova Connect і тости Nova Transactions зі стилізацією через CSS-змінні.',
-      uiHintHeadless: 'Ваші власні компоненти поверх сторів Satellite та Pulsar.',
+      uiHintHeadless: 'Ваші власні компоненти поверх сховищ Satellite та Pulsar.',
       featuresLabel: 'Функції',
       featuresHintQuasar: 'Quasar синхронізує транзакції авторизованого гаманця, тому автоматично вмикає SIWX.',
+      featuresHintPayments:
+        'Payments: ваш сервер виставляє рахунок за замовлення, покупець платить прямо на ваш гаманець, а вебхук повідомляє сервер про оплату.',
+      featuresHintPaymentPage: 'Без Nova UI Kit покупець платить на сторінці оплати Quasar.',
       featuresHintDefault:
-        'SIWX авторизує користувачів їхнім гаманцем (CAIP-122); Quasar додає міжпристроєву історію та вебхуки.',
+        'З SIWX користувачі входять зі свого гаманця (CAIP-122). Синхронізація Quasar додає вебхуки й історію, спільну для всіх пристроїв. Payments додає рахунки, які покупці оплачують криптовалютою прямо на ваш гаманець.',
       siwxChoice: 'Вхід SIWX',
       quasarChoice: 'Синхронізація Quasar',
+      paymentsChoice: 'Payments',
       fastestStart: 'Найшвидший старт: готовий шаблон',
       starterTemplate: 'Стартовий шаблон',
-      runCommandAndPick: 'Виконайте команду та оберіть ',
+      runCommandAndPick: 'Виконайте команду та виберіть ',
       orAddToExisting: 'Або додайте TUWA до нового чи існуючого застосунку на {framework}:',
       peersIncluded: 'Обов’язкові peer-залежності вже включено',
       sdkBringsProjects: '; пакет SDK сам підтягує проєкти TUWA',
@@ -1216,8 +1331,8 @@ export const uk: DocsHubLabels = {
     },
     playgroundExtra: {
       subnote:
-        'Справжні стори TUWA та компоненти Nova працюють у вашому браузері на симульованих гаманцях та симульованому блокчейні: нічого не підписується і не відправляється в реальну мережу.',
-      loadingAria: 'Завантаження Пісочниці',
+        'Справжні сховища TUWA та компоненти Nova працюють у вашому браузері на симульованих гаманцях та симульованому блокчейні: нічого не підписується і не відправляється в реальну мережу.',
+      loadingAria: 'Завантаження пісочниці',
       connectButtonGroup: 'Кнопка підключення',
       iconsGroup: 'Іконки',
       minimal: 'Мінімальна',
@@ -1236,7 +1351,7 @@ export const uk: DocsHubLabels = {
       cancel: 'Скасувати',
       otherDeviceShort: 'Інший пристрій',
       resetShort: 'Скинути',
-      resetTitle: 'Скинути Пісочницю: нова сесія з налаштуваннями за замовчуванням',
+      resetTitle: 'Скинути пісочницю: нова сесія з налаштуваннями за замовчуванням',
       setupButton: 'Налаштування',
       closeSetup: 'Закрити налаштування',
       scrollButton: 'Прокрутка',
@@ -1261,7 +1376,7 @@ export const uk: DocsHubLabels = {
       info: {
         chains:
           'Сімейства блокчейнів симульованого dApp, кожне зі своїми гаманцями та мережами. Одне завжди увімкнене.',
-        ui: 'Nova UI Kit: готові модальні вікна підключення, кнопка та тости. Headless: власноруч написані компоненти на тих самих сторах.',
+        ui: 'Nova UI Kit: готові модальні вікна підключення, кнопка та тости. Headless: власноруч написані компоненти на тих самих сховищах.',
         features:
           'Вхід SIWX: після підключення гаманець підписує повідомлення і застосунок отримує сесію. Синхронізація Quasar: транзакції синхронізуються з симульованим Quasar і переносяться між пристроями (потребує SIWX).',
         theme:
@@ -1297,22 +1412,34 @@ export const uk: DocsHubLabels = {
       reportBrokenLink: 'Повідомити про неробоче посилання',
       hubSectionsHeading: 'Документаційний хаб',
       policiesTitle: 'Політики',
-      policiesDescription: 'Умови використання, приватність та інші політики TUWA.',
+      policiesDescription: 'Умови надання послуг, Політика конфіденційності та інші політики TUWA.',
     },
   },
   nextra: {
     ...docsLabels.uk.nextra,
+    copyPage: {
+      copy: 'Скопіювати сторінку',
+      copied: 'Скопійовано',
+      menu: 'Інші дії',
+      copyNote: 'Текст сторінки в Markdown для ШІ',
+      copyNoteEnglish: 'Англійський текст сторінки в Markdown для ШІ',
+      openIn: 'Відкрити в {name}',
+      askNote: 'Поставити запитання про цю сторінку',
+      question: 'Прочитай {url}: у мене будуть запитання про цю сторінку.',
+    },
     sidebar: {
-      main: 'Головна',
+      payments: docsLabels.uk.siteNav.payments,
       guides: 'Посібники',
       quasar: 'Quasar',
+      countries: 'Країни',
+      ...countrySidebar(countryTitles),
       comparisons: 'Порівняння',
       configurator: 'Конфігуратор',
       playground: 'Пісочниця',
       index: 'Огляд',
-      'choose-packages': 'Оберіть свої пакети',
+      'choose-packages': 'Виберіть свої пакети',
       'why-web3-transaction-state-is-broken': 'Чому стан Web3-транзакцій зламаний',
-      'full-stack-react': 'Full-Stack React застосунок',
+      'full-stack-react': 'Full-stack React застосунок',
       'react-transaction-tracking': 'Відстеження транзакцій у React',
       'multi-chain-auth-siwx-caip122': 'Мультичейн-автентифікація з SIWX',
       'erc-4337-sovereign-account-abstraction': 'Некастодіальна абстракція акаунтів (ERC-4337)',
@@ -1322,10 +1449,11 @@ export const uk: DocsHubLabels = {
       'starter-templates': 'Стартові шаблони',
       'apps-and-keys': 'Застосунки та ключі',
       webhooks: 'Вебхуки',
+      'fincen-special-measures': 'Спеціальні заходи FinCEN',
       'rpc-and-chains': 'RPC та мережі',
       'quotas-and-limits': 'Квоти та ліміти',
       api: 'Довідник API',
-      'self-hosting': 'Self-Hosting (Community Edition)',
+      'self-hosting': 'Self-hosting (Community Edition)',
       'migrate-to-community': 'Перехід із Cloud на Community',
       policies: 'Політики TUWA',
     },
@@ -1368,7 +1496,7 @@ export const uk: DocsHubLabels = {
           emoji: '🛡️',
           title: 'Деконструкція ERC-4337: некастодіальна абстракція акаунтів без пропрієтарних WaaS',
           description:
-            'Чому Account Abstraction не потребує закритої WaaS-платформи, як працює альтернативний мемпул і двофазний життєвий цикл userOpHash → txHash, та як будувати оптимізовані за газом некастодіальні смарт-акаунти із Solady, Orbit EVM, Pulsar і Quasar.',
+            'Чому Account Abstraction не потребує закритої WaaS-платформи, як працює альтернативний мемпул і двофазний життєвий цикл userOpHash → txHash, та як будувати оптимізовані за газом некастодіальні смарт-акаунти із Solady, Orbit EVM, Pulsar і TUWA Quasar.',
           meta1Label: 'Фокус:',
           meta1Text:
             'Канонічний EntryPoint v0.7, контрфактичні акаунти Solady, бандлери/пеймастери Pimlico, двофазне відстеження UserOp.',
@@ -1393,7 +1521,7 @@ export const uk: DocsHubLabels = {
         {
           href: '/guides/full-stack-react',
           emoji: '🧱',
-          title: 'Створення Full-Stack React застосунку з TUWA SDK',
+          title: 'Створення full-stack React застосунку з TUWA SDK',
           description:
             'Застосунок Next.js на @tuwaio/sdk для EVM або Solana: підключення гаманців із модальними вікнами Nova Connect, вхід SIWX із серверними сесіями, стор транзакцій Pulsar із модальними вікнами та тостами Nova Transactions і Server Action із перевіркою авторизованого гаманця.',
           meta1Label: 'Пакети:',
@@ -1454,8 +1582,8 @@ export const uk: DocsHubLabels = {
           body: ' Фронтенди залишаються некастодіальними і не потребують закритих пропрієтарних WaaS-платформ. Клієнтські застосунки зберігають стійкий локальний стан і можуть підключати Quasar для міжпристроєвої індексації, доставки вебхуків та серверної оркестрації — як керовану хмару або як відкриту self-hosted Community Edition (Apache-2.0) — ніколи не беручи під контроль ключі користувачів.',
         },
         {
-          lead: 'Безголове (Headless) розділення відповідальності:',
-          body: ' Базова бізнес-логіка живе у фреймворк-незалежних сторах (satellite, pulsar) і низькорівневих протокольних адаптерах (orbit). Відображення живе у змінних UI-компонентах (nova). Зміни стилізації ніколи не загрожують роботі базових Web3-машин станів.',
+          lead: 'Безголове (headless) розділення відповідальності:',
+          body: ' Базова бізнес-логіка живе у сховищах, не прив’язаних до фреймворку (satellite, pulsar), і низькорівневих протокольних адаптерах (orbit). Відображення живе у змінних UI-компонентах (nova). Зміни стилізації ніколи не загрожують роботі базових Web3-машин станів.',
         },
         {
           lead: 'Сувора типізація та нуль зайвого коду:',
@@ -1465,9 +1593,9 @@ export const uk: DocsHubLabels = {
     },
     pageDescriptions: {
       'guides/choose-packages':
-        'Як обрати між єдиним пакетом @tuwaio/sdk та окремими модулями для підключення гаманців, SIWX, Pulsar і Nova UI.',
+        'Як вибрати між єдиним пакетом @tuwaio/sdk та окремими модулями для підключення гаманців, SIWX, Pulsar і Nova UI.',
       'guides/full-stack-react':
-        'Повна інтеграція підключення гаманців, входу SIWX, відстеження Pulsar та синхронізації Quasar у Next.js для EVM та Solana.',
+        'Повна інтеграція підключення гаманців, входу SIWX, відстеження Pulsar та синхронізації TUWA Quasar у Next.js для EVM та Solana.',
       'guides/react-transaction-tracking':
         'Як відстежувати транзакції EVM і Solana у React-застосунку за допомогою Pulsar та Nova UI Kit.',
       'guides/multi-chain-auth-siwx-caip122':
@@ -1475,9 +1603,9 @@ export const uk: DocsHubLabels = {
       'guides/why-web3-transaction-state-is-broken':
         'Чому моделювання блокчейн-записів через React useState ламається при розмонтуванні та заміні транзакцій, і як безголові машини станів вирішують цю проблему.',
       'guides/erc-4337-sovereign-account-abstraction':
-        'Некастодіальні смарт-акаунти ERC-4337 із Solady, EntryPoint v0.7, бандлерами/пеймастерами Pimlico, Orbit EVM, Pulsar та Quasar.',
+        'Некастодіальні смарт-акаунти ERC-4337 із Solady, EntryPoint v0.7, бандлерами/пеймастерами Pimlico, Orbit EVM, Pulsar та TUWA Quasar.',
       'guides/quasar-transaction-sync':
-        'Як синхронізувати клієнтські та серверні транзакції з Quasar через @tuwaio/quasar-sdk та перевіряти HMAC-вебхуки.',
+        'Як синхронізувати клієнтські та серверні транзакції з TUWA Quasar через @tuwaio/quasar-sdk та перевіряти HMAC-вебхуки.',
       'guides/siwx-jwt-external-auth':
         'Випуск короткоживучих JWT та ендпоінта JWKS із сесії SIWX для зовнішніх провайдерів автентифікації та мікросервісів.',
       'guides/siwx-supabase':
@@ -1485,18 +1613,20 @@ export const uk: DocsHubLabels = {
       'guides/starter-templates':
         'Готові стартові шаблони Next.js та Vite із Cosmos Playground та CLI для швидкого створення проєкту.',
       'quasar/apps-and-keys':
-        'Організації, застосунки, секретні ключі (sk_live_...), ротація ключів і безпеки в Quasar Cloud та Community Edition.',
+        'Організації, застосунки, секретні ключі (sk_live_...), ротація ключів і безпеки в TUWA Quasar Cloud та Community Edition.',
       'quasar/webhooks':
-        'Підписані HMAC-SHA256 вебхуки Quasar, перевірка підпису x-quasar-signature, повторні спроби та локальне налагодження через CLI.',
+        'Підписані HMAC-SHA256 вебхуки TUWA Quasar, перевірка підпису x-quasar-signature, повторні спроби та локальне налагодження через CLI.',
+      'quasar/fincen-special-measures':
+        'Які адреси, за даними TUWA, належать установам, щодо яких діють спеціальні заходи FinCEN, що з ними робить TUWA Quasar Payments і як повідомити про помилкову адресу.',
       'quasar/rpc-and-chains':
-        'Підтримувані мережі EVM та Solana (CAIP-2), власні RPC-ендпоінти та ключі Alchemy/QuickNode у Quasar.',
+        'Підтримувані мережі EVM та Solana (CAIP-2), власні RPC-ендпоінти та ключі Alchemy/QuickNode у TUWA Quasar.',
       'quasar/quotas-and-limits':
-        'Як розраховуються одиниці квоти, ліміти публічної бети та обмеження частоти запитів (rate limits) у Quasar.',
+        'Що в TUWA Quasar коштує одиниць квоти, скільки безкоштовних одиниць отримує нова організація, що буде, коли вони закінчаться, та інші ліміти API.',
       'quasar/api': 'Повний довідник HTTP-ендпоінтів Quasar Engine API для синхронізації, історії та моніторингу.',
       'quasar/self-hosting':
-        'Розгортання Quasar Community Edition (Apache-2.0) на власному сервері через Docker Compose.',
+        'Розгортання TUWA Quasar Community Edition (Apache-2.0) на власному сервері через Docker Compose.',
       'quasar/migrate-to-community':
-        'Експорт організації з Quasar Cloud у зашифрований архів .qex та імпорт у власний вузол Quasar Community Edition.',
+        'Експорт організації з TUWA Quasar Cloud у зашифрований архів .qex та імпорт у власну ноду Quasar Community Edition.',
     },
     headings: {
       'where-to-start': '🧭 З чого почати',
@@ -1506,47 +1636,77 @@ export const uk: DocsHubLabels = {
       'quasar-cloud-and-quasar-community': '☁️ Quasar Cloud та Quasar Community',
       'which-path-fits-your-stack': 'Який шлях підходить вашому стеку',
       'next-steps': '📚 Наступні кроки',
+      'guides/starter-templates#next-steps': '📚 Наступні кроки',
+      'guides/quasar-transaction-sync#next-steps': '📚 Наступні кроки',
+      'guides/react-transaction-tracking#next-steps': '📚 Наступні кроки',
+      'guides/siwx-supabase#next-steps': '📚 Наступні кроки',
+      'guides/erc-4337-sovereign-account-abstraction#next-steps': '📚 Наступні кроки',
+      'guides/why-web3-transaction-state-is-broken#next-steps': '📚 Наступні кроки',
+      'guides/siwx-jwt-external-auth#next-steps': '📚 Наступні кроки',
+      'guides/full-stack-react#next-steps': '📚 Наступні кроки',
+      'guides/multi-chain-auth-siwx-caip122#next-steps': '📚 Наступні кроки',
 
       // Quasar: Apps & Keys
-      'create-an-app': '🛠️ Створення додатка',
+      'create-an-app': '🛠️ Створення застосунку',
       'secret-key-and-public-key': '🔑 Секретний та публічний ключі',
       'app-settings-that-restrict-requests': '🛡️ Налаштування безпеки та фільтрації',
-      'isolation-between-apps': '🏢 Сувора ізоляція між додатками',
+      'networks-a-payment-method-needs': '🌐 Мережі, потрібні способу оплати',
+      'isolation-between-apps': '🏢 Сувора ізоляція між застосунками',
 
       // Quasar: Quotas & Limits
-      'public-beta': '🧪 Публічна бета',
-      'what-costs-quota': '🧮 Що витрачає квоту',
-      'when-the-quota-is-used-up': '📉 Коли квота вичерпана',
-      'other-limits': '🚦 Інші ліміти',
+      'free-units': '🎁 Безкоштовні одиниці та як отримати більше',
+      'what-costs-quota': '🧮 Вартість операцій у квотах',
+      'quasar/quotas-and-limits#payments': '💳 Payments',
+      'when-the-quota-is-used-up': '📉 Коли квоту вичерпано',
+      'other-limits': '🚦 Інші ліміти платформи',
+      'free-organizations': 'Безкоштовні організації',
 
       // Quasar: Webhooks
       'register-an-endpoint': '🛠️ Реєстрація ендпоінта',
-      'the-request': '📨 Формат запиту',
-      'verify-the-signature': '🔐 Перевірка підпису',
-      'retries-and-delivery-logs': '🔁 Повторні спроби та логи доставки',
-      'local-development': '💻 Локальна розробка',
+      'the-request': '📨 Формат запиту та корисне навантаження',
+      'verify-the-signature': '🔐 Верифікація підпису HMAC',
+      'retries-and-delivery-logs': '🔁 Повтори доставок та аудит',
+      'payment-events': '💳 Події оплати',
+      'local-development': '💻 Локальна розробка без ngrok',
+      'guides/siwx-jwt-external-auth#local-development': 'Локальна розробка',
+      'guides/siwx-supabase#local-development': 'Локальна розробка',
+
+      // Quasar: FinCEN Special Measures
+      'what-the-list-is': '📋 Що це за список',
+      'whom-a-measure-binds': 'Кого зобов’язує такий захід',
+      'where-the-addresses-come-from': 'Звідки беруться адреси',
+      'how-it-differs-from-the-ofac-list': '⚖️ Чим він відрізняється від списку OFAC',
+      'what-quasar-does': '🔎 Що робить Quasar',
+      'refunds-to-a-listed-address': 'Повернення на адресу зі списку',
+      'what-you-and-your-buyer-see': '👀 Що бачите ви та ваш покупець',
+      'turn-it-off-or-on': '🎚️ Як вимкнути чи ввімкнути',
+      'report-an-address': '✉️ Як повідомити про помилкову адресу',
 
       // Quasar: Self-Hosting & Migration
-      'point-the-sdk-at-your-node': '🔌 Підключення SDK до власної ноди',
+      'point-the-sdk-at-your-node': '🔌 Спрямування SDK на вашу власну ноду',
+      'rpc-providers-for-payments': '🔗 RPC-провайдери для платежів',
+      'who-is-responsible': '⚖️ Хто за що відповідає',
       'export-the-organization': '📦 Експорт організації',
-      'import-it-into-your-node': '📥 Імпорт у власну ноду',
+      'import-it-into-your-node': '📥 Імпорт у вашу ноду',
       'switch-over': '🔁 Перемикання',
+      'apps-that-track-transactions': 'Застосунки, які відстежують транзакції',
+      'payments-apps': 'Застосунки Payments',
       'when-the-import-stops': '🧯 Якщо імпорт зупинився',
 
       // Guides Index
-      'deep-dive-guides': 'Поглиблені технічні розбори',
+      'deep-dive-guides': 'Глибокі інженерні розбори',
       'multi-chain-authentication-with-siwx-caip-122-beyond-evm-silos':
-        '🔐 Мультичейн-автентифікація з SIWX (CAIP-122 поза EVM-силосами)',
+        '🔐 Мультичейн-автентифікація з SIWX (CAIP-122 за межами EVM)',
       'why-web3-transaction-state-management-is-broken-and-why-usestate-is-an-anti-pattern':
-        '⚡ Чому управління станом Web3 зламане (і чому useState є антипатерном)',
+        '⚡ Чому керування станом Web3-транзакцій зламане (і чому useState — це антипатерн)',
       'demystifying-erc-4337-sovereign-account-abstraction-without-proprietary-waas':
-        '🛡️ Деконструкція ERC-4337: некастодіальна абстракція акаунтів без WaaS',
-      'step-by-step-guides': 'Покрокові інструкції',
-      'track-transactions-in-react-with-pulsar': '🧭 Відстеження транзакцій у React з Pulsar',
-      'build-a-full-stack-react-app-with-the-tuwa-sdk': '🧱 Full-Stack React застосунок на базі TUWA SDK',
+        '🛡️ Деконструкція ERC-4337: некастодіальна абстракція акаунтів без пропрієтарних WaaS',
+      'step-by-step-guides': 'Покрокові посібники',
+      'track-transactions-in-react-with-pulsar': '🧭 Відстеження транзакцій у React за допомогою Pulsar',
+      'build-a-full-stack-react-app-with-the-tuwa-sdk': '🧱 Створення full-stack React застосунку з TUWA SDK',
       'sync-transactions-to-quasar': '☁️ Синхронізація транзакцій із Quasar',
       'hand-a-siwx-sign-in-to-external-auth-with-jwt-and-jwks':
-        '🔑 Передача входу SIWX у зовнішні системи через JWT та JWKS',
+        '🔑 Передача сесії SIWX у зовнішню автентифікацію через JWT та JWKS',
       'use-a-siwx-sign-in-with-supabase-row-level-security':
         '🗄️ Використання входу SIWX із Supabase Row Level Security',
       'starter-templates': '🚀 Стартові шаблони',
@@ -1554,8 +1714,13 @@ export const uk: DocsHubLabels = {
       'architectural-principles': 'Архітектурні принципи',
 
       // Guides Details
-      'before-you-start': 'Перед початком',
+      'guides/quasar-transaction-sync#before-you-start': 'Перед початком',
+      'guides/react-transaction-tracking#before-you-start': 'Перед початком',
+      'guides/siwx-supabase#before-you-start': 'Перед початком',
+      'guides/siwx-jwt-external-auth#before-you-start': 'Перед початком',
+      'guides/full-stack-react#before-you-start': 'Перед початком',
       'step-1-install-the-packages': 'Крок 1: Встановлення пакетів',
+      'guides/full-stack-react#step-1-install-the-packages': 'Крок 1: Встановлення пакетів',
       'step-2-configure-the-network': 'Крок 2: Налаштування мережі',
       'step-3-add-the-siwx-routes': 'Крок 3: Додавання маршрутів SIWX',
       'step-4-create-the-transaction-store': 'Крок 4: Створення сховища транзакцій',
@@ -1571,29 +1736,31 @@ export const uk: DocsHubLabels = {
       'step-1-install-the-quasar-client': 'Крок 1: Встановлення клієнта Quasar',
       'step-2-add-the-server-actions': 'Крок 2: Додавання Server Actions',
       'step-3-sync-from-the-transaction-store': 'Крок 3: Синхронізація зі сховища транзакцій',
-      'eip-5792-batches': 'Батчі EIP-5792',
+      'eip-5792-batches': 'Пакети викликів (EIP-5792)',
       'step-4-show-the-history': 'Крок 4: Відображення історії',
       'server-signed-transactions-withdrawals--payouts': 'Серверні транзакції (виведення та виплати)',
-      'step-1-create-a-signing-key': 'Крок 1: Створення ключа підпису',
-      'step-2-enable-jwt-in-the-route-handler': 'Крок 2: Увімкнення JWT в обробнику роуту',
-      'step-3-connect-coinbase-cdp-custom-authentication': 'Крок 3: Підключення кастомної автентифікації Coinbase CDP',
-      'step-4-trust-the-token-in-your-own-services': 'Крок 4: Довіра до токена у власних сервісах',
-      'what-ends-up-in-the-token': 'Що міститься в токені',
-      'security-and-key-rotation': 'Безпека та ротація ключів',
-      'how-it-works': 'Як це працює',
-      'siwx-or-the-supabase-web3-sign-in': 'SIWX чи вхід Web3 від Supabase?',
-      'step-1-add-the-role-claim-to-the-token': 'Крок 1: Додавання role claim до токена',
-      'step-2-register-your-jwks-with-supabase': 'Крок 2: Реєстрація JWKS у Supabase',
-      'step-3-create-a-table-with-row-level-security': 'Крок 3: Створення таблиці з RLS',
+      'step-1-create-a-signing-key': 'Крок 1: Генерація приватного ключа підпису',
+      'step-2-enable-jwt-in-the-route-handler': 'Крок 2: Увімкнення JWT у маршрутизаторі API',
+      'step-3-connect-coinbase-cdp-custom-authentication': 'Крок 3: Підключення Coinbase CDP Custom Authentication',
+      'step-4-trust-the-token-in-your-own-services': 'Крок 4: Перевірка токена у власних бекенд-сервісах',
+      'what-ends-up-in-the-token': 'Клейми всередині виданого токена',
+      'guides/siwx-supabase#security-and-key-rotation': 'Безпека та ротація ключів',
+      'guides/siwx-jwt-external-auth#security-and-key-rotation': 'Безпека та ротація ключів',
+      'guides/siwx-supabase#how-it-works': 'Архітектура та принцип роботи',
+      'guides/siwx-jwt-external-auth#how-it-works': 'Архітектура та життєвий цикл',
+      'siwx-or-the-supabase-web3-sign-in': 'Порівняння: SIWX чи Supabase Web3 Auth?',
+      'step-1-add-the-role-claim-to-the-token': 'Крок 1: Додавання клейму ролі в конфігурацію SIWX',
+      'step-2-register-your-jwks-with-supabase': 'Крок 2: Реєстрація JWKS у консолі Supabase',
+      'step-3-create-a-table-with-row-level-security': 'Крок 3: Створення таблиці з Row Level Security',
       'step-4-create-the-supabase-client': 'Крок 4: Створення клієнта Supabase',
       'step-5-read-and-write-rows': 'Крок 5: Читання та запис рядків',
-      'step-6-query-as-the-wallet-from-a-server-action': 'Крок 6: Запити від імені гаманця з Server Action',
-      'what-supabase-reads-from-the-token': 'Що Supabase читає з токена',
-      templates: '🚀 Шаблони',
+      'step-6-query-as-the-wallet-from-a-server-action': 'Крок 6: Запити від імені гаманця через Server Action',
+      'what-supabase-reads-from-the-token': 'Що Supabase зчитує з токена',
+      templates: '🚀 Доступні шаблони',
       'create-a-project': '🛠️ Створення проєкту',
-      '1-run-the-cli': '1. Запуск CLI',
-      '2-configure-and-start': '2. Налаштування та запуск',
-      '3-build-with-an-ai-agent': '3. Розробка за допомогою ШІ-агента',
+      '1-run-the-cli': '1. Запустіть інтерактивний CLI',
+      '2-configure-and-start': '2. Налаштування змінних оточення та старт',
+      '3-build-with-an-ai-agent': '3. Спільна розробка зі штучним інтелектом (AI Agents)',
       '1-the-architectural-problem-single-chain-silos': '1. Архітектурна проблема: одночейнові силоси',
       'critical-security-pitfalls-of-fragmented-auth': 'Критичні пастки безпеки фрагментованої автентифікації',
       '2-enter-caip-122-sign-in-with-x': '2. Стандарт CAIP-122 (Sign-In with X)',
@@ -1660,9 +1827,10 @@ export const uk: DocsHubLabels = {
       'how-pulsars-two-stage-pipeline-executes-under-the-hood': 'Як двоетапний пайплайн Pulsar працює під капотом',
       '5-cross-device-persistence-build-your-own-indexer-or-use-quasar':
         '5. Крос-девайсна персистентність: власний індексатор чи Quasar',
-      'option-a-build-your-own-indexer-ponder--envio': 'Опція A: Власний індексатор (Ponder / Envio)',
-      'option-b-non-custodial-sync-with-quasar-cloud-or-self-hosted': 'Опція B: Некастодіальна синхронізація з Quasar',
-      '6-comprehensive-architectural-comparison-matrix': '6. Комплексна порівняльна матриця архітектур',
+      'option-a-build-your-own-indexer-ponder--envio': 'Варіант A: Власний індексатор (Ponder / Envio)',
+      'option-b-non-custodial-sync-with-quasar-cloud-or-self-hosted':
+        'Варіант B: Некастодіальна синхронізація з Quasar',
+      '6-comprehensive-architectural-comparison-matrix': '6. Порівняльна архітектурна матриця',
       'summary-designing-sovereign-smart-accounts': 'Підсумок: проєктування некастодіальних смарт-акаунтів',
     },
     guidesIndex: {
@@ -1677,14 +1845,14 @@ export const uk: DocsHubLabels = {
       rows: [
         {
           href: '/guides/choose-packages',
-          title: 'Оберіть свої пакети',
+          title: 'Виберіть свої пакети',
           whatYouBuild:
             'Вибір між @tuwaio/sdk та окремими пакетами для підключення гаманців, входу SIWX, відстеження транзакцій і Nova UI',
           layersUsed: 'Усі етапи',
         },
         {
           href: '/guides/full-stack-react',
-          title: 'Full-Stack React застосунок',
+          title: 'Full-stack React застосунок',
           whatYouBuild:
             'Підключення гаманця, вхід через SIWX, відстеження транзакцій із Pulsar та синхронізація з Quasar в одному Next.js застосунку',
           layersUsed: 'SIWX, Satellite, Pulsar, Quasar, Nova, SDK',
@@ -1713,10 +1881,10 @@ export const uk: DocsHubLabels = {
       whereToStart: {
         newAppLead: 'Створюєте новий React dApp?',
         newAppBeforeLink: 'Почніть із посібника ',
-        newAppLink: 'Full-Stack React застосунок',
+        newAppLink: 'Full-stack React застосунок',
         newAppAfterLink: ' — він поєднує всі рівні в одному проєкті.',
         existingAppLead: 'Додаєте одну функцію до існуючого застосунку?',
-        existingAppBeforeFirst: 'Оберіть спеціалізований посібник: ',
+        existingAppBeforeFirst: 'Виберіть спеціалізований посібник: ',
         existingAppFirstLink: 'Відстеження транзакцій у React',
         existingAppMiddle: ', ',
         existingAppSecondLink: 'Мультичейн-автентифікація з SIWX',
@@ -1724,7 +1892,7 @@ export const uk: DocsHubLabels = {
         existingAppThirdLink: 'Синхронізація транзакцій із Quasar',
         existingAppEnd: '.',
         notSureLead: 'Не впевнені, які саме пакети встановлювати?',
-        notSureLink: 'Оберіть свої пакети',
+        notSureLink: 'Виберіть свої пакети',
         notSureAfterLink: ' містить точні команди встановлення для кожної комбінації.',
       },
       sharedRulesHeading: '📐 Загальні правила для всіх посібників',
@@ -1744,10 +1912,12 @@ export const uk: DocsHubLabels = {
       },
     },
     quasarIndex: {
-      title: 'Quasar',
+      title: 'TUWA Quasar',
       introPart1:
         ' — це серверний бекенд екосистеми TUWA (Етап 3, «Бекенд та синхронізація»). Pulsar відстежує транзакцію в браузері, поки відкрита вкладка; Quasar продовжує відстежувати ту саму транзакцію на сервері до фінального статусу, зберігає історію вашого застосунку для всіх пристроїв і сповіщає ваш бекенд підписаними вебхуками. Ваш сервер взаємодіє з ним через ',
       introPart2: '.',
+      paymentsPart1: 'Документація Quasar Payments (рахунки, оформлення оплати, повернення) починається зі сторінки ',
+      paymentsPart2: '.',
       howFitsHeading: '🔄 Місце Quasar в архітектурі',
       howFitsIntro:
         'Quasar підтримує як транзакції, підписані гаманцем у браузері (депозити, свопи, виклики смарт-контрактів), так і транзакції, підписані вашим бекендом (виведення коштів, автоматичні виплати, серверні релеї) без потреби у браузерному localStorage.',
@@ -1811,7 +1981,7 @@ export const uk: DocsHubLabels = {
           ' Ні Pulsar, ні Quasar ніколи не зберігають приватні ключі чи сирі підписані байти транзакцій. Якщо ваш бекенд підписує виведення коштів і повторно транслює ту саму підписану транзакцію в мережу до настання lastValidBlockHeight, зберігайте сирі підписані байти у своєму сервісі відправлення; повторний виклик quasar.pulsar.syncCreate із тим самим txKey є ідемпотентним (duplicate: true), поки Quasar веде підпис до finalized або закінчення терміну дії blockhash.',
         recoveryLead: 'Серверне відновлення та повторні спроби:',
         recoveryBody:
-          ' Щогодинний свіпер повторно ставить у чергу незавершені транзакції, які зупинилися через збій RPC, а будь-яку транзакцію у статусі Failed/Replaced або таку, що перебуває в очікуванні понад 60 секунд, можна перезапустити з панелі керування або через POST /v1/engine/pulsar/sync/retry/:txKey.',
+          ' Щогодинна перевірка повертає в чергу незавершені транзакції, які зупинилися через збій RPC. Транзакцію у статусі Failed, у статусі Replaced без відомої заміни або таку, що очікує 45 хвилин чи довше, можна відстежити ще раз із панелі керування або через POST /v1/engine/pulsar/sync/retry/:txKey, не частіше ніж раз на хвилину.',
       },
       editionsHeading: '☁️ Quasar Cloud та Quasar Community',
       editionsIntro:
@@ -1838,7 +2008,7 @@ export const uk: DocsHubLabels = {
         },
         {
           label: 'Квоти',
-          cloud: 'Облік на організацію; безкоштовно під час публічної бети (1 000 одиниць квоти на кожну організацію)',
+          cloud: 'Облік на організацію; кожна нова організація отримує 1 000 безкоштовних одиниць квоти',
           community: 'Встановлені так високо, що не обмежують роботу окремого вузла',
         },
         {
@@ -1849,15 +2019,21 @@ export const uk: DocsHubLabels = {
         },
         {
           label: 'Email-сповіщення',
-          cloud: 'Листи онбордингу та сповіщення про вичерпання квоти',
-          community: 'Немає',
+          cloud: 'Вітальні листи та попередження, що квота закінчується, а з Quasar Payments ще й листи про оплату',
+          community:
+            'Листи про оплату покупцям і продавцям, з вашим власним ключем Resend; листів про обліковий запис немає',
         },
       ],
+      editionsBusinessPart1:
+        'Quasar Cloud призначений лише для бізнес-користувачів: компаній та інших організацій, а також людей, які діють у межах своєї підприємницької чи професійної діяльності (',
+      editionsTermsLink: 'Умови надання послуг',
+      editionsBusinessPart2:
+        ', розділ 1). У Європейському Союзі, Європейській економічній зоні та Великій Британії TUWA його поки не пропонує. Community Edition доступна всім.',
       editionsNotePart1:
-        'Quasar Cloud перебуває у статусі безкоштовної публічної бети: платна квота наразі недоступна, а під час бети функції та ліміти можуть змінюватися. Community Edition не містить входу через SIWX, passkeys, транзакційних листів і білінгу. Щоб перенести організацію з Quasar Cloud на власний сервер разом із ключами та історією, див. ',
+        'Кожна нова організація у Quasar Cloud отримує 1 000 безкоштовних одиниць квоти й може купити більше, коли їх пропонує розділ «Оплата» в панелі керування. Функції, ліміти та безкоштовні одиниці можуть змінюватися. У Community Edition немає входу через SIWX, passkeys, листів про обліковий запис, білінгу й кабінету клієнта. Щоб перенести організацію з Quasar Cloud на власний сервер разом із ключами та історією, див. ',
       editionsMigrateLink: 'Перехід із Quasar Cloud на Community',
       editionsNotePart2: '; щоб розгорнути вузол з нуля — ',
-      editionsSelfHostLink: 'Self-Hosting',
+      editionsSelfHostLink: 'Self-hosting',
       whichPathHeading: 'Який шлях підходить вашому стеку',
       whichPaths: {
         serverlessLead: 'Serverless або edge-бекенди (Vercel, Cloudflare Workers):',
@@ -1877,7 +2053,7 @@ export const uk: DocsHubLabels = {
         syncPrefix: 'Синхронізуйте транзакції вашого React-застосунку: ',
         syncLink1: 'Посібник із синхронізації транзакцій Quasar',
         syncMiddle: ', або повний приклад у посібнику ',
-        syncLink2: 'Full-Stack React застосунок',
+        syncLink2: 'Full-stack React застосунок',
         webhooksPrefix: 'Приймайте вебхуки, зокрема на localhost: ',
         webhooksLink: 'Вебхуки',
         apiPrefix: 'Перегляньте ендпоінти у ',

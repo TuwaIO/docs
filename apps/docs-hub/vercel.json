@@ -1,4 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm --dir ../.. build && pnpm run build"
+  "buildCommand": "pnpm --dir ../.. build && pnpm run build",
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  }
 }

@@ -23,8 +23,9 @@ export function BundleSizes() {
   if (Object.keys(data.packages).length === 0) return null;
   const head = `border-b px-3 py-3.5 text-[var(--tuwa-text-secondary)] md:px-4 ${lineClassName} ${capsClassName}`;
 
+  // Out of the search: whoever looks for a package wants the guides that use it, not its size
   return (
-    <div className={frameClassName}>
+    <div data-pagefind-ignore className={frameClassName}>
       <div className="relative overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">{labels.bundleTitle}</caption>

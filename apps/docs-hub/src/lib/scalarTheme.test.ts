@@ -71,8 +71,9 @@ describe('the API reference of Quasar', () => {
       createRequire(path.join(hub, '../package.json')).resolve('@scalar/api-reference-react/style.css'),
       'utf8',
     );
-    // Scalar still places its sticky parts by this property
-    expect(scalar).toMatch(/--refs-header-height:\s*calc\(\s*var\(--scalar-custom-header-height, 0px\)/);
+    // Scalar still places its sticky parts by this property (via --refs-manual-header-height since 0.9.107)
+    expect(scalar).toMatch(/--refs-manual-header-height:\s*calc\(\s*var\(--scalar-custom-header-height, 0px\)/);
+    expect(scalar).toMatch(/--refs-header-height:\s*var\(--refs-manual-header-height\)/);
   });
 
   // The open item is a block of ink: a method in ink (GET) was not seen on it, and the green of POST was faint

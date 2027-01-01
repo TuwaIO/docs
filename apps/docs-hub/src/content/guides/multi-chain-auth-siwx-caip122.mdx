@@ -214,7 +214,10 @@ export function SignInButton() {
         return res.ok ? res.json() : null;
       },
       // eip155:11155111:0x… for an EVM wallet, solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1:… for a Solana devnet one
-      fields: getSatelliteSiwxFields(account, { statement: 'Sign in to access TUWA sovereign services.' }),
+      fields: getSatelliteSiwxFields(account, {
+        statement: 'Sign in to access TUWA sovereign services.',
+        expirationSeconds: 1800, // Within `maxSessionLifetimeSeconds` of the route handler; 24 hours by default
+      }),
       onSuccess: (session) => console.log('[SIWX] Signed in:', session.address),
     });
 
@@ -381,7 +384,7 @@ const handler = createStatelessDemoSiwxHandler({
     maxSessionLifetimeSeconds: 1800, // 30 minutes
   },
   cookieOptions: {
-    name: 'siwx-demo-session',
+    name: 'siwx-session',
     secure: process.env.NODE_ENV === 'production',
   },
 });

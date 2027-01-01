@@ -23,6 +23,13 @@ export const largeButtonClassName =
   'group inline-flex h-11 items-center gap-2.5 whitespace-nowrap px-[18px] font-mono text-xs font-bold uppercase leading-none tracking-[0.12em] transition-colors';
 
 /**
+ * Beside {@link largeButtonClassName}, for a button whose text is wider than its place on the narrowest phones in one of
+ * the languages: below 400px the text takes a second line and the button grows with it.
+ */
+export const wrappingButtonClassName =
+  'max-w-full max-[400px]:h-auto max-[400px]:min-h-11 max-[400px]:py-2.5 max-[400px]:leading-[1.35] max-[400px]:whitespace-normal';
+
+/**
  * The pixel arrow of a large button: it steps the way it points while the button is under the pointer or the
  * keyboard (add the `group-hover` and `group-focus-visible` translate of its direction), once, and stays still for
  * reduced motion.

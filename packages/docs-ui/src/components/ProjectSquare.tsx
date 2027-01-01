@@ -1,4 +1,3 @@
-import { cn } from '@tuwaio/nova-core/utils';
 import React, {
   type ComponentType,
   type CSSProperties,
@@ -7,6 +6,7 @@ import React, {
   type SVGProps,
 } from 'react';
 
+import { cn } from '../cn';
 import { type PackageType, type ProjectIcon, projectIconArt, projectIcons } from '../projectIcons';
 
 /**

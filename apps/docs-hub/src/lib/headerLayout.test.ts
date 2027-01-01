@@ -8,10 +8,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { SiteLogo } from '../../../../packages/docs-ui/src/components/Logo';
 import { Navbar } from '../../../../packages/docs-ui/src/components/NavBar';
 
-// The headers of the documentation sites never cover the page (owner request 2026-10-28: on phones the header
+// The headers of the documentation sites never cover the page (on phones the header once
 // overlapped the content). The layout itself is checked in the browser at 320-2560px; these tests keep the parts that
 // make it work: a header of paper a little clear over a light blur, under which the page shows only as a haze, a logo
-// that never shrinks under the next items, navbar links that show only their icons below 1024px, and the switches of
+// that never shrinks under the next items, navbar links that show only their icons below 1440px, and the switches of
 // the hub header in its menu on phones.
 
 vi.mock('nextra-theme-docs', () => ({
@@ -127,22 +127,76 @@ describe('the Nextra header of @tuwaio/docs-ui', () => {
     }
   });
 
+  // The row ends at its right padding: on phones up to 345px the logo, both switches and the menu button were wider than
+  // their place, and at 320px the logo began 2px past the left edge of the screen
+  it.each([
+    ['source', 'src/styles/site.css'],
+    ['build', 'dist/index.css'],
+  ])('fits the logo, both switches and the menu button into the row of a phone of 320px (%s)', (_, file) => {
+    const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '');
+    /** The pixels a rule gives a property in the block for windows up to `width`; NaN when no rule does. */
+    const upTo = (width: string, selector: string, property: string) => {
+      const blocks = [...css.matchAll(/@media\s*([^{]+)\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g)]
+        .filter(([, query]) => query!.trim() === `(max-width: ${width})`)
+        .flatMap(([, , body]) => [...body!.matchAll(/([^{}]+)\{([^{}]*)\}/g)]);
+      const rule = blocks.find(([, name]) => name!.trim() === selector)?.[2] ?? '';
+      const [, value, unit] = rule.match(new RegExp(`(?:^|[;\\s])${property}:[^;]*?([\\d.]+)(rem|px)`)) ?? [];
+      return Number(value ?? NaN) * (unit === 'rem' ? 16 : 1);
+    };
+    const logo = 110;
+    const menuButton = 24;
+    const switches =
+      upTo('360px', '.nextra-navbar .tuwa-locale-switch', 'width') +
+      12 +
+      upTo('399.98px', '.nextra-navbar .tuwa-theme-switch', 'width');
+    const sides = ['left', 'right'].map((side) => upTo('360px', '.nextra-navbar nav', `padding-${side}`));
+    // The sides of the page under the header, so that the logo stands over its text
+    expect(sides).toEqual([16, 16]);
+    const gaps = 2 * upTo('360px', '.nextra-navbar nav', 'gap');
+    expect(logo + switches + menuButton + gaps + sides[0]! + sides[1]!).toBeLessThanOrEqual(320);
+  });
+
   it('keeps a width it is given, for the headers that size the logo themselves', () => {
     const images = renderToStaticMarkup(createElement(SiteLogo, { width: 126 })).match(/<img [^>]*>/g) ?? [];
     expect(images).toHaveLength(2);
     for (const image of images) expect(image).toContain('width:126px');
   });
 
-  it('does not let the logo link shrink, and shows the link titles from 1024px with the title as their name', () => {
+  // The attributes give the browser the proportions of an image before its file comes. The height stayed at 40 whatever
+  // the width: a logo of 480px took a quarter of its place first, and the page under it moved down as the file came
+  it('keeps the place of the logo in its proportions at any width, unless an image names its own height', () => {
+    const boxOf = (props: Parameters<typeof SiteLogo>[0]) =>
+      (renderToStaticMarkup(createElement(SiteLogo, props)).match(/<img [^>]*>/g) ?? []).map((image) => [
+        Number(/ width="(\d+)"/.exec(image)?.[1]),
+        Number(/ height="(\d+)"/.exec(image)?.[1]),
+      ]);
+    expect(boxOf({})).toEqual([
+      [126, 41],
+      [126, 41],
+    ]);
+    expect(boxOf({ width: 480 })).toEqual([
+      [480, 156],
+      [480, 156],
+    ]);
+    expect(boxOf({ width: 200, height: 200 })).toEqual([
+      [200, 200],
+      [200, 200],
+    ]);
+  });
+
+  // From 1024px the titles of the links took the room of the pages: at 1280px a reader saw four sections of the hub
+  it('does not let the logo link shrink, and shows the link titles from 1440px with the title as their name', () => {
     const html = renderToStaticMarkup(
       createElement(Navbar, {
         links: [{ title: 'Storybook', href: 'https://stories.tuwa.io', image: createElement('svg') }],
         children: createElement('button', { type: 'button' }, 'EN'),
       }),
     );
+    // Icons alone stand closer: in a window of 1280px all the sections then fit beside a scrollbar too
+    expect(html).toMatch(/<a [^>]*title="Storybook"[^>]* class="[^"]*tuwadocs:px-1\.5 tuwadocs:min-\[90rem\]:px-3 /);
     expect(html).toContain('<nav class="tuwadocs:[&amp;&gt;:first-child]:shrink-0">');
     expect(html).toMatch(
-      /<a [^>]*title="Storybook"[^>]*><svg><\/svg><span class="tuwadocs:sr-only tuwadocs:lg:not-sr-only">Storybook<\/span><\/a>/,
+      /<a [^>]*title="Storybook"[^>]*><svg><\/svg><span class="tuwadocs:sr-only tuwadocs:min-\[90rem\]:not-sr-only">Storybook<\/span><\/a>/,
     );
     expect(html).toMatch(
       /<div class="[^"]*tuwadocs:shrink-0[^"]*">.*<button type="button">EN<\/button><span hidden=""><\/span><\/div>/,
@@ -224,7 +278,7 @@ describe('the header of the hub pages', () => {
   });
 
   it('switches between the inline links and the menu at one breakpoint, 1024px', () => {
-    // Between 768 and 1024px the five links and both switchers need the whole row in Ukrainian; at `md` they touched
+    // Between 768 and 1024px there is no room for the links and both switchers in Ukrainian; at `md` they touched
     const shown = [...source.matchAll(/hidden (\w+):flex/g)].map(([, breakpoint]) => breakpoint);
     const hidden = [...source.matchAll(/[`" ](\w+):hidden /g)].map(([, breakpoint]) => breakpoint);
     expect(shown).toEqual(['lg', 'lg', 'lg']);
@@ -273,6 +327,7 @@ describe('the size of the switches on narrow phones', () => {
       '.nextra-navbar .tuwa-locale-switch',
       '.nextra-navbar .tuwa-locale-switch__knob',
       '.nextra-navbar .tuwa-theme-switch',
+      '.nextra-navbar .tuwa-theme-switch__system',
     ]);
     const narrowest = [...mediaRules('max-width: 360px').matchAll(/^\s*([.\w][^{}\n]*) \{$/gm)].map((match) =>
       (match[1] ?? '').trim(),

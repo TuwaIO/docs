@@ -1,11 +1,15 @@
 ---
 title: Webhooks
-description: Receive a signed HTTP request from Quasar when a tracked transaction succeeds, fails or is replaced, verify it, and test it on localhost with the quasar-sdk CLI.
+description: Receive a signed HTTP request from TUWA Quasar when a tracked transaction succeeds, fails or is replaced, verify it, and test it on localhost with the quasar-sdk CLI.
 ---
+
+import { PaymentsNotLive } from '@/components/PaymentsNotLive';
 
 # Webhooks
 
-When a transaction synced to Quasar reaches a final status, Quasar sends an HTTP `POST` to the webhook endpoints of the app, signed with the secret of each endpoint. Your backend can then update orders, balances or notifications without polling.
+When a transaction synced to TUWA Quasar reaches a final status, Quasar sends an HTTP `POST` to the webhook endpoints of the app, signed with the secret of each endpoint. Your backend can then update orders, balances or notifications without polling.
+
+Apps of Quasar Payments, which is not live yet, also get [payment events](#payment-events).
 
 ---
 
@@ -13,14 +17,14 @@ When a transaction synced to Quasar reaches a final status, Quasar sends an HTTP
 
 In the dashboard, open **Webhooks** and add an endpoint to an app:
 
-| Field                       | Meaning                                                                                                        |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **URL**                     | Where Quasar posts. Must be `https://`, except a `localhost` URL for [local development](#-local-development). |
-| **Events**                  | `*` (all), `transaction:success`, `transaction:failed`, `transaction:replaced`                                 |
-| **Transaction type filter** | `*` for every transaction, or one exact `type` of your Pulsar transactions (for example `SWAP`)                |
-| **Active**                  | Inactive endpoints get no deliveries and no retries                                                            |
+| Field                       | Meaning                                                                                                                                  |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **URL**                     | Where Quasar posts. Must be `https://`, except a `localhost` URL for [local development](#local-development).                            |
+| **Events**                  | `*` (all), `transaction:success`, `transaction:failed`, `transaction:replaced`; in a Payments app also [payment events](#payment-events) |
+| **Transaction type filter** | `*` for every transaction, or one exact `type` of your Pulsar transactions (for example `SWAP`)                                          |
+| **Active**                  | Inactive endpoints get no deliveries and no retries                                                                                      |
 
-Quasar generates a **signing secret** for the endpoint: `whsec_` followed by 64 hexadecimal characters (32 random bytes). It is stored encrypted; revealing it or rolling it asks for your password. An app can have up to 500 endpoints.
+Quasar generates a **signing secret** for the endpoint: `whsec_` followed by 64 hexadecimal characters (32 random bytes). It is stored encrypted; revealing it or rolling it asks for your password. An app can have up to 20 endpoints.
 
 ---
 
@@ -43,20 +47,26 @@ x-quasar-event: Success
   "txType": "SWAP",
   "chainId": "1",
   "timestamp": 1790000000,
+  "sentAt": "2026-09-21T14:13:21.000Z",
   "metadata": { "tokenIn": "USDC", "tokenOut": "ETH", "amount": 100 }
 }
 ```
 
-| Field              | Content                                                                                                                                                                                                                                                                                                                                                                               |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `txKey`, `hash`    | Key of the Pulsar transaction and its on-chain hash (when it has one). For an EIP-5792 batch, `txKey` is the batch ID and `hash` the transaction that executed it                                                                                                                                                                                                                     |
-| `status`, `action` | Final status: `Success`, `Failed` or `Replaced`; also sent in the `x-quasar-event` header                                                                                                                                                                                                                                                                                             |
-| `txType`           | The `type` of the Pulsar transaction                                                                                                                                                                                                                                                                                                                                                  |
-| `chainId`          | Chain of the transaction, as a string: the EVM chain ID (`"1"`), or for Solana the CAIP-2 chain ID with the genesis hash (`"solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"` for mainnet, `"solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1"` for devnet). Deliveries sent before October 2026 used the cluster name (`solana:mainnet`); `getSolanaCluster` of `@tuwaio/orbit-core` reads both forms |
-| `timestamp`        | Unix time in seconds when the webhook was created                                                                                                                                                                                                                                                                                                                                     |
-| `metadata`         | The `payload` of the Pulsar transaction                                                                                                                                                                                                                                                                                                                                               |
-| `replacedTxHash`   | On `Replaced`: the transaction that took the nonce of this one, when it was found                                                                                                                                                                                                                                                                                                     |
-| `replacedReason`   | On `Replaced`: `repriced` (the same transaction with a higher fee, a wallet's Speed up), `cancelled`, `replaced` (another transaction) or `unknown` (its nonce is spent by a transaction that could not be found, so money may have moved)                                                                                                                                            |
+| Field              | Content                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `txKey`, `hash`    | Key of the Pulsar transaction and its on-chain hash (when it has one). For an EIP-5792 batch, `txKey` is the batch ID and `hash` the transaction that executed it                                                                                                                                                                                                                                                                                                                                                   |
+| `status`, `action` | Final status: `Success`, `Failed` or `Replaced`; also sent in the `x-quasar-event` header                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `mightHaveLanded`  | On `Failed`: `true` when the network has not said that the transaction failed. Quasar stopped following it without an answer, for example because the RPC provider of your app did not let the network be read, or because no node showed the transaction for a day. It may have gone through, or still may, so look it up in a block explorer before it is sent again. Left out when the transaction cannot have gone through: it reverted, or its Solana blockhash expired. Older self-hosted nodes never send it |
+| `txType`           | The `type` of the Pulsar transaction                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `chainId`          | Chain of the transaction, as a string: the EVM chain ID (`"1"`), or for Solana the CAIP-2 chain ID with the genesis hash (`"solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"` for mainnet, `"solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1"` for devnet). Deliveries sent before October 2026 used the cluster name (`solana:mainnet`); `getSolanaCluster` of `@tuwaio/orbit-core` reads both forms                                                                                                                               |
+| `timestamp`        | Unix time in seconds when the webhook was created                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `metadata`         | The `payload` of the Pulsar transaction                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `replacedTxHash`   | On `Replaced`: the transaction that took the nonce of this one, when it was found                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `replacedReason`   | On `Replaced`: `repriced` (the same transaction with a higher fee, a wallet's Speed up), `cancelled`, `replaced` (another transaction) or `unknown` (its nonce is spent by a transaction that could not be found, so money may have moved)                                                                                                                                                                                                                                                                          |
+| `sentAt`           | When this delivery was sent (ISO 8601), signed with the body. Each retry gets a new time, so refuse a request with an old one: it can be a copy of an earlier delivery                                                                                                                                                                                                                                                                                                                                              |
+| `appInvoiceId`     | In an app of Quasar Payments: the invoice this transaction belongs to, or `null`                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `amlStatus`        | In an app of Quasar Payments: the result of the AML screening of the sender: `passed`, `flagged`, `failed` (the screening could not be done) or `not_applicable` (nobody was screened)                                                                                                                                                                                                                                                                                                                              |
+| `amlRiskScore`     | In an app of Quasar Payments: `"100"` when `amlStatus` is `flagged`, otherwise `"0"` or `null`                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 ---
 
@@ -81,14 +91,27 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Invalid signature' }, { status: 401 });
   }
 
-  const event = JSON.parse(body) as { txKey: string; status: string; txType: string; metadata: unknown };
+  const event = JSON.parse(body) as {
+    txKey: string;
+    status: string;
+    txType: string;
+    sentAt: string;
+    metadata: unknown;
+  };
+  // Sent more than 5 minutes ago: it can be a copy of an earlier delivery
+  if (!(Math.abs(Date.now() - Date.parse(event.sentAt)) <= 5 * 60_000)) {
+    return Response.json({ error: 'Stale delivery' }, { status: 401 });
+  }
+
   if (event.status === 'Success') {
-    // Fulfill the order, credit the balance, notify the user...
+    // Check on your side what the transaction did before you act on it
   }
 
   return Response.json({ received: true });
 }
 ```
+
+`verifyWebhook` of `@tuwaio/quasar-sdk` makes both checks for you, the signature and the time.
 
 When a transaction fails:
 
@@ -101,21 +124,126 @@ Answer with a `2xx` status quickly and do slow work afterwards: Quasar waits at 
 
 ## 🔁 Retries and Delivery Logs [#retries-and-delivery-logs]
 
-- A delivery that fails (network error, timeout or a non-`2xx` status) is retried, up to 5 attempts in total, with an exponential backoff that starts at one minute.
-- Every attempt is logged under **Webhook Deliveries** in the dashboard, with the status code and the response. Keys that look like secrets (`secret`, `token`, `password`, `key`, `privatekey`, `secretkey`, `apikey`, `signingsecret`, `credential`) are masked in the logs.
-- A failed delivery can be sent again from its log entry, at most once a minute.
+- A delivery that fails (network error, timeout or a non-`2xx` status) is retried automatically, up to 5 attempts in total, with an exponential backoff that starts at 1 minute.
+- Each delivery has one entry under **Webhook Deliveries** in the dashboard, with the number of attempts and the status code and the response of the latest one. Keys that look like secrets (`secret`, `token`, `password`, `key`, `privatekey`, `secretkey`, `apikey`, `signingsecret`, `credential`) are masked in the logs.
+- A failed delivery can be sent again manually from its log entry, at most once a minute. A manual resend is tried once; if it fails, send it again.
+- **An endpoint that keeps failing is paused.** After 20 deliveries in a row that used up all their attempts, Quasar turns the endpoint off; a delivery that succeeds starts the count again. The owners and admins of the organization see it in the notifications of the dashboard. They are told of the failures earlier too, at most once a day per endpoint, and in Quasar Cloud also by email. Once your receiver answers again, an owner or an admin turns on **Active** in the settings of the endpoint. Events that happen while Quasar keeps the endpoint paused are not lost. They are in the delivery log as not sent, use no quota and go out automatically once the endpoint is on again, if no more than 30 days have passed since the event. Quasar starts with the oldest and sends the events of one invoice one after another, in their order; events of different invoices can arrive in any order. For a transaction, only its latest status is sent. The 20 failed deliveries themselves are not repeated: send them again from the log. An endpoint you turned off yourself collects no events: read what it missed from the [transaction history](/quasar/api#api-1/tag/pulsar) or, for Payments, from the events of the invoice.
 - **Send test event** on an endpoint's page delivers a signed `webhook.test` event (header `x-quasar-event: webhook.test`) through the same worker as real events, so a receiver being set up is checked at once. Answer it with `2xx` and act on nothing; `isWebhookTestEvent` of `@tuwaio/quasar-sdk` tells it apart. It uses no quota, is tried once and is not sent again; owners and admins send one every few seconds at most.
-- A tracker can lose sight of a transaction, and a node forgets a replaced hash. When Quasar later finds that it was mined or replaced, the row is corrected and the endpoint gets another webhook with the new `status`: treat the last one as the result.
+- A tracker can lose sight of a transaction, and a node forgets a replaced hash. When Quasar later finds that it was mined or replaced, the row is corrected and the endpoint gets another webhook with the new `status`: treat the last one as the result. A transaction marked `mightHaveLanded` that turns out to have reverted stays `Failed`: no second webhook is sent, and the mark goes from the [history](/quasar/api#api-1/tag/pulsar).
 - Delivery logs are kept for up to 3 months. For a longer audit trail, keep the events your endpoint receives.
 - Each delivery uses 1 quota unit, counted for the first attempt only (see [Quotas & Limits](/quasar/quotas-and-limits)).
 
 **Destination checks:** Quasar resolves the host of the URL before every attempt and refuses private, loopback and link-local addresses (also when the connection is made), so a webhook URL cannot reach the internal network of Quasar.
 
+**Redirects:** Quasar follows a redirect only within the same origin (scheme, host and port). A redirect to another origin, such as from `example.com` to `www.example.com`, is refused and the attempt counts as failed, so give the endpoint its final URL.
+
+---
+
+## 💳 Payment Events [#payment-events]
+
+<PaymentsNotLive />
+
+An app of Quasar Payments also gets events about its invoices, payments and refunds. The signature and the retries are the same as above. The body has another shape, `payments.v1`, and `x-quasar-event` carries the type of the event, such as `invoice.paid`.
+
+| Events                                                                       | What happened                                                                                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `invoice.issued`, `invoice.expired`, `invoice.cancelled`, `invoice.replaced` | The invoice was issued, expired or was cancelled, or a corrected invoice took its place                                                        |
+| `invoice.processing`, `invoice.paid`, `invoice.underpaid`                    | A payment was found on-chain; it paid the invoice, or less than the invoice asks for arrived                                                   |
+| `invoice.needs_review`, `invoice.payment_accepted`                           | A payment waits for your decision; you accepted it                                                                                             |
+| `invoice.transfer_unmatched`, `invoice.transfer_unmatched_voided`            | A transfer reached you that is tied to no invoice, so you refund it; it turned out to have paid another invoice, so there is nothing to refund |
+| `refund.confirmed`, `refund.failed`, `refund.reverted`                       | A refund was confirmed or failed, or the network dropped it after it was confirmed                                                             |
+| `invoice.refunded`, `invoice.partially_refunded`                             | The invoice is refunded in full or in part                                                                                                     |
+| `payment.unverified`, `payment.reverted`                                     | Quasar could not verify or credit what arrived; a payment it had credited is gone from the chain                                               |
+
+In the endpoint's **Events**, a payment event is written with a colon, such as `invoice:paid`. `invoice:*` takes every invoice and payment event, `refund:*` every refund event, and `*` everything. The transaction type filter does not apply to payment events.
+
+A shortened body of `invoice.paid`:
+
+```json
+{
+  "id": "b7c1…",
+  "object": "event",
+  "apiVersion": "payments.v1",
+  "type": "invoice.paid",
+  "createdAt": "2026-12-22T10:15:30.000Z",
+  "seq": 6,
+  "sentAt": "2026-12-22T10:15:31.000Z",
+  "environment": "test",
+  "data": {
+    "invoice": {
+      "id": "9f2e…",
+      "number": "TEST-INV-2026-1",
+      "status": "paid",
+      "currency": "USD",
+      "total": "49.00",
+      "issuedBy": "api",
+      "metadata": { "orderId": "1042" }
+    },
+    "settlement": {
+      "chainId": "eip155:84532",
+      "txHash": "0x3a5f…",
+      "amountPaid": "49000000"
+    }
+  }
+}
+```
+
+Find the order of the invoice, compare the two, and ship it only if they match:
+
+```ts filename="src/app/api/webhooks/quasar/route.ts"
+import { isPaymentWebhookEvent, QuasarWebhookError, verifyWebhook } from '@tuwaio/quasar-sdk';
+
+import { findOrder, shipOrder } from '@/lib/orders'; // your own code
+
+export async function POST(request: Request) {
+  try {
+    const event = await verifyWebhook({
+      body: await request.text(),
+      signature: request.headers.get('x-quasar-signature'),
+      secret: process.env.QUASAR_WEBHOOK_SECRET ?? '',
+    });
+
+    if (isPaymentWebhookEvent(event) && event.type === 'invoice.paid') {
+      const { invoice } = event.data;
+      const order = await findOrder(String(invoice?.metadata?.orderId));
+
+      if (
+        order &&
+        invoice?.total === order.total && // '49.00'
+        invoice.currency === order.currency && // 'USD'
+        event.environment === order.environment && // 'live' or 'test'
+        invoice.issuedBy !== 'dashboard' // your server issued it; missing when Quasar does not know
+      ) {
+        await shipOrder(order.id); // once: the same event can come again
+      } else {
+        console.warn('No order was shipped, look at the invoice', invoice?.number);
+      }
+    }
+
+    return Response.json({ received: true });
+  } catch (error) {
+    if (error instanceof QuasarWebhookError) return Response.json({ error: error.code }, { status: 401 });
+    throw error;
+  }
+}
+```
+
+- **Ship the order on `invoice.paid`, once the invoice matches it.** Find the order by the `metadata` you gave the invoice, and compare `total`, `currency` and `environment` with what you saved when you issued the invoice. An order ID says nothing of the amount: another invoice can carry the same ID, with another amount. If anything differs, leave the order as it is and look at the invoice.
+- **Look at `issuedBy` as well, never instead of the comparison.** It is `api` for an invoice issued with the secret key of your app and `dashboard` for one a person issued in the dashboard or the admin panel. A corrected invoice keeps the value of the first one in its chain. When Quasar does not know, the field is missing: that never means `api`.
+- **Deduplicate by `id`**: it is the same in every delivery of an event.
+- **Order the events of an invoice by `seq`**, as they can arrive out of order. The numbers can skip: steps that send no webhook are counted too.
+- **`data.invoice` is the invoice at the time of the delivery**, so a retry can show a newer status than the event itself.
+- **`invoice.needs_review` says why in `data.review.reason`.** With `unverified_arrival`, the money has arrived, but your RPC provider doesn't show who sent it: check the transaction in a block explorer, and accept the payment if it is your buyer's. [With an Alchemy key](/quasar/apps-and-keys#networks-a-payment-method-needs), Quasar credits most of these payments by itself.
+- **`verifyWebhook`** of `@tuwaio/quasar-sdk` checks the signature and refuses a delivery sent more than 5 minutes ago (`sentAt`).
+- **Quota:** the first attempt of a delivery costs 1 unit for `invoice.issued`, `invoice.expired`, `invoice.cancelled`, `invoice.replaced`, `invoice.transfer_unmatched` and `invoice.transfer_unmatched_voided`. The other events are free on the first 3 endpoints that subscribe to them and cost 1 unit on each further one (see [Quotas & Limits](/quasar/quotas-and-limits#payments)).
+
+The [API Reference](/quasar/api#api-1/tag/webhooks) has the full list of events and every field of the body.
+
 ---
 
 ## 💻 Local Development [#local-development]
 
-Quasar Cloud cannot reach `localhost`. For development, add one endpoint per organization with a `localhost` URL (for example `http://localhost:3000/api/webhooks/quasar`): Quasar then keeps its deliveries for the **local relay** of the `quasar-sdk` CLI, which receives them over a Server-Sent Events stream and posts them to your app with the same body and headers (plus `x-quasar-delivery-id`), so the signature check above works unchanged.
+Quasar Cloud cannot reach `localhost`. For development, add one endpoint per organization with a `localhost` URL (for example `http://localhost:3000/api/webhooks/quasar`): Quasar then sends its deliveries through the **local relay** of the `quasar-sdk` CLI, which receives them over a Server-Sent Events stream and posts them to your app with the same body and headers (plus `x-quasar-delivery-id`), so the signature check above works unchanged. Keep `quasar-sdk listen` running: a delivery nobody listens for fails and is retried like any other, and you can send it again from the log.
 
 ```bash
 # .env.local: QUASAR_WEBHOOK_SECRET=whsec_... (the secret of the localhost endpoint)

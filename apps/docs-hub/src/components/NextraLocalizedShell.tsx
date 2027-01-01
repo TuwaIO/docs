@@ -1,6 +1,6 @@
 'use client';
 
-import { docsLabels, localizePageMap, prefixPageMapRoutes } from '@tuwaio/docs-ui';
+import { baseNavLinks, docsLabels, getPolicyPageUrl, localizePageMap, prefixPageMapRoutes } from '@tuwaio/docs-ui';
 import { localeOfPath, localizedPath } from '@tuwaio/docs-ui/locale';
 import { NextraDocsLayout } from '@tuwaio/docs-ui/nextra';
 import { useLocaleRouting } from '@tuwaio/docs-ui/routing';
@@ -9,10 +9,12 @@ import type { $NextraMetadata, Heading, PageMapItem } from 'nextra';
 import { Callout } from 'nextra/components';
 import { type ReactNode, useMemo } from 'react';
 
-import { type DocsHubLabels, useI18n } from '@/i18n';
+import { type DocsHubLabels, policyLanguageOf, useI18n } from '@/i18n';
+import { headingTranslation } from '@/lib/headingTranslation';
 import { hasLanguageUrl } from '@/lib/languageUrls';
 import { useMDXComponents } from '@/mdx-components';
 
+import { CopyPageButton } from './CopyPageButton';
 import { CodeSnippet, MdxCodeBlocksProvider } from './localized/CodeSnippet';
 import { Erc4337Localized } from './localized/guides/Erc4337Localized';
 import { FullStackReactLocalized } from './localized/guides/FullStackReactLocalized';
@@ -27,6 +29,7 @@ import { AppsKeysLocalized } from './localized/quasar/AppsKeysLocalized';
 import { MigrateCommunityLocalized } from './localized/quasar/MigrateCommunityLocalized';
 import { QuotasLimitsLocalized } from './localized/quasar/QuotasLimitsLocalized';
 import { SelfHostingLocalized } from './localized/quasar/SelfHostingLocalized';
+import { SpecialMeasuresLocalized } from './localized/quasar/SpecialMeasuresLocalized';
 import { WebhooksLocalized } from './localized/quasar/WebhooksLocalized';
 
 const GUIDE_HEADING_IDS: Record<string, string> = {
@@ -144,6 +147,7 @@ function GuidesOverviewLocalized({ labels }: { labels: DocsHubLabels['nextra']['
 }
 
 function QuasarIndexLocalized({ labels }: { labels: DocsHubLabels['nextra']['quasarIndex'] }) {
+  const { locale } = useI18n();
   const mdx = useMDXComponents();
   const H1 = mdx.h1 ?? 'h1';
   const H2 = mdx.h2 ?? 'h2';
@@ -163,14 +167,19 @@ function QuasarIndexLocalized({ labels }: { labels: DocsHubLabels['nextra']['qua
     <>
       <H1>{labels.title}</H1>
       <P>
-        <strong>Quasar</strong> {labels.introPart1}
+        <strong>TUWA Quasar</strong> {labels.introPart1}
         <A href="https://payments.docs.tuwa.io/?path=/docs/packages-quasar-sdk-overview--docs">
           <Code>@tuwaio/quasar-sdk</Code>
         </A>
         {labels.introPart2}
       </P>
+      <P>
+        {labels.paymentsPart1}
+        <A href="/payments">Payments</A>
+        {labels.paymentsPart2}
+      </P>
       <Hr />
-      <H2>{labels.howFitsHeading}</H2>
+      <H2 id="how-quasar-fits-in">{labels.howFitsHeading}</H2>
       <P>{labels.howFitsIntro}</P>
       <CodeSnippet index={0} />
       <Ul>
@@ -269,12 +278,17 @@ function QuasarIndexLocalized({ labels }: { labels: DocsHubLabels['nextra']['qua
         </tbody>
       </Table>
       <P>
+        {labels.editionsBusinessPart1}
+        <A href={getPolicyPageUrl('terms', undefined, policyLanguageOf(locale))}>{labels.editionsTermsLink}</A>
+        {labels.editionsBusinessPart2}
+      </P>
+      <P>
         {labels.editionsNotePart1}
         <A href="/quasar/migrate-to-community">{labels.editionsMigrateLink}</A>
         {labels.editionsNotePart2}
         <A href="/quasar/self-hosting">{labels.editionsSelfHostLink}</A>.
       </P>
-      <H3>{labels.whichPathHeading}</H3>
+      <H3 id="which-path-fits-your-stack">{labels.whichPathHeading}</H3>
       <Ul>
         <Li>
           <strong>{labels.whichPaths.serverlessLead}</strong> {labels.whichPaths.serverlessBody}
@@ -287,7 +301,7 @@ function QuasarIndexLocalized({ labels }: { labels: DocsHubLabels['nextra']['qua
         </Li>
       </Ul>
       <Hr />
-      <H2>{labels.nextStepsHeading}</H2>
+      <H2 id="next-steps">{labels.nextStepsHeading}</H2>
       <Ul>
         <Li>
           {labels.nextSteps.appsKeysPrefix}
@@ -349,6 +363,9 @@ export function NextraLocalizedPage({ routeKey, children }: { routeKey: string; 
   if (routeKey === 'quasar/webhooks') {
     return <WebhooksLocalized locale={locale} />;
   }
+  if (routeKey === 'quasar/fincen-special-measures') {
+    return <SpecialMeasuresLocalized locale={locale} />;
+  }
 
   // Guides section
   if (routeKey === 'guides/index') {
@@ -406,6 +423,11 @@ export interface NextraPageWrapperProps {
   metadata: $NextraMetadata;
   sourceCode?: string;
   routeKey: string;
+  /**
+   * The section serves its own translations at their language URLs (the country pages): the page is shown as it is, its
+   * table of contents too, with no localized component or note of the dictionaries.
+   */
+  translated?: boolean;
   children: ReactNode;
 }
 
@@ -415,9 +437,17 @@ function DefaultNextraWrapper({ children }: { children: ReactNode }) {
 
 /**
  * Client wrapper that intercepts the Nextra `Wrapper` component to localize the Table of Contents (`toc`)
- * according to the active language while keeping smooth-scrolling anchor navigation functional.
+ * according to the active language while keeping smooth-scrolling anchor navigation functional. The wrapper gets no
+ * `sourceCode`: with it the theme draws its own copy button, in English on every page, where {@link CopyPageButton} is.
  */
-export function NextraPageWrapper({ toc, metadata, sourceCode = '', routeKey, children }: NextraPageWrapperProps) {
+export function NextraPageWrapper({
+  toc,
+  metadata,
+  sourceCode = '',
+  routeKey,
+  translated = false,
+  children,
+}: NextraPageWrapperProps) {
   const { locale, t } = useI18n();
   const mdx = useMDXComponents();
   const Wrapper =
@@ -429,53 +459,28 @@ export function NextraPageWrapper({ toc, metadata, sourceCode = '', routeKey, ch
     }>) ?? DefaultNextraWrapper;
 
   const localizedToc = useMemo(() => {
-    if (locale === 'en' || !Array.isArray(toc)) return toc;
+    if (translated || locale === 'en' || !Array.isArray(toc)) return toc;
     return toc.map((item: Heading) => {
-      if (!item || typeof item !== 'object') return item;
-      const rawId = typeof item.id === 'string' ? item.id : '';
-      const normalizedId = rawId.replace(/^[^\w]+/, '');
-      const singleDashId = rawId.replace(/--+/g, '-');
-      const normalizedSingleDash = normalizedId.replace(/--+/g, '-');
-      const rawValue = typeof item.value === 'string' ? item.value : '';
-      const strippedValue = rawValue.replace(/^[\p{Emoji}\s]+/u, '').trim();
-      const slugifiedRaw = rawValue
-        .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
-        .trim()
-        .replace(/\s+/g, '-');
-      const slugifiedStripped = strippedValue
-        .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
-        .trim()
-        .replace(/\s+/g, '-');
-      const translated =
-        t.nextra.headings[`${routeKey}#${rawId}`] ??
-        t.nextra.headings[`${routeKey}#${singleDashId}`] ??
-        t.nextra.headings[`${routeKey}#${normalizedId}`] ??
-        t.nextra.headings[`${routeKey}#${normalizedSingleDash}`] ??
-        t.nextra.headings[`${routeKey}#${rawValue}`] ??
-        t.nextra.headings[`${routeKey}#${slugifiedRaw}`] ??
-        t.nextra.headings[`${routeKey}#${slugifiedStripped}`] ??
-        t.nextra.headings[rawId] ??
-        t.nextra.headings[singleDashId] ??
-        t.nextra.headings[normalizedId] ??
-        t.nextra.headings[normalizedSingleDash] ??
-        t.nextra.headings[rawValue] ??
-        t.nextra.headings[strippedValue] ??
-        t.nextra.headings[slugifiedRaw] ??
-        t.nextra.headings[slugifiedStripped];
-      return translated ? { ...item, value: translated } : item;
+      const translation = headingTranslation(t.nextra.headings, routeKey, item.id);
+      return translation ? { ...item, value: translation } : item;
     });
-  }, [toc, routeKey, locale, t]);
+  }, [toc, routeKey, locale, t, translated]);
 
   return (
-    <Wrapper toc={localizedToc} metadata={metadata} sourceCode={sourceCode}>
+    <Wrapper toc={localizedToc} metadata={metadata} sourceCode="">
+      {sourceCode && <CopyPageButton sourceCode={sourceCode} inEnglish={!translated} />}
       <MdxCodeBlocksProvider sourceCode={sourceCode}>
-        <NextraLocalizedPage routeKey={routeKey}>{children}</NextraLocalizedPage>
+        {translated ? children : <NextraLocalizedPage routeKey={routeKey}>{children}</NextraLocalizedPage>}
       </MdxCodeBlocksProvider>
     </Wrapper>
   );
 }
+
+/**
+ * The links at the right of the header, without the page of Payments on tuwa.io: the hub has a section of that name, the
+ * first one of the row.
+ */
+const NAVBAR_LINKS = baseNavLinks.filter(({ title }) => title !== 'Payments');
 
 /**
  * Client wrapper around the Nextra `Layout`: `NextraDocsLayout` of `@tuwaio/docs-ui` (the layout of every TUWA
@@ -507,6 +512,7 @@ export function NextraLocalizedShell({
     <NextraDocsLayout
       logo={logo}
       logoLink={urlLocale ? localizedPath('/', urlLocale) : undefined}
+      links={NAVBAR_LINKS}
       pageMap={localizedPageMap}
       docsRepositoryBase="https://github.com/TuwaIO/docs/tree/main/apps/docs-hub"
       locale={locale}

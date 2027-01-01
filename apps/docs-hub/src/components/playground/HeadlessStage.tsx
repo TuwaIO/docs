@@ -233,7 +233,14 @@ export function HeadlessStage() {
         <p className="text-sm font-bold uppercase tracking-widest">Orbit dApp, headless</p>
         <p className="text-xs text-[var(--tuwa-text-secondary)]">{t.playground.stage.headlessSubtitle}</p>
       </header>
-      {activeConnection && family ? <Account family={family} /> : <Wallets />}
+      {activeConnection && family ? (
+        <Account family={family} />
+      ) : (
+        <div className="flex flex-col gap-3">
+          <Wallets />
+          <p className="text-xs text-[var(--tuwa-text-secondary)]">{t.playground.stage.connectToRunHint}</p>
+        </div>
+      )}
       <ActionButtons withTrackedModal={false} />
       <Transactions />
     </div>

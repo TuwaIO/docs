@@ -97,6 +97,19 @@ describe('the configurator page', () => {
     expect(width('Скопіювати посилання на конфігурацію')).toBeGreaterThan(room);
   });
 
+  it('names the guides to read next in the language of the reader', () => {
+    const [guide] = stack.guides;
+    const markup = inEnglish(createElement(StackConfigurator), 'uk');
+    expect(markup).toContain(uk.configurator.guideTitles[guide.title]);
+    expect(markup).not.toContain(guide.title);
+  });
+
+  // The template stands above the files: its note said in two languages that they were above it
+  it('says where the files are as they stand on the page', () => {
+    for (const { configurator: texts } of [uk, zhCN])
+      expect(Object.values(texts.templateNotes).join(' ')).not.toMatch(/вище|上方/);
+  });
+
   it('takes its icons from Nova, none from heroicons', () => {
     for (const source of [configurator, tabsSource, codeSource]) expect(source).not.toContain('@heroicons');
     expect(configurator).toMatch(/import \{ CpuChipIcon, LinkIcon \} from '@tuwaio\/sdk\/nova-icons\/24\/outline'/);
@@ -196,6 +209,12 @@ describe('the file tabs', () => {
       before: false,
       after: true,
     });
+    // The tracking after the last letter of a label is empty. In a window of 1280px beside a scrollbar of 17px the
+    // sections of the hub are 2px wider than their row: an arrow would hide half of the last one for nothing
+    expect(scrollEdges({ scrollLeft: 0, clientWidth: 593, scrollWidth: 595 })).toEqual({ before: false, after: false });
+    expect(scrollEdges({ scrollLeft: 2, clientWidth: 593, scrollWidth: 595 })).toEqual({ before: false, after: false });
+    expect(scrollEdges({ scrollLeft: 0, clientWidth: 592, scrollWidth: 595 })).toEqual({ before: false, after: true });
+    expect(scrollEdges({ scrollLeft: 3, clientWidth: 592, scrollWidth: 595 })).toEqual({ before: true, after: false });
   });
 
   it('move the row by most of what is in sight, never less than a tab', () => {
