@@ -19,7 +19,7 @@
     "@solana/kit": "^8.7.0",
     "@tuwaio/docs-ui": "workspace:*",
     "@tuwaio/evm-sdk": "^1.0.0",
-    "@tuwaio/nova-core": "^1.0.0",
+    "@tuwaio/nova-core": "^1.0.1",
     "@tuwaio/orbit-core": "^1.0.0",
     "@tuwaio/satellite-core": "^1.0.0",
     "@tuwaio/satellite-react": "^1.0.0",
