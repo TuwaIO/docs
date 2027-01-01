@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.13.0](https://github.com/TuwaIO/docs/compare/docs-ui-v0.12.5...docs-ui-v0.13.0) (2027-01-01)
+
+
+### Features
+
+* **docs-ui:** a new menu and footer, with the Refund Policy and the business details ([4392487](https://github.com/TuwaIO/docs/commit/43924870faa0cd14312427b979f0fea9139f7235))
+* **docs-ui:** follow the theme of the system in the theme switch ([4392487](https://github.com/TuwaIO/docs/commit/43924870faa0cd14312427b979f0fea9139f7235))
+
+
+### Bug Fixes
+
+* **docs-ui:** drop the runtime dependency on nova-core ([4392487](https://github.com/TuwaIO/docs/commit/43924870faa0cd14312427b979f0fea9139f7235))
+* **docs-ui:** keep the lines of a page when its fonts arrive ([4392487](https://github.com/TuwaIO/docs/commit/43924870faa0cd14312427b979f0fea9139f7235))
+* **docs-ui:** keep the logo and the headings whole on a narrow phone ([4392487](https://github.com/TuwaIO/docs/commit/43924870faa0cd14312427b979f0fea9139f7235))
+* **docs-ui:** show a 404 page in the language of its reader ([4392487](https://github.com/TuwaIO/docs/commit/43924870faa0cd14312427b979f0fea9139f7235))
+
 ## [0.12.5](https://github.com/TuwaIO/docs/compare/docs-ui-v0.12.4...docs-ui-v0.12.5) (2026-11-22)
 
 
