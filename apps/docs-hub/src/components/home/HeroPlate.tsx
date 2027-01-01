@@ -28,13 +28,7 @@ function PlateLink({ entry, number }: { entry: StagedEntry; number: number }) {
       <span className="absolute top-[9px] left-2.5 font-mono text-[11px] font-medium leading-none text-[var(--tuwa-text-secondary)]">
         {String(number).padStart(2, '0')}
       </span>
-      <PixelArt
-        art={projectIconArt[entry.icon]}
-        assemble
-        motion={entry.icon}
-        data-handoff-from={entry.id}
-        className="h-9 w-9"
-      />
+      <PixelArt art={projectIconArt[entry.icon]} assemble motion={entry.icon} className="h-9 w-9" />
       <span className="font-mono text-xs font-medium leading-[1.3] tracking-normal text-[var(--tuwa-text-primary)] [overflow-wrap:anywhere] group-hover:text-[var(--tuwa-text-accent)]">
         {entry.plateName ?? entry.name}
       </span>

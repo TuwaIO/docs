@@ -32,7 +32,7 @@ export const DEFAULT_SETTINGS: PlaygroundSettings = {
  * a signed-in wallet). The rules are those of `normalizeStackOptions` of the Stack Configurator.
  */
 export function normalizeSettings(settings: PlaygroundSettings): PlaygroundSettings {
-  const { evm, solana, siwx, quasar } = normalizeStackOptions({ framework: 'next', ...settings });
+  const { evm, solana, siwx, quasar } = normalizeStackOptions({ framework: 'next', payments: false, ...settings });
   return { ...settings, evm, solana, siwx, quasar };
 }
 
@@ -81,10 +81,13 @@ export function settingsQuery(settings: PlaygroundSettings, withTheme = true): s
   return params.toString();
 }
 
-/** The Stack Configurator options of the settings, for the Code tab and the link to `/configurator`. */
+/**
+ * The Stack Configurator options of the settings, for the Code tab and the link to `/configurator`. Without Payments:
+ * the stage simulates none.
+ */
 export function stackOptionsFor(settings: PlaygroundSettings, framework: StackOptions['framework']): StackOptions {
   const { evm, solana, ui, siwx, quasar } = settings;
-  return normalizeStackOptions({ framework, evm, solana, ui, siwx, quasar });
+  return normalizeStackOptions({ framework, evm, solana, ui, siwx, quasar, payments: false });
 }
 
 /** The chain families the stage simulates. */

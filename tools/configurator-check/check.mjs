@@ -1,5 +1,6 @@
 // Type-checks every stack of the Stack Configurator (apps/docs-hub/src/lib/configurator/generate.ts) against the
-// published TUWA packages installed here, and checks its install command: every imported package is installed, and
+// published TUWA packages installed here, with the TypeScript settings of a new app (templates.mjs takes them from
+// create-vite and create-next-app on npm), and checks its install command: every imported package is installed, and
 // every required peer of a TUWA package is installed or brought by another installed package. Then it type-checks
 // every variant of the Nova customization of the Playground (apps/docs-hub/src/lib/playground/customization.ts).
 //
@@ -8,8 +9,11 @@
 //                                     `customization` checks only the Playground customization)
 //
 // Node runs the generator with its built-in type stripping (Node 22.18 or newer).
+//
+// Code that compiles can still show an empty page: pages.mjs builds one stack of each kind and opens it.
 
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { builtinModules } from 'node:module';
 import { availableParallelism } from 'node:os';
@@ -22,10 +26,12 @@ import {
   CUSTOMIZATION_SOURCES,
   customizationCode,
 } from '../../apps/docs-hub/src/lib/playground/customization.ts';
+import { freshTemplates, tsconfigsOf } from './templates.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(here, '.out');
-const tsc = path.join(here, 'node_modules', '.bin', 'tsc');
+// The TypeScript each template installs
+const TYPESCRIPT = { next: 'typescript-next', vite: 'typescript', vanilla: 'typescript' };
 // The Prettier of the docs repository, with its config: the generated code must come out formatted
 const prettier = path.join(here, '../../node_modules/.bin/prettier');
 const filter = process.argv[2];
@@ -41,19 +47,20 @@ const FRAMEWORK_PACKAGES = {
   vanilla: ['vite'],
 };
 
-const compilerOptions = {
-  target: 'ES2022',
-  lib: ['DOM', 'DOM.Iterable', 'ESNext'],
-  module: 'ESNext',
-  moduleResolution: 'bundler',
-  jsx: 'react-jsx',
-  strict: true,
-  noEmit: true,
-  skipLibCheck: true,
-  isolatedModules: true,
-  esModuleInterop: true,
-  ignoreDeprecations: '6.0',
-};
+const templates = await freshTemplates(path.join(outDir, 'templates'));
+const tsconfigs = {};
+for (const framework of Object.keys(FRAMEWORK_PACKAGES))
+  tsconfigs[framework] = await tsconfigsOf(templates[framework], framework);
+
+/** The major version of a range, as in `~7.1.2` */
+const major = (range) => Number(range.match(/\d+/)?.[0]);
+for (const [framework, name] of Object.entries(TYPESCRIPT)) {
+  const { from, typescript } = templates[framework];
+  const { version } = JSON.parse(await readFile(path.join(here, 'node_modules', name, 'package.json'), 'utf8'));
+  if (major(version) !== major(typescript))
+    throw new Error(`${from} installs TypeScript ${typescript}, and ${name} here is ${version}: update package.json`);
+  console.log(`${framework}: the settings of ${from}, TypeScript ${version}`);
+}
 
 const packageOf = (specifier) =>
   specifier.startsWith('@') ? specifier.split('/').slice(0, 2).join('/') : specifier.split('/')[0];
@@ -104,6 +111,8 @@ function checkPackages(stack) {
   return problems;
 }
 
+const SERVER_TSCONFIG = 'tsconfig.server.json';
+
 async function writeStack(stack, dir) {
   await rm(dir, { recursive: true, force: true });
   for (const file of stack.files) {
@@ -122,21 +131,18 @@ async function writeStack(stack, dir) {
     await mkdir(path.join(dir, 'src'), { recursive: true });
     await writeFile(path.join(dir, 'src', 'vite-env.d.ts'), '/// <reference types="vite/client" />\n');
   }
-  await writeFile(
-    path.join(dir, 'tsconfig.json'),
-    JSON.stringify(
-      {
-        compilerOptions: {
-          ...compilerOptions,
-          types: ['node'],
-          ...(next && { paths: { '@/*': ['./src/*'] } }),
-        },
-        include: ['**/*.ts', '**/*.tsx'],
-      },
-      null,
-      2,
-    ),
-  );
+  const configs = { ...tsconfigs[stack.options.framework] };
+  // The build of a Vite app leaves out the folder of its server, which the reader runs with Node
+  if (stack.files.some((file) => file.path.startsWith('server/'))) {
+    const { compilerOptions } = configs['tsconfig.app.json'] ?? configs['tsconfig.json'];
+    const { tsBuildInfoFile: _, ...options } = compilerOptions;
+    configs[SERVER_TSCONFIG] = {
+      compilerOptions: { ...options, types: ['node', 'vite/client'] },
+      include: ['server', 'vite.config.ts'],
+    };
+  }
+  for (const [name, config] of Object.entries(configs))
+    await writeFile(path.join(dir, name), JSON.stringify(config, null, 2));
 }
 
 /** Runs a command in this folder and resolves with its exit status and output */
@@ -163,14 +169,20 @@ async function formatCheck(stack, dir) {
         .map((file) => `${path.relative(dir, file)} is not formatted`);
 }
 
-function typeCheck(dir) {
-  return new Promise((resolve) => {
-    const child = spawn(tsc, ['-p', path.join(dir, 'tsconfig.json')], { cwd: here });
-    let output = '';
-    child.stdout.on('data', (chunk) => (output += chunk));
-    child.stderr.on('data', (chunk) => (output += chunk));
-    child.on('close', (code) => resolve({ ok: code === 0, output: output.replaceAll(`${dir}/`, '') }));
-  });
+/** Type-checks a folder as the `build` script of its template does, and the server of a Vite app beside it */
+async function typeCheck(dir, framework) {
+  const tsc = path.join(here, 'node_modules', TYPESCRIPT[framework], 'bin/tsc');
+  const runs = [
+    await run(process.execPath, [tsc, framework === 'vite' ? '-b' : '-p', path.join(dir, 'tsconfig.json')]),
+  ];
+  const server = path.join(dir, SERVER_TSCONFIG);
+  if (existsSync(server)) runs.push(await run(process.execPath, [tsc, '-p', server]));
+  return {
+    ok: runs.every(({ ok }) => ok),
+    output: runs
+      .map(({ output }) => output.replaceAll(`${path.relative(here, dir)}/`, '').replaceAll(`${dir}/`, ''))
+      .join(''),
+  };
 }
 
 // The copyable Nova customization files of the Playground, shown in its Code tab
@@ -193,14 +205,10 @@ async function checkCustomizations() {
   );
   await writeFile(
     path.join(dir, 'tsconfig.json'),
-    JSON.stringify(
-      { compilerOptions: { ...compilerOptions, noUnusedLocals: true }, include: ['*.ts', '*.tsx'] },
-      null,
-      2,
-    ),
+    JSON.stringify({ ...tsconfigs.vite['tsconfig.app.json'], include: ['*.ts', '*.tsx'] }, null, 2),
   );
   const format = await run(prettier, ['--list-different', '--ignore-path', 'no-ignore-file', `${dir}/variant-*.tsx`]);
-  const types = await typeCheck(dir);
+  const types = await typeCheck(dir, 'vanilla');
   const problems = [
     format.ok ? '' : `Not formatted:\n${format.output.trim()}`,
     types.ok ? '' : types.output.trim(),
@@ -228,7 +236,7 @@ async function worker() {
     const dir = path.join(outDir, key);
     await writeStack(stack, dir);
     const problems = [...checkPackages(stack), ...(await formatCheck(stack, dir))];
-    const { ok, output } = await typeCheck(dir);
+    const { ok, output } = await typeCheck(dir, stack.options.framework);
     if (ok && problems.length === 0) {
       console.log(`✓ ${key}`);
     } else {

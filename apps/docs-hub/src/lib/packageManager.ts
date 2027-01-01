@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
+import { CREATE_APP_PACKAGE } from './createApp';
+
 // The install commands of each package manager, for dependencies and dev dependencies
 export const PACKAGE_MANAGERS = [
   { id: 'pnpm', add: 'pnpm add', addDev: 'pnpm add -D' },
@@ -69,4 +71,18 @@ export function installCommand(packageManager: PackageManager, packages: string[
   if (packages.length === 0) return '';
   const manager = PACKAGE_MANAGERS.find(({ id }) => id === packageManager)!;
   return `${dev ? manager.addDev : manager.add} ${packages.join(' ')}`;
+}
+
+/**
+ * The command a reader runs to get a package: the install command, or, for the CLI of the templates, the command that
+ * runs it (`pnpm create @tuwaio/cosmos-playground`), as a CLI added to a project does nothing there.
+ *
+ * @param packageManager - The package manager.
+ * @param name - The npm name of the package.
+ * @param packages - What to install: the package and its peers.
+ * @returns The command.
+ */
+export function packageCommand(packageManager: PackageManager, name: string, packages: string[]): string {
+  if (name === CREATE_APP_PACKAGE) return `${packageManager} create ${name.replace('create-', '')}`;
+  return installCommand(packageManager, packages);
 }

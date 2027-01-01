@@ -22,11 +22,12 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
   if (locale === 'uk') {
     return (
       <>
-        <H1>Синхронізація транзакцій із Quasar Cloud або Self-Hosted нодою</H1>
+        <H1>Синхронізація транзакцій із Quasar Cloud або self-hosted нодою</H1>
         <P>
-          Цей посібник демонструє, як підключити хмарний або self-hosted індексатор <strong>Quasar</strong> до вашого
-          Next.js застосунку. Завдяки Quasar транзакції користувача синхронізуються між усіма пристроями, відстежуються
-          у фоні навіть після закриття вкладки та надсилаються на бекенд через криптографічно підписані вебхуки.
+          Цей посібник демонструє, як підключити хмарний або self-hosted індексатор <strong>TUWA Quasar</strong> до
+          вашого Next.js застосунку. Завдяки Quasar транзакції користувача синхронізуються між усіма пристроями,
+          відстежуються у фоні навіть після закриття вкладки та надсилаються на бекенд через криптографічно підписані
+          вебхуки.
         </P>
 
         <Hr />
@@ -34,7 +35,7 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
         <H2 id="before-you-start">Перед початком</H2>
         <Ul>
           <Li>
-            <strong>Застосунок із посібника Full-Stack React</strong>, налаштований із маршрутами SIWX та сховищем
+            <strong>Застосунок із посібника Full-stack React</strong>, налаштований із маршрутами SIWX та сховищем
             сесій. Браузер ніколи не бачить секретний ключ Quasar: запити надсилаються через безпечні Server Actions.
           </Li>
           <Li>
@@ -52,10 +53,15 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
 
         <H2 id="step-2-add-the-server-actions">Крок 2: Додавання Server Actions</H2>
         <P>
-          Server Actions перевіряють сесію SIWX із куки перед зверненням до Quasar API, захищаючи квоту додатку та
+          Server Actions перевіряють сесію SIWX із куки перед зверненням до Quasar API, захищаючи квоту застосунку та
           приватність історії користувача:
         </P>
         <CodeSnippet index={1} />
+        <P>
+          Транзакція зі статусом <Code>Failed</Code> і <Code>mightHaveLanded: true</Code> могла все-таки пройти: Quasar
+          перестав стежити за нею, не отримавши відповіді мережі. Nova не пропонує для неї кнопку повтору. У власному
+          інтерфейсі попросіть користувача знайти її в оглядачі блоків, перш ніж надсилати знову.
+        </P>
 
         <Hr />
 
@@ -109,8 +115,8 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
           </Tabs.Tab>
         </Tabs>
         <P>
-          Надішліть транзакцію, відкрийте додаток у іншому браузері з тим самим гаманцем та увійдіть: транзакція миттєво
-          з&apos;явиться в історії та на панелі Quasar.
+          Надішліть транзакцію, відкрийте застосунок у іншому браузері з тим самим гаманцем та увійдіть: транзакція
+          миттєво з&apos;явиться в історії та на панелі Quasar.
         </P>
 
         <Hr />
@@ -140,7 +146,7 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
             <A href="/quasar/quotas-and-limits">Квоти та ліміти</A>: правила витрат та оптимізація запитів.
           </Li>
           <Li>
-            <A href="/quasar/self-hosting">Self-Hosting Quasar</A>: запуск власної ноди в Docker.
+            <A href="/quasar/self-hosting">Self-hosting Quasar</A>: запуск власної ноди в Docker.
           </Li>
         </Ul>
       </>
@@ -150,9 +156,9 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
   // zh-CN
   return (
     <>
-      <H1>同步交易至 Quasar（云端或自托管节点）</H1>
+      <H1>同步交易至 Quasar（云端或自部署节点）</H1>
       <P>
-        本指南介绍如何将 <strong>Quasar</strong> 交易索引层无缝接入 Next.js
+        本指南介绍如何将 <strong>TUWA Quasar</strong> 交易索引层无缝接入 Next.js
         应用，实现跨设备历史记录同步与后台持久化跟踪。
       </P>
 
@@ -175,6 +181,11 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
 
       <H2 id="step-2-add-the-server-actions">步骤 2：添加安全 Server Actions</H2>
       <CodeSnippet index={1} />
+      <P>
+        带有 <Code>mightHaveLanded: true</Code> 的 <Code>Failed</Code> 交易仍可能已经成功：Quasar
+        在没有得到网络答复的情况下停止了追踪。Nova
+        不会为其提供重试按钮。在您自己的界面中，请让用户先在区块浏览器中查询该交易，然后再决定是否重新发送。
+      </P>
 
       <Hr />
 
@@ -241,7 +252,7 @@ export function QuasarTxSyncLocalized({ locale }: { locale: Locale }) {
           <A href="/quasar/webhooks">Webhooks 配置</A>：在终态确认时接收 HMAC 签名通知。
         </Li>
         <Li>
-          <A href="/quasar/self-hosting">自托管部署</A>：完全自主运行 Quasar 社区版。
+          <A href="/quasar/self-hosting">自部署</A>：完全自主运行 Quasar Community Edition。
         </Li>
       </Ul>
     </>

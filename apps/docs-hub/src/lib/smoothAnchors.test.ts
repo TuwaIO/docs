@@ -42,4 +42,18 @@ describe('the smooth scroll to an anchor', () => {
       /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.tuwa-landed\s*\{\s*animation:\s*none;?\s*\}\s*\}/,
     );
   });
+
+  // The browser drew a frame of its own around a heading or a row the page landed on, and it stayed there. A control that
+  // takes the focus by itself, or by `tabindex` (the rows of the language menu), keeps its outline
+  it.each([
+    ['source', 'src/styles/site.css'],
+    ['build', 'dist/site.css'],
+  ])('leaves no outline of the browser around the part it lands on, and only there (%s)', (_, file) => {
+    const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toMatch(/\[data-anchor-target\]:focus-visible\s*\{\s*outline:\s*none;?\s*\}/);
+    expect(css).not.toMatch(/\[tabindex[^{]*\{\s*outline:\s*none/);
+    expect(read('src/components/SmoothAnchors.tsx')).toMatch(
+      /if \(!target\.matches\('a\[href\], button, input, select, textarea, \[tabindex\]'\)\) \{\s*target\.setAttribute\('tabindex', '-1'\);\s*target\.setAttribute\('data-anchor-target', ''\);\s*\}/,
+    );
+  });
 });

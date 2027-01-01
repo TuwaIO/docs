@@ -159,7 +159,7 @@ A boolean `isLoading` cannot represent these transitions, resulting in premature
 
 On Solana, naive polling also mishandles **dropped transactions**:
 
-- **Commitment separation (`confirmed` vs. `finalized`):** `@tuwaio/pulsar-solana` and [Quasar](/quasar#finality-expiry-and-reconciliation) update `confirmationStatus` as the signature advances (`processed` → `confirmed`, once a supermajority has voted on the block, so the UI can show optimistic progress; if an on-chain execution error `err` is present at `confirmed`, the tracker fails immediately). **Terminal `TransactionStatus.Success` (`confirmations: 'MAX'`) and Quasar webhooks only fire on `finalized`.**
+- **Commitment separation (`confirmed` vs. `finalized`):** `@tuwaio/pulsar-solana` and [TUWA Quasar](/quasar#finality-expiry-and-reconciliation) update `confirmationStatus` as the signature advances (`processed` → `confirmed`, once a supermajority has voted on the block, so the UI can show optimistic progress; if an on-chain execution error `err` is present at `confirmed`, the tracker fails immediately). **Terminal `TransactionStatus.Success` (`confirmations: 'MAX'`) and Quasar webhooks only fire on `finalized`.**
 - **Deterministic blockhash expiry (`lastValidBlockHeight`):** Every Solana transaction carries a recent blockhash valid up to `lastValidBlockHeight` (`signAndSendSolanaTx` records it automatically). Instead of spinning on an arbitrary timer when a signature never lands, `solanaFetcher` compares the cluster's current block height (`getBlockHeight`) against `lastValidBlockHeight` and marks an unknown signature past that height as `Failed` (expired) immediately.
 - **Standalone & server-side reconciliation:** When your database — not the browser — is the source of truth (such as server-signed withdrawals or payouts), use the headless [`solanaFetcher`](https://pulsar.docs.tuwa.io/solanaStandalone) / [`evmFetcher`](https://pulsar.docs.tuwa.io/evmStandalone) directly in a worker, or sync the transaction from your backend to [Quasar](/guides/quasar-transaction-sync#server-signed-transactions-withdrawals--payouts) (`POST /v1/engine/pulsar/sync`) and settle on the signed webhook.
 
@@ -211,13 +211,13 @@ Transactions carry custom business payloads (e.g., token amounts, recipient addr
 // src/types/transactions.ts
 import type { EvmTransaction, SolanaTransaction } from '@tuwaio/sdk/pulsar';
 
-export enum AppTxType {
-  TOKEN_SWAP = 'TOKEN_SWAP',
-  STAKE_COLLATERAL = 'STAKE_COLLATERAL',
-}
+export const AppTxType = {
+  TOKEN_SWAP: 'TOKEN_SWAP',
+  STAKE_COLLATERAL: 'STAKE_COLLATERAL',
+} as const;
 
 export type TokenSwapTx = EvmTransaction & {
-  type: AppTxType.TOKEN_SWAP;
+  type: typeof AppTxType.TOKEN_SWAP;
   payload: {
     tokenIn: string;
     tokenOut: string;
@@ -278,6 +278,8 @@ import { getSiwxServerSession, isSessionMatchingTarget } from '@tuwaio/sdk/siwx/
 import { cookies } from 'next/headers';
 
 import { QUASAR_BASE_URL } from '@/constants';
+// The store your SIWX route saves its sessions in, as in the Full-Stack React guide
+import { sessionStore } from '@/lib/authStores';
 
 const quasar = new Quasar({
   baseUrl: QUASAR_BASE_URL,
@@ -285,11 +287,7 @@ const quasar = new Quasar({
 });
 
 export async function syncTransaction(tx: Transaction) {
-  const session = await getSiwxServerSession({
-    cookieSource: await cookies(),
-    cookieName: 'siwx-session',
-    signingSecret: process.env.SIWX_SIGNING_SECRET!,
-  });
+  const session = await getSiwxServerSession({ cookieSource: await cookies(), sessionStore });
 
   if (!session) {
     return { success: false, reason: 'unauthenticated' };
@@ -402,7 +400,10 @@ export function SwapActionButton({
       },
       onReplaced: (newTx, oldTx) => {
         // Pulsar flags oldTx as Replaced and, after a speed-up, already follows the new record: this is only a notice
-        console.warn(`[Pulsar] Transaction ${oldTx.txKey} was replaced by: ${newTx.replacedTxHash}`);
+        // Only EVM transactions are replaced, so only their records have the hash
+        if (newTx.adapter === OrbitAdapter.EVM) {
+          console.warn(`[Pulsar] Transaction ${oldTx.txKey} was replaced by: ${newTx.replacedTxHash}`);
+        }
       },
       onError: (err, tx) => {
         console.error('[Pulsar] Execution error:', err);
@@ -453,9 +454,11 @@ Components simply select active or pending transactions from the pool. If the co
 // src/components/PendingTransactionsBadge.tsx
 import { usePulsarStore } from '@/stores/pulsarStore';
 import { selectPendingTransactions } from '@tuwaio/sdk/pulsar';
+import { useShallow } from 'zustand/react/shallow';
 
 export function PendingTransactionsBadge() {
-  const pendingTransactions = usePulsarStore((state) => selectPendingTransactions(state.transactionsPool));
+  // The selector builds a new array on every call: useShallow keeps the last one while its transactions are the same
+  const pendingTransactions = usePulsarStore(useShallow((state) => selectPendingTransactions(state.transactionsPool)));
 
   if (pendingTransactions.length === 0) return null;
 

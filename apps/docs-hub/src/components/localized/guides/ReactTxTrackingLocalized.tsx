@@ -151,10 +151,10 @@ export function ReactTxTrackingLocalized({ locale }: { locale: Locale }) {
         <H2 id="next-steps">📚 Наступні кроки</H2>
         <Ul>
           <Li>
-            <A href="/guides/full-stack-react">Full-Stack React застосунок</A>: інтеграція з SIWX та провайдерами Nova.
+            <A href="/guides/full-stack-react">Full-stack React застосунок</A>: інтеграція з SIWX та провайдерами Nova.
           </Li>
           <Li>
-            <A href="/guides/quasar-transaction-sync">Синхронізація з Quasar</A>: міжпристроєва персистентність.
+            <A href="/guides/quasar-transaction-sync">Синхронізація з TUWA Quasar</A>: міжпристроєва персистентність.
           </Li>
         </Ul>
       </>

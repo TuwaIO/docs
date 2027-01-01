@@ -60,6 +60,10 @@ const PAGE_PAIRS: Array<{ mdx: string; component: string }> = [
     mdx: 'content/quasar/webhooks.mdx',
     component: 'components/localized/quasar/WebhooksLocalized.tsx',
   },
+  {
+    mdx: 'content/quasar/fincen-special-measures.mdx',
+    component: 'components/localized/quasar/SpecialMeasuresLocalized.tsx',
+  },
 ];
 
 describe('extractMdxCodeBlocks & localized guide code snippet parity', () => {

@@ -23,7 +23,8 @@ import { replaceQuery, useQueryString } from '@/lib/queryState';
 import { secondaryButtonClassName, smallButtonClassName } from '../buttonStyles';
 import { CommandLine, PackageManagerSwitch } from '../CommandLine';
 import { homeEdgeToEdgeClassName, homeMarginLeftClassName, homeMarginRightClassName } from '../home/homeLayout';
-import { CrossMark, Kicker } from '../home/SectionHead';
+import { CrossMark, DottedParts, Kicker } from '../home/SectionHead';
+import { PaymentsNotLive } from '../PaymentsNotLive';
 import { FileTabs } from './FileTabs';
 import { StackOptionsForm } from './StackOptionsForm';
 
@@ -37,7 +38,8 @@ const linkClassName = 'text-[var(--tuwa-text-accent)] underline decoration-1 und
 
 /**
  * The head of `/configurator`, in paper and ink: the kicker (how many stacks the configurator generates), the title in
- * large mono and the lead.
+ * large mono and the lead. It is what the search of the documentation knows of the page: the options and the files of
+ * the tool below would answer for the guides.
  *
  * @returns The head.
  */
@@ -45,9 +47,9 @@ export function ConfiguratorHeader() {
   const { locale, t } = useI18n();
   const count = allStackOptions().length;
   return (
-    <header className="pt-12 pb-14 md:pt-16 md:pb-16 xl:pt-20">
+    <header data-pagefind-body className="pt-12 pb-14 md:pt-16 md:pb-16 xl:pt-20">
       <Kicker>
-        {t.configurator.badge} · {formatPlural(t.configurator.stacks, count, locale)}
+        <DottedParts parts={[t.configurator.badge, formatPlural(t.configurator.stacks, count, locale)]} />
       </Kicker>
       <h1
         className={`mt-5 font-mono text-[clamp(36px,6.2vw,76px)] leading-[0.98] font-medium text-[var(--tuwa-text-primary)] ${locale === 'uk' ? 'tracking-normal' : 'tracking-[-0.04em]'}`}
@@ -144,9 +146,9 @@ function CopyButton({
  * The Stack Configurator of `/configurator`, in paper and ink, from line to line of the frame of the page: on the left
  * (above, below 1024px) the options, kept in the query string, with the buttons that copy the whole setup as a prompt
  * for a coding agent or a link to the stack, and they stay in sight while the result scrolls; beside them, on a shared
- * line of 1px, the result: the closest starter template in a frame with the square of a rocket, then the steps with
- * square numbers on lines (create the app, install with the chosen package manager, add every setup file with
- * highlighted code, run), and the guides to read next.
+ * line of 1px, the result: the closest starter template in a frame with the square of a rocket, with Payments the
+ * notice that it is not live yet ({@link PaymentsNotLive}), then the steps with square numbers on lines (create the app,
+ * install with the chosen package manager, add every setup file with highlighted code, run), and the guides to read next.
  *
  * Side effects: the options are written to the query string of the page (`replaceQuery`); the package manager the
  * reader picks is saved to `localStorage` (`usePackageManager`); the copy buttons write to the clipboard.
@@ -154,7 +156,7 @@ function CopyButton({
  * @returns The configurator.
  */
 export function StackConfigurator() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   // '' while server rendering: the page is static, the query is applied in the browser
   const query = useQueryString();
   const options = useMemo(() => parseStackOptions(new URLSearchParams(query)), [query]);
@@ -234,6 +236,12 @@ export function StackConfigurator() {
           </div>
         </div>
 
+        {stack.options.payments && (
+          <div className="mt-6">
+            <PaymentsNotLive locale={locale} />
+          </div>
+        )}
+
         <p className="m-0 mt-10 mb-7 text-[15px] leading-normal text-[var(--tuwa-text-secondary)]">
           {formatLabel(extra.orAddToExisting, { framework: FRAMEWORK_LABELS[stack.options.framework] })}
         </p>
@@ -292,7 +300,7 @@ export function StackConfigurator() {
                     {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
                     className={`${smallButtonClassName} ${secondaryButtonClassName}`}
                   >
-                    {t.configurator.guideTitles[guide.href] ?? guide.title}
+                    {t.configurator.guideTitles[guide.title] ?? guide.title}
                     {external && <ExternalLinkIcon className="h-2.5 w-2.5 shrink-0" />}
                   </Link>
                 </li>

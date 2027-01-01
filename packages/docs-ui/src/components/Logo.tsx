@@ -2,13 +2,18 @@ import React from 'react';
 
 const LIGHT_LOGO_URL = 'https://tuwa.io/brand/logo_v2.svg';
 const DARK_LOGO_URL = 'https://tuwa.io/brand/logo_glow.svg';
+/** How wide the logo is for its height, in the units of its files. */
+const LOGO_RATIO = 50.37 / 16.37;
 
 export interface SiteLogoProps {
   /**
    * Width in pixels. Without it the logo takes the size of the logo of tuwa.io: 110px wide on phones, 126px from 640px.
    */
   width?: number;
-  /** Height attribute in pixels, for the aspect ratio before the image loads (default: 40) */
+  /**
+   * Height attribute in pixels: with the width it gives the proportions by which the place of the logo is kept until its
+   * file comes. By default that of the logo of TUWA at the width; another image names its own.
+   */
   height?: number;
   /** Additional CSS classes for wrapper */
   className?: string;
@@ -34,7 +39,7 @@ export interface SiteLogoProps {
  */
 export function SiteLogo({
   width,
-  height = 40,
+  height = Math.round((width ?? 126) / LOGO_RATIO),
   className = '',
   lightSrc = LIGHT_LOGO_URL,
   darkSrc = DARK_LOGO_URL,

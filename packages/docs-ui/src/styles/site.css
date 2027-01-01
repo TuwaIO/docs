@@ -4,6 +4,32 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/* The monospace of Windows (Consolas) and that of Apple (Menlo), as wide as Geist Mono: their letters are 1126/2048 and
+   1233/2048 of their size wide, those of Geist Mono 600/1000. Menlo is but a third of a percent wider, and still a line
+   that just fits in Geist Mono broke in it */
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local('Consolas');
+  size-adjust: 109.13%;
+}
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  font-weight: 700;
+  src: local('Consolas Bold');
+  size-adjust: 109.13%;
+}
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local('Menlo Regular'), local('Menlo-Regular');
+  size-adjust: 99.66%;
+}
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  font-weight: 700;
+  src: local('Menlo Bold'), local('Menlo-Bold');
+  size-adjust: 99.66%;
+}
+
 /*
  * Paper and ink, on the tokens of Nova Core: warm paper, ink, lines of 1px, the TUWA blue and square corners, with no
  * gradients, soft shadows or blur.
@@ -35,10 +61,13 @@
   /* Geist and Geist Mono only, then the generic fonts of the system. Nova lists more monospace fonts after Geist Mono and
      puts JetBrains Mono first for Ukrainian (through --tuwa-font-mono-uk), while a documentation page reads in one face in
      every language. Chinese takes the CJK font of the system: Geist has no CJK glyphs. The Ukrainian stack is written out
-     rather than pointed at --tuwa-font-mono, because Nova sets that one from it and the two would refer to each other */
+     rather than pointed at --tuwa-font-mono, because Nova sets that one from it and the two would refer to each other.
+     Geist comes with the styles (`scripts/fonts.mjs`), and Geist Mono in files of its own, after the first paint: until
+     then the headings and the code stand in a font drawn as wide as it, so that they keep their lines. SF Mono, the
+     `ui-monospace` of Safari, is 3% wider: it comes after Menlo */
   --tuwa-font-sans: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --tuwa-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --tuwa-font-mono-uk: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --tuwa-font-mono: 'Geist Mono', 'Geist Mono Fallback', Menlo, ui-monospace, SFMono-Regular, Consolas, monospace;
+  --tuwa-font-mono-uk: 'Geist Mono', 'Geist Mono Fallback', Menlo, ui-monospace, SFMono-Regular, Consolas, monospace;
   /* The chrome and the code blocks of Nextra: nothing set these, so they were in the fonts of the system */
   --x-font-sans: var(--tuwa-font-sans);
   --x-font-mono: var(--tuwa-font-mono);
@@ -171,6 +200,13 @@ hr.nextra-border,
   color: var(--tuwa-footer-text-secondary);
 }
 
+.tuwa-footer-tagline {
+  @apply tuwadocs:mt-7 tuwadocs:mb-0 tuwadocs:text-xs;
+  font-family: var(--tuwa-font-mono);
+  line-height: 1.4;
+  color: var(--tuwa-footer-text-primary);
+}
+
 .tuwa-footer-copyright {
   @apply tuwadocs:text-xs;
   font-family: var(--tuwa-font-mono);
@@ -301,6 +337,23 @@ hr.nextra-border,
 .nextra-breadcrumb,
 .nextra-breadcrumbs {
   font-family: var(--tuwa-font-mono) !important;
+}
+
+/* The last step of the path is the page itself. Where the edge of a phone cuts it, it ends with an ellipsis, as the
+   steps before it do */
+.nextra-breadcrumb > :last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* On a phone the button that copies a page has a line of its own. The theme floats it beside the heading, and the first
+   word of a heading, when it is too long for the rest of that line, was broken in two */
+@media (max-width: 639.98px) {
+  main > .x\:float-end {
+    float: none;
+    margin-block-start: 0.75rem;
+  }
 }
 
 /* The headings of an article in Geist Mono, as every heading of TUWA: the body reads in Geist, the headings and the
@@ -574,6 +627,13 @@ article .nextra-border a:hover {
   transform: translateZ(0);
 }
 
+/* Wrapper around the theme switch and its pure-CSS hover/focus tooltip. */
+.tuwa-theme-switch-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
 /* The light/dark switch (ThemeSwitcher), in the cosmic manner of TUWA and in paper and ink: a frame of 1px with no fill,
    no shadows or halos around the knob. The sizes of the switch before it (80 × 40 on a phone, 64 × 32 from md), a knob
    that slides with a spring and stretches on its way (the sun on the left, the moon on the right), pixel art that
@@ -616,6 +676,12 @@ article .nextra-border a:hover {
     width: 60px;
     height: 34px;
   }
+  .nextra-navbar .tuwa-theme-switch__system {
+    --badge-step: 1.5px;
+    --badge-pad: 1.5px;
+    right: -5px;
+    bottom: -5px;
+  }
 }
 .tuwa-theme-switch--dark {
   --glow: var(--tuwa-text-accent);
@@ -634,6 +700,7 @@ article .nextra-border a:hover {
 }
 
 .tuwa-theme-switch__knob {
+  box-sizing: border-box;
   position: absolute;
   top: 50%;
   left: 2px;
@@ -836,6 +903,138 @@ article .nextra-border a:hover {
   }
 }
 
+/* The framed 7 × 6 pixel desktop monitor badge in the bottom-right corner of the knob while following the OS theme:
+   sits on a paper cutout tile so the monitor stays legible without colliding with the knob border or sun disc. */
+.tuwa-theme-switch__system {
+  --badge-step: 2px;
+  --badge-pad: 2px;
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  width: calc(var(--badge-step) * 7);
+  height: calc(var(--badge-step) * 6);
+  padding: var(--badge-pad);
+  border: 1px solid var(--tuwa-border-primary);
+  border-radius: var(--tuwa-rounded-corners);
+  background: var(--tuwa-bg-primary);
+  color: var(--pixel);
+  pointer-events: none;
+  transition:
+    border-color 200ms ease,
+    background-color 300ms ease,
+    color 300ms ease;
+}
+@media (min-width: 768px) {
+  .tuwa-theme-switch__system {
+    --badge-step: 1.5px;
+    --badge-pad: 1.5px;
+    right: -6px;
+    bottom: -5px;
+  }
+}
+.tuwa-theme-switch:hover .tuwa-theme-switch__system {
+  border-color: color-mix(in srgb, var(--glow) 50%, var(--tuwa-border-primary));
+}
+.tuwa-theme-switch__system-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tuwa-theme-switch__system-pixel {
+  transition: fill 300ms ease;
+}
+.tuwa-theme-switch__system--enter .tuwa-theme-switch__system-pixel {
+  animation: tuwa-system-pixel-in 560ms cubic-bezier(0.34, 1.35, 0.64, 1) var(--delay) both;
+}
+.tuwa-theme-switch__system--leave {
+  animation: tuwa-system-fade-out 200ms ease both;
+}
+@keyframes tuwa-system-pixel-in {
+  from {
+    opacity: 0;
+    transform: translate(-5px, -5px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+@keyframes tuwa-system-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Pure-CSS paper-and-ink tooltip right-aligned under the switch, with an 8px hover bridge (WCAG 1.4.13). */
+.tuwa-theme-switch__tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--tuwa-border-strong, var(--tuwa-border-primary));
+  border-radius: var(--tuwa-rounded-corners);
+  background: var(--tuwa-docs-raised, var(--tuwa-bg-primary));
+  color: var(--tuwa-text-primary);
+  font-family: var(--tuwa-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-2px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease,
+    visibility 140ms ease;
+}
+.tuwa-theme-switch__tooltip::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 8px;
+}
+.tuwa-theme-switch__tooltip-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  background: var(--tuwa-docs-lit, var(--pixel));
+}
+@media (hover: hover) {
+  .tuwa-theme-switch-wrap:not(.tuwa-theme-switch-wrap--dismissed)
+    .tuwa-theme-switch:hover
+    + .tuwa-theme-switch__tooltip,
+  .tuwa-theme-switch-wrap:not(.tuwa-theme-switch-wrap--dismissed) .tuwa-theme-switch__tooltip:hover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+.tuwa-theme-switch-wrap:not(.tuwa-theme-switch-wrap--dismissed)
+  .tuwa-theme-switch:focus-visible
+  + .tuwa-theme-switch__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
 /* The language switch, a pair with the theme switch: the flag of the language on the same knob, a line in the colour
    of the flag along its lower edge, a small spring and a new flag coming in when the language changes */
 .tuwa-locale-switch__knob,
@@ -878,6 +1077,13 @@ article .nextra-border a:hover {
   }
 }
 @media (max-width: 360px) {
+  /* The row takes the sides of the page under it and half its gaps: it ends at its right side, so what does not fit
+     runs past the left edge of the screen, the logo first */
+  .nextra-navbar nav {
+    gap: 0.5rem;
+    padding-left: max(env(safe-area-inset-left), 1rem);
+    padding-right: max(env(safe-area-inset-right), 1rem);
+  }
   .nextra-navbar .tuwa-locale-switch {
     width: 3.75rem;
   }
@@ -1001,10 +1207,18 @@ article .nextra-border a:hover {
   .tuwa-theme-switch__knob--to-dark .tuwa-theme-switch__pixel--twinkle,
   .tuwa-theme-switch__knob--to-light .tuwa-theme-switch__pixel--twinkle,
   .tuwa-theme-switch__knob--to-dark .tuwa-theme-switch__orbiter,
-  .tuwa-theme-switch__knob--to-light .tuwa-theme-switch__orbiter {
+  .tuwa-theme-switch__knob--to-light .tuwa-theme-switch__orbiter,
+  .tuwa-theme-switch__system--enter .tuwa-theme-switch__system-pixel,
+  .tuwa-theme-switch__system--leave {
     animation: none;
   }
+  .tuwa-theme-switch__system--leave {
+    opacity: 0;
+  }
   .tuwa-theme-switch__pixel,
+  .tuwa-theme-switch__system,
+  .tuwa-theme-switch__system-pixel,
+  .tuwa-theme-switch__tooltip,
   .tuwa-theme-switch__glow {
     transition: none;
   }
@@ -1055,6 +1269,16 @@ article a[href^='http']:after {
   text-transform: uppercase;
   color: var(--tuwa-text-secondary);
 }
+/* Below its full width the header has little room beside the search and the switches: the pages stand closer together,
+   so that the seven sections of the hub all show in a window of 1280px */
+.nextra-navbar nav > .nextra-scrollbar {
+  gap: 10px;
+}
+@media (min-width: 90rem) {
+  .nextra-navbar nav > .nextra-scrollbar {
+    gap: 1rem;
+  }
+}
 .nextra-navbar nav :is(a, button)[class*='x:whitespace-nowrap']:hover,
 .nextra-navbar nav a[aria-current='true'],
 .nextra-navbar nav a[aria-current='page'] {
@@ -1085,6 +1309,18 @@ body {
    body and under the content. Without it, the field would fall behind the paper of the body and never show */
 body {
   isolation: isolate;
+}
+
+/* A 404 comes in English for every address: for a reader of another language its texts are not drawn until they are in
+   it (`heldTexts.ts`). The page under the header waits with them, and so do the links of the header: texts of another
+   length take other lines, or push the next link along. The rest of the header keeps its place and its icons: an icon is
+   drawn in the color of its text, not in the fill of its letters */
+:root[data-texts-pending] :is(main, footer, header nav) {
+  visibility: hidden;
+}
+:root[data-texts-pending] body * {
+  -webkit-text-fill-color: transparent !important;
+  text-decoration-color: transparent !important;
 }
 
 article:focus {
@@ -1548,6 +1784,12 @@ html {
   .tuwa-landed {
     animation: none;
   }
+}
+
+/* A part that takes the focus only for the keyboard to go on from it. The frame above tells where the page has landed;
+   the outline of the browser stayed around the part until a click elsewhere */
+[data-anchor-target]:focus-visible {
+  outline: none;
 }
 
 /* The handoff of a page (`PixelHandoff`): while the pixels of the icons fly from one part of the page to another, both

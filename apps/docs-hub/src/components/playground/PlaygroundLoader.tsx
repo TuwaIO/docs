@@ -36,14 +36,15 @@ const PlaygroundStudio = dynamic(() => import('./PlaygroundStudio'), { ssr: fals
 
 /**
  * The header of `/playground`, in paper and ink: the kicker (what the stage runs on: simulated wallets and a
- * simulated chain), the title in large mono ink, the lead and a note that nothing is signed or sent.
+ * simulated chain), the title in large mono ink, the lead and a note that nothing is signed or sent. It is what the
+ * search of the documentation knows of the page.
  *
  * @returns The header.
  */
 export function PlaygroundHeader() {
   const { locale, t } = useI18n();
   return (
-    <header className="pt-12 pb-14 md:pt-16 md:pb-16 xl:pt-20">
+    <header data-pagefind-body className="pt-12 pb-14 md:pt-16 md:pb-16 xl:pt-20">
       <Kicker>{t.playground.stage.simulatedLabel}</Kicker>
       <h1
         className={`mt-5 font-mono text-[clamp(36px,6.2vw,76px)] leading-[0.98] font-medium text-[var(--tuwa-text-primary)] ${locale === 'uk' ? 'tracking-normal' : 'tracking-[-0.04em]'}`}

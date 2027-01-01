@@ -55,7 +55,7 @@ export interface FlightPlanProps {
 }
 
 /** The column of the docs hub, the default of {@link FlightPlanProps.columnClassName}. */
-const HUB_COLUMN = 'tuwadocs:max-w-[1120px] tuwadocs:min-[1600px]:max-w-[1232px]';
+const HUB_COLUMN = 'tuwadocs:max-w-[1120px] tuwadocs:min-[100rem]:max-w-[1232px]';
 /** The space between the header and the top of the rail. */
 const RAIL_BELOW_HEADER = 24;
 

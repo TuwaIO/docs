@@ -90,7 +90,10 @@ describe('language in the URL', () => {
       '/quasar',
       '/quasar/webhooks',
       '/guides/full-stack-react',
+      '/countries',
+      '/countries/ukraine',
       '/comparisons',
+      '/comparisons/payments',
       '/playground',
     ]) {
       expect(hasLanguageUrl(route)).toBe(true);
@@ -103,6 +106,8 @@ describe('language in the URL', () => {
   it('keeps a link in the language of the reader, with its anchor and query', () => {
     expect(hrefInLanguage('/quasar/api#keys', 'uk')).toBe('/uk/quasar/api#keys');
     expect(hrefInLanguage('/configurator?chain=evm', 'uk')).toBe('/uk/configurator?chain=evm');
+    // A link of a translated country page to another one
+    expect(hrefInLanguage('/countries/eu#means-of-payment', 'zh-CN')).toBe('/zh-CN/countries/eu#means-of-payment');
     expect(hrefInLanguage('/', 'zh-CN')).toBe('/zh-CN');
     expect(hrefInLanguage('/quasar/api', 'en')).toBe('/quasar/api');
     expect(hrefInLanguage('/llms.txt', 'uk')).toBe('/llms.txt');
@@ -123,7 +128,7 @@ describe('language in the URL', () => {
     const english = { title: 'Webhooks', description: 'English' };
     expect(languageTexts('/comparisons', 'uk', english).title).toContain('порівняно');
     expect(languageTexts('/guides/full-stack-react', 'uk', english)).toEqual({
-      title: 'Full-Stack React застосунок',
+      title: 'Full-stack React застосунок',
       description: expect.stringContaining('Повна інтеграція'),
     });
     expect(languageTexts('/guides/nothing-like-this', 'uk', english)).toEqual(english);
@@ -145,6 +150,20 @@ describe('language in the URL', () => {
       description: expect.stringContaining('RainbowKit'),
     });
     expect(localizedJsonLd(data, '/comparisons')).toBe(data);
+    // A page with a headline has it in the language too
+    expect(localizedJsonLd({ ...data, headline: 'A' }, '/comparisons', 'uk').headline).toContain('порівняно');
+  });
+
+  // Breadcrumbs that led from a Ukrainian page to an English one above it named two languages in one path
+  it('names the pages above a page in its language as well', () => {
+    const crumbs = ['', '/comparisons', '/comparisons/payments', '/comparisons-of-others'];
+    const data = { itemListElement: crumbs.map((route) => ({ item: `https://docs.tuwa.io${route}` })) };
+    expect(localizedJsonLd(data, '/comparisons/payments', 'uk').itemListElement.map(({ item }) => item)).toEqual([
+      'https://docs.tuwa.io',
+      'https://docs.tuwa.io/uk/comparisons',
+      'https://docs.tuwa.io/uk/comparisons/payments',
+      'https://docs.tuwa.io/comparisons-of-others',
+    ]);
   });
 
   // Nextra finds the active page and its sidebar by comparing these routes with the URL

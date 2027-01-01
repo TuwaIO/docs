@@ -17,10 +17,11 @@ import { Fragment, type ReactNode } from 'react';
 
 import { formatLabel, useI18n } from '../i18n';
 import { formatKb } from '../lib/bundleSize';
+import { CREATE_APP_PACKAGE } from '../lib/createApp';
 import { projectOfPackage } from '../lib/ecosystem';
 import { hrefInLanguage } from '../lib/languageUrls';
 import { splitPackageNames } from '../lib/ledger';
-import { installCommand, usePackageManager } from '../lib/packageManager';
+import { packageCommand, usePackageManager } from '../lib/packageManager';
 import type { PackageDependency, PackageDetails } from '../lib/packages';
 import { primaryButtonClassName, secondaryButtonClassName, smallButtonClassName } from './buttonStyles';
 import { CommandLine, PackageManagerSwitch } from './CommandLine';
@@ -146,7 +147,8 @@ export function PackageDialog({ open, name, packages, onSelect, onClose }: Packa
   const required = details?.peers.filter((peer) => !peer.optional) ?? [];
   const optional = details?.peers.filter((peer) => peer.optional) ?? [];
   const install = details?.install;
-  const command = install ? installCommand(packageManager, install.packages) : '';
+  const command = details && install ? packageCommand(packageManager, details.name, install.packages) : '';
+  const isCreateApp = details?.name === CREATE_APP_PACKAGE;
   const peerCount = install ? install.packages.length - 1 : 0;
   const localizedDescription = details
     ? (t.home.packageDialog.packageDescriptions[details.name] ?? details.description)
@@ -228,10 +230,13 @@ export function PackageDialog({ open, name, packages, onSelect, onClose }: Packa
 
               {!details.deprecated && (
                 <Section
-                  title={t.home.packageDialog.install}
+                  title={isCreateApp ? t.home.packageDialog.createApp : t.home.packageDialog.install}
                   aside={<PackageManagerSwitch value={packageManager} onChange={choosePackageManager} />}
                 >
-                  <CommandLine command={command} copyTitle={t.home.packageDialog.copyInstallTitle} />
+                  <CommandLine
+                    command={command}
+                    copyTitle={isCreateApp ? undefined : t.home.packageDialog.copyInstallTitle}
+                  />
                   {(peerCount > 0 || install.frameworkPeers.length > 0) && (
                     <p className={noteClassName}>
                       {peerCount > 0 &&

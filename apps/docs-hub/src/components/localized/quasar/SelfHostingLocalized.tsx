@@ -2,6 +2,7 @@
 
 import { Callout } from 'nextra/components';
 
+import { PaymentsNotLive } from '@/components/PaymentsNotLive';
 import type { Locale } from '@/i18n';
 import { useMDXComponents } from '@/mdx-components';
 
@@ -23,13 +24,14 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
   if (locale === 'uk') {
     return (
       <>
-        <H1>Self-Hosting (Власне розміщення)</H1>
+        <H1>Self-hosting (власне розміщення)</H1>
         <P>
-          <strong>Quasar Community Edition</strong> — це версія Quasar під ліцензією Apache-2.0, опублікована в{' '}
+          <strong>TUWA Quasar Community Edition</strong> — це версія Quasar під ліцензією Apache-2.0, опублікована в{' '}
           <A href="https://github.com/TuwaIO/quasar-community">TuwaIO/quasar-community</A> з Docker-образами на GHCR.
           Вона запускає те саме ядро відстеження транзакцій і той самий API, що й Quasar Cloud, але для одного
           оператора: дивіться <A href="/quasar#quasar-cloud-and-quasar-community">Quasar Cloud та Quasar Community</A>{' '}
-          щодо відмінностей.
+          щодо відмінностей. Запустити її може кожен, зокрема там, де TUWA не пропонує Quasar Cloud; діє право вашої
+          країни.
         </P>
         <P>Налаштування детально задокументовано в репозиторії; нижче наведено прямі посилання:</P>
         <Table>
@@ -57,12 +59,10 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
             <Tr>
               <Td>
                 <A href="https://github.com/TuwaIO/quasar-community/blob/main/docs/PRODUCTION_DEPLOY.md">
-                  Продакшн розгортання
+                  Розгортання в продакшні
                 </A>
               </Td>
-              <Td>
-                Високонадійний профіль (HA): Postgres primary + standby, кластер Redis, PgBouncer, WAL-G, Traefik.
-              </Td>
+              <Td>Профіль для продакшну: Postgres (standby за бажанням), кластер Redis, PgBouncer, WAL-G, Traefik.</Td>
             </Tr>
             <Tr>
               <Td>
@@ -86,8 +86,8 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
         <Hr />
         <H2 id="point-the-sdk-at-your-node">🔌 Спрямування SDK на вашу власну ноду</H2>
         <P>
-          Увесь клієнтський та серверний код залишається незмінним: створіть додаток у панелі <Code>/admin</Code> вашої
-          ноди, скопіюйте секретний ключ і передайте URL вашого API у конфігурацію:
+          Увесь клієнтський та серверний код залишається незмінним: створіть застосунок у панелі <Code>/admin</Code>{' '}
+          вашої ноди, скопіюйте секретний ключ і передайте URL вашого API у конфігурацію:
         </P>
         <CodeSnippet index={0} />
         <P>
@@ -100,6 +100,34 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
           Щоб перенести організацію з Quasar Cloud разом із ключами, секретами вебхуків та історією транзакцій, дивіться{' '}
           <A href="/quasar/migrate-to-community">Перенесення з Quasar Cloud у Community Edition</A>.
         </P>
+        <Hr />
+        <H2 id="rpc-providers-for-payments">🔗 RPC-провайдери для платежів</H2>
+        <PaymentsNotLive locale="uk" />
+        <P>
+          Щоб приймати оплату монетою мережі EVM (ETH, POL або BNB), додайте ключ Alchemy до застосунку або до всієї
+          ноди. У більшості основних мереж досить безкоштовного. Деякі гаманці, наприклад MetaMask зі смарт-акаунтом,
+          надсилають монету через контракт, а публічні ендпоінти зазвичай не показують, хто заплатив. Тоді рахунок
+          чекає, доки ви перевірите платіж і приймете його в панелі <Code>/admin</Code>. Гроші на той час уже у вас, а
+          оплат токенами, як-от USDC і USDT, це не стосується.
+        </P>
+        <P>
+          Які мережі читає ваш застосунок і як ще вибір провайдера впливає на оплату, описано в розділі{' '}
+          <A href="/quasar/apps-and-keys#networks-a-payment-method-needs">Мережі, потрібні способу оплати</A>.
+        </P>
+        <Hr />
+        <H2 id="who-is-responsible">⚖️ Хто за що відповідає</H2>
+        <P>
+          <em>Цей розділ — загальна інформація, а не юридична консультація.</em>
+        </P>
+        <P>
+          TUWA розробляє та публікує Quasar Community Edition під ліцензією Apache-2.0, на умовах «як є» і без гарантій.
+          TUWA не експлуатує вашу ноду й не має до неї доступу, хіба що ви замовите в TUWA роботи з нею за окремим
+          договором. Нода не надсилає TUWA жодних даних. Ноду експлуатуєте ви: ви відповідаєте за дані, які вона
+          обробляє, і за сервіси, якими вона користується, і самі з&apos;ясовуєте з юристом, чи можете приймати
+          криптоактиви у своїй країні та в країнах своїх покупців. Платежі надходять безпосередньо на ваші гаманці, і ні
+          TUWA, ні нода не отримують і не зберігають жодних коштів. Докладніше — у{' '}
+          <A href="https://github.com/TuwaIO/quasar-community#8-who-is-responsible">README</A>.
+        </P>
       </>
     );
   }
@@ -109,10 +137,11 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
     <>
       <H1>Self-Hosting (私有化部署)</H1>
       <P>
-        <strong>Quasar Community Edition</strong> 是基于 Apache-2.0 许可证开源的 Quasar 版本，代码发布在{' '}
+        <strong>TUWA Quasar Community Edition</strong> 是基于 Apache-2.0 许可证开源的 Quasar 版本，代码发布在{' '}
         <A href="https://github.com/TuwaIO/quasar-community">TuwaIO/quasar-community</A>，并在 GHCR
         提供官方容器镜像。它运行与 Quasar Cloud 完全相同的链上追踪引擎和 API，专为单租户自建节点打造：详情参见{' '}
-        <A href="/quasar#quasar-cloud-and-quasar-community">Quasar Cloud 与 Quasar Community 的区别</A>。
+        <A href="/quasar#quasar-cloud-and-quasar-community">Quasar Cloud 与 Quasar Community 的区别</A>
+        。任何人都可以运行它，包括在 TUWA 不提供 Quasar Cloud 的国家和地区；适用您所在国家或地区的法律。
       </P>
       <P>详细的部署说明位于代码仓库中，核心指南如下：</P>
       <Table>
@@ -127,7 +156,7 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
             <Td>
               <A href="https://github.com/TuwaIO/quasar-community#readme">README</A>
             </Td>
-            <Td>社区版所含组件、仓库代码结构、5 分钟本地快速上手以及工作区配额设置。</Td>
+            <Td>Community Edition 所含组件、仓库代码结构、5 分钟本地快速上手以及工作区配额设置。</Td>
           </Tr>
           <Tr>
             <Td>
@@ -137,11 +166,9 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
           </Tr>
           <Tr>
             <Td>
-              <A href="https://github.com/TuwaIO/quasar-community/blob/main/docs/PRODUCTION_DEPLOY.md">
-                生产级高可用部署
-              </A>
+              <A href="https://github.com/TuwaIO/quasar-community/blob/main/docs/PRODUCTION_DEPLOY.md">生产环境部署</A>
             </Td>
-            <Td>高可用架构：PostgreSQL 主从复制、Redis 哨兵/集群、PgBouncer、WAL-G 归档与 Traefik 反向代理。</Td>
+            <Td>生产环境配置：PostgreSQL（备库可选）、Redis 集群、PgBouncer、WAL-G 归档与 Traefik 反向代理。</Td>
           </Tr>
           <Tr>
             <Td>
@@ -175,7 +202,32 @@ export function SelfHostingLocalized({ locale }: { locale: Locale }) {
       </P>
       <P>
         如需将云端组织的 API 密钥、Webhook 密钥及完整历史交易平滑迁移至自建节点，请参考{' '}
-        <A href="/quasar/migrate-to-community">从 Quasar Cloud 迁移至社区版</A>。
+        <A href="/quasar/migrate-to-community">从 Quasar Cloud 迁移至 Community Edition</A>。
+      </P>
+      <Hr />
+      <H2 id="rpc-providers-for-payments">🔗 用于收款的 RPC 提供商</H2>
+      <PaymentsNotLive locale="zh-CN" />
+      <P>
+        如需接受以 EVM 网络原生币（ETH、POL 或 BNB）支付的款项，请为应用或整个节点添加 Alchemy
+        密钥。在大多数主网上，免费密钥就已足够。有些钱包（例如使用智能账户的
+        MetaMask）通过合约发送原生币，而公共端点通常不显示付款方是谁。此时发票会等待您核查付款，并在 <Code>/admin</Code>{' '}
+        面板中接受。这时款项已经到账；USDC、USDT 等代币的付款不受影响。
+      </P>
+      <P>
+        应用读取哪些网络，以及选择提供商还有哪些影响，请参见{' '}
+        <A href="/quasar/apps-and-keys#networks-a-payment-method-needs">付款方式所需的网络</A>。
+      </P>
+      <Hr />
+      <H2 id="who-is-responsible">⚖️ 责任归属</H2>
+      <P>
+        <em>本节是一般信息，不是法律意见。</em>
+      </P>
+      <P>
+        TUWA 依据 Apache-2.0 许可证开发并发布 Quasar Community Edition，按“原样”提供，不附带担保。TUWA
+        不运行您的节点，也无法访问它，除非您另行签订合同，委托 TUWA 为该节点提供服务。节点不会向 TUWA
+        发送任何数据。节点由您运行：您对节点处理的数据及其使用的服务负责，并由您咨询律师，确认您是否可以在您所在的国家以及您的买方所在的国家接受加密资产。付款直接进入您的钱包，TUWA
+        和节点都不会接收或存放任何资金。详情请参阅{' '}
+        <A href="https://github.com/TuwaIO/quasar-community#8-who-is-responsible">README</A>。
       </P>
     </>
   );

@@ -102,6 +102,8 @@ const quasarClient = {
 
 // The site of the reference and the repository of each project, by the prefix of the package name
 const projects: { prefix: string; reference?: (short: string) => string; repo: string }[] = [
+  // The CLI of the templates has no reference site: the Starter Templates guide is among its guides
+  { prefix: 'create-', repo: 'cosmos-playground' },
   { prefix: 'quasar-sdk', ...quasarClient },
   { prefix: 'payments-sdk', ...quasarClient },
   { prefix: 'nova-payments', ...quasarClient },

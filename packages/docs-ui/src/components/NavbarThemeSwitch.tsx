@@ -2,6 +2,7 @@
 
 import { useTheme } from 'nextra-theme-docs';
 
+import { nextThemeValue, type ThemeStateLabels, themeSwitchLabel } from '../theme';
 import { ThemeSwitcher } from './ThemeSwitcher';
 
 /**
@@ -9,20 +10,30 @@ import { ThemeSwitcher } from './ThemeSwitcher';
  * {@link ThemeSwitcher}, wired to the theme of the page through the `next-themes` hook that `nextra-theme-docs`
  * re-exports, so docs-ui needs no peer of its own for it. Nextra's own Light / Dark / System select is turned off
  * (`darkMode: false`), so the page has one theme switch, in the header, as on the hub and the website. A first visit
- * follows the system theme; a click picks light or dark, kept under `theme` in Local Storage.
+ * follows the system theme; clicking the side that matches the current OS theme returns to `'system'` with no third
+ * slider stop and no extra storage key.
  *
- * @param props - The accessible name of the switch.
- * @param props.ariaLabel - Accessible name of the switch button.
+ * @param props - Accessible naming options for the switch.
+ * @param props.ariaLabel - Fallback accessible name when `labels` is not provided.
+ * @param props.labels - Localized state labels for system dark/light and manual dark/light.
  * @returns The switch.
  * @internal
  */
-export function NavbarThemeSwitch({ ariaLabel }: { ariaLabel: string }) {
-  const { resolvedTheme, setTheme } = useTheme();
+export function NavbarThemeSwitch({ ariaLabel, labels }: { ariaLabel?: string; labels?: ThemeStateLabels }) {
+  const { theme, resolvedTheme, systemTheme, setTheme } = useTheme();
+  const resolved = resolvedTheme ?? 'light';
+  const isSystem = theme === 'system';
+  const computedLabel = labels
+    ? themeSwitchLabel(resolved, isSystem, labels)
+    : (ariaLabel ?? themeSwitchLabel(resolved, isSystem));
+
   return (
     <ThemeSwitcher
-      theme={resolvedTheme ?? 'light'}
-      onToggle={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-      ariaLabel={ariaLabel}
+      theme={resolved}
+      system={isSystem}
+      onToggle={() => setTheme(nextThemeValue(resolved, systemTheme))}
+      ariaLabel={computedLabel}
+      title={computedLabel}
     />
   );
 }
